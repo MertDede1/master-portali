@@ -1,0 +1,177 @@
+/* ekranlar.js testleri: kredi, ücret, not, destek ve giriş yolu yazıları seni yanıltıyor mu?
+   Çalıştırmak için portal klasöründe:  node --test testler/ekranlar.test.js   */
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const H = require("../hesap.js");
+const R = require("../rota.js");
+const yol = require("../ayar/yol.json");
+
+// ---------------------------------------------------------------- sahte sayfa
+function oge(tag) {
+  return {
+    tag, attrs: {}, children: [], olaylar: {},
+    get childNodes() { return this.children; },
+    setAttribute(ad, deger) { this.attrs[ad] = String(deger); },
+    addEventListener(ad, f) { this.olaylar[ad] = f; },
+    append(...x) { this.children.push(...x); },
+    replaceChildren(...x) { this.children = x; },
+  };
+}
+globalThis.window = { Hesap: H, Rota: R };
+globalThis.document = { createElement: oge, createElementNS: (ns, tag) => Object.assign(oge(tag), { namespaceURI: ns }) };
+require("../ekranlar.js");
+const Ekranlar = globalThis.window.Ekranlar;
+
+const yazi = (n) => (typeof n === "object" ? n.children.map(yazi).join("") : String(n));
+const bul = (n, kosul) => (typeof n !== "object" ? [] : [...(kosul(n) ? [n] : []), ...n.children.flatMap((c) => bul(c, kosul))]);
+const sinifli = (n, ad) => bul(n, (x) => (x.attrs.class || "").split(" ").includes(ad));
+
+// ---------------------------------------------------------------- örnek veri
+const profil = (ek) => ({ ...H.bosProfil(), ...ek });
+
+const program = ({ sartlar, ...ek } = {}) => ({
+  kimlik: "deneme", okul: "Deneme Okulu", program: "Deneme Programı", sehir: "Örnek", ulke: "ABD", liste: "hedef",
+  stem: true, kisi: null, engel: null, izin: ["ABD"], sinif: null, destek: null, bilgiler: {},
+  sartlar: {
+    kaynak: "https://ornek.edu", bakildi: "2026-12-27", dersler: [], ortalama: { en_az: null, not: null, kaynak: null },
+    sinav: { durum: null, tur: null, en_az: null, not: null }, ingilizce: { toefl: null, ielts: null, muaf: true },
+    referans: { sayi: null, not: null }, yazi: null, mulakat: null, is_deneyimi: null, staj: null,
+    deneyim_onerilen: false, ozel: [], ...sartlar,
+  },
+  ...ek,
+});
+
+const uygulama = (p, programlar = [], genis = false) => ({
+  profil: p, programlar, bugun: "2026-12-28", sonListe: "#okullar", genis: { matches: genis },
+  portal: {
+    yol, kurlar: null, guncellendi: "2026-12-27",
+    izin: { bakildi: "2026-12-27", belge_notlari: {}, ulkeler: { ABD: { ozet: "", kaynak: "https://ornek.edu", teklifler: [] } } },
+  },
+  gorunum: { acik: new Set(), acikDonemler: null, agirlikAcik: false, oneriAlani: "", deneme: {},
+    hedef: { ulke: "", alan: "", ara: "", sira: "puan", ters: false }, garanti: { ulke: "", alan: "", ara: "" } },
+  yildizlilar: () => [], ciz() {}, degistir() {}, isaretle() {}, yildizla() {},
+});
+
+const gerekenPaneli = (p) => sinifli(Ekranlar.yolHaritam(uygulama(p)), "rota-gerek")[0];
+
+// ---------------------------------------------------------------- 1
+test("1: biten, rotadaki ve ALEKS kredisi ayrı yazılır", () => {
+  const metin = yazi(gerekenPaneli(profil({ tamam: { "BUSN 1103": true }, rota: { "Bahar 2027": ["ENGL 1013"] } })));
+  assert.match(metin, /Bitirdiğin derslerden 3 kredin var/);
+  assert.match(metin, /henüz bitirmediğin derslerden 3 kredi var/);
+  assert.match(metin, /ALEKS kredisi, Hedeflerim'de seçtiğin sonuca/);
+  assert.doesNotMatch(metin, /Şu an/);
+});
+
+test("1: ALEKS kredisi gelmiyorsa ALEKS cümlesi yazılmaz", () => {
+  assert.doesNotMatch(yazi(gerekenPaneli(profil({ aleks: "0" }))), /ALEKS kredisi/);
+});
+
+test("1: boş ve bozuk kayıtla ekran çizilir", () => {
+  for (const metin of [null, "{bozuk", "[]", '{"rota":5,"tamam":"x","aleks":7}']) {
+    assert.ok(gerekenPaneli(H.kayitOku(metin, yol)));
+  }
+});
+
+// ---------------------------------------------------------------- 2
+test("2: biten ama rotada olmayan ders 'rotanda' sayılmaz", () => {
+  const panel = gerekenPaneli(profil({ tamam: { "BUSN 1103": true } }));
+  const ozet = bul(panel, (x) => x.tag === "summary").map(yazi).find((m) => m.startsWith("Bölüm dersleri"));
+  assert.match(ozet, /dersten 1'i tamam/);
+  assert.doesNotMatch(ozet, /rotanda/);
+});
+
+// ---------------------------------------------------------------- 3
+test("3: hedef kartında ve tabloda ücret 'bilinmiyor'", () => {
+  const kartli = yazi(Ekranlar.okullar(uygulama(profil(), [program()]), "hedef"));
+  assert.match(kartli, /ücret bilinmiyor/);
+  assert.doesNotMatch(kartli, /ücret yok/);
+  const tablolu = Ekranlar.okullar(uygulama(profil(), [program()], true), "hedef");
+  assert.ok(bul(tablolu, (x) => x.tag === "td").some((td) => yazi(td) === "bilinmiyor"));
+});
+
+const destekli = (bilgiler = {}) => program({ liste: "garanti", bilgiler,
+  destek: { etiket: "sinirli", kapsam: "Örnek destek", saat: null, uluslararasi: "sor", son_tarih: null, kaynak: "https://destek.ornek.edu" } });
+const destekKutusu = (p) => sinifli(Ekranlar.ayrinti(uygulama(profil(), [p]), p.kimlik), "destek")[0];
+
+test("3: destek kutusunda bilinmeyen ücret 'bilinmiyor', kaynak ve tarih uydurulmaz", () => {
+  const metin = yazi(destekKutusu(destekli()));
+  assert.match(metin, /Destekle okul ücretibilinmiyor/);
+  assert.doesNotMatch(metin, /Ücretin kaynağı|Son kontrol/);
+});
+
+// ---------------------------------------------------------------- 4
+test("4: en az not yoksa sınıfın notu şart gibi yazılmaz", () => {
+  for (const [tur, ad] of [["ortanca", "ortancası"], ["ortalama", "ortalaması"]]) {
+    const p = program({ sinif: { ortalama: 3.9, tur } });
+    const adim = H.girisYolu(p, profil(), yol).find((a) => a.id === "ortalama");
+    assert.ok(adim.baslik.includes(ad));
+    assert.match(adim.baslik, /şart değil/);
+    assert.doesNotMatch(adim.baslik, /ve üstü/);
+    assert.match(adim.ayrinti, /şart değil/);
+    assert.strictEqual(adim.zorunlu, null);
+  }
+});
+
+test("4: okulun en az notu ile sınıfın notu karışmaz", () => {
+  const baslik = (en_az, ortalama) => H.girisYolu(program({ sartlar: { ortalama: { en_az, not: null, kaynak: null } }, sinif: { ortalama, tur: "ortalama" } }), profil(), yol)
+    .find((a) => a.id === "ortalama").baslik;
+  assert.strictEqual(baslik(3, 3.6), "Not ortalaman: en az 3,0, sınıfınki 3,6");
+  assert.strictEqual(baslik(3, null), "Not ortalaman: 3,0 ve üstü");
+});
+
+// ---------------------------------------------------------------- 5
+test("5: ücretin kendi kaynağı, tarihi ve uyarısı görünür", () => {
+  for (const [durum, uyari] of [["kontrol", "kontrol et"], ["eski", "eski"]]) {
+    const kutu = destekKutusu(destekli({ cepten: { deger: "0 USD", yil: "2026-27", kaynak: "https://ucret.ornek.edu",
+      bakildi: "2026-11-05", durum, neden: "Sayfa açılmadı" } }));
+    assert.ok(sinifli(kutu, "hap").some((h) => yazi(h) === uyari));
+    assert.match(yazi(kutu), /Ücretin kaynağı: ucret\.ornek\.edu/);
+    assert.match(yazi(kutu), /Son kontrol: 5 Kasım 2026/);
+  }
+});
+
+// ---------------------------------------------------------------- 6
+const sinavli = program({ sartlar: { sinav: { durum: "zorunlu", tur: "GRE", en_az: 160, not: null } } });
+const stajli = program({ sartlar: { staj: 1, is_deneyimi: "Staj tercih ediliyor" } });
+
+test("6: GRE ya da stajdan tamam olan adım tıklanamaz ve nedeni yazar", () => {
+  for (const [p, ek, id, neden] of [
+    [sinavli, { gre: 165 }, "sinav", /GRE notundan \(165\)/],
+    [stajli, { stajlar: [{ alan: "veri", ay: 3, ad: "" }] }, `deneyim:${stajli.kimlik}`, /staj sayısından \(1\)/],
+  ]) {
+    const ekran = Ekranlar.ayrinti(uygulama(profil(ek), [p]), p.kimlik);
+    const [durak] = bul(ekran, (x) => x.attrs["data-anahtar"] === `adim:${id}`);
+    assert.strictEqual(durak.tag, "span");
+    assert.strictEqual(durak.olaylar.change, undefined);
+    assert.match(yazi(ekran), neden);
+  }
+});
+
+test("6: GRE girilmemişse adım eskisi gibi işaretlenir; eski 'tamam' kaydı açılır", () => {
+  for (const p of [profil(), profil({ adimlar: { sinav: true } })]) {
+    const ekran = Ekranlar.ayrinti(uygulama(p, [sinavli]), sinavli.kimlik);
+    const [durak] = bul(ekran, (x) => x.attrs["data-anahtar"] === "adim:sinav");
+    assert.strictEqual(durak.tag, "input");
+  }
+});
+
+// ---------------------------------------------------------------- 7
+const listede = (p, kod) => R.secilebilirler(p, yol).find((g) => g.dersler.some((d) => d.kod === kod))?.ad;
+
+test("7: biten ama rotada olmayan ders listede çıkar, eklenince işareti ve notu kalır", () => {
+  const once = profil({ tamam: { "ENGL 1013": true }, notlar: { "ENGL 1013": "A" } });
+  assert.strictEqual(listede(once, "ENGL 1013"), "Bitirdiklerin");
+  const sonra = R.rotayaKoy(once, "ENGL 1013", "Bahar 2027", yol);
+  assert.deepStrictEqual(sonra.rota["Bahar 2027"], ["ENGL 1013"]);
+  assert.strictEqual(sonra.tamam["ENGL 1013"], true);
+  assert.strictEqual(sonra.notlar["ENGL 1013"], "A");
+  assert.strictEqual(listede(sonra, "ENGL 1013"), undefined);
+});
+
+test("7: biten 'listede olmayan ders' de eklenebilir, boş satır yine sunulur", () => {
+  const p = profil({ tamam: { EK1: true } });
+  assert.strictEqual(listede(p, "EK1"), "Bitirdiklerin");
+  assert.ok(listede(p, "EK2"));
+});

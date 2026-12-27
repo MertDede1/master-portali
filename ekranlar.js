@@ -106,7 +106,7 @@ window.Ekranlar = (function () {
 
   /** Listelerde bütün ücretler dolarla: "62.955 $" ya da çevrildiyse "≈ 65.200 $". */
   function dolarla(bilgi, kurlar) {
-    if (!bilgi) return "yok";
+    if (!bilgi) return "bilinmiyor";
     const tutar = H.dolar(bilgi, kurlar);
     if (tutar === 0) return H.paraYaz("0 USD");
     if (tutar === null || bilgi.deger.endsWith("USD")) return H.paraYaz(bilgi.deger);
@@ -244,7 +244,7 @@ window.Ekranlar = (function () {
   function hedefKart(u, { p, puan, zorluk }) {
     const { prestij, ucret, ise_girme } = p.bilgiler;
     return kart(u, p, [
-      e("p", null, `${prestij ? `QS ${prestij.deger}` : "QS sırası yok"}, ${ucret ? dolarla(ucret, u.portal.kurlar) : "ücret yok"}`),
+      e("p", null, `${prestij ? `QS ${prestij.deger}` : "QS sırası yok"}, ${ucret ? dolarla(ucret, u.portal.kurlar) : "ücret bilinmiyor"}`),
       e("p", { class: ise_girme ? null : "s" }, ise_girme ? `İşe girme ${H.oranYaz(ise_girme.deger).oran}` : "İşe girme oranı yok"),
     ], e("span", { class: "kart-sag" },
       puan.puan === null ? e("small", null, "puan yok") : e("strong", null, gizli("Puan "), puan.puan),
@@ -403,10 +403,17 @@ window.Ekranlar = (function () {
   function destekKutusu(u, p) {
     const d = p.destek;
     const kontrol = p.bilgiler.destek?.durum === "kontrol";
+    const { cepten } = p.bilgiler;                // destekten sonra kalan okul ücreti
+    const uyari = cepten && { kontrol: "kontrol et", eski: "eski" }[cepten.durum];
     return e("section", { class: "destek" }, e("h2", null, "Destek"), hap(...DESTEK[d.etiket]), kontrol && hap("kontrol et", "sari"),
       e("p", null, `${d.kapsam}.`),
       kontrol && e("p", { class: "uyari" }, `${p.bilgiler.destek.neden}. Desteğin sürdüğünü okuldan doğrula.`),
-      satir("Destekle okul ücreti", dolarla(p.bilgiler.cepten, u.portal.kurlar), p.bilgiler.cepten?.yil),
+      // Ücretin kaynağı ve kontrol tarihi desteğinkinden ayrıdır. Veride olmayan yazılmaz.
+      satir("Destekle okul ücreti", [dolarla(cepten, u.portal.kurlar), uyari && [" ", hap(uyari, "sari")]], cepten && [
+        cepten.durum === "kontrol" && cepten.neden && `${cepten.neden}; eski değer duruyor. `,
+        (cepten.yil || cepten.not) && `${buyukHarfle([cepten.yil, cepten.not].filter(Boolean).join(", "))}. `,
+        cepten.kaynak && ["Ücretin kaynağı: ", kaynakLinki(cepten.kaynak), ". "],
+        cepten.bakildi && `Son kontrol: ${H.tarihYaz(cepten.bakildi)}${cepten.elle ? ", elle girildi" : ""}.`]),
       satir("Karşılığında", d.saat ? `haftada ${d.saat} saat` : "okul yazmıyor"),
       satir("Uluslararası öğrenci", d.uluslararasi === "acik" ? "alabiliyor" : "okula sor"),
       satir("Destek için son tarih", d.son_tarih ? H.tarihYaz(d.son_tarih) + (gecti(u, d.son_tarih) ? " (geçti)" : "") : "okul yazmıyor"),
@@ -483,13 +490,14 @@ window.Ekranlar = (function () {
       oncekiZaman = a.zaman;
       const zorunluluk = a.zorunlu === true ? "zorunlu" : a.zorunlu === false && (["ders", "deneyim"].includes(a.tur) ? "önerilen" : "isteğe bağlı");
       const ozellik = { class: `durak ${a.durum}`, "data-anahtar": `adim:${a.id}` };
-      const durak = a.tur === "ortalama" ? e("span", ozellik)      // ortalama işaretlenmez, girdiğin nottan hesaplanır
+      const durak = a.tur === "ortalama" || a.kendiliginden ? e("span", ozellik)      // bunlar işaretlenmez, girdiklerinden hesaplanır
         : e("input", { ...ozellik, type: "checkbox", checked: a.durum === "tamam", onchange: () => u.isaretle(a.id) });
       return e("li", { class: a.durum === "tamam" ? "adim bitti" : "adim" }, e("label", null,
         e("span", { class: "zaman" }, ayniZaman ? gizli(a.zaman) : a.zaman), durak,
         e("span", { class: "adim-yazi" },
           e("span", { class: "adim-ad" }, e("b", null, a.baslik), DURUM[a.durum] && hap(...DURUM[a.durum])),
-          (zorunluluk || a.ayrinti) && e("small", null, zorunluluk && `${buyukHarfle(zorunluluk)}. `, a.ayrinti))));
+          (zorunluluk || a.ayrinti || a.kendiliginden) && e("small", null, zorunluluk && `${buyukHarfle(zorunluluk)}. `, a.ayrinti,
+            a.kendiliginden && ` ${a.kendiliginden}`))));
     });
     return e("section", { class: "alan-yol" }, e("h2", null, "Bu programı istiyorsan"),
       e("p", { class: "aciklama" }, `${ilerleme(biten, adimlar.length)}. Yaptıkça işaretle; bir dersi burada işaretlersen öbür programlarda da tamam olur. `,
@@ -860,12 +868,18 @@ window.Ekranlar = (function () {
     };
     const grup = ([anahtar, [ad, aciklama]]) => {
       const kodlar = Object.keys(gerekli).filter((kod) => gerekli[kod] === anahtar);
-      const secilen = kodlar.filter((kod) => rotada[kod] || R.dersBitti(profil, kod)).length;
-      const durum = !secilen ? `${kodlar.length} ders, daha seçmedin` : secilen === kodlar.length ? `${kodlar.length} ders, hepsi tamam ya da rotanda` : `${kodlar.length} dersten ${H.ekli(secilen)} rotanda`;
+      const biten = kodlar.filter((kod) => R.dersBitti(profil, kod)).length;
+      const planli = kodlar.filter((kod) => rotada[kod] && !R.dersBitti(profil, kod)).length;      // rotanda ama bitmemiş
+      const parcalar = [biten && `${H.ekli(biten)} tamam`, planli && `${H.ekli(planli)} rotanda`].filter(Boolean).join(", ");
+      const durum = !parcalar ? `${kodlar.length} ders, daha seçmedin` : biten === kodlar.length ? `${kodlar.length} ders, hepsi tamam`
+        : planli === kodlar.length ? `${kodlar.length} ders, hepsi rotanda` : `${kodlar.length} dersten ${parcalar}`;
       return kodlar.length > 0 && acilir(u, `gereken:${anahtar}`, [ad, e("small", null, durum)], aciklama && e("p", { class: "aciklama" }, aciklama), e("ul", null, kodlar.map(satir)));
     };
     return e("section", { class: "panel form rota-gerek" }, e("h2", null, "Alman gerekenler"),
-      e("p", { class: "aciklama" }, `Şu an ${kredi.rotada} kredin var${kredi.aleks ? ` (${H.ekli(kredi.aleks)} ALEKS'ten)` : ""}. Listedekilerin hepsiyle ${kredi.toplam} oluyor, mezuniyet için en az ${yol.kurallar.mezuniyet_kredisi} gerekiyor.`),
+      // Biten ve rotaya konan krediler ayrı yazılır. ALEKS kredisi ikisine de katılmaz: seçtiğin hedefe bağlı.
+      e("p", { class: "aciklama" }, `Bitirdiğin derslerden ${kredi.biten - kredi.aleks} kredin var. Rotana koyup henüz bitirmediğin derslerden ${kredi.rotada - kredi.biten} kredi var.`,
+        kredi.aleks > 0 && ` ALEKS kredisi, Hedeflerim'de seçtiğin sonuca (${R.yerlestirme(profil, yol).ad}) bağlı: o sonucu alırsan ${kredi.aleks} kredi daha gelir.`,
+        ` ${kredi.aleks ? "Listedekilerin hepsi ve ALEKS kredisiyle" : "Listedekilerin hepsiyle"} ${kredi.toplam} kredi oluyor, mezuniyet için en az ${yol.kurallar.mezuniyet_kredisi} gerekiyor.`),
       e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${(kredi.rotada / kredi.toplam) * 100}%` })),
       sigmayan.length > 0 && e("p", { class: "uyari" }, `Kalan çeyreklere sığmayan ${sigmayan.length} ders var: ${sigmayan.slice(0, 5).map((kod) => R.dersBilgisi(kod, profil, yol).kisa).join(", ")}${sigmayan.length > 5 ? "…" : "."} `,
         "Yaz çeyreğine ders koymayı ya da bir çeyrekte dört ders almayı dene."),

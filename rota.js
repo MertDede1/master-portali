@@ -283,7 +283,7 @@
     return gecen.length ? gecen[gecen.length - 1].ad : null;
   }
 
-  /** "Başka ders seç" listesi, grup grup: rotanda olmayan ve bitirmediğin dersler. */
+  /** "Başka ders seç" listesi, grup grup: rotanda olmayan dersler. Bitirdiklerin ayrı grupta durur. */
   function secilebilirler(profil, yol) {
     const { dersler, secmeliler } = yol;
     const gerekli = gerekenler(profil, yol);
@@ -291,13 +291,14 @@
     const ilkEk = Object.keys(dersler).find((kod) => dersler[kod].grup === "ek" && !(kod in rotada) && !dersBitti(profil, kod));
     const grupAdi = (kod) => {
       const { grup } = dersler[kod];
+      if (dersBitti(profil, kod)) return "Bitirdiklerin";
       if (gerekli[kod]) return "Alman gerekenler";
       if (secmeliler[grup]) return secmeliler[grup].ad;
       return ["serbest", "ek"].includes(grup) ? "Başka" : "Matematik ve istatistik";
     };
-    const gruplar = { "Alman gerekenler": [] };
+    const gruplar = { "Alman gerekenler": [], "Bitirdiklerin": [] };
     for (const kod of Object.keys(dersler)) {
-      if (kod in rotada || dersBitti(profil, kod) || (dersler[kod].grup === "ek" && kod !== ilkEk)) continue;
+      if (kod in rotada || (dersler[kod].grup === "ek" && kod !== ilkEk && !dersBitti(profil, kod))) continue;
       (gruplar[grupAdi(kod)] ||= []).push(dersBilgisi(kod, profil, yol));
     }
     return Object.entries(gruplar).filter(([, liste]) => liste.length).map(([ad, liste]) => ({ ad, dersler: liste }));

@@ -80,7 +80,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r gerekli.txt
 .venv/bin/python guncelle.py
 .venv/bin/python -m unittest discover -s testler
-node --test testler/hesap.test.js testler/rota.test.js
+node --test testler/hesap.test.js testler/rota.test.js testler/ekranlar.test.js
 ```
 
 Sonra `index.html` dosyasını tarayıcıda aç. Notların, stajların ve yıldızların yalnızca kendi cihazında durur, bu klasöre yazılmaz.

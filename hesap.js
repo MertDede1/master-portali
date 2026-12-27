@@ -277,11 +277,16 @@
       const gereken = Math.max(en_az || 0, sinif.ortalama || 0);
       const alinan = sinif.ortalama && `lınan öğrencilerin ${TUR_ADI[sinif.tur]} ${notYaz(sinif.ortalama)}.`;
       const seninki = not && `${not.ad[0].toUpperCase()}${not.ad.slice(1)} ${notYaz(not.sayi)}`;
-      ekle("ortalama", "ortalama", `Not ortalaman: ${notYaz(gereken)} ve üstü`, [
-        en_az !== null && `En az ${notYaz(en_az)} istiyor.`, sart.ortalama.not && `${sart.ortalama.not}.`,
+      // Okul en az not yazmıyorsa sınıfın notu yalnızca bilgidir, şart değildir.
+      const baslik = en_az === null ? `Sınıfın not ${TUR_ADI[sinif.tur]}: ${notYaz(sinif.ortalama)} (şart değil)`
+        : gereken > en_az ? `Not ortalaman: en az ${notYaz(en_az)}, sınıfınki ${notYaz(gereken)}` : `Not ortalaman: ${notYaz(en_az)} ve üstü`;
+      ekle("ortalama", "ortalama", baslik, [
+        en_az !== null && `En az ${notYaz(en_az)} istiyor.`, en_az === null && "Okul en az not yazmıyor; bu sayı şart değil.",
+        sart.ortalama.not && `${sart.ortalama.not}.`,
         seninki ? (alinan ? `${seninki}, a${alinan}` : `${seninki}.`) : alinan && `A${alinan}`,
       ].filter(Boolean).join(" "), "Başvuruya kadar", sirasi("Güz 2030") - 0.1, en_az !== null || null,
-      !not || not.sayi < gereken ? "yapilacak" : profil.ortalama === null ? "planinda" : "tamam");
+      !not || not.sayi < gereken ? "yapilacak" : profil.ortalama === null ? "planinda" : "tamam",
+      en_az === null ? `Notunu sınıfınkine yaklaştır (${notYaz(gereken)})` : baslik);
     }
 
     // Sınavlar
@@ -299,6 +304,7 @@
         sinav.not && `${sinav.not}.`,
       ].filter(Boolean).join(" "), "Yaz 2030", sirasi("Yaz 2030") + 0.1,
       sinav.durum === "zorunlu" ? true : sinav.durum === "istege_bagli" ? false : null, yetiyor ? "tamam" : "yapilacak");
+      if (yetiyor) adimlar.at(-1).kendiliginden = `Profilim'deki GRE notundan (${profil.gre}) kendiliğinden tamam.`;
     }
     if (ingilizce.muaf !== true) {
       const puanlar = [ingilizce.toefl !== null && `TOEFL ${ingilizce.toefl}`, ingilizce.ielts !== null && `IELTS ${sayiYaz(ingilizce.ielts)}`];
@@ -315,6 +321,7 @@
       const biten = stajSayisi(profil);
       ekle(`deneyim:${p.kimlik}`, "deneyim", `En az ${sart.staj} staj`, `${sart.is_deneyimi}.`, "Yaz 2029 ve Yaz 2030",
         sirasi("Yaz 2030") + 0.3, false, biten >= sart.staj ? "tamam" : profil.staj >= sart.staj ? "planinda" : "eksik");
+      if (biten >= sart.staj) adimlar.at(-1).kendiliginden = `Bitirdiğin staj sayısından (${biten}) kendiliğinden tamam.`;
     } else if (sart.deneyim_onerilen) {
       ekle(`deneyim:${p.kimlik}`, "deneyim", "İş deneyimi ya da staj", `${sart.is_deneyimi}.`, "Yaz 2029 ve Yaz 2030",
         sirasi("Yaz 2030") + 0.3, false);

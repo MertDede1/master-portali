@@ -281,16 +281,17 @@ test("adını senin yazdığın ders çıkarılınca adı, kredisi ve işareti d
   assert.deepEqual([sonra.tamam, sonra.notlar], [{ "MATH 2433": true }, { "MATH 2433": "B" }]);      // gerçek dersin notu kalır
 });
 
-test("seçim listesi: rotandakiler ve bitenler yok, listede olmayan ders için tek satır var", () => {
+test("seçim listesi: rotandakiler yok, bitenler ayrı grupta, listede olmayan ders için tek satır var", () => {
   const pr = profil({ rota: { "Bahar 2027": ["MATH 2413", "EK1"] }, tamam: isaretli(["ENGL 1013"]) });
   const gruplar = R.secilebilirler(pr, YOL);
   const hepsi = gruplar.flatMap((g) => g.dersler.map((d) => d.kod));
   assert.equal(new Set(hepsi).size, hepsi.length);
-  for (const olmayan of ["MATH 2413", "ENGL 1013", "EK1", "EK3"]) assert.ok(!hepsi.includes(olmayan), olmayan);
+  for (const olmayan of ["MATH 2413", "EK1", "EK3"]) assert.ok(!hepsi.includes(olmayan), olmayan);
   for (const olan of ["EK2", "MATH 2453", "CIS 3203", "ECON 4063", "ISL1"]) assert.ok(hepsi.includes(olan), olan);
+  assert.deepEqual(gruplar.find((g) => g.ad === "Bitirdiklerin").dersler.map((d) => d.kod), ["ENGL 1013"]);
   assert.equal(gruplar[0].ad, "Alman gerekenler");
   assert.ok(gruplar[0].dersler.some((d) => d.kod === "MATH 2423"));
-  for (const kod of Object.keys(DERSLER)) if (!hepsi.includes(kod)) assert.ok(["MATH 2413", "ENGL 1013"].includes(kod) || kod.startsWith("EK"), kod);
+  for (const kod of Object.keys(DERSLER)) if (!hepsi.includes(kod)) assert.ok(kod === "MATH 2413" || kod.startsWith("EK"), kod);
 });
 
 test("bozuk rota kaydı ayıklanır", () => {

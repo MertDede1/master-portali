@@ -51,7 +51,7 @@ jobs:
       - name: Dosyaları ve güncellemeyi dene
         run: python -m unittest discover -s testler
       - name: Hesapları dene
-        run: node --test testler/hesap.test.js testler/rota.test.js
+        run: node --test testler/hesap.test.js testler/rota.test.js testler/ekranlar.test.js
 
       - name: Yeni sayıları kaydet
         run: |
