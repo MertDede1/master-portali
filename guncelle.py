@@ -49,8 +49,17 @@ BICIMLER = {
     "son_tarih": (r"\d{4}-\d{2}-\d{2}", "2027-01-05"),
 }
 
+# Resmî kaynakların Değişenler ekranındaki adı ve tarayıcıda açılacak sayfası.
+RESMI = {
+    "kurlar": ("Döviz kurları", "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"),
+    "abd_kurallari": ("ABD'de çalışma izni belgeleri", "https://www.federalregister.gov/agencies/homeland-security-department"),
+    "ingiltere_izni": ("İngiltere mezun vizesi", "https://www.gov.uk/graduate-visa"),
+    "abd_maaslari": ("ABD'de mezun maaşları", "https://collegescorecard.ed.gov/"),
+}
+
 EN_COK_UCRET_DEGISIMI = 0.15   # ücret bir seferde %15'ten fazla değişirse kabul edilmez
 ELLE_OMRU = timedelta(days=395)  # elle yazılan değer 13 ay sonra "eski" sayılır
+SUSKUN_GUN = 45                # bu kadar gündür okunamayan resmî kaynak sitede yazılır
 UZAKLIK = 120                  # sayı, tarifteki sözden en çok bu kadar harf uzakta olabilir
 
 
@@ -466,26 +475,36 @@ def dene(oku, *girdiler):
 
 
 def resmi_kaynaklar(programlar, eski, bugun):
-    """Kur, çalışma izni ve maaş kaynaklarını okur. Açılmayanın eski hâli kalır."""
+    """Kur, çalışma izni ve maaş kaynaklarını okur. Okunamayanın eski hâli ve eski tarihi kalır."""
     gun = bugun.isoformat()
-    kurlar = dene(kurlari_oku) or eski.get("kurlar")
-    abd = dene(abd_kurallari_oku)
-    ingiltere = dene(ingiltere_izni_oku)
-    maaslar = dene(abd_maaslarini_oku, programlar)
+    okunan = {"kurlar": dene(kurlari_oku), "abd_kurallari": dene(abd_kurallari_oku),
+              "ingiltere_izni": dene(ingiltere_izni_oku), "abd_maaslari": dene(abd_maaslarini_oku, programlar)}
+    for kaynak, veri in okunan.items():
+        if not veri:
+            print(f"  okunamadı: {RESMI[kaynak][0]}, eski hâli duruyor")
     haberler = []
 
     bilinen = {b["kaynak"] for b in eski.get("abd_kurallari", [])}
-    if abd and bilinen:
+    if bilinen:
         haberler += [{"tarih": gun, "ulke": "ABD", "baslik": b["baslik"], "tur": b["tur"], "kaynak": b["kaynak"]}
-                     for b in abd if b["kaynak"] not in bilinen]
-    onceki = eski.get("ingiltere_izni")
-    if izin_degisti(onceki, ingiltere):
+                     for b in okunan["abd_kurallari"] or [] if b["kaynak"] not in bilinen]
+    if izin_degisti(eski.get("ingiltere_izni"), okunan["ingiltere_izni"]):
         haberler.append({"tarih": gun, "ulke": "İngiltere", "baslik": "Graduate visa", "tur": "sayfa değişti",
-                         "kaynak": ingiltere["kaynak"]})
+                         "kaynak": okunan["ingiltere_izni"]["kaynak"]})
 
-    bilgiler = {"kurlar": kurlar, "abd_kurallari": abd or eski.get("abd_kurallari", []),
-                "ingiltere_izni": ingiltere or onceki, "abd_maaslari": maaslar or eski.get("abd_maaslari", {})}
+    bos = {"abd_kurallari": [], "abd_maaslari": {}}
+    bilgiler = {kaynak: veri or eski.get(kaynak, bos.get(kaynak)) for kaynak, veri in okunan.items()}
+    son = eski.get("okundu", {})
+    bilgiler["okundu"] = {kaynak: gun if veri else son.get(kaynak) or eski.get("guncellendi", gun)
+                          for kaynak, veri in okunan.items()}
     return bilgiler, haberler
+
+
+def uzun_suredir_okunamayan(bilgiler):
+    """SUSKUN_GUN'den uzun süredir okunamayan resmî kaynaklar."""
+    sinir = (date.fromisoformat(bilgiler["guncellendi"]) - timedelta(days=SUSKUN_GUN)).isoformat()
+    return [{"ad": ad, "kaynak": sayfa, "tarih": bilgiler["okundu"][kaynak]} for kaynak, (ad, sayfa) in RESMI.items()
+            if bilgiler.get("okundu", {}).get(kaynak, sinir) < sinir]
 
 
 # ---------------------------------------------------------------- dosyalar
@@ -549,7 +568,7 @@ def portal_hazirla(programlar, bilgiler, degisenler):
         liste.append(site)
     return {"guncellendi": bilgiler["guncellendi"], "kurlar": bilgiler.get("kurlar"), "programlar": liste,
             "yol": json_oku(YOL), "izin": json_oku(IZIN), "abd_kurallari": bilgiler.get("abd_kurallari", [])[:6],
-            "degisenler": degisenler}
+            "degisenler": degisenler, "okunamayan": uzun_suredir_okunamayan(bilgiler)}
 
 
 def main():
@@ -568,7 +587,7 @@ def main():
     degisenler = json_oku(DEGISENLER, yoksa=[])
 
     okunan, acilmayan, haberler = {}, set(), []
-    resmi = {a: eski.get(a) for a in ("kurlar", "abd_kurallari", "ingiltere_izni", "abd_maaslari") if eski.get(a)}
+    resmi = {a: eski[a] for a in (*RESMI, "okundu") if eski.get(a)}
     if not secim.cevrimdisi:
         # Elle yazılan bilgi için sayfaya bakmaya gerek yok.
         adresler = {t["sayfa"] for k, p in programlar.items() for b, t in p.get("oku", {}).items() if (k, b) not in elle}

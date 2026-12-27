@@ -304,6 +304,12 @@ class PortalHazirla(unittest.TestCase):
         self.assertNotIn("oku", site)
         self.assertNotIn("scorecard", site)
 
+    def test_uzun_suredir_okunamayan_kaynak_siteye_yazilir(self):
+        okundu = {"kurlar": "2026-12-27", "abd_kurallari": "2026-11-12", "ingiltere_izni": "2026-11-11", "abd_maaslari": "2026-12-20"}
+        site = guncelle.portal_hazirla({}, {"guncellendi": "2026-12-27", "programlar": {}, "okundu": okundu}, [])
+        self.assertEqual(site["okunamayan"], [{"ad": "İngiltere mezun vizesi", "kaynak": "https://www.gov.uk/graduate-visa", "tarih": "2026-11-11"}])
+        self.assertEqual(guncelle.portal_hazirla({}, {"guncellendi": "2026-12-27", "programlar": {}}, [])["okunamayan"], [])
+
 
 class Robots(unittest.TestCase):
     KURAL = "User-agent: *\nDisallow: /gizli/\n\nUser-agent: GPTBot\nDisallow: /\n"
@@ -348,7 +354,7 @@ class Kurlar(unittest.TestCase):
 class ResmiKaynaklar(unittest.TestCase):
     ESKI = {"kurlar": {"tarih": "2026-12-24", "EUR": 1.0, "USD": 1.07}, "abd_kurallari": [{"kaynak": "https://ornek.gov/1"}],
             "ingiltere_izni": {"tarih": "2024-10-31", "sureler": ["2 years"], "kaynak": "https://www.gov.uk/graduate-visa"},
-            "abd_maaslari": {"mit": 210825}}
+            "abd_maaslari": {"mit": 210825}, "okundu": dict.fromkeys(guncelle.RESMI, "2026-12-20")}
 
     def test_beklenmedik_cevap_eskisini_silmez_ve_durdurmaz(self):
         programlar = {"mit": ornek_program(scorecard={"okul": 1, "cip": "5213"})}
@@ -362,6 +368,24 @@ class ResmiKaynaklar(unittest.TestCase):
         cevap = mock.Mock(text="", json=mock.Mock(side_effect=ValueError("JSON değil")))
         with mock.patch.object(guncelle, "indir", return_value=cevap), mock.patch("builtins.print"):
             self.assertEqual(guncelle.resmi_kaynaklar({"mit": ornek_program(scorecard={"okul": 1, "cip": "5213"})}, self.ESKI, BUGUN), (self.ESKI, []))
+
+    def test_her_kaynagin_son_okundugu_gun_saklanir(self):
+        yeni_kur = {"tarih": "2026-12-25", "EUR": 1.0, "USD": 1.08}
+        with (mock.patch.object(guncelle, "kurlari_oku", return_value=yeni_kur), mock.patch.object(guncelle, "indir", return_value=None),
+              contextlib.redirect_stdout(io.StringIO()) as yazi):
+            bilgiler, _ = guncelle.resmi_kaynaklar({"mit": ornek_program(scorecard={"okul": 1, "cip": "5213"})}, self.ESKI, BUGUN)
+        self.assertEqual(bilgiler["kurlar"], yeni_kur)
+        self.assertEqual(bilgiler["okundu"], {"kurlar": "2026-12-27", "abd_kurallari": "2026-12-20",
+                                              "ingiltere_izni": "2026-12-20", "abd_maaslari": "2026-12-20"})
+        # Okunamayanlar çalışma kaydına da yazılır, okunan yazılmaz.
+        self.assertIn("okunamadı: ABD'de mezun maaşları", yazi.getvalue())
+        self.assertNotIn("okunamadı: Döviz kurları", yazi.getvalue())
+
+    def test_tarihi_bilinmeyen_kaynak_son_guncellemeden_sayilir(self):
+        eski = {a: d for a, d in self.ESKI.items() if a != "okundu"} | {"guncellendi": "2026-12-13"}
+        with mock.patch.object(guncelle, "indir", return_value=None), mock.patch("builtins.print"):
+            bilgiler, _ = guncelle.resmi_kaynaklar({}, eski, BUGUN)
+        self.assertEqual(bilgiler["okundu"], dict.fromkeys(guncelle.RESMI, "2026-12-13"))
 
 
 class YeniRapor(unittest.TestCase):

@@ -846,6 +846,8 @@ window.Ekranlar = (function () {
     const bekleyen = (durum) => u.programlar.flatMap((p) => Object.entries(p.bilgiler).filter(([, b]) => b.durum === durum).map(([ad, b]) => ({ p, ad, b })));
     const kontrol = bekleyen("kontrol");
     const eski = bekleyen("eski");
+    const okunamayan = portal.okunamayan || [];
+    const sayi = kontrol.length + okunamayan.length;
     const haber = ({ p, ad }, alt) => e("li", null, e("span", { class: "kart" }, logo(p),
       e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program), e("p", null, `${buyukHarfle(BILGI_ADI[ad] || ad)}: `, alt))));
     const duzelt = ({ p, ad }) => {
@@ -853,8 +855,10 @@ window.Ekranlar = (function () {
       return u.depo ? dis(`${u.depo}/edit/main/${dosya}`, `${dosya} dosyasında düzelt`) : `doğrusunu ${dosya} dosyasına yaz`;
     };
     return e("div", { class: "dar" }, e("div", { class: "baslik" }, e("h1", null, "Değişenler")),
-      e("section", null, e("h2", null, kontrol.length ? `Kontrol bekleyen ${kontrol.length} bilgi` : "Kontrol bekleyen bilgi yok"),
-        kontrol.length === 0 && e("p", { class: "aciklama" }, `${H.tarihYaz(portal.guncellendi)} kontrolünde okunan bütün bilgiler yerindeydi.`),
+      e("section", null, e("h2", null, sayi ? `Kontrol bekleyen ${sayi} bilgi` : "Kontrol bekleyen bilgi yok"),
+        sayi === 0 && e("p", { class: "aciklama" }, `${H.tarihYaz(portal.guncellendi)} kontrolünde okunan bütün bilgiler yerindeydi.`),
+        okunamayan.length > 0 && e("ul", { class: "belgeler" }, okunamayan.map((k) => e("li", null, e("p", null, dis(k.kaynak, k.ad)),
+          e("small", null, `Son okunduğu gün ${H.tarihYaz(k.tarih)}. O günden beri okunamıyor, eski bilgi duruyor.`)))),
         e("ul", { class: "kartlar" }, kontrol.map((k) => haber(k, [`${k.b.neden}. `, dis(k.b.kaynak, "Okulun sayfası"), ", ", duzelt(k)])))),
       eski.length > 0 && e("section", null, e("details", null, e("summary", null, `Yenisi çıkmış olabilecek ${eski.length} bilgi`),
         e("p", { class: "aciklama" }, "Elle girilmiş ve 13 aydan eski değerler."),

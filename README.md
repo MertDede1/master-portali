@@ -1,5 +1,7 @@
 # Master portalı
 
+Site: <https://mertdede1.github.io/master-portali/>
+
 Louisiana Tech Business Economics sonrası için 100 yüksek lisans programı: ücret, sıralama, işe girme oranı, başvuru şartları, profile göre öneri ve her programa özel giriş yolu.
 
 Kişisel bir sitedir, okullarla bağlantısı yoktur. Logolar okullarındır.
@@ -43,6 +45,7 @@ Programın adı, `ayar/programlar` içindeki dosyasının adıdır (`mit-mban` g
 | Sitede "Otomatik güncelleme durmuş" | **Actions > Haftalık güncelleme** sayfasını aç, **Enable workflow** varsa ona, sonra **Run workflow**'a bas |
 | Kırmızı bir çalışma | Çalışmayı, sonra kırmızı adımı aç. Hangi dosyanın ya da programın yanlış olduğu yazar |
 | Bir okulda "kontrol et" | Okulun sayfasına bak, doğrusunu `elle.csv`'ye yaz |
+| Değişenler'de "O günden beri okunamıyor" | Döviz, çalışma izni ya da maaş kaynağı 45 gündür okunamamış. Kaynağın sayfası taşınmışsa `guncelle.py` içindeki adresini değiştir |
 | "deprecated" uyarısı | `.github/workflows/haftalik.yml` içinde uyarının söylediği adımın sürümünü (`@v7` gibi) yükselt |
 
 ## Dosyalar
