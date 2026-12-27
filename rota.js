@@ -314,7 +314,7 @@
     const rota = Object.fromEntries(Object.entries(profil.rota).map(([ad, kodlar]) => [ad, kodlar.filter((k) => k !== kod)]));
     if (donem) rota[donem] = [...(rota[donem] || []), kod];
     const yeni = { ...profil, rota: Object.fromEntries(Object.entries(rota).filter(([, kodlar]) => kodlar.length)) };
-    if (donem || !yol.dersler[kod].secmeli) return yeni;
+    if (donem || !yol.dersler[kod].secmeli || profil.tamam[kod]) return yeni;      // bitirdiğin dersin adı ve notu silinmez
     // Adını senin yazdığın bir satır çıkınca boşalır: oraya sonra başka ders yazabilirsin.
     return { ...yeni, ...Object.fromEntries(["dersAdi", "ekKredi", "tamam", "notlar"].map((alan) => [alan, cikar(profil[alan], kod)])) };
   }

@@ -271,9 +271,9 @@ test("dersi çeyreğe koymak, taşımak, çıkarmak", () => {
   assert.equal(R.rotayaKoy(bir, "MATH 2413", "Bahar 2027", YOL), bir);  // aynı yere koymak bir şey değiştirmez
 });
 
-test("adını senin yazdığın ders çıkarılınca adı, kredisi ve işareti de silinir", () => {
+test("adını senin yazdığın, bitmemiş ders çıkarılınca adı ve kredisi de silinir", () => {
   const pr = profil({ rota: { "Güz 2028": ["EK1", "MATH 2433"] }, dersAdi: { EK1: "HIST 1013, World History" }, ekKredi: { EK1: 2 },
-    tamam: isaretli(["EK1", "MATH 2433"]), notlar: { EK1: "A", "MATH 2433": "B" } });
+    tamam: isaretli(["MATH 2433"]), notlar: { "MATH 2433": "B" } });
   const [ek] = R.donemler(pr, YOL).find((d) => d.ad === "Güz 2028").dersler;
   assert.deepEqual([ek.baslik, ek.kisa, ek.kredi], ["HIST 1013, World History", "HIST 1013", 2]);
   const sonra = R.rotayaKoy(R.rotayaKoy(pr, "EK1", null, YOL), "MATH 2433", null, YOL);
@@ -342,4 +342,11 @@ test("kredi toplamı: ALEKS'ten gelen bir kez sayılır", () => {
   assert.deepEqual([rotada, biten], [9, 6]);           // ALEKS 3, Calculus I 3, ENGL 1013 3
   assert.ok(toplam >= 120);
   assert.equal(R.toplamKredi(profil({ tamam: isaretli(["MATH 1013"]) }), YOL).biten, 3);
+});
+
+test("bitirdiğin seçmeli rotadan çıkınca adı ve notu durur", () => {
+  const pr = profil({ rota: { "Bahar 2027": ["EK1"] }, dersAdi: { EK1: "HIST 1013" }, tamam: isaretli(["EK1"]), notlar: { EK1: "A" } });
+  const sonra = R.rotayaKoy(pr, "EK1", null, YOL);
+  assert.deepEqual(sonra.rota, {});
+  assert.deepEqual([sonra.dersAdi, sonra.tamam, sonra.notlar], [{ EK1: "HIST 1013" }, { EK1: true }, { EK1: "A" }]);
 });
