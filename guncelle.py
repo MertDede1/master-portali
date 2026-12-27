@@ -189,18 +189,38 @@ def robots_izni(kurallar, adres):
 
 
 def indir(adres, deneme=2):
-    """Sayfayı indirir. Açılmazsa bir kez daha dener, yine olmazsa None döndürür."""
+    """Sayfayı indirir. Açılmazsa bir kez daha dener; yine olmazsa nedenini yazar, None döndürür."""
     for kacinci in range(deneme):
+        if kacinci:
+            time.sleep(3)
         try:
             cevap = requests.get(adres, headers=BASLIK, timeout=(6, 20))
-            if cevap.status_code == 200:
-                return cevap
-            if cevap.status_code < 500 and cevap.status_code != 429:
-                return None                       # 403, 404: yeniden denemenin yararı yok
-        except requests.RequestException:
-            pass
-        if kacinci + 1 < deneme:
+        except requests.RequestException as hata:
+            neden = type(hata).__name__
+            continue
+        if cevap.status_code == 200:
+            return cevap
+        neden = f"cevap {cevap.status_code}"
+        if cevap.status_code < 500 and cevap.status_code != 429:
+            break                                 # 403, 404: yeniden denemenin yararı yok
+    print(f"  açılmadı ({neden}): {adres.split('?')[0]}")   # soru işaretinden sonra anahtar olabilir
+    return None
+
+
+def robots_oku(site, deneme=2):
+    """Sitenin robots.txt yazısı. Dosya yoksa boş yazı, siteye ulaşılamazsa None."""
+    for kacinci in range(deneme):
+        if kacinci:
             time.sleep(3)
+        try:
+            cevap = requests.get(f"{site}/robots.txt", headers=BASLIK, timeout=(6, 15))
+        except requests.RequestException as hata:
+            neden = type(hata).__name__
+            continue
+        if cevap.status_code < 500:
+            return cevap.text if cevap.status_code == 200 else ""
+        neden = f"cevap {cevap.status_code}"
+    print(f"  siteye ulaşılamadı ({neden}): {site}")
     return None
 
 
@@ -212,19 +232,20 @@ def sayfa_mi(tur, icerik):
 def siteyi_indir(adresler):
     """Aynı sitedeki sayfaları sırayla indirir, aralarında en az bir saniye bekler."""
     parca = urlsplit(adresler[0])
-    robots = f"{parca.scheme}://{parca.netloc}/robots.txt"
-    try:
-        cevap = requests.get(robots, headers=BASLIK, timeout=(6, 15))
-        kurallar = cevap.text if cevap.status_code == 200 else ""
-        ulasildi = cevap.status_code < 500
-    except requests.RequestException:
-        kurallar, ulasildi = "", False
-    sayfalar = {}
-    for adres in adresler:
+    kurallar = robots_oku(f"{parca.scheme}://{parca.netloc}")
+    sayfalar = dict.fromkeys(adresler)
+    for adres in adresler if kurallar is not None else []:
+        if not robots_izni(kurallar, adres):
+            print(f"  açılmadı (robots.txt izin vermiyor): {adres}")
+            continue
         time.sleep(1)
-        cevap = indir(adres) if ulasildi and robots_izni(kurallar, adres) else None
-        okunur = cevap is not None and sayfa_mi(cevap.headers.get("Content-Type", ""), cevap.content)
-        sayfalar[adres] = cevap.content if okunur else None
+        cevap = indir(adres)
+        if cevap is None:
+            continue
+        if sayfa_mi(cevap.headers.get("Content-Type", ""), cevap.content):
+            sayfalar[adres] = cevap.content
+        else:
+            print(f"  açılmadı (sayfa değil, dosya): {adres}")
     return sayfalar
 
 
@@ -238,6 +259,12 @@ def sayfalari_indir(adresler):
         for sonuc in isciler.map(siteyi_indir, siteler.values()):
             sayfalar.update(sonuc)
     return sayfalar
+
+
+def sayfa_basligi(html):
+    """Tarayıcı sekmesinde yazan başlık. Beklenen yerine gelen sayfayı kayıtta tanımak için."""
+    baslik = BeautifulSoup(html, "html.parser").title
+    return re.sub(r"[^\w\s.,:&|'()/-]", "", sadelestir(baslik.get_text()))[:80] if baslik else "yok"
 
 
 def programlari_tara(programlar, sayfalar, bugun):
@@ -258,6 +285,9 @@ def programlari_tara(programlar, sayfalar, bugun):
                 okunan[kimlik, bilgi] = tarih_oku(metin, tarif, bugun)
             else:
                 okunan[kimlik, bilgi] = para_oku(metin, tarif)
+    bos = {programlar[kimlik]["oku"][bilgi]["sayfa"] for (kimlik, bilgi), deger in okunan.items() if not deger and bilgi != "rapor"}
+    for adres in sorted(bos & set(metinler)):
+        print(f"  aranan yazı yok: {adres} (başlığı: {sayfa_basligi(sayfalar[adres])})")
     return okunan
 
 
@@ -598,8 +628,6 @@ def main():
         sayfalar = sayfalari_indir(adresler)
         acilmayan = {adres for adres, html in sayfalar.items() if html is None}
         print(f"{len(sayfalar)} sayfanın {len(sayfalar) - len(acilmayan)} tanesi açıldı.")
-        for adres in sorted(acilmayan):
-            print("  açılmadı:", adres)
         if len(acilmayan) > 0.7 * len(sayfalar):
             raise Dur("Sayfaların çoğu açılmadı. Bağlantıda sorun olabilir, hiçbir şey değiştirilmedi.")
         okunan = programlari_tara(programlar, sayfalar, bugun)

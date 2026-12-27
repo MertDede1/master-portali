@@ -343,6 +343,59 @@ class Robots(unittest.TestCase):
         self.assertTrue(guncelle.robots_izni("", "https://ornek.edu/program"))
 
 
+class SiteyiIndir(unittest.TestCase):
+    SAYFA, ROBOTS = "https://ornek.edu/ucret", "https://ornek.edu/robots.txt"
+    KOPTU = guncelle.requests.ConnectTimeout()
+
+    def dene(self, is_, cevaplar):
+        """requests.get yerine sırayla hazır cevapları verir. (sonuç, yazılanlar) döndürür."""
+        siradaki = {adres: iter(liste) for adres, liste in cevaplar.items()}
+
+        def get(adres, **_):
+            cevap = next(siradaki[adres])
+            if isinstance(cevap, Exception):
+                raise cevap
+            return mock.Mock(status_code=cevap[0], text=cevap[1], content=cevap[1].encode(), headers={"Content-Type": "text/html"})
+
+        with (mock.patch.object(guncelle.requests, "get", get), mock.patch.object(guncelle.time, "sleep"),
+              contextlib.redirect_stdout(io.StringIO()) as yazi):
+            return is_(), yazi.getvalue()
+
+    def test_tek_seferlik_kopma_sayfayi_kaybettirmez(self):
+        cevaplar = {self.ROBOTS: [self.KOPTU, (200, "")], self.SAYFA: [(503, ""), (200, "<p>60000</p>")]}
+        sayfalar, yazi = self.dene(lambda: guncelle.siteyi_indir([self.SAYFA]), cevaplar)
+        self.assertEqual((sayfalar, yazi), ({self.SAYFA: b"<p>60000</p>"}, ""))
+
+    def test_acilmayan_sayfanin_nedeni_bir_kez_yazilir(self):
+        yok = [(404, "")]
+        for neden, cevaplar in {
+            "ConnectTimeout": {self.ROBOTS: [self.KOPTU, self.KOPTU]},
+            "robots.txt izin vermiyor": {self.ROBOTS: [(200, "User-agent: *\nDisallow: /")]},
+            "cevap 403": {self.ROBOTS: yok, self.SAYFA: [(403, "")]},
+            "cevap 429": {self.ROBOTS: yok, self.SAYFA: [(429, ""), (429, "")]},
+            "sayfa değil, dosya": {self.ROBOTS: yok, self.SAYFA: [(200, "%PDF-1.7")]},
+        }.items():
+            with self.subTest(neden=neden):
+                sayfalar, yazi = self.dene(lambda: guncelle.siteyi_indir([self.SAYFA]), cevaplar)
+                self.assertEqual(sayfalar, {self.SAYFA: None})
+                self.assertEqual(yazi.count("\n"), 1, yazi)
+                self.assertIn(neden, yazi)
+
+    def test_anahtar_kayda_yazilmaz(self):
+        adres = "https://ornek.gov/okullar?api_key=GIZLI"
+        sonuc, yazi = self.dene(lambda: guncelle.indir(adres), {adres: [(429, ""), (429, "")]})
+        self.assertIsNone(sonuc)
+        self.assertIn("cevap 429", yazi)
+        self.assertNotIn("GIZLI", yazi)
+
+    def test_baska_sayfa_gelirse_basligi_yazilir(self):
+        program = {"mit": ornek_program()}
+        sayfa = program["mit"]["oku"]["ucret"]["sayfa"]
+        with contextlib.redirect_stdout(io.StringIO()) as yazi:
+            guncelle.programlari_tara(program, {sayfa: b"<title>Just a\n moment ##[x]</title><p>Checking</p>"}, BUGUN)
+        self.assertEqual(yazi.getvalue(), f"  aranan yazı yok: {sayfa} (başlığı: Just a moment x)\n")
+
+
 class SayfaMi(unittest.TestCase):
     def test_pdf_ve_resim_yazi_sanilmaz(self):
         self.assertTrue(guncelle.sayfa_mi("text/html; charset=UTF-8", b"<!doctype html>"))
