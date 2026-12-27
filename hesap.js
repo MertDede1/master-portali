@@ -568,9 +568,114 @@
     return { beceriler: sira === null ? [...beceriler, beceri] : beceriler.map((b, i) => (i === sira ? beceri : b)) };
   }
 
+  // Çeyrek kapatma: kapattığın anın sayıları saklanır, sonra yeniden hesaplanmaz.
+  // okullar: { kimlik: "d1 dersIzi veriIzi" }. İlk harf zorluk, rakam 1 ise zorunlu ders eksiği yok.
+  const ZORLUK_KODU = { zor: "z", denk: "d", güvenli: "g", "şartı tutuyorsun": "s", "bilgi yok": "b", "notun girilince": "n" };
+  const OKUL_HALI = /^[zdgsbn][01] [0-9a-z]{1,8} [0-9a-z]{1,8}$/;
+  const OKUL_SINIRI = 300;
+
+  /** Uzun bir bilgiyi kısa bir ize çevirir: bilgi aynıysa iz de aynıdır. */
+  function iz(bilgi) {
+    let sayi = 2166136261;
+    for (const harf of JSON.stringify(bilgi)) sayi = Math.imul(sayi ^ harf.codePointAt(0), 16777619) >>> 0;
+    return sayi.toString(36);
+  }
+
+  /** Bir programın o anki hâli. İzler yalnızca okulun verisinden çıkar; senin profilin izi değiştirmez. */
+  function okulHali(p, profil, yol) {
+    const dersler = p.sartlar.dersler.filter((d) => d.zorunlu).map((d) => [d.konu, yol.konular[d.konu].dersler])
+      .sort((a, b) => a[0].localeCompare(b[0]));
+    const { ortalama, sinav } = p.sartlar;
+    // zorluk() hangi okul bilgilerine bakıyorsa burada da onlar durmalı.
+    const veri = [p.bilgiler.prestij?.deger ?? null, ortalama.en_az, sinav.durum, sinav.en_az, p.sinif?.ortalama ?? null,
+      p.sinif?.gre ?? null, p.kisi, dersler];
+    const eksiksiz = eksikZorunlular(p, profil, yol).length ? 0 : 1;
+    return `${ZORLUK_KODU[zorluk(p, profil, yol).etiket]}${eksiksiz} ${iz(dersler)} ${iz(veri)}`;
+  }
+
+  /** Bir çeyreği kapatırken saklanan kayıt. Sana kapalı programlar sayılmaz. */
+  function kapanisKaydi(programlar, profil, yol, gun) {
+    const okullar = Object.fromEntries(programlar.filter((p) => !p.engel).map((p) => [p.kimlik, okulHali(p, profil, yol)]));
+    const say = (kod) => Object.values(okullar).filter((hal) => hal[0] === kod).length;
+    const kredi = R.toplamKredi(profil, yol);
+    // ALEKS kredisi hedefine bağlı olduğu için biten krediye katılmaz.
+    return { gun, ortalama: profil.ortalama, biten: kredi.biten - kredi.aleks, staj: stajSayisi(profil), beceri: profil.beceriler.length,
+      denk: say("d"), guvenli: say("g"), okullar };
+  }
+
+  /** Neyle karşılaştırılacak: daha önceki bir çeyreğin kaydı, yoksa bu çeyreğin eski kaydı. İkisi de yoksa null. */
+  function oncekiKapanis(kapananlar, ad, yol) {
+    const adlar = yol.donemler.map((d) => d.ad);
+    const once = adlar.slice(0, adlar.indexOf(ad)).reverse().find((a) => Object.hasOwn(kapananlar, a));
+    if (once) return { ad: once, kayit: kapananlar[once] };
+    return Object.hasOwn(kapananlar, ad) ? { ad, kayit: kapananlar[ad] } : null;
+  }
+
+  /** Bundan sonra kapatılmış ilk çeyrek; yoksa null. Varsa bu çeyrek artık kapatılamaz: bugünün toplamı geçmişe yazılmasın. */
+  function sonrakiKapanis(kapananlar, ad, yol) {
+    const adlar = yol.donemler.map((d) => d.ad);
+    return adlar.slice(adlar.indexOf(ad) + 1).find((a) => Object.hasOwn(kapananlar, a)) || null;
+  }
+
+  /** Yeni kaydı ekler. Okul listesi yalnızca son iki kapanışta durur: karşılaştırmaya o yeter, taşıma metni uzamaz. */
+  function kapanisEkle(kapananlar, ad, kayit, yol) {
+    const onceki = oncekiKapanis(kapananlar, ad, yol)?.ad;
+    const eskiler = Object.entries(kapananlar).map(([a, k]) => [a, a === onceki ? k : { ...k, okullar: {} }]);
+    return { ...Object.fromEntries(eskiler), [ad]: kayit };
+  }
+
+  /** İki kapanış arasındaki fark. Okulun verisi de değiştiyse nedeni ayrılamaz, fark "veri" listesine gider.
+      İki kayıtta birden olmayan program karşılaştırılmaz. */
+  function kapanisFarki(once, simdi) {
+    const degisen = [];
+    const tamamlanan = [];
+    const veri = [];
+    const zorlukAdi = (kod) => Object.keys(ZORLUK_KODU).find((ad) => ZORLUK_KODU[ad] === kod);
+    for (const [kimlik, hal] of Object.entries(simdi.okullar)) {
+      if (!Object.hasOwn(once.okullar, kimlik)) continue;
+      const [eski, eskiDers, eskiVeri] = once.okullar[kimlik].split(" ");
+      const [yeni, yeniDers, yeniVeri] = hal.split(" ");
+      const fark = { kimlik, once: zorlukAdi(eski[0]), sonra: zorlukAdi(yeni[0]) };
+      const zorlukDegisti = eski[0] !== yeni[0];
+      const dersDegisti = eski[1] !== yeni[1];
+      if (zorlukDegisti && eskiVeri === yeniVeri) degisen.push(fark);
+      if (dersDegisti && yeni[1] === "1" && eskiDers === yeniDers) tamamlanan.push(kimlik);
+      const zorlukVeriden = zorlukDegisti && eskiVeri !== yeniVeri;
+      const dersVeriden = dersDegisti && eskiDers !== yeniDers;
+      if (zorlukVeriden || dersVeriden) veri.push({ ...fark, zorlukVeriden, dersVeriden, eksik: yeni[1] === "0" });
+    }
+    const ikili = (alan) => (once[alan] === simdi[alan] ? null : [once[alan], simdi[alan]]);
+    const ortalama = ikili("ortalama");
+    const biten = ikili("biten");
+    const staj = ikili("staj");
+    const beceri = ikili("beceri");
+    return { ortalama, biten, staj, beceri, degisen, tamamlanan, veri,
+      ayni: !ortalama && !biten && !staj && !beceri && !degisen.length && !tamamlanan.length };
+  }
+
+  /** Kayıttaki kapananları ayıklar: bilinmeyen çeyrek ve bozuk satır atılır. */
+  function kapananlarAyikla(ham, yol) {
+    const nesne = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
+    const tam = (x, enCok) => Number.isInteger(x) && x >= 0 && x <= enCok;
+    const sonuc = {};
+    for (const { ad } of yol.donemler.filter((d) => d.ders)) {
+      if (!Object.hasOwn(nesne(ham), ad)) continue;
+      const k = nesne(ham[ad]);
+      const gunUygun = typeof k.gun === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k.gun) && !Number.isNaN(Date.parse(k.gun));
+      const notUygun = k.ortalama === null || (typeof k.ortalama === "number" && k.ortalama >= 0 && k.ortalama <= 4);
+      if (!gunUygun || !notUygun || !tam(k.biten, 600) || !tam(k.staj, 12) || !tam(k.beceri, BECERI_SINIRI)
+        || !tam(k.denk, OKUL_SINIRI) || !tam(k.guvenli, OKUL_SINIRI)) continue;
+      const okullar = Object.fromEntries(Object.entries(nesne(k.okullar))
+        .filter(([kimlik, hal]) => kimlik.length < 80 && kimlik !== "__proto__" && typeof hal === "string" && OKUL_HALI.test(hal))
+        .slice(0, OKUL_SINIRI));
+      sonuc[ad] = { gun: k.gun, ortalama: k.ortalama, biten: k.biten, staj: k.staj, beceri: k.beceri, denk: k.denk, guvenli: k.guvenli, okullar };
+    }
+    return sonuc;
+  }
+
   function bosProfil() {
     return { ortalama: null, hedef: null, gre: null, aleks: "76", minor: true, programlama: true, staj: 2, rota: {}, dersAdi: {}, ekKredi: {},
-      tamam: {}, notlar: {}, stajlar: [], beceriler: [], adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
+      tamam: {}, notlar: {}, stajlar: [], beceriler: [], kapananlar: {}, adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
   }
 
   /** Dışarıdan gelen kaydın yalnızca beklenen alanlarını alır, bozuk olanı boş bırakır. */
@@ -602,6 +707,7 @@
       // Bozuk, tekrar eden ya da sınırı aşan satır atılır.
       for (const satir of ham.beceriler) profil.beceriler = beceriKoy(profil.beceriler, nesne(satir)).beceriler || profil.beceriler;
     }
+    profil.kapananlar = kapananlarAyikla(ham.kapananlar, yol);
     if (Array.isArray(ham.yildiz)) profil.yildiz = [...new Set(ham.yildiz.filter((k) => typeof k === "string" && k.length < 80))];
     for (const ad of Object.keys(AGIRLIK)) {
       if (aralik(nesne(ham.agirlik)[ad], 0, 100)) profil.agirlik[ad] = Math.round(ham.agirlik[ad]);
@@ -622,7 +728,7 @@
   /** Kaydı öbür cihaza yapıştırılacak metne çevirir. */
   function tasiYaz(profil) {
     const baytlar = new TextEncoder().encode(JSON.stringify(profil));
-    return `MP1:${btoa(String.fromCharCode(...baytlar))}`;
+    return `MP1:${btoa(Array.from(baytlar, (bayt) => String.fromCharCode(bayt)).join(""))}`;
   }
 
   /** Yapıştırılan metni profile çevirir. Metin bozuksa hata verir; eldeki kayda dokunulmaz. */
@@ -642,5 +748,6 @@
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
     ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku,
-    HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy };
+    HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,
+    kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki };
 });

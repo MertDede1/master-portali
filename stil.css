@@ -368,6 +368,10 @@ input.durak { cursor: pointer; }
 .beceri { align-items: center; }
 .beceri > span:first-child { flex: 1; }          /* uzun ad alt satıra geçsin, düğmeler sığsın */
 .beceri-dugmeleri { display: flex; flex: none; gap: 6px; }
+.donem > .dugme { grid-column: 2; justify-self: start; margin-top: 6px; }
+.kapanis-ders { align-items: center; padding: 8px 0; border-top: 1px solid var(--cizgi); }
+.kapanis-ders > span { flex: 1; }
+.dar > .panel + .aciklama { margin-top: 16px; }
 .ders { display: flex; align-items: flex-start; gap: 8px; }
 .ders .is { flex: 1; }
 .alan input[aria-invalid] { border-color: var(--sari); }

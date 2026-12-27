@@ -39,6 +39,7 @@ Bir bilgi 13 aydan eski kalınca ya da "kontrol et" durumuna düşünce haftalı
 
 - Aynı madde için ikinci kez e-posta gelmez, yeni madde eklenince gelir.
 - Düzeltilen madde bir sonraki çalışmada silinir, hepsi bitince liste kapanır.
+- Her çeyreğin başında ve sonunda da birer hatırlatma gelir. Hepsi "Çeyrek hatırlatmaları" adlı kapalı listeye yazılır, tarihler `ayar/yol.json`'dan okunur.
 - E-postanın geldiğini görmek için **Run workflow** altında "Bana deneme e-postası gönder" kutusunu işaretle.
 - Gelmiyorsa GitHub'da **Settings > Notifications** altında "Participating, @mentions and custom" için e-postanın açık olduğuna ve istenmeyen klasörüne bak.
 
@@ -62,7 +63,7 @@ Bir bilgi 13 aydan eski kalınca ya da "kontrol et" durumuna düşünce haftalı
 | Dosya | İşi |
 |---|---|
 | `guncelle.py` | sayfaları okur, eski ve yeni sayıları birleştirir |
-| `hatirlat.py` | elle bakılacakların listesini açar, günceller, kapatır |
+| `hatirlat.py` | elle bakılacakların listesini açar, günceller, kapatır; her çeyreğin başında ve sonunda hatırlatma gönderir |
 | `elle.csv` | elle yazılan sayılar |
 | `ayar/programlar/` | her programın şartları ve sayfadan okuma tarifi |
 | `ayar/yol.json` | Louisiana Tech dersleri, öneri sırası ve çeyrekler |

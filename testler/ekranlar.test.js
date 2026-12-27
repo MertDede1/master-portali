@@ -221,3 +221,121 @@ test("30 beceride ekleme formu kalkar", () => {
   assert.strictEqual(adli(panel, "beceri-kaydet:+"), undefined);
   assert.match(yazi(panel), /30 beceriye ulaştın/);
 });
+
+// ---------------------------------------------------------------- çeyrek kapatma
+const kapatan = (ek = {}, programlar = [program()]) => {
+  const u = uygulama(profil(ek), programlar);
+  u.bugun = "2027-06-10";      // Bahar 2027 ve Yaz 2027 başlamış
+  u.degistir = (yeni) => { u.profil = { ...u.profil, ...yeni }; };
+  u.bildir = (_, geriAl) => { u.geriAl = geriAl; };
+  return u;
+};
+const dugmeBul = (n, ad) => bul(n, (x) => x.attrs["data-anahtar"] === ad)[0];
+const ekran = (u, ad = "Bahar 2027") => Ekranlar.ceyrekKapat(u, ad);
+const bas = (u, anahtar, ad) => dugmeBul(ekran(u, ad), anahtar).olaylar.click({});
+
+test("kapatma düğmesi yalnızca başlamış ders çeyreğinde", () => {
+  const dugmeler = (bugun) => {
+    const u = uygulama(profil());
+    u.bugun = bugun;
+    return bul(Ekranlar.yolHaritam(u), (x) => (x.attrs["data-anahtar"] || "").startsWith("kapat:")).map((x) => x.attrs.href);
+  };
+  assert.deepStrictEqual(dugmeler("2026-12-28"), []);
+  assert.deepStrictEqual(dugmeler("2027-03-09"), ["#ceyrek/Bahar%202027"]);
+});
+
+test("bilinmeyen ya da başlamamış çeyrek adresi ekranı bozmaz", () => {
+  for (const ad of ["", "yok", "__proto__", "Okuldan önce", "Güz 2031"]) {
+    assert.match(yazi(ekran(kapatan(), ad)), /Böyle bir çeyrek yok/, ad);
+  }
+  assert.match(yazi(ekran(kapatan(), "Güz 2029")), /daha başlamadı/);
+});
+
+test("rotası boş çeyrek kapatılır", () => {
+  const u = kapatan();
+  assert.match(yazi(ekran(u)), /rotasında ders yok/);
+  bas(u, "ceyrek-kapat");
+  assert.strictEqual(u.profil.kapananlar["Bahar 2027"].biten, 0);
+});
+
+test("notu eksik ders 'sonucu bekleniyor', çeyrek yine kapanır, not sonradan girilir", () => {
+  const u = kapatan({ rota: { "Bahar 2027": ["ENGL 1013"] } });
+  assert.match(yazi(ekran(u)), /sonucu bekleniyor/);
+  bas(u, "ceyrek-kapat");
+  assert.strictEqual(u.profil.kapananlar["Bahar 2027"].biten, 0);
+  const sec = (harf) => dugmeBul(ekran(u), "kapanis-harf:ENGL 1013").olaylar.change({ target: { value: harf } });
+  sec("F");
+  assert.strictEqual(R.dersBitti(u.profil, "ENGL 1013"), false);
+  assert.match(yazi(ekran(u)), /bitmiş sayılmıyor/);
+  sec("B");
+  assert.strictEqual(R.dersBitti(u.profil, "ENGL 1013"), true);
+  assert.strictEqual(u.profil.kapananlar["Bahar 2027"].biten, 0);      // saklanan sayı kendiliğinden değişmez
+  bas(u, "ceyrek-kapat");
+  assert.strictEqual(u.profil.kapananlar["Bahar 2027"].biten, 3);
+  sec("");
+  assert.ok(!("ENGL 1013" in u.profil.tamam) && !("ENGL 1013" in u.profil.notlar));
+});
+
+test("aynı çeyrek iki kez kapanınca tek kayıt kalır, öbürü değişmez, 'hiçbir şey değişmedi' yazar", () => {
+  const u = kapatan();
+  bas(u, "ceyrek-kapat");
+  bas(u, "ceyrek-kapat");
+  assert.match(yazi(ekran(u)), /bir önceki kapatışınla/);
+  assert.match(yazi(ekran(u)), /Hiçbir şey değişmedi/);
+  const bahar = u.profil.kapananlar["Bahar 2027"];
+  bas(u, "ceyrek-kapat", "Yaz 2027");
+  bas(u, "ceyrek-kapat", "Yaz 2027");
+  assert.deepStrictEqual(Object.keys(u.profil.kapananlar), ["Bahar 2027", "Yaz 2027"]);
+  assert.strictEqual(u.profil.kapananlar["Bahar 2027"], bahar);
+});
+
+test("kapatma geri alınır: hem alttaki bildirimden hem düğmeden", () => {
+  const u = kapatan();
+  bas(u, "ceyrek-kapat");
+  u.geriAl();
+  assert.deepStrictEqual(u.profil.kapananlar, {});
+  assert.doesNotMatch(yazi(ekran(u)), /Ne değişti/);
+  bas(u, "ceyrek-kapat");
+  bas(u, "ceyrek-kapat", "Yaz 2027");
+  bas(u, "ceyrek-geri-al", "Yaz 2027");
+  assert.deepStrictEqual(Object.keys(u.profil.kapananlar), ["Bahar 2027"]);
+});
+
+test("ilk kapanış ekranın açılışıyla, sonraki kapanış önceki çeyrekle karşılaştırılır", () => {
+  const u = kapatan();
+  ekran(u);                                         // açılış anı
+  u.degistir({ ortalama: 3.5 });
+  bas(u, "ceyrek-kapat");
+  assert.match(yazi(ekran(u)), /ilk açtığın andaki/);
+  assert.match(yazi(ekran(u)), /girilmedi → 3,5/);
+  u.degistir({ ortalama: 3.6 });
+  bas(u, "ceyrek-kapat", "Yaz 2027");
+  assert.match(yazi(ekran(u, "Yaz 2027")), /Bahar 2027 kapanışınla/);
+  assert.match(yazi(ekran(u, "Yaz 2027")), /3,5 → 3,6/);
+});
+
+test("sonraki çeyrek kapandıysa eskisi yeniden kapatılamaz, geç not yine girilir", () => {
+  const u = kapatan({ rota: { "Bahar 2027": ["ENGL 1013"] } });
+  bas(u, "ceyrek-kapat", "Yaz 2027");
+  for (const kapali of [false, true]) {              // Bahar hiç kapanmamışken de, kapanmışken de
+    if (kapali) u.profil.kapananlar["Bahar 2027"] = u.profil.kapananlar["Yaz 2027"];
+    assert.strictEqual(dugmeBul(ekran(u), "ceyrek-kapat"), undefined);
+    assert.strictEqual(dugmeBul(ekran(u), "ceyrek-geri-al"), undefined);
+    assert.match(yazi(ekran(u)), /Sonra Yaz 2027 çeyreğini kapattın/);
+  }
+  dugmeBul(ekran(u), "kapanis-harf:ENGL 1013").olaylar.change({ target: { value: "A" } });
+  assert.strictEqual(R.dersBitti(u.profil, "ENGL 1013"), true);
+  assert.match(yazi(Ekranlar.yolHaritam(u)), /Geç gelen notu gir/);
+});
+
+test("okulun bilgisi de değiştiyse özet nedeni ayıramadığını söyler", () => {
+  const u = kapatan({ ortalama: 3.6 });
+  bas(u, "ceyrek-kapat");
+  const [p] = u.programlar;
+  u.profil.kapananlar["Bahar 2027"].okullar[p.kimlik] = "z0 baska baska";
+  bas(u, "ceyrek-kapat");
+  const metin = yazi(ekran(u));
+  assert.match(metin, /ayıramadım/);
+  assert.match(metin, /Okulun bilgisi de değişti/);
+  assert.doesNotMatch(metin, /Hiçbir şey değişmedi/);
+});

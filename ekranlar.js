@@ -15,7 +15,7 @@
      3. İstediklerim
      4. Okul ayrıntısı  : destek, sayılar, kimler alınıyor, giriş yolu, şartlar, çalışma izni
      5. Profilim        : not, stajlar, dersler, sana öneriler, kayıtlarımı taşı
-     6. Yol haritam     : hedeflerim, çeyrek çeyrek rotam, almam gerekenler
+     6. Yol haritam     : hedeflerim, çeyrek çeyrek rotam, almam gerekenler, çeyreği kapat
      7. Şöyle olursa
      8. Değişenler                                                                                       */
 window.Ekranlar = (function () {
@@ -785,7 +785,7 @@ window.Ekranlar = (function () {
       }
     };
     return e("section", { class: "panel tasima" }, e("h2", null, "Kayıtlarımı taşı"),
-      e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun, stajların ve becerilerin başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
+      e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun, stajların, becerilerin ve kapattığın çeyrekler başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
       e("div", { class: "iki-kutu" },
         e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
         e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),
@@ -840,7 +840,9 @@ window.Ekranlar = (function () {
       e("details", { open: acikDonemler.has(d.ad), ontoggle: acKapa },
         e("summary", { "data-anahtar": `donem:${d.ad}` }, e("b", null, d.ad), etiket && hap(etiket, "mavi"),
           icinde && e("span", { class: "icinde" }, icinde), sayilar && e("small", null, `${buyukHarfle(sayilar)}.`)),
-        govde));
+        govde),
+      kapanabilir(u, d) && e("a", { class: "dugme", href: `#ceyrek/${encodeURIComponent(d.ad)}`, "data-anahtar": `kapat:${d.ad}`,
+        "aria-label": `${d.ad}: ${kapatmaAdi(u, d)}` }, kapatmaAdi(u, d)));
   }
 
   /** Çeyreğin içi: seçtiklerin, önerilenler, başka ders listesi ve yapılacak işler. */
@@ -877,7 +879,8 @@ window.Ekranlar = (function () {
     const krediSec = ders.grup === "ek" && e("select", { class: "secim", "aria-label": `${ders.kisa}: kredisi`, "data-anahtar": `kredi:${kod}`,
       onchange: (olay) => u.degistir({ ekKredi: { ...profil.ekKredi, [kod]: Number(olay.target.value) } }) }, secenekler([1, 2, 3, 4].map((k) => [k, `${k} kredi`]), ders.kredi));
     const adsiz = ders.secmeli && !profil.dersAdi[kod];
-    const alt = [ders.secmeli && !adsiz && `${bosAdi}.`, !krediSec && `${ders.kredi} kredi.`, adsiz && "Adını yaz.", !ders.bitti && (adsiz || !ders.secmeli) && ders.not && `${ders.not}.`];
+    const alt = [ders.secmeli && !adsiz && `${bosAdi}.`, !krediSec && `${ders.kredi} kredi.`, adsiz && "Adını yaz.", !ders.bitti && (adsiz || !ders.secmeli) && ders.not && `${ders.not}.`,
+      Object.hasOwn(profil.kapananlar, d.ad) && !profil.tamam[kod] && "Sonucu bekleniyor."];
     return e("li", { class: ders.bitti ? "rota-ders bitti" : "rota-ders" },
       e("input", { type: "checkbox", class: "kutu", id: kimlik, checked: ders.bitti, "aria-label": `${ders.baslik}: bitirdim`, "data-anahtar": `is:${kod}`, onchange: () => u.isaretle(kod) }),
       e("div", null, alan || e("label", { for: kimlik }, ders.baslik), e("small", null, alt.filter(Boolean).join(" ")), krediSec,
@@ -972,6 +975,126 @@ window.Ekranlar = (function () {
       acKapa("programlama", "Programlama dersleri", "CIS 3153 ve CIS 3233, iki işletme seçmelisi yerine"),
       e("fieldset", null, e("legend", null, "Başvuruya kadar yapacağın staj"), e("div", { class: "cipler" }, [0, 1, 2].map((sayi) => e("button",
         { type: "button", "aria-pressed": String(deger.staj === sayi), "data-anahtar": `ayar:staj:${sayi}`, onclick: () => degisince({ staj: sayi }) }, sayi))))];
+  }
+
+  // ---------------------------------------------------------------- 6b. Çeyreği kapat
+
+  /** Başlamış ya da bitmiş ders çeyreği kapatılabilir. Kapattığın çeyrek hep açılır. */
+  const kapanabilir = (u, d) => d.ders && (d.baslar <= u.bugun || Object.hasOwn(u.profil.kapananlar, d.ad));
+
+  /** Yol haritam'daki düğmenin yazısı. Sonraki çeyrek kapandıysa burada yalnızca geç gelen not girilir. */
+  const kapatmaAdi = (u, d) => (H.sonrakiKapanis(u.profil.kapananlar, d.ad, u.portal.yol) ? "Geç gelen notu gir"
+    : Object.hasOwn(u.profil.kapananlar, d.ad) ? "Kapanışı düzelt" : "Çeyreği kapat");
+
+  /** Kendi adresi olan ekran: #ceyrek/<çeyrek adı> */
+  function ceyrekKapat(u, ad) {
+    const { yol } = u.portal;
+    const geri = e("a", { class: "geri", href: "#yol", "data-anahtar": "kapanis-geri" }, simge(GERI, 20), "Yol haritam");
+    const acilamaz = (baslik, yazi) => e("div", { class: "dar" }, geri, e("div", { class: "bos" }, e("h1", null, baslik), e("p", null, yazi)));
+    const d = yol.donemler.find((x) => x.ad === ad && x.ders);
+    if (!d) return acilamaz("Böyle bir çeyrek yok", "Adres yanlış ya da değişmiş. Yol haritam'dan bir çeyrek seç.");
+    if (!kapanabilir(u, d)) return acilamaz(`${ad} daha başlamadı`, "Çeyrek başlayınca buradan kapatabilirsin.");
+
+    // İlk kapanışta karşılaştırmak için: bu ekranı ilk açtığın andaki profil.
+    u.gorunum.ceyrekAcilis ||= {};
+    u.gorunum.ceyrekAcilis[ad] ||= u.profil;
+    const kayit = u.profil.kapananlar[ad];
+    const son = u.gorunum.ceyrekOzeti;
+
+    const sonraki = H.sonrakiKapanis(u.profil.kapananlar, ad, yol);
+
+    const kapat = (olay) => {
+      const hatali = olay.currentTarget?.closest(".dar").querySelector("[aria-invalid=true]");
+      if (hatali) return hatali.focus();        // geçersiz ortalama düzelmeden kapanmasın
+      const yeni = H.kapanisKaydi(u.programlar, u.profil, yol, u.bugun);
+      const onceki = H.oncekiKapanis(u.profil.kapananlar, ad, yol);
+      const baz = onceki ? onceki.kayit : H.kapanisKaydi(u.programlar, u.gorunum.ceyrekAcilis[ad], yol, u.bugun);
+      u.gorunum.ceyrekOzeti = { kayit: yeni, karsi: onceki && onceki.ad, fark: H.kapanisFarki(baz, yeni),
+        okulYok: Object.keys(baz.okullar).length === 0 };
+      geriAlinabilir(u, { kapananlar: H.kapanisEkle(u.profil.kapananlar, ad, yeni, yol) }, kayit ? `${ad} kaydı yenilendi.` : `${ad} kapandı.`);
+    };
+    const geriAl = () => {
+      const { [ad]: _, ...kalan } = u.profil.kapananlar;
+      geriAlinabilir(u, { kapananlar: kalan }, `${ad} kapatması geri alındı.`);
+    };
+
+    const dersler = u.profil.rota[ad] || [];
+    const { hepsi } = H.dersOrtalamasi(u.profil, yol);
+    return e("div", { class: "dar" }, geri,
+      e("div", { class: "baslik" }, e("h1", null, `${ad} çeyreği`)),
+      e("p", { class: "aciklama" }, sonraki
+        ? `Sonra ${sonraki} çeyreğini kapattın; buradaki kapanış artık değişmez. Geç gelen notu yine girebilirsin, sıradaki kapanışta görünür.`
+        : kayit ? `Bu çeyreği ${H.tarihYaz(kayit.gun)} günü kapattın. Düzeltip yeniden kapatırsan yalnızca bu çeyreğin kaydı yenilenir.`
+        : "Notlarını gir, yaptıklarını ekle, en altta çeyreği kapat. Boş not engel değil, sonra da girebilirsin."),
+      e("section", null, e("h2", null, "Derslerin ve harflerin"),
+        dersler.length ? e("ul", null, dersler.map((kod) => kapanisDersi(u, kod)))
+          : e("p", { class: "aciklama" }, "Bu çeyreğin rotasında ders yok. Yine de kapatabilirsin. Ders eklemek istersen ",
+            e("a", { href: "#yol", "data-anahtar": "kapanis-rota" }, "Yol haritam"), "'a dön.")),
+      e("section", { class: "panel form" }, e("h2", null, "Not ortalaman"),
+        sayiAlani(u, "ortalama", "Not ortalaman", "4 üzerinden; yoksa boş bırak", "decimal", 0, 4, (s) => Math.round(s * 100) / 100),
+        hepsi && e("p", { class: "aciklama" }, `Portaldaki derslerin ortalaması: ${H.notYaz(hepsi.ortalama)} (${hepsi.kredi} kredi).`)),
+      e("p", { class: "aciklama" }, "Bu çeyrekte staj yaptıysan ya da bir şey öğrendiysen aşağıya ekle."),
+      stajPaneli(u),
+      beceriPaneli(u),
+      // Özet, yalnızca ait olduğu kayıt hâlâ duruyorsa görünür.
+      kayit && son?.kayit === kayit && kapanisOzeti(u, ad, son),
+      kayit && e("section", null, e("h2", null, "Kapanışta saklanan"),
+        satir("Not ortalaman", kayit.ortalama === null ? "girilmedi" : H.notYaz(kayit.ortalama)),
+        satir("Biten kredi", String(kayit.biten)),
+        satir("Staj ve beceri", `${kayit.staj} staj, ${kayit.beceri} beceri`),
+        satir("Okullar", `${kayit.denk} denk, ${kayit.guvenli} güvenli`),
+        kayit.ortalama === null && e("p", { class: "aciklama" }, "Ortalaman girilmediği için okullar, hedeflediğin ortalamaya göre sayıldı.")),
+      !sonraki && e("div", { class: "dugmeler" },
+        dugme(kayit ? "Yeniden kapat" : "Çeyreği kapat", kapat, { class: "dugme ana", "data-anahtar": "ceyrek-kapat" }),
+        kayit && dugme("Kapatmayı geri al", geriAl, { "data-anahtar": "ceyrek-geri-al", "data-yedek": "ceyrek-kapat" })));
+  }
+
+  /** Rotadaki bir ders. Harf seçince ders işaretlenir; "harf yok" seçince yeniden sonucu beklenir. */
+  function kapanisDersi(u, kod) {
+    const { profil } = u;
+    const { baslik, kisa, kredi } = R.dersBilgisi(kod, profil, u.portal.yol);
+    const alindi = Boolean(profil.tamam[kod]);
+    const harf = alindi ? profil.notlar[kod] || "" : "";
+    const durum = !alindi ? "sonucu bekleniyor" : harf === "F" ? "F aldın, bitmiş sayılmıyor" : harf ? "tamamlandı" : "bitirdin, harfini girmedin";
+    const harfSec = (olay) => {
+      const secilen = olay.target.value;
+      const { [kod]: eskiNot, ...notlar } = u.profil.notlar;
+      const { [kod]: eskiIsaret, ...tamam } = u.profil.tamam;
+      u.degistir(secilen ? { notlar: { ...notlar, [kod]: secilen }, tamam: { ...tamam, [kod]: true } } : { notlar, tamam });
+    };
+    return e("li", { class: "r kapanis-ders" },
+      e("span", null, baslik, e("small", null, `${kredi} kredi, ${durum}`)),
+      e("select", { class: "secim", "aria-label": `${kisa} harf notu`, "data-anahtar": `kapanis-harf:${kod}`, onchange: harfSec },
+        secenekler([["", "harf yok"], ...Object.keys(H.HARFLER).map((h) => [h, h])], harf)));
+  }
+
+  /** Kapatınca ne değişti. karsi: karşılaştırılan çeyrek; null ise bu ekranı ilk açtığın an. */
+  function kapanisOzeti(u, ad, { karsi, fark, okulYok }) {
+    const notu = (sayi) => (sayi === null ? "girilmedi" : H.notYaz(sayi));
+    const program = (kimlik) => {
+      const p = u.programlar.find((x) => x.kimlik === kimlik);
+      return e("a", { href: `#okul/${kimlik}` }, `${p.okul}, ${p.program}`);
+    };
+    const zorluklar = (f) => e("p", { class: "haplar" }, zorlukHapi({ etiket: f.once }),
+      e("span", { class: "s", "aria-hidden": "true" }, "→"), gizli("yerine"), zorlukHapi({ etiket: f.sonra }));
+    const liste = (baslik, satirlar) => satirlar.length > 0 && [e("h3", null, baslik), e("ul", { class: "belgeler" }, satirlar)];
+    const neyle = !karsi ? "Bu çeyrekten önce kapattığın çeyrek yok: bu ekranı ilk açtığın andaki hâlinle karşılaştırdım."
+      : karsi === ad ? "Bu çeyreği bir önceki kapatışınla karşılaştırdım." : `${karsi} kapanışınla karşılaştırdım.`;
+    return e("section", { class: "panel" }, e("h2", null, "Ne değişti"),
+      e("p", { class: "aciklama" }, neyle),
+      okulYok && e("p", { class: "aciklama" }, "Karşılaştıracak okul listesi saklanmamış, okulları karşılaştıramadım."),
+      fark.ayni && e("p", null, fark.veri.length ? "Ortalaman, kredin, stajın ve becerin aynı." : "Hiçbir şey değişmedi."),
+      fark.ortalama && e("p", null, `Not ortalaman: ${notu(fark.ortalama[0])} → ${notu(fark.ortalama[1])}`),
+      fark.biten && e("p", null, `Biten kredin: ${fark.biten[0]} → ${fark.biten[1]}`),
+      fark.staj && e("p", null, `Staj sayın: ${fark.staj[0]} → ${fark.staj[1]}`),
+      fark.beceri && e("p", null, `Beceri sayın: ${fark.beceri[0]} → ${fark.beceri[1]}`),
+      liste("Zorluğu değişen okullar", fark.degisen.map((f) => e("li", null, program(f.kimlik), zorluklar(f)))),
+      liste("Eksik zorunlu dersi kalmayan programlar", fark.tamamlanan.map((kimlik) => e("li", null, program(kimlik)))),
+      fark.tamamlanan.length > 0 && e("p", { class: "aciklama" }, "Bu, derslerin bittiği demek değil: rotandaki ve alacakların arasındaki dersler de sayılıyor."),
+      fark.veri.length > 0 && e("p", { class: "aciklama" }, "Aşağıdakilerde okulun bilgisi de değişti. Fark senden mi okuldan mı, ayıramadım."),
+      liste("Okulun bilgisi de değişti", fark.veri.map((f) => e("li", null, program(f.kimlik),
+        f.zorlukVeriden && zorluklar(f),
+        f.dersVeriden && e("small", null, f.eksik ? "Zorunlu ders eksiğin var görünüyor." : "Zorunlu ders eksiğin kalmamış görünüyor.")))));
   }
 
   // ---------------------------------------------------------------- 7. Şöyle olursa
@@ -1075,5 +1198,5 @@ window.Ekranlar = (function () {
       e("small", null, H.tarihYaz(b.tarih)), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
   }
 
-  return { okullar, ayrinti, profilim, yolHaritam, soyleOlursa, degisenler, dis, dugme };
+  return { okullar, ayrinti, profilim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
 })();

@@ -688,3 +688,97 @@ test("beceri dersin yerine sayılmaz: zorluk, puan, konu durumu, eksik dersler v
   assert.deepEqual(H.puan(p, sonra.agirlik, KUR), H.puan(p, once.agirlik, KUR));
   assert.deepEqual(H.nedenler(p, sonra, YOL), H.nedenler(p, once, YOL));
 });
+
+// ------------------------------------------------------------------ çeyrek kapatma
+
+const GUN_ = "2027-06-01";
+const kapanis = (pr, programlar) => H.kapanisKaydi(programlar, pr, YOL, GUN_);
+const hedefOkul = (sinifOrt = 3.5, sart = {}) => program({ bilgiler: { prestij: "30" }, ...sinifNotu(sinifOrt) }, { ortalama: enAz(3), ...sart });
+const satirOrnegi = { gun: GUN_, ortalama: null, biten: 6, staj: 0, beceri: 1, denk: 2, guvenli: 3, okullar: { "ornek-ms": "d1 abc def" } };
+
+test("kapanış: eski ve boş kayıt hiçbir şey kaybetmeden açılır", () => {
+  const eski = { ...H.bosProfil(), ortalama: 3.5, tamam: { "ENGL 1013": true }, rota: { "Bahar 2027": ["ENGL 1013"] } };
+  delete eski.kapananlar;
+  assert.deepEqual(H.kayitOku(JSON.stringify(eski), YOL), { ...eski, kapananlar: {} });
+  assert.deepEqual(H.tasiOku(H.tasiYaz(eski), YOL), { ...eski, kapananlar: {} });
+  assert.deepEqual(H.kayitOku(null, YOL).kapananlar, {});
+});
+
+test("kapanış: bozuk satır atılır, sağlamı kalır", () => {
+  const oku = (kapananlar) => H.kayitOku(JSON.stringify({ kapananlar }), YOL).kapananlar;
+  for (const bozuk of ["x", 5, [], null]) assert.deepEqual(oku(bozuk), {}, JSON.stringify(bozuk));
+  for (const bozuk of [null, "x", {}, { ...satirOrnegi, gun: "dün" }, { ...satirOrnegi, ortalama: 5 }, { ...satirOrnegi, biten: -1 },
+    { ...satirOrnegi, denk: "2" }, { ...satirOrnegi, beceri: 31 }]) {
+    assert.deepEqual(oku({ "Bahar 2027": bozuk, "Yaz 2027": satirOrnegi }), { "Yaz 2027": satirOrnegi }, JSON.stringify(bozuk));
+  }
+  assert.deepEqual(oku({ "Bahar 1999": satirOrnegi, "Okuldan önce": satirOrnegi }), {});
+  const kirli = { ...satirOrnegi, yabanci: 1, okullar: { a: "d1 abc def", b: "<img>", c: 7 } };
+  assert.deepEqual(oku({ "Bahar 2027": kirli })["Bahar 2027"], { ...satirOrnegi, okullar: { a: "d1 abc def" } });
+});
+
+test("kapanış: dolu kayıt taşıma metniyle aynen geri gelir", () => {
+  const okullar = Object.fromEntries(Array.from({ length: 300 }, (_, i) => [`program-${i}`, "d1 1abcdef 1abcdef"]));
+  const kapananlar = Object.fromEntries(YOL.donemler.filter((d) => d.ders).map((d) => [d.ad, { ...satirOrnegi, okullar }]));
+  const dolu = profil({ kapananlar });
+  assert.deepEqual(H.tasiOku(H.tasiYaz(dolu), YOL), dolu);
+});
+
+test("kapanış: sayılar o anın sayıları; not uydurulmaz, sonucu beklenen ders sayılmaz", () => {
+  const bos = kapanis(profil(), [hedefOkul()]);
+  assert.deepEqual([bos.ortalama, bos.biten, bos.staj, bos.beceri], [null, 0, 0, 0]);
+  const rota = { "Bahar 2027": ["ENGL 1013", "BUSN 1103"] };
+  const bir = kapanis(profil({ rota, tamam: { "ENGL 1013": true }, notlar: { "ENGL 1013": "A" } }), [hedefOkul()]);
+  assert.deepEqual([bir.ortalama, bir.biten], [null, 3]);      // harften ortalama üretilmez
+  const kaldi = kapanis(profil({ rota, tamam: { "ENGL 1013": true }, notlar: { "ENGL 1013": "F" } }), [hedefOkul()]);
+  assert.equal(kaldi.biten, 0);
+  const kapali = program({ kimlik: "kapali", engel: "Vize vermiyor" });
+  assert.deepEqual(Object.keys(kapanis(profil(), [hedefOkul(), kapali]).okullar), ["ornek-ms"]);
+});
+
+test("kapanış: kendi değişikliğin zorluk farkı olarak yazılır", () => {
+  const once = kapanis(profil({ ortalama: 3.2 }), [hedefOkul()]);
+  const sonra = kapanis(profil({ ortalama: 3.6 }), [hedefOkul()]);
+  const fark = H.kapanisFarki(once, sonra);
+  assert.deepEqual(fark.degisen, [{ kimlik: "ornek-ms", once: "zor", sonra: "güvenli" }]);
+  assert.deepEqual([fark.ortalama, fark.veri, fark.ayni], [[3.2, 3.6], [], false]);
+  assert.equal(H.kapanisFarki(sonra, sonra).ayni, true);
+});
+
+test("kapanış: okulun verisi değişince fark sana yazılmaz", () => {
+  const pr = profil({ ortalama: 3.6 });
+  const fark = H.kapanisFarki(kapanis(pr, [hedefOkul(3.5)]), kapanis(pr, [hedefOkul(3.9)]));
+  assert.deepEqual([fark.degisen, fark.tamamlanan, fark.ayni], [[], [], true]);
+  assert.deepEqual(fark.veri.map((f) => [f.once, f.sonra, f.zorlukVeriden]), [["güvenli", "zor", true]]);
+});
+
+test("kapanış: eksik zorunlu dersi senin kapatman ile okulun şartı kaldırması ayrılır", () => {
+  const sartli = hedefOkul(3.5, { dersler: [{ konu: "programlama", zorunlu: true }] });
+  const eksik = profil({ ortalama: 3.6, programlama: false });
+  const planli = profil({ ortalama: 3.6, programlama: false, rota: { "Bahar 2028": ["CIS 3153"] } });
+  assert.deepEqual(H.kapanisFarki(kapanis(eksik, [sartli]), kapanis(planli, [sartli])).tamamlanan, ["ornek-ms"]);
+  const fark = H.kapanisFarki(kapanis(eksik, [sartli]), kapanis(eksik, [hedefOkul(3.5)]));
+  assert.deepEqual(fark.tamamlanan, []);
+  assert.deepEqual(fark.veri.map((f) => [f.dersVeriden, f.eksik]), [[true, false]]);
+});
+
+test("kapanış: listeye yeni giren program karşılaştırılmaz", () => {
+  const pr = profil({ ortalama: 3.6 });
+  const yeni = { ...hedefOkul(), kimlik: "yeni" };
+  assert.equal(H.kapanisFarki(kapanis(pr, [hedefOkul()]), kapanis(pr, [hedefOkul(), yeni])).ayni, true);
+});
+
+test("kapanış: önce daha eski çeyrekle, yoksa kendi eski kaydıyla karşılaştırılır", () => {
+  const k = { "Bahar 2027": { ...satirOrnegi, biten: 1 }, "Güz 2027": { ...satirOrnegi, biten: 2 } };
+  assert.equal(H.oncekiKapanis(k, "Yaz 2027", YOL).ad, "Bahar 2027");
+  assert.equal(H.oncekiKapanis(k, "Güz 2027", YOL).ad, "Bahar 2027");
+  assert.equal(H.oncekiKapanis(k, "Bahar 2027", YOL).ad, "Bahar 2027");
+  assert.equal(H.oncekiKapanis({}, "Bahar 2027", YOL), null);
+});
+
+test("kapanış: okul listesi yalnızca son iki kapanışta durur, sayılar hepsinde kalır", () => {
+  let k = {};
+  for (const ad of ["Bahar 2027", "Yaz 2027", "Güz 2027"]) k = H.kapanisEkle(k, ad, satirOrnegi, YOL);
+  assert.deepEqual(Object.values(k).map((x) => Object.keys(x.okullar).length), [0, 1, 1]);
+  assert.deepEqual(Object.values(k).map((x) => x.biten), [6, 6, 6]);
+  assert.deepEqual(["Bahar 2027", "Yaz 2027", "Güz 2027"].map((ad) => H.sonrakiKapanis(k, ad, YOL)), ["Yaz 2027", "Güz 2027", null]);
+});

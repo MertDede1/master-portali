@@ -111,7 +111,7 @@
       parcalar = decodeURIComponent(location.hash.slice(1)).split("/");
     } catch { /* bozuk adres: ilk ekran açılır */ }
     const [ekran, alt = ""] = parcalar;
-    if (["okul", "profilim", "yol", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
+    if (["okul", "profilim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
     return { ekran: "okullar", alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
   }
 
@@ -127,6 +127,7 @@
       okul: () => Ekranlar.ayrinti(u, alt),
       profilim: () => Ekranlar.profilim(u),
       yol: () => Ekranlar.yolHaritam(u),
+      ceyrek: () => Ekranlar.ceyrekKapat(u, alt),
       deneme: () => Ekranlar.soyleOlursa(u),
       degisenler: () => Ekranlar.degisenler(u),
     }[ekran]();
@@ -142,14 +143,14 @@
     const { ekran, alt } = adresOku();
     if (ekran === "okullar") u.sonListe = `#okullar/${alt}`;
     for (const sekme of document.querySelectorAll("[data-sekme]")) {
-      if (sekme.dataset.sekme === (ekran === "okul" ? "okullar" : ekran)) sekme.setAttribute("aria-current", "page");
+      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
       else sekme.removeAttribute("aria-current");
     }
     const ilk = acikEkran === null;
     acikEkran = null;               // çizerken oluşan kaydırma kaydedilmesin
     ciz();
     const yer = `${ekran}/${alt}`;
-    window.scrollTo(0, ekran === "okul" ? 0 : kaydirma[yer] || 0);
+    window.scrollTo(0, ekran === "okul" || ekran === "ceyrek" ? 0 : kaydirma[yer] || 0);
     acikEkran = yer;
     if (!ilk) bul("ekran").focus({ preventScroll: true });
   }
@@ -201,7 +202,7 @@
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
     const uygulamaGibi = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
     const kayitVar = u.profil.yildiz.length || Object.keys(u.profil.rota).length || u.profil.stajlar.length || u.profil.beceriler.length
-      || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
+      || Object.keys(u.profil.tamam).length || Object.keys(u.profil.kapananlar).length || H.gecerliNot(u.profil);
     if (safari && !uygulamaGibi && kayitVar && u.depo && !u.profil.adimlar["ana-ekran-uyarisi"]) {
       uyarilar.push(["Safari, uzun süre açmadığın sitelerin kayıtlarını silebiliyor. Paylaş'a dokunup Ana Ekrana Ekle'yi seç, "
         + "sonra kayıtlarını Profilim'deki Kayıtlarımı taşı ile oraya geçir. ",

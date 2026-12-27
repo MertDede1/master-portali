@@ -132,5 +132,204 @@ class HaftalikIs(unittest.TestCase):
         self.assertIn("needs: guncelle\n", isler["yayimla"])
 
 
+# ------------------------------------------------------------ çeyrek hatırlatması
+
+from datetime import timedelta  # noqa: E402
+from urllib.parse import parse_qs, urlsplit  # noqa: E402
+
+
+class SahteGitHub:
+    """gh yerine geçer: listeleri ve yorumları bellekte tutar."""
+
+    def __init__(self):
+        self.listeler, self.yorumlar, self.epostalar, self.komutlar = [], {}, [], []
+
+    def ac(self, baslik, yazi, kim=hatirlat.BOT, durum="open"):
+        no = len(self.listeler) + 1
+        self.listeler.append({"number": no, "title": baslik, "body": yazi, "state": durum, "user": {"login": kim}})
+        self.yorumlar[no] = []
+        return no
+
+    def __call__(self, *komut, yazi=None):
+        if komut[0] == "api":
+            adres = urlsplit(komut[1])
+            soru = parse_qs(adres.query)
+            if adres.path.endswith("/comments"):
+                kayitlar = self.yorumlar[int(adres.path.split("/")[-2])]
+            else:
+                kayitlar = [i for i in self.listeler if soru["state"][0] in ("all", i["state"])
+                            and i["user"]["login"] == soru["creator"][0]]
+            boy, sayfa = int(soru["per_page"][0]), int(soru["page"][0])
+            return json.dumps(kayitlar[(sayfa - 1) * boy:sayfa * boy])
+        self.komutlar.append(komut[1])
+        if komut[1] == "create":
+            no = self.ac(komut[komut.index("--title") + 1], yazi)
+            self.epostalar.append(yazi)
+            return f"https://github.com/{DEPO}/issues/{no}"
+        no = int(komut[2])
+        if komut[1] == "comment":
+            self.yorumlar[no].append({"body": yazi, "user": {"login": hatirlat.BOT}})
+            self.epostalar.append(yazi)
+        elif komut[1] == "close":
+            assert "--comment" not in komut, "kapanış yorumu ikinci bir e-posta yollar"
+            self.listeler[no - 1]["state"] = "closed"
+        else:
+            raise AssertionError(komut)
+        return ""
+
+
+def anahtar(yazi):
+    return re.search(r"<!-- ceyrek: (.*?) -->", yazi)[1]
+
+
+def calistir_gunler(github, donemler, gunler):
+    with mock.patch.object(hatirlat, "gh", github), mock.patch("builtins.print"):
+        for gun in gunler:
+            hatirlat.ceyrek_hatirlat(donemler, DEPO, gun)
+
+
+def pazartesiler(adim=1):
+    gun = date(2027, 1, 4)
+    while gun < date(2032, 1, 1):
+        yield gun
+        gun += timedelta(weeks=adim)
+
+
+DENEME_TAKVIMI = [
+    {"ad": "Bahar 2027", "baslar": "2027-03-09", "ders": True, "ilk_ders": "2027-03-10", "son_ders": "2027-05-21"},
+]
+
+
+class CeyrekDortYil(unittest.TestCase):
+    """Gerçek ayar/yol.json ile."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.donemler = hatirlat.takvim_oku()
+        cls.beklenen = sorted(f"{d['ad']}/{tur}" for d in cls.donemler if d["ders"] for tur in ("baslangic", "bitis"))
+        cls.github = SahteGitHub()
+        calistir_gunler(cls.github, cls.donemler, pazartesiler())
+
+    def test_her_hatirlatma_tam_bir_kez_cikar(self):
+        self.assertEqual(sorted(map(anahtar, self.github.epostalar)), self.beklenen)
+
+    def test_tek_liste_vardir_kapali_durur_bir_kez_kapatilir(self):
+        self.assertEqual([i["state"] for i in self.github.listeler], ["closed"])
+        self.assertEqual(self.github.komutlar.count("close"), 1)
+
+    def test_bir_hafta_atlanarak_calissa_da_hicbiri_kaybolmaz(self):
+        github = SahteGitHub()
+        calistir_gunler(github, self.donemler, pazartesiler(adim=2))
+        self.assertEqual(sorted(map(anahtar, github.epostalar)), self.beklenen)
+
+    def test_tarihler_takvimle_ayni(self):
+        takvim = {d["ad"]: d for d in self.donemler}
+        for yazi in self.github.epostalar:
+            ad, tur = anahtar(yazi).split("/")
+            d = takvim[ad]
+            if tur == "baslangic":
+                yaklasik = "" if "ilk_ders" in d else "yaklaşık "
+                satir = f"Başlangıç: {yaklasik}{hatirlat.gun_yaz(d.get('ilk_ders', d['baslar']))}"
+            elif "son_ders" in d:
+                satir = f"Bitiş: {hatirlat.gun_yaz(d['son_ders'])}"
+            else:
+                satir = "Bitiş tarihi resmî takvimde henüz yok."
+            self.assertIn(f"\n\n{satir}\n\n", yazi)
+            self.assertEqual("ders aldıysan" in yazi, bool(d.get("istege_bagli")), ad)
+
+    def test_metinde_kisisel_bilgi_yok(self):
+        """Metnin tamamı kalıba uymalı: ad, tarih, site linki dışında bir şey eklenirse test kırılır."""
+        ad = "(?:" + "|".join(re.escape(d["ad"]) for d in self.donemler if d["ders"]) + ")"
+        tarih = r"\d\d\.\d\d\.\d{4}"
+        kalip = (rf"@biri, {ad}: çeyrek (?:başlıyor, (?:ders aldıysan )?rotana bak|bitti, (?:ders aldıysan )?notlarını gir ve çeyreği kapat)\.\n\n"
+                 rf"(?:Başlangıç: (?:yaklaşık )?{tarih}|Bitiş: {tarih}|Bitiş tarihi resmî takvimde henüz yok\.)\n\n"
+                 rf"Site: https://biri\.github\.io/master-portali/\n\n<!-- ceyrek: {ad}/(?:baslangic|bitis) -->")
+        for yazi in self.github.epostalar:
+            self.assertRegex(yazi, rf"\A{kalip}\Z")
+
+
+class CeyrekZamani(unittest.TestCase):
+    def gonderilen(self, *gunler, donemler=DENEME_TAKVIMI, github=None):
+        github = github or SahteGitHub()
+        calistir_gunler(github, donemler, gunler)
+        return [anahtar(y) for y in github.epostalar]
+
+    def test_vaktinden_once_gitmez(self):
+        self.assertEqual(self.gonderilen(date(2027, 3, 7)), [])
+        self.assertEqual(self.gonderilen(date(2027, 3, 8)), ["Bahar 2027/baslangic"])
+        self.assertEqual(self.gonderilen(date(2027, 5, 21)), [])             # son ders günü
+        self.assertEqual(self.gonderilen(date(2027, 5, 22)), ["Bahar 2027/bitis"])
+
+    def test_gecikince_kaybolmaz_cok_eskiyse_gitmez(self):
+        self.assertEqual(self.gonderilen(date(2027, 3, 15)), ["Bahar 2027/baslangic"])     # bir hafta geç
+        self.assertEqual(self.gonderilen(date(2027, 3, 28)), ["Bahar 2027/baslangic"])     # 20 gün geç
+        self.assertEqual(self.gonderilen(date(2027, 3, 29)), [])                           # 21 gün geç
+
+    def test_ayni_hatirlatma_iki_kez_gitmez(self):
+        gunler = [date(2027, 3, 8) + timedelta(days=i) for i in range(21)]
+        self.assertEqual(self.gonderilen(*gunler, gunler[0]), ["Bahar 2027/baslangic"])
+
+    def test_baskasinin_listesine_ve_yorumuna_guvenilmez(self):
+        isaret = "<!-- ceyrek: Bahar 2027/baslangic -->"
+        github = SahteGitHub()
+        github.ac(hatirlat.CEYREK_BASLIK, isaret, kim="yabanci")
+        self.assertEqual(self.gonderilen(date(2027, 3, 8), github=github), ["Bahar 2027/baslangic"])
+        github = SahteGitHub()
+        no = github.ac(hatirlat.CEYREK_BASLIK, "", durum="closed")
+        github.yorumlar[no].append({"body": isaret, "user": {"login": "yabanci"}})
+        self.assertEqual(self.gonderilen(date(2027, 3, 8), github=github), ["Bahar 2027/baslangic"])
+
+    def test_yuzden_fazla_kayitta_da_liste_ve_yorum_bulunur(self):
+        github = SahteGitHub()
+        for _ in range(100):
+            github.ac("başka", "", durum="closed")
+        no = github.ac(hatirlat.CEYREK_BASLIK, "", durum="closed")
+        github.yorumlar[no] = [{"body": "x", "user": {"login": "yabanci"}}] * 100
+        github.yorumlar[no].append({"body": "<!-- ceyrek: Bahar 2027/baslangic -->", "user": {"login": hatirlat.BOT}})
+        self.assertEqual(self.gonderilen(date(2027, 3, 8), github=github), [])
+        self.assertEqual(github.komutlar, [])
+
+    def test_acik_kalan_liste_eposta_atmadan_kapatilir(self):
+        github = SahteGitHub()
+        github.ac(hatirlat.CEYREK_BASLIK, "<!-- ceyrek: Bahar 2027/baslangic -->")
+        self.assertEqual(self.gonderilen(date(2027, 3, 8), github=github), [])
+        self.assertEqual(github.komutlar, ["close"])
+
+    def test_tarihi_olmayan_ceyrek(self):
+        takvim = [{"ad": "Güz 2030", "baslar": "2030-09-01", "ders": True},
+                  {"ad": "Kış 2030-31", "baslar": "2030-12-01", "ders": False}]
+        github = SahteGitHub()
+        self.assertEqual(self.gonderilen(date(2030, 9, 2), donemler=takvim, github=github), ["Güz 2030/baslangic"])
+        self.assertIn("Başlangıç: yaklaşık 01.09.2030", github.epostalar[0])
+        self.assertEqual(self.gonderilen(date(2030, 11, 25), donemler=takvim), [])
+        github = SahteGitHub()
+        self.assertEqual(self.gonderilen(date(2030, 12, 2), donemler=takvim, github=github), ["Güz 2030/bitis"])
+        self.assertIn("Bitiş tarihi resmî takvimde henüz yok.", github.epostalar[0])
+        self.assertNotRegex(github.epostalar[0], r"\d\d\.\d\d\.\d{4}")      # uydurma bitiş günü yazılmaz
+
+    def test_ders_olmayan_donem_icin_gitmez(self):
+        takvim = [{"ad": "Okuldan önce", "baslar": "2026-12-01", "ders": False}]
+        self.assertEqual(self.gonderilen(date(2026, 12, 7), donemler=takvim), [])
+
+
+class IkiIs(unittest.TestCase):
+    def calistir(self, hatali):
+        with (mock.patch.object(hatirlat, "portal_oku"), mock.patch.object(hatirlat, "maddeler"),
+              mock.patch.object(hatirlat, "takvim_oku"), mock.patch.object(hatirlat, "esitle") as esitle,
+              mock.patch.object(hatirlat, "ceyrek_hatirlat") as ceyrek, mock.patch.object(hatirlat.traceback, "print_exc")):
+            {"esitle": esitle, "ceyrek": ceyrek}[hatali].side_effect = RuntimeError("bozuk")
+            with self.assertRaises(SystemExit) as cikis:
+                hatirlat.haftalik(DEPO, BUGUN)
+        esitle.assert_called_once()
+        ceyrek.assert_called_once()
+        self.assertIn("::error::", str(cikis.exception.code))
+
+    def test_liste_isi_bozulsa_da_ceyrek_calisir(self):
+        self.calistir("esitle")
+
+    def test_ceyrek_isi_bozulsa_da_liste_calisir(self):
+        self.calistir("ceyrek")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3,7 +3,10 @@
 Haftalık iş her güncellemeden sonra çalıştırır. Aynı madde için ikinci kez e-posta gitmez,
 liste boşalınca kendiliğinden kapanır. Ek paket gerekmez, GitHub'ın kendi `gh` aracını kullanır.
 
-    python3 hatirlat.py          listeyi eşitler
+Her çeyreğin başında ve sonunda da bir hatırlatma gönderir (tarihler ayar/yol.json'dan).
+Hepsi kapalı duran tek bir listeye yorum olarak yazılır.
+
+    python3 hatirlat.py          listeyi eşitler, vakti gelen çeyrek hatırlatmasını gönderir
     python3 hatirlat.py --dene   e-postanın geldiğini görmek için örnek bir liste açıp kapatır
     python3 hatirlat.py --goster GitHub'a dokunmadan bugünkü listeyi yazar
 """
@@ -14,10 +17,15 @@ import re
 import subprocess
 import sys
 import time
+import traceback
 from datetime import date, timedelta
 from pathlib import Path
 
 PORTAL_JS = Path(__file__).resolve().parent / "veri" / "portal.js"
+YOL = Path(__file__).resolve().parent / "ayar" / "yol.json"
+CEYREK_BASLIK = "Çeyrek hatırlatmaları"
+BOT = "github-actions[bot]"         # haftalık işin GitHub'daki adı
+EN_GEC = timedelta(days=20)         # vakti bundan çok geçmiş hatırlatma gönderilmez
 BASLIK = "Portalda elle bakılacak bilgiler"
 OMUR = timedelta(days=395)          # guncelle.py'deki gibi 13 ay
 EN_UZUN = 60000                     # GitHub 65536 harften uzun listeyi kabul etmiyor
@@ -144,10 +152,95 @@ def dene(depo):
     print("Deneme listesi açıldı, bulundu, düzenlendi ve kapatıldı:", adres)
 
 
+def takvim_oku():
+    return json.loads(YOL.read_text(encoding="utf-8"))["donemler"]
+
+
+def hatirlatmalar(donemler):
+    """Bütün çeyrek hatırlatmaları: (anahtar, gönderilebileceği ilk gün, metin)."""
+    gun = date.fromisoformat
+    en_uzun_ceyrek = max((gun(d["son_ders"]) - gun(d["baslar"]) for d in donemler if "son_ders" in d), default=timedelta(weeks=13))
+    for sira, d in enumerate(donemler):
+        if not d["ders"]:
+            continue
+        ad, kosul = d["ad"], "ders aldıysan " if d.get("istege_bagli") else ""
+        ilk = d.get("ilk_ders", d["baslar"])
+        yaklasik = "" if "ilk_ders" in d else "yaklaşık "
+        # Başlangıç hatırlatması, ilk dersin haftasının pazartesisinden itibaren gider.
+        yield (f"{ad}/baslangic", gun(ilk) - timedelta(days=gun(ilk).weekday()),
+               f"{ad}: çeyrek başlıyor, {kosul}rotana bak.\n\nBaşlangıç: {yaklasik}{gun_yaz(ilk)}")
+        if "son_ders" in d:
+            vakit, bitis = gun(d["son_ders"]) + timedelta(days=1), f"Bitiş: {gun_yaz(d['son_ders'])}"
+        else:
+            # Bu gün metne yazılmaz, yalnızca ne zaman gönderileceğini belirler:
+            # takvimdeki en uzun çeyrek kadar sonrası, ama sonraki dönemin başlangıcından geç değil.
+            vakit, bitis = gun(d["baslar"]) + en_uzun_ceyrek + timedelta(days=1), "Bitiş tarihi resmî takvimde henüz yok."
+            if sira + 1 < len(donemler):
+                vakit = min(vakit, gun(donemler[sira + 1]["baslar"]))
+        yield f"{ad}/bitis", vakit, f"{ad}: çeyrek bitti, {kosul}notlarını gir ve çeyreği kapat.\n\n{bitis}"
+
+
+def tum_kayitlar(adres):
+    """GitHub bir seferde en çok 100 kayıt verir; bütün sayfaları toplar."""
+    ayrac = "&" if "?" in adres else "?"
+    kayitlar, sayfa = [], 1
+    while True:
+        parca = json.loads(gh("api", f"{adres}{ayrac}per_page=100&page={sayfa}"))
+        kayitlar += parca
+        if len(parca) < 100:
+            return kayitlar
+        sayfa += 1
+
+
+def ceyrek_hatirlat(donemler, depo, bugun):
+    vakti = sorted((h for h in hatirlatmalar(donemler) if h[1] <= bugun <= h[1] + EN_GEC), key=lambda h: h[1])
+    if not vakti:
+        print("Zamanı gelen çeyrek hatırlatması yok.")
+        return
+    # Kapalı listeye de bakılır. Depo herkese açık: yalnızca haftalık işin açtığı liste ve yazdığı yorum sayılır.
+    listeler = tum_kayitlar(f"repos/{depo}/issues?state=all&creator=github-actions%5Bbot%5D")
+    liste = next((i for i in listeler if i["title"] == CEYREK_BASLIK), None)
+    no, acik, yazilar = None, False, []
+    if liste:
+        no, acik = str(liste["number"]), liste["state"] == "open"
+        yorumlar = tum_kayitlar(f"repos/{depo}/issues/{no}/comments")
+        yazilar = [liste["body"] or ""] + [y["body"] for y in yorumlar if y["user"]["login"] == BOT]
+    gonderilen = {a for y in yazilar for a in re.findall(r"<!-- ceyrek: (.*?) -->", y)}
+    sahibi, depo_adi = depo.split("/")
+    for anahtar, _, metin in vakti:
+        if anahtar in gonderilen:
+            continue
+        yazi = f"@{sahibi}, {metin}\n\nSite: https://{sahibi.lower()}.github.io/{depo_adi}/\n\n<!-- ceyrek: {anahtar} -->"
+        if no is None:
+            no = gh("issue", "create", "--repo", depo, "--title", CEYREK_BASLIK, yazi=yazi).rsplit("/", 1)[-1]
+            acik = True
+        else:
+            gh("issue", "comment", no, "--repo", depo, yazi=yazi)
+        print("Çeyrek hatırlatması gönderildi:", anahtar)
+    if acik:                                # yorumsuz kapatılır: kapanış yorumu ayrı bir e-posta olurdu
+        gh("issue", "close", no, "--repo", depo)
+
+
+def haftalik(depo, bugun):
+    """İki işi de yapar. Biri hata verirse öbürü yine çalışır, program sonunda hatayla çıkar."""
+    isler = {"elle bakılacaklar": lambda: esitle(maddeler(portal_oku(), depo, bugun), depo),
+             "çeyrek hatırlatması": lambda: ceyrek_hatirlat(takvim_oku(), depo, bugun)}
+    hatali = []
+    for ad, yap in isler.items():
+        try:
+            yap()
+        except Exception:
+            traceback.print_exc()
+            hatali.append(ad)
+    if hatali:
+        raise SystemExit(f"::error::Yapılamayan iş: {', '.join(hatali)}.")
+
+
 if __name__ == "__main__":
     depo = os.environ.get("GITHUB_REPOSITORY", "MertDede1/master-portali")
     if "--dene" in sys.argv:
         dene(depo)
+    elif "--goster" in sys.argv:
+        print(satirlar(maddeler(portal_oku(), depo, date.today())) or "Elle bakılacak bilgi yok.")
     else:
-        bugunku = maddeler(portal_oku(), depo, date.today())
-        print(satirlar(bugunku) or "Elle bakılacak bilgi yok.") if "--goster" in sys.argv else esitle(bugunku, depo)
+        haftalik(depo, date.today())
