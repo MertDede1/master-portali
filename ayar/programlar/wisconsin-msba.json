@@ -1,0 +1,96 @@
+{
+ "kimlik": "wisconsin-msba",
+ "okul": "Wisconsin-Madison",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Madison, Wisconsin",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "wisconsin.png",
+ "sayfa": "https://business.wisc.edu/graduate/masters/business-analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://business.wisc.edu/graduate/masters/business-analytics/admissions/class-profile/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "kisi": 43,
+  "ortalama": 3.33,
+  "tur": "ortalama",
+  "gre": 167,
+  "gre_tur": "ortalama",
+  "gre_aralik": [
+   162,
+   170
+  ],
+  "deneyim_ay": 3,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 49,
+    "yakin": true
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 33
+   },
+   {
+    "ad": "Fen",
+    "yuzde": 14
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 2
+   },
+   {
+    "ad": "Beşeri bilimler",
+    "yuzde": 2
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://business.wisc.edu/graduate/masters/business-analytics/admissions/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul otomatik okumaya kapalı, bilgiler elle girildi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 240444,
+  "cip": "5213"
+ }
+}

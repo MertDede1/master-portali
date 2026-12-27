@@ -1,0 +1,91 @@
+{
+ "kimlik": "cmu-msba",
+ "okul": "Carnegie Mellon",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Pittsburgh, Pensilvanya",
+ "stem": true,
+ "sure_ay": 9,
+ "logo": "cmu.png",
+ "sayfa": "https://www.cmu.edu/tepper/programs/master-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.cmu.edu/tepper/programs/master-business-analytics/full-time"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 mezunları",
+  "kisi": 120,
+  "ortalama": 3.54,
+  "tur": "ortalama",
+  "gre_aralik": [
+   163,
+   170
+  ],
+  "deneyim_ay": 13,
+  "not": "En çok işletme, ekonomi ve mühendislik mezunu var"
+ },
+ "sartlar": {
+  "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/admissions/apply",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": "işyerinden"
+  },
+  "yazi": "1 yazı ve 1 video",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "3. tur uluslararası öğrenci için son tur"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 211440,
+  "cip": "5213"
+ },
+ "oku": {
+  "rapor": {
+   "sayfa": "https://www.cmu.edu/tepper/programs/master-business-analytics/careers/compensation-highlights",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.cmu.edu/tepper/programs/master-business-analytics/full-time",
+   "cumle": "3.54 Average GPA"
+  }
+ }
+}

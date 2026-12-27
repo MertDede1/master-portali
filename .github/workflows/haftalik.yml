@@ -1,0 +1,90 @@
+# Portalın haftalık işi: okulların sayfalarını okur, denetler, siteyi yayımlar.
+# Hemen başlatmak için: Actions > Haftalık güncelleme > Run workflow
+name: Haftalık güncelleme
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"        # her pazartesi 05.17 UTC, Türkiye'de 08.17
+  workflow_dispatch:            # "Run workflow" düğmesi
+    inputs:
+      azalabilir:
+        description: "Bilerek program sildim"
+        type: boolean
+        default: false
+  push:
+    branches: [main]            # elle.csv ya da başka bir dosya değişince site yeniden yayımlanır
+
+permissions: {}                 # her iş yalnızca kendi altında yazan yetkileri alır
+
+concurrency:
+  group: portal                 # iki güncelleme aynı anda çalışmasın
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    name: Oku ve denetle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write           # yeni sayıları kaydetmek için
+      actions: write            # haftalık saati açık tutmak için
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Paketleri kur
+        run: pip install -r gerekli.txt
+
+      - name: Okulların sayfalarını oku
+        if: github.event_name != 'push'
+        run: python guncelle.py ${{ inputs.azalabilir && '--azalabilir' || '' }}
+      - name: Elle değişeni işle
+        if: github.event_name == 'push'
+        run: python guncelle.py --cevrimdisi
+
+      # Buradan biri geçmezse iş durur, site son sağlam hâliyle kalır.
+      - name: Dosyaları ve güncellemeyi dene
+        run: python -m unittest discover -s testler
+      - name: Hesapları dene
+        run: node --test testler/hesap.test.js
+
+      - name: Yeni sayıları kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri
+          git diff --cached --quiet || git commit -m "Güncelleme $(date +%F)"
+          git pull --rebase
+          git push
+
+      - name: Siteyi hazırla
+        run: |
+          mkdir -p site/veri
+          cp -R index.html stil.css hesap.js ekranlar.js uygulama.js manifest.webmanifest simge logolar site/
+          cp veri/portal.js site/veri/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      # GitHub, 60 gün hareket görmeyen projede saatli işleri kapatıyor. Bu adım süreyi yeniden başlatır.
+      - name: Haftalık saati açık tut
+        if: github.event_name != 'push'
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/haftalik.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  yayimla:
+    name: Siteyi yayımla
+    needs: guncelle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write              # siteyi yayımlamak için
+      id-token: write           # yayının bu projeden geldiğini kanıtlamak için
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - id: yayin
+        uses: actions/deploy-pages@v5

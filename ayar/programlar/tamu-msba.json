@@ -1,0 +1,71 @@
+{
+ "kimlik": "tamu-msba",
+ "okul": "Texas A&M (Mays)",
+ "program": "MS in Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Houston, Teksas",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": "tamu.png",
+ "sayfa": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": "Öğrenci vizesi vermiyor; akşam ve internetten okunuyor",
+ "sartlar": {
+  "kaynak": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/apply/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "1 yıl iş ya da en az 2 staj",
+  "ozel": [],
+  "staj": 2,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 228723,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/",
+   "yakin": "The total cost of the program is",
+   "yon": "sonra",
+   "en_az": 42000,
+   "en_cok": 119000,
+   "para": "USD",
+   "not": "program toplamı"
+  },
+  "son_tarih": {
+   "sayfa": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/apply/",
+   "yakin": "Final Application Deadline",
+   "yon": "once",
+   "not": "2. tur"
+  }
+ }
+}

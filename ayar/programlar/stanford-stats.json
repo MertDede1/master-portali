@@ -1,0 +1,71 @@
+{
+ "kimlik": "stanford-stats",
+ "okul": "Stanford",
+ "program": "MS in Statistics (Veri Bilimi)",
+ "liste": "hedef",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Stanford, Kaliforniya",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": "stanford.png",
+ "sayfa": "https://statistics.stanford.edu/graduate-programs/statistics-ms",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://statistics.stanford.edu/msadmissions/ms-admissions-faq",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "GRE'de ve ortalamada en az puan şartı yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ingilizce": {
+   "sayfa": "https://statistics.stanford.edu/msadmissions/ms-admissions-faq",
+   "cumle": "or IELTS 7.0+. (Minimum"
+  }
+ }
+}

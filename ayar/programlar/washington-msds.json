@@ -1,0 +1,99 @@
+{
+ "kimlik": "washington-msds",
+ "okul": "Washington",
+ "program": "MS in Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Seattle, Washington",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": "washington.png",
+ "sayfa": "https://www.washington.edu/datasciencemasters/",
+ "siralama": "QS veri bilimi ve yapay zekâ",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.washington.edu/datasciencemasters/2024-class-profile/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2024 girişi",
+  "kisi": 71,
+  "not": "1.200'den çok başvuru almış, yaklaşık %10'unu kabul etmiş"
+ },
+ "sartlar": {
+  "kaynak": "https://www.washington.edu/datasciencemasters/admission-requirements/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yılın notlarına bakıyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "2 yazı",
+  "mulakat": null,
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [
+   "Akşam dersli; vize isteyen tam zamanlı okuyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.washington.edu/datasciencemasters/tuitionfinancialaid/",
+   "yakin": "Total estimated tuition costs",
+   "yon": "sonra",
+   "en_az": 34000,
+   "en_cok": 95000,
+   "para": "USD",
+   "not": "45 kredi"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.washington.edu/datasciencemasters/",
+   "yakin": "deadlines: Deadline A",
+   "yon": "sonra",
+   "not": "vize isteyenlerin tarihi"
+  },
+  "sinav": {
+   "sayfa": "https://www.washington.edu/datasciencemasters/admission-requirements/",
+   "cumle": "do not accept GRE"
+  }
+ }
+}

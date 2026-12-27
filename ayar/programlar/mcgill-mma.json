@@ -1,0 +1,116 @@
+{
+ "kimlik": "mcgill-mma",
+ "okul": "McGill (Desautels)",
+ "program": "Master of Management in Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Kanada",
+ "sehir": "Montreal",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "mcgill.png",
+ "sayfa": "https://www.mcgill.ca/desautels/programs/mma",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.mcgill.ca/desautels/programs/mma/inperson/our-community/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026-27",
+  "kisi": 85,
+  "ortalama": 3.55,
+  "tur": "ortalama",
+  "bolumler": [
+   {
+    "ad": "Ticaret ve ekonomi",
+    "yuzde": 49,
+    "yakin": true
+   },
+   {
+    "ad": "Matematik",
+    "yuzde": 21
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 13
+   },
+   {
+    "ad": "Muhasebe ve edebiyat",
+    "yuzde": 7
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 5
+   },
+   {
+    "ad": "Fen",
+    "yuzde": 5
+   }
+  ],
+  "not": "85 kişinin 43'ü 1-5 yıl tam zamanlı çalışmış"
+ },
+ "sartlar": {
+  "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Ya da son iki yılda 3,2",
+   "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions/mma-faq"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "İnternetten, teknik soru da var; çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions/tuition-financial-aid",
+   "yakin": "In-Person Entering Class Tuition",
+   "yon": "sonra",
+   "en_az": 47000,
+   "en_cok": 134000,
+   "para": "CAD"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions",
+   "yakin": "First application deadline",
+   "yon": "sonra",
+   "not": "uluslararası son tarih"
+  },
+  "sinav": {
+   "sayfa": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions",
+   "cumle": "Examinations (GRE/GMAT) - Optional"
+  },
+  "rapor": {
+   "sayfa": "https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.mcgill.ca/desautels/programs/mma/inperson/our-community/class-profile",
+   "cumle": "3.55 Average cGPA"
+  }
+ }
+}

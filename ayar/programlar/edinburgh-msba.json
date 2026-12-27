@@ -1,0 +1,85 @@
+{
+ "kimlik": "edinburgh-msba",
+ "okul": "Edinburgh",
+ "program": "MSc Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Edinburgh, İskoçya",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "edinburgh.png",
+ "sayfa": "https://www.business-school.ed.ac.uk/msc/business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.25,
+   "not": null,
+   "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Yaklaşık 500 sözcüklük kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.business-school.ed.ac.uk/msc/business-analytics/fees-living-expenses",
+   "en_az": 22000,
+   "en_cok": 62000,
+   "para": "GBP",
+   "yakin": "International (including EU)",
+   "yon": "sonra"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements",
+   "cumle": "IELTS Academic : total 7.0"
+  }
+ }
+}

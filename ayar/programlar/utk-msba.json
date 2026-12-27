@@ -1,0 +1,120 @@
+{
+ "kimlik": "utk-msba",
+ "okul": "Tennessee (Haslam)",
+ "program": "MS in Business Analytics & AI",
+ "liste": "garanti",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Knoxville, Tennessee",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "utk.png",
+ "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://haslam.utk.edu/haslam-msbai/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "son sınıflar",
+  "ortalama": 3.64,
+  "tur": "ortalama",
+  "not": "Her sınıfta biraz değişiyor"
+ },
+ "sartlar": {
+  "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Altındakileri çoğu zaman değerlendirmiyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "30 dakika, internetten de olur",
+  "is_deneyimi": null,
+  "ozel": [
+   "Sınavdan muafiyet istenebiliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "cogu",
+  "kapsam": "Kabul edilenlerin %70'inden fazlasına bir destek; asistanlık okul ücreti indirimi ve maaş veriyor",
+  "saat": null,
+  "uluslararasi": "sor",
+  "son_tarih": "2027-02-15",
+  "kaynak": "https://haslam.utk.edu/haslam-msbai/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 221759,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "yakin": "out-of-state is approximately",
+   "yon": "sonra",
+   "en_az": 33000,
+   "en_cok": 92000,
+   "para": "USD",
+   "not": "destek öncesi"
+  },
+  "son_tarih": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "yakin": "will receive priority consideration for merit-based scholarships",
+   "yon": "once",
+   "not": "destek için öncelikli"
+  },
+  "sinav": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "cumle": "GRE/GMAT tests are required"
+  },
+  "ingilizce": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "cumle": "(80+) or IELTS (6.5+)"
+  },
+  "destek": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "cumle": "Over 70% of our admitted students"
+  },
+  "sinif": {
+   "sayfa": "https://haslam.utk.edu/haslam-msbai/",
+   "cumle": "but is 3.64 on average"
+  }
+ }
+}

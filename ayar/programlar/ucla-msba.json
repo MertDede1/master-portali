@@ -1,0 +1,167 @@
+{
+ "kimlik": "ucla-msba",
+ "okul": "UCLA",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Los Angeles, Kaliforniya",
+ "stem": true,
+ "sure_ay": 15,
+ "logo": "ucla.png",
+ "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics-msba",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 mezunları",
+  "kisi": 109,
+  "ortalama": 3.7,
+  "tur": "ortalama",
+  "gre": 169,
+  "gre_tur": "ortalama",
+  "deneyim_ay": 18,
+  "bolumler": [
+   {
+    "ad": "Ekonomi",
+    "yuzde": 21,
+    "yakin": true
+   },
+   {
+    "ad": "İstatistik ve veri bilimi",
+    "yuzde": 13
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 12
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 11,
+    "yakin": true
+   },
+   {
+    "ad": "Matematik",
+    "yuzde": 9
+   },
+   {
+    "ad": "Finans",
+    "yuzde": 8,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 8
+   },
+   {
+    "ad": "Muhasebe",
+    "yuzde": 6,
+    "yakin": true
+   },
+   {
+    "ad": "Psikoloji",
+    "yuzde": 4
+   },
+   {
+    "ad": "Pazarlama ve iş analitiği",
+    "yuzde": 4,
+    "yakin": true
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 4
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/prerequisites",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "veritabani",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son 60 krediye bakıyor",
+   "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/faq"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Okul sayısalda 167 dolayını bekliyor"
+  },
+  "ingilizce": {
+   "toefl": 87,
+   "ielts": 7.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "seni değerlendirebilecek iki kişi"
+  },
+  "yazi": "3 yazı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "Zorunlu değil, öneriliyor",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 110662,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics-msba",
+   "yakin": "Tuition and Fees",
+   "yon": "sonra",
+   "en_az": 56000,
+   "en_cok": 158000,
+   "para": "USD"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions",
+   "yakin": "application period is divided into three rounds/deadlines",
+   "yon": "sonra",
+   "not": "1. tur"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/prerequisites",
+   "cumle": "the IELTS is 7.5."
+  },
+  "rapor": {
+   "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/career-impact/student-outcomes-placement",
+   "yil": 2026
+  },
+  "sinif": {
+   "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/class-profile",
+   "cumle": "3.7 Average Undergrad GPA"
+  }
+ }
+}

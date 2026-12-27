@@ -1,0 +1,108 @@
+{
+ "kimlik": "wfu-stats",
+ "okul": "Wake Forest",
+ "program": "MS in Statistics",
+ "liste": "garanti",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Winston-Salem, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "wfu.png",
+ "sayfa": "https://stats.wfu.edu/m-s-statistical-sciences/",
+ "siralama": null,
+ "kisi": 10,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://prod.wp.cdn.aws.wfu.edu/sites/275/2026/08/Annual-Report-25-26-Final.pdf"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "basvuru": 102,
+  "kabul": 24,
+  "kisi": 8,
+  "ortalama": 3.8,
+  "tur": "ortalama"
+ },
+ "sartlar": {
+  "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Yılda yalnızca 6-10 öğrenci alıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "yazili",
+  "kapsam": "Herkese okul ücretinin %70'inden fazlası; çoğuna tamamı ve yılda 19.390 $",
+  "saat": "15-18",
+  "uluslararasi": "acik",
+  "son_tarih": "2027-01-15",
+  "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://stats.wfu.edu/m-s-statistical-sciences/",
+   "yakin": "The deadline for Fall admission is",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://stats.wfu.edu/m-s-statistical-sciences/",
+   "cumle": "GRE scores are optional"
+  },
+  "destek": {
+   "sayfa": "https://stats.wfu.edu/m-s-statistical-sciences/",
+   "cumle": "All accepted students receive substantial financial aid"
+  }
+ }
+}

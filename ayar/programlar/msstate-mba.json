@@ -1,0 +1,73 @@
+{
+ "kimlik": "msstate-mba",
+ "okul": "Mississippi State",
+ "program": "MBA",
+ "liste": "garanti",
+ "alan": "isletme",
+ "ulke": "ABD",
+ "sehir": "Starkville, Mississippi",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "msstate.png",
+ "sayfa": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://catalog.msstate.edu/graduate/admissions-information/requirements-quick-reference/"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı ve özgeçmiş",
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "13 kişiye okul ücreti ve ayda 1.000 $; program harcı hariç",
+  "saat": "20",
+  "uluslararasi": "sor",
+  "son_tarih": "2027-01-15",
+  "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 176080,
+  "cip": "5202"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+   "yakin": "application deadline is",
+   "yon": "sonra"
+  },
+  "destek": {
+   "sayfa": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+   "cumle": "one of 13 competitive graduate assistantships"
+  }
+ }
+}

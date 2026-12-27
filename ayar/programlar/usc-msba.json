@@ -1,0 +1,100 @@
+{
+ "kimlik": "usc-msba",
+ "okul": "USC (Marshall)",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Los Angeles, Kaliforniya",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": "usc.png",
+ "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "basvuru": 1995,
+  "kisi": 254,
+  "ortalama": 3.6,
+  "tur": "ortalama",
+  "deneyim_ay": 5
+ },
+ "sartlar": {
+  "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "biri akademik olmayabilir"
+  },
+  "yazi": null,
+  "mulakat": "Video, çağrılırsan",
+  "is_deneyimi": "Tercih ediliyor, zorunlu değil",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 123961,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/tuition-and-fees",
+   "en_az": 53000,
+   "en_cok": 149000,
+   "para": "USD",
+   "yakin": "SEMESTER OPTION",
+   "yon": "once",
+   "not": "okul harçlarıyla, 3 dönem"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/admissions",
+   "yakin": "students graduating in May must apply by the",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/admissions",
+   "cumle": "exemptions. **GMAT/GRE are not required"
+  },
+  "rapor": {
+   "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile",
+   "yil": 2024
+  },
+  "sinif": {
+   "sayfa": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile",
+   "cumle": "Average GPA 3.60 Entering Class 2025"
+  }
+ }
+}

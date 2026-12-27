@@ -1,0 +1,110 @@
+{
+ "kimlik": "gatech-msa",
+ "okul": "Georgia Tech",
+ "program": "MS in Analytics",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Atlanta, Georgia",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "gatech.png",
+ "sayfa": "https://www.analytics.gatech.edu/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.analytics.gatech.edu/admissions",
+   "https://www.analytics.gatech.edu/prospective-students/common-questions"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "her yıl",
+  "kisi": 100,
+  "not": "Yılda 1.000'den çok başvuru alıyor. GRE sayısalda ortanca öğrenci, sınava girenlerin %92-94'ünü geçmiş"
+ },
+ "sartlar": {
+  "kaynak": "https://www.analytics.gatech.edu/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "En çok 500 sözcüklük amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 139755,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.analytics.gatech.edu/admissions/tuition-and-funding",
+   "yakin": "Out-of-Country Residents Number of credits required",
+   "yon": "sonra",
+   "en_az": 37000,
+   "en_cok": 105000,
+   "para": "USD",
+   "not": "yurt dışından, 3 dönem"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.analytics.gatech.edu/admissions",
+   "yakin": "Applicants who submit their application by",
+   "yon": "sonra",
+   "not": "öncelikli"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.analytics.gatech.edu/admissions",
+   "cumle": "Score: 5 IELTS: 7.5"
+  },
+  "rapor": {
+   "sayfa": "https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.analytics.gatech.edu/admissions",
+   "cumle": "more than 1,000 applications a year"
+  }
+ }
+}

@@ -1,0 +1,3780 @@
+{
+ "programlar": {
+  "berkeley-mfe": {
+   "ingilizce": {
+    "kaynak": "https://mfe.haas.berkeley.edu/admissions/international",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "96 / 3 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mfe.haas.berkeley.edu/careers/mfe-placements",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "154000 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mfe.haas.berkeley.edu/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "6",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://mfe.haas.berkeley.edu/careers/mfe-placements",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://mfe.haas.berkeley.edu/admissions/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-27",
+    "yil": "Mart 2028 girişi, 2. tur",
+    "kaynak": "https://mfe.haas.berkeley.edu/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "98036 USD",
+    "yil": "2027 girişi",
+    "kaynak": "https://registrar.berkeley.edu/tuition-fees/self-supporting-graduate-professional-degree-programs-ssgpdp/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "berkeley-stats": {
+   "prestij": {
+    "deger": "4",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://statistics.berkeley.edu/academics/masters/faqs",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://statistics.berkeley.edu/academics/masters/faqs",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi",
+    "kaynak": "https://statistics.berkeley.edu/academics/masters",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "59312 USD",
+    "yil": "2026-27, sağlık sigortası hariç",
+    "kaynak": "https://registrar.berkeley.edu/tuition-fees-residency/tuition-fees/fee-schedule/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "bgsu-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/financial-support.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/financial-support.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ingilizce": {
+    "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için; sonrası da kabul ediliyor"
+   }
+  },
+  "bocconi-finance": {
+   "ise_girme": {
+    "deger": "95.3 / 12 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.unibocconi.it/en/programs/master-science/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "15",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-26",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "37100 EUR",
+    "yil": "2026-27",
+    "kaynak": "https://www.unibocconi.it/en/current-students/fees",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2 yıl x 18.550 €"
+   }
+  },
+  "boise-econ": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://www.boisestate.edu/cobe-economics/graduate-programs/assitantships-and-fellowships/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.boisestate.edu/cobe-economics/graduate-programs/assitantships-and-fellowships/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ingilizce": {
+    "kaynak": "https://www.boisestate.edu/cobe-economics/graduate-programs/master-of-science-in-economics-mse/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://www.boisestate.edu/global-international/apply/ia-international-graduate-admission/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "bu-msba": {
+   "ise_girme": {
+    "deger": "96 / 6 ay",
+    "yil": "üç yılın ortalaması",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "34",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/admissions/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/admissions/class-profile/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-07",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "3. tur"
+   },
+   "ucret": {
+    "deger": "88539 USD",
+    "yil": "2026-27, okul harçlarıyla",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/admissions/graduate-financial-aid/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "calgary-stats": {
+   "cepten": {
+    "deger": "0 CAD",
+    "yil": "Destek okul ücretinden fazla",
+    "kaynak": "https://grad.ucalgary.ca/awards-and-funding/funding-TB-students",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://science.ucalgary.ca/mathematics-statistics/future-students/graduate/application-procedures",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://science.ucalgary.ca/mathematics-statistics/future-students/graduate/application-procedures",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "21202 CAD",
+    "yil": "2025-26, yılda 10.601 CAD, 2 yıl",
+    "kaynak": "https://cumming.ucalgary.ca/sites/default/files/teams/13/@Funding%20Policy%20-%20CSM%20-%202025-FINAL.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "cambridge-mphil-finance": {
+   "ingilizce": {
+    "kaynak": "https://www.jbs.cam.ac.uk/phd-research-masters/mphil-finance/apply/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "4",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-26",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.jbs.cam.ac.uk/phd-research-masters/mphil-finance/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "cbs-bads": {
+   "prestij": {
+    "deger": "39",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "AB dışı"
+   },
+   "ucret": {
+    "deger": "32000 EUR",
+    "yil": "2 yıl",
+    "kaynak": "https://www.cbs.dk/en/study-programmes/master-programmes/application-and-admission",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "chicago-ads": {
+   "prestij": {
+    "deger": "19",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/faqs/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-26",
+    "yil": "2027 girişi",
+    "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/how-to-apply/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   },
+   "ucret": {
+    "deger": "81960 USD",
+    "yil": "2026-27",
+    "kaynak": "https://datascience.uchicago.edu/education/tuition-fees-aid/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "12 ders"
+   },
+   "sinif": {
+    "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/our-students/",
+    "yil": "2025 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "cmu-mads": {
+   "prestij": {
+    "deger": "5",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/data-science-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "59600 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "cmu-msba": {
+   "ise_girme": {
+    "deger": "68 / 6 ay",
+    "yil": "2025 mezunları, kısa süreli işler dahil",
+    "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/careers/compensation-highlights",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "94731 USD ortalama",
+    "yil": "2025 mezunları, Kuzey Amerika",
+    "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/careers/compensation-highlights",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "10",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/careers/compensation-highlights",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/full-time",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-13",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "80244 USD",
+    "yil": "2026-27, 108 ünite x 743 $",
+    "kaynak": "https://www.cmu.edu/sfs/tuition/graduate/tepper/full-msba.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "cmu-mscf": {
+   "ise_girme": {
+    "deger": "100 / 3 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.cmu.edu/mscf/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "145653 USD ortalama",
+    "yil": "Aralık 2025 mezunları",
+    "kaynak": "https://www.cmu.edu/sites/default/files/cmu-mscf-files/docs/2026-mscf-employment-report.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "12",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.cmu.edu/mscf/admissions/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.cmu.edu/mscf/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "107700 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.cmu.edu/sfs/tuition/graduate/mscf.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "3 dönem x 35.900 $"
+   }
+  },
+  "columbia-msba": {
+   "prestij": {
+    "deger": "6",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "2027 girişi, son tarih",
+    "kaynak": "https://ieor.columbia.edu/graduate-programs-timelines",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "90054 USD",
+    "yil": "2026-27, 3 dönem",
+    "kaynak": "https://business.columbia.edu/financial-aid/costs/ms-programs",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "cornell-msba": {
+   "prestij": {
+    "deger": "12",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://business.cornell.edu/programs/msba/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "89864 USD",
+    "yil": "2026-27",
+    "kaynak": "https://business.cornell.edu/admissions/graduate/msba/tuition/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "duke-mids": {
+   "prestij": {
+    "deger": "23",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://datascience.duke.edu/admissions/faq/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-28",
+    "yil": "2027 girişi",
+    "kaynak": "https://datascience.duke.edu/admissions/faq/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "139760 USD",
+    "yil": "2026-27, 4 dönem x 34.940 $; son dönem az dersle düşebiliyor",
+    "kaynak": "https://gradschool.duke.edu/financial-support/tuition-fees-and-phd-stipend-schedule/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://gradschool.duke.edu/about/statistics/interdisciplinary-data-science-master-s-admissions-and-enrollment-statistics/",
+    "yil": "2026-27",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "duke-mqm": {
+   "ise_girme": {
+    "deger": "72.4 / 6 ay",
+    "yil": "2025 mezunları, kısa süreli işler dahil",
+    "kaynak": "https://www.fuqua.duke.edu/sites/default/files/media/programs/mqmba/2025%20MQM%20Employment%20Report_Final.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "94822 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.fuqua.duke.edu/sites/default/files/media/programs/mqmba/2025%20MQM%20Employment%20Report_Final.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "8",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/career-development",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/admissions-facts-dates",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "87800 USD",
+    "yil": "2027 mezunları",
+    "kaynak": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/tuition-costs",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "edhec-daai": {
+   "ingilizce": {
+    "kaynak": "https://www.edhec.edu/en/programmes/masters-degree/business-degrees/msc-in-data-analytics-and-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "31",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-02-18",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.edhec.edu/en/programmes/masters-degree/business-degrees/msc-in-data-analytics-and-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "3. tur"
+   },
+   "ucret": {
+    "deger": "29900 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.edhec.edu/en/programmes/masters-degree/business-degrees/msc-in-data-analytics-and-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "edinburgh-ds": {
+   "ingilizce": {
+    "kaynak": "https://study.ed.ac.uk/programmes/postgraduate-taught/902-data-science",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "30",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/data-science-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://study.ed.ac.uk/programmes/postgraduate-taught/902-data-science",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "1. tur"
+   }
+  },
+  "edinburgh-msba": {
+   "ingilizce": {
+    "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "29",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-02-10",
+    "yil": "2027 girişi, 3. tur",
+    "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/apply/application-deadlines",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "36540 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/fees-living-expenses",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "emlyon-dsai": {
+   "ise_girme": {
+    "deger": "96.4 / 6 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "57000 EUR ortalama",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "33",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-07-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "39300 EUR",
+    "yil": "2027-28",
+    "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2 yıl"
+   }
+  },
+  "epfl-ds": {
+   "prestij": {
+    "deger": "13",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-31",
+    "yil": "2027 girişi, son tarih",
+    "kaynak": "https://www.epfl.ch/education/master/programs/data-science/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "8960 CHF",
+    "yil": "2026-27, 4 dönem x 2.240 CHF",
+    "kaynak": "https://www.epfl.ch/education/studies/tuition-fee-other-fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "esade-msba": {
+   "ingilizce": {
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "92 / 3 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/your-career-future",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "70516 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/your-career-future",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "25",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/your-career-future",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-17",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "4. tur"
+   },
+   "ucret": {
+    "deger": "39000 EUR",
+    "yil": "2027-28",
+    "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/fees-and-financing",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "escp-bdba": {
+   "ise_girme": {
+    "deger": "83 / 3 ay",
+    "yil": "2024 mezunları",
+    "kaynak": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "60000 EUR ortalama",
+    "yil": "2024 mezunları",
+    "kaynak": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "11",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi, 1. tur",
+    "kaynak": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "28200 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "essec-dsba": {
+   "ingilizce": {
+    "kaynak": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "4",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=career",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "50345 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2 yıl"
+   }
+  },
+  "eth-ds": {
+   "prestij": {
+    "deger": "9",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "8760 CHF",
+    "yil": "2026-27, 4 dönem x 2.190 CHF",
+    "kaynak": "https://ethz.ch/students/en/studies/financial/tuition-fees.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "gatech-msa": {
+   "ingilizce": {
+    "kaynak": "https://www.analytics.gatech.edu/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "100 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "108000 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "7",
+    "yil": "2026, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.analytics.gatech.edu/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.analytics.gatech.edu/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "öncelikli"
+   },
+   "ucret": {
+    "deger": "61774 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.analytics.gatech.edu/admissions/tuition-and-funding",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "yurt dışından, 3 dönem"
+   }
+  },
+  "georgetown-msba": {
+   "prestij": {
+    "deger": "35",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://msb.georgetown.edu/msba/admissions-financing/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-22",
+    "yil": "2027 girişi",
+    "kaynak": "https://msb.georgetown.edu/msba/master-of-science-in-business-analytics-full-time/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "71370 USD",
+    "yil": "2026 girişi",
+    "kaynak": "https://msb.georgetown.edu/msba/msba-mba-tuition-financial-aid-scholarships/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://msb.georgetown.edu/news-story/admissions-blog/meet-the-inaugural-full-time-m-s-in-business-analytics-class/",
+    "yil": "2026 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "gwu-msba": {
+   "prestij": {
+    "deger": "46",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://business.gwu.edu/academics/programs/masters/ms-in-business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "72000 USD",
+    "yil": "2026-27, 30 kredi x 2.400 $",
+    "kaynak": "https://studentaccounts.gwu.edu/school-business-FY27",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "harvard-ds": {
+   "prestij": {
+    "deger": "3",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://seas.harvard.edu/masters-data-science/how-apply",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/graduate-student-data",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2026-12-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://seas.harvard.edu/masters-data-science/how-apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "101256 USD",
+    "yil": "2026-27, 3 dönem",
+    "kaynak": "https://gsas.harvard.edu/apply/cost-attendance-2026-2027",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "hawaii-econ": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://economics.hawaii.edu/grad/fees.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://economics.hawaii.edu/grad/fees.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.economics.hawaii.edu/grad/prospective.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "hec-dsai": {
+   "ise_girme": {
+    "deger": "97 / 6 ay",
+    "yil": "2024 mezunları",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "63000 EUR ortalama",
+    "yil": "2024 mezunları",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "2",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-17",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "3. tur"
+   },
+   "ucret": {
+    "deger": "61435 EUR",
+    "yil": "İki yıl; AB dışı öğrenciye 2.500 € ek dahil",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec/fees-and-financing",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "hec-mif": {
+   "maas": {
+    "deger": "103000 EUR ortalama",
+    "yil": "2024 sıralamasındaki sınıf",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-international-finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "1",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-international-finance",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-17",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-economics-finance/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "3. tur"
+   },
+   "ucret": {
+    "deger": "50985 EUR",
+    "yil": "2027-28; AB dışı öğrenciye 2.500 € ek dahil",
+    "kaynak": "https://www.hec.edu/en/master-s-programs/master-international-finance/fees-and-financing",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "ie-mbads": {
+   "ingilizce": {
+    "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "92.06 / 6 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/career-path/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "16",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "44500 EUR",
+    "yil": "2026 eylül girişi",
+    "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://docs.ie.edu/career-report/2024/Career-Report-Master-in-Business-Analytics-and-Data-Science-2024.pdf",
+    "yil": "2024 mezunları",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "ilstu-econ": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://illinoisstate.edu/academics/applied-economics-masters/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-06-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://illinoisstate.edu/academics/applied-economics-masters/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "imperial-finance": {
+   "ise_girme": {
+    "deger": "94 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "12",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "54000 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "imperial-msba": {
+   "ise_girme": {
+    "deger": "97 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "9",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "51000 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.imperial.ac.uk/business-school/blogs/articles/2026/meet-the-specialised-masters-class-of-2027/",
+    "yil": "2026 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "imperial-stats": {
+   "prestij": {
+    "deger": "10",
+    "yil": "2026, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-06",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "44800 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "kstate-agecon": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ingilizce": {
+    "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   }
+  },
+  "latech-mba": {
+   "cepten": {
+    "deger": "12797 USD",
+    "yil": "2026-27, 30 kredi için yaklaşık (9 kredi 3.839 $)",
+    "kaynak": "https://www.latech.edu/admissions/tuition-and-fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.latech.edu/administration/policies/p-2310.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "21493 USD",
+    "yil": "2026-27, 30 kredi için yaklaşık (9 kredi 6.448 $)",
+    "kaynak": "https://www.latech.edu/admissions/tuition-and-fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "lbs-mam": {
+   "ise_girme": {
+    "deger": "96 / 3 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-analytics-and-management/career-impact",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "7",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-analytics-and-management/career-impact",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-03-08",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-analytics-and-management/apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "vize isteyenlere önerilen"
+   },
+   "ucret": {
+    "deger": "54950 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-analytics-and-management/fees-financing-and-scholarships",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "lbs-mfa": {
+   "ise_girme": {
+    "deger": "92 / 3 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/career-impact",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "5",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/career-impact",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-03-08",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "vize isteyenlere önerilen"
+   },
+   "ucret": {
+    "deger": "54950 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/fees-financing-and-scholarships",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "manchester-msba": {
+   "prestij": {
+    "deger": "23",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://www.alliancembs.manchester.ac.uk/study/masters/how-to-apply/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "37500 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.alliancembs.manchester.ac.uk/study/masters/msc-business-analytics-and-artificial-intelligence/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "mannheim-mma": {
+   "prestij": {
+    "deger": "38",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-04-30",
+    "yil": "2027 girişi, vize gerekenler",
+    "kaynak": "https://www.mannheim-business-school.com/en/mba-master-and-courses/masters-programs/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "32000 EUR",
+    "yil": "2027 girişi; tanıtım fiyatı 29.000 €",
+    "kaynak": "https://www.mannheim-business-school.com/en/mba-master-and-courses/masters-programs/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "mcgill-mma": {
+   "ise_girme": {
+    "deger": "89 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "83536 CAD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "20",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/our-community/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası son tarih"
+   },
+   "ucret": {
+    "deger": "79020 CAD",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mma/inperson/admissions/tuition-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "miami-msds": {
+   "cepten": {
+    "deger": "66312 USD",
+    "yil": "%20 indirimle",
+    "kaynak": "https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "2027 girişi, öncelikli",
+    "kaynak": "https://msdatascience.as.miami.edu/requirements/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "82890 USD",
+    "yil": "30 kredi x 2.763 $, destek öncesi",
+    "kaynak": "https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "miamioh-econ": {
+   "destek": {
+    "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ingilizce": {
+    "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için öncelikli"
+   }
+  },
+  "miamioh-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Tam asistanlıkla, harçlar hariç",
+    "kaynak": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "minnesota-msba": {
+   "ise_girme": {
+    "deger": "76 / 6 ay",
+    "yil": "üç yılın ortalaması",
+    "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/careers",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "103051 USD ortalama",
+    "yil": "üç yılın ortalaması",
+    "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/careers",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "36",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi, garantili burs için",
+    "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/tuition-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "65395 USD",
+    "yil": "2026-27, uluslararası, okul harçlarıyla",
+    "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/tuition-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/admissions/class-profile",
+    "yil": "son yılların sınıfları",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "mit-mban": {
+   "ise_girme": {
+    "deger": "98.5 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/explore-program",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "139496 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/explore-program",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "1",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/explore-program",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/admissions/frequently-asked-questions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-05",
+    "yil": "2027 girişi",
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "96884 USD",
+    "yil": "2026-27",
+    "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/admissions/tuition-and-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/09/MIT-Sloan-Program-Factsheets-2026-2027-combined-9.29.2026.pdf",
+    "yil": "2027 mezunları",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "mit-mfin": {
+   "ise_girme": {
+    "deger": "94.2 / 6 ay",
+    "yil": "2025 mezunları, staj ve sözleşmeli dahil",
+    "kaynak": "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/02/2025-MFin-Employment-Report.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "122858 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/02/2025-MFin-Employment-Report.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "3",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://mitsloan.mit.edu/mfin/admissions/common-questions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-05",
+    "yil": "2027 girişi",
+    "kaynak": "https://mitsloan.mit.edu/mfin/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "96884 USD",
+    "yil": "2026-27",
+    "kaynak": "https://mitsloan.mit.edu/mfin/admissions/tuition-and-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "12 aylık yol"
+   },
+   "sinif": {
+    "kaynak": "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/09/MIT-Sloan-Program-Factsheets-2026-2027-combined-9.29.2026.pdf",
+    "yil": "2026 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "montana-econ": {
+   "cepten": {
+    "deger": "4000 USD",
+    "yil": "İlk yıl için yaklaşık; ikinci yıl değişiyor",
+    "kaynak": "https://www.montana.edu/econ/graduate-faqs.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.montana.edu/econ/graduate-faqs.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.montana.edu/econ/graduate-faqs.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.montana.edu/econ/mastersprogram.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   },
+   "sinif": {
+    "kaynak": "https://www.montana.edu/econ/studentresources/GraduateHandbook.pdf",
+    "yil": "2024 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "montana-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://math.montana.edu/grad_students/funding_info.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.montana.edu/academics/statistics-graduate/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://math.montana.edu/grad_students/graduateprogramapplication.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "mostate-mba": {
+   "cepten": {
+    "deger": "5460 USD",
+    "yil": "Asistanlığın karşıladığı okul ücreti dışındaki harçlar",
+    "kaynak": "https://mba.missouristate.edu/estimated-costs.htm",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://mba.missouristate.edu/GraduateAssistantship.htm",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "33600 USD",
+    "yil": "Eyalet dışı",
+    "kaynak": "https://mba.missouristate.edu/estimated-costs.htm",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "34 kredi, tahminî"
+   }
+  },
+  "msstate-agecon": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://www.agecon.msstate.edu/students/mscience.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.agecon.msstate.edu/students/mscience.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.agecon.msstate.edu/students/mscience.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "msstate-mba": {
+   "cepten": {
+    "deger": "8400 USD",
+    "yil": "24 kredi x 350 $ program harcı",
+    "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "46742 USD",
+    "yil": "2025-26, eyalet dışı, destek öncesi",
+    "kaynak": "https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "msstate-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://www.math.msstate.edu/graduate/grad-financial",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.math.msstate.edu/graduate/grad-financial",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.math.msstate.edu/graduate/procedure",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   }
+  },
+  "neoma-msba": {
+   "ise_girme": {
+    "deger": "98 / 6 ay",
+    "yil": "2024 mezunları",
+    "kaynak": "https://neoma-bs.com/programmes/msc-business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "49",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://neoma-bs.com/programmes/msc-business-analytics",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "19500 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://neoma-bs.com/programmes/msc-business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "1 yıllık yol"
+   }
+  },
+  "northwestern-mlds": {
+   "ise_girme": {
+    "deger": "98 / 3 ay",
+    "yil": "programın başından beri",
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/career-internship-report.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "108113 USD ortalama",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/career-internship-report.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "46",
+    "yil": "2026, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/admissions/faq.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/student-body-profile.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "95831 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/admissions/tuition-financial-aid.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "4 çeyrek; son çeyrekte %5 artış"
+   }
+  },
+  "nyu-msba": {
+   "prestij": {
+    "deger": "5",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.stern.nyu.edu/programs-admissions/ms-business-analytics-ai/resources/frequently-asked-questions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.stern.nyu.edu/programs-admissions/ms-business-analytics-ai/admissions/process-and-timeline",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "95900 USD",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.stern.nyu.edu/programs-admissions/ms-business-analytics-ai/admissions/program-cost-and-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "pennstate-msba": {
+   "ise_girme": {
+    "deger": "76 / 6 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/mban-business-analytics/program-details/tuition-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "83000 USD ortalama",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/mban-business-analytics/program-details/tuition-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "27",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası için öncelikli"
+   },
+   "ucret": {
+    "deger": "50608 USD",
+    "yil": "2026-27",
+    "kaynak": "https://tuition.psu.edu/rates-effective-2026-fall-semester",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "eyalet dışı, 2 dönem"
+   },
+   "sinif": {
+    "kaynak": "https://smeal.psu.edu/academics/masters/residential/mban-business-analytics/class-profile",
+    "yil": "2026 mezunları",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "polimi-babd": {
+   "ingilizce": {
+    "kaynak": "https://www.gsom.polimi.it/en/course/master-data-science-and-ai-for-business",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "50",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "26000 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.gsom.polimi.it/en/course/master-data-science-and-ai-for-business",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "princeton-mfin": {
+   "ise_girme": {
+    "deger": "100 / mezuniyette",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/recruiting-career-development-and-job-placements/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "11",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/apply-for-the-master-in-finance-program/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/common-questions/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2026-12-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/apply-for-the-master-in-finance-program/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "130420 USD",
+    "yil": "2026-27, 2 yıl x 65.210 $",
+    "kaynak": "https://gradschool.princeton.edu/financial-support/financial-support-model/funding-calendar-university-rates-costs",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "purdue-agecon": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://ag.purdue.edu/department/agecon/graduate_program/graduate_financialaid.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://ag.purdue.edu/department/agecon/graduate_program/graduate_financialaid.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://ag.purdue.edu/department/agecon/graduate_program/graduate_admissions.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://ag.purdue.edu/department/agecon/graduate_program/graduate_admissions.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "purdue-msbaim": {
+   "ise_girme": {
+    "deger": "92 / 6 ay",
+    "yil": "üç yılın ortalaması",
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-finance/home.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "113000 USD ortalama",
+    "yil": "üç yılın ortalaması",
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-finance/outcomes.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "28",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-finance/application.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/class-profile.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   },
+   "ucret": {
+    "deger": "56700 USD",
+    "yil": "2026-27, 36 kredi x 1.575 $",
+    "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/tuition.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "rsm-bam": {
+   "ise_girme": {
+    "deger": "96 / 6 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.rsm.nl/education/master/msc-programmes/mscba-business-analytics-management/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "21",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.rsm.nl/education/deadlines/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "28000 EUR",
+    "yil": "2027-28",
+    "kaynak": "https://www.rsm.nl/education/master/msc-programmes/mscba-business-analytics-management/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "sdstate-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Yalnızca genel etkinlik harcı kalıyor",
+    "kaynak": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için"
+   }
+  },
+  "sfu-stats": {
+   "destek": {
+    "kaynak": "https://www.sfu.ca/stat-actsci/graduate/prospective-students/financial-support.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-07",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.sfu.ca/stat-actsci/graduate/prospective-students/admissions.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "13155 CAD",
+    "yil": "2026-27, 6 dönem x 2.192,57 CAD",
+    "kaynak": "https://www.sfu.ca/students/calendar/fees-and-regulations/tuition-fees/graduate.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "stanford-stats": {
+   "ingilizce": {
+    "kaynak": "https://statistics.stanford.edu/msadmissions/ms-admissions-faq",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "1",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-07",
+    "yil": "2027 girişi",
+    "kaynak": "https://statistics.stanford.edu/admissions/graduate-admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "70900 USD",
+    "yil": "2026-27, 5 çeyrek x 14.180 $",
+    "kaynak": "https://studentservices.stanford.edu/tuition-rates/2026-2027-graduate-and-professional-tuition-rates",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "stgallen-mbf": {
+   "ise_girme": {
+    "deger": "100 / 3 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.unisg.ch/en/studying/programmes/master/banking-and-finance-mbf/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "21",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.unisg.ch/en/studying/admission/admission-master/banking-and-finance/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "10673 CHF",
+    "yil": "2026-27, 3 dönem x 3.557,50 CHF",
+    "kaynak": "https://www.unisg.ch/en/studying/studying-at-hsg/costs-of-an-hsg-degree/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "tamu-msba": {
+   "prestij": {
+    "deger": "40",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-04-05",
+    "yil": "2027 girişi",
+    "kaynak": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/apply/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "70000 USD",
+    "yil": "2026-27",
+    "kaynak": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "program toplamı"
+   }
+  },
+  "toronto-mma": {
+   "ise_girme": {
+    "deger": "92 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.rotman.utoronto.ca/media/rotman/content-assets/documents/Rotman-MMA-Employment-and-Salary-Report-2026.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "82141 CAD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.rotman.utoronto.ca/media/rotman/content-assets/documents/Rotman-MMA-Employment-and-Salary-Report-2026.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "17",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-20",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://www.rotman.utoronto.ca/programs/specialized-programs/master-of-management-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "trinity-msba": {
+   "ise_girme": {
+    "deger": "79 / 9 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/careers-and-development/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "47",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-07-31",
+    "yil": "2027 girişi; kontenjan dolarsa erken kapanıyor",
+    "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/faqs/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "24600 EUR",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "ualberta-stats": {
+   "cepten": {
+    "deger": "0 CAD",
+    "yil": "Destek okul ücretinden fazla",
+    "kaynak": "https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/funding.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/funding.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/admissions/deadlines-and-faqs.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "21037 CAD",
+    "yil": "2026-27, yılda 10.519 CAD, 2 yıl",
+    "kaynak": "https://www.ualberta.ca/en/governance/media-library/documents/member-zone/board-of-governors/board-motion-and-final-document-summary/2026-03-27-approved-motions.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "uark-aeab": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://agribusiness.uark.edu/academics/graduates/fin-assistance-grads.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://agribusiness.uark.edu/academics/graduates/fin-assistance-grads.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://agribusiness.uark.edu/academics/graduates/fin-assistance-grads.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için öncelikli"
+   }
+  },
+  "uark-mba": {
+   "cepten": {
+    "deger": "15166 USD",
+    "yil": "2026-27, harçlar ve zorunlu yurt dışı dersi",
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/index.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "94 / 3 ay",
+    "yil": "Son mezunlar",
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   },
+   "ucret": {
+    "deger": "30094 USD",
+    "yil": "2026-27, destek öncesi",
+    "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "ubc-mban": {
+   "ise_girme": {
+    "deger": "87 / 3 ay",
+    "yil": "2023 mezunları",
+    "kaynak": "https://www.sauder.ubc.ca/programs/masters-degrees/mban/career-outcomes",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "80611 CAD ortalama",
+    "yil": "2023 mezunları",
+    "kaynak": "https://www.sauder.ubc.ca/programs/masters-degrees/mban/career-outcomes",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "32",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.sauder.ubc.ca/programs/masters-degrees/mban/career-outcomes",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-business-analytics",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-08",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.sauder.ubc.ca/programs/masters-degrees/mban",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası için önerilen"
+   },
+   "ucret": {
+    "deger": "75436 CAD",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.sauder.ubc.ca/programs/masters-degrees/mban",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "ubc-mds": {
+   "ise_girme": {
+    "deger": "87 / 6 ay",
+    "yil": "Tarihi yazmıyor, okulun tanıtım sayfası",
+    "kaynak": "https://masterdatascience.ubc.ca/programs",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "34",
+    "yil": "2026, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/subject/data-science-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://masterdatascience.ubc.ca/admissions/frequently-asked-questions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://masterdatascience.ubc.ca/admissions/how-apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "62159 CAD",
+    "yil": "2026-27",
+    "kaynak": "https://masterdatascience.ubc.ca/admissions/tuition-and-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "ucdavis-msba": {
+   "prestij": {
+    "deger": "48",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://gsm.ucdavis.edu/master-science-business-analytics/admissions/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-03-15",
+    "yil": "2027 girişi, uluslararası için öncelikli",
+    "kaynak": "https://gsm.ucdavis.edu/master-science-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "68640 USD",
+    "yil": "2026 yaz girişi, 44 ünite",
+    "kaynak": "https://gsm.ucdavis.edu/master-science-business-analytics/tuition-financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "ucla-msba": {
+   "ingilizce": {
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/prerequisites",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "98 / 6 ay",
+    "yil": "2024 mezunları",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/career-impact/student-outcomes-placement",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "107835 USD ortalama",
+    "yil": "2024 mezunları",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/career-impact/student-outcomes-placement",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "3",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/career-impact/student-outcomes-placement",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-08",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "1. tur"
+   },
+   "ucret": {
+    "deger": "93214 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics-msba",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "ucsd-msba": {
+   "ise_girme": {
+    "deger": "81.4 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/career.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "103073 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/career.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "44",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/career.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/admissions/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-03-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/admissions/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası son tarih"
+   },
+   "ucret": {
+    "deger": "81303 USD",
+    "yil": "2026-27, sağlık sigortası hariç",
+    "kaynak": "https://students.ucsd.edu/finances/fees/registration/2026-27/rady.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "uiuc-msba": {
+   "ise_girme": {
+    "deger": "89.8 / 6 ay",
+    "yil": "2025 mezunları, uluslararası öğrenciler",
+    "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/msba-career-outcomes",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "13",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/msba-career-outcomes",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-13",
+    "yil": "2027 girişi",
+    "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "77786 USD",
+    "yil": "2026-27",
+    "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/tuition-fees",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "okul harçlarıyla"
+   }
+  },
+  "unl-agecon": {
+   "cepten": {
+    "deger": "2400 USD",
+    "yil": "Yılda yaklaşık 1.200 $ harç, 2 yıl",
+    "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2026-12-31",
+    "yil": "2027 girişi",
+    "kaynak": "https://graduate.unl.edu/academics/programs/AECN-MS",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için"
+   }
+  },
+  "unlv-econ": {
+   "sinav": {
+    "kaynak": "https://www.unlv.edu/economics/ms-applied-economics",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.unlv.edu/economics/ms-applied-economics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası"
+   }
+  },
+  "upenn-ds": {
+   "prestij": {
+    "deger": "26",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/statistics-operational-research",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://gradadm.engineering.upenn.edu/how-to-apply/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://gradadm.engineering.upenn.edu/how-to-apply/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "88250 USD",
+    "yil": "2026-27, 10 ders x 8.825 $",
+    "kaynak": "https://srfs.upenn.edu/costs-budgeting/seas",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "usask-stats": {
+   "cepten": {
+    "deger": "0 CAD",
+    "yil": "Destek okul ücretinden fazla",
+    "kaynak": "https://grad.usask.ca/programs/statistics.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://grad.usask.ca/programs/statistics.php",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2026-12-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://grad.usask.ca/programs/statistics.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "25674 CAD",
+    "yil": "2026-27",
+    "kaynak": "https://grad.usask.ca/programs/statistics.php",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "yılda 12.837 CAD, 2 yıl"
+   }
+  },
+  "usc-msba": {
+   "ise_girme": {
+    "deger": "94 / yazmıyor",
+    "yil": "2024 güz mezunları",
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "19",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/admissions",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "87899 USD",
+    "yil": "2025-26",
+    "kaynak": "https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/tuition-and-fees",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "okul harçlarıyla, 3 dönem"
+   }
+  },
+  "usu-econ": {
+   "son_tarih": {
+    "deger": "2027-06-30",
+    "yil": "2027 girişi, desteksiz",
+    "kaynak": "https://www.usu.edu/degrees-majors/economics-and-statistics_ms",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "usu-stats": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Okul ücretinin tamamı karşılanıyor, harçlar hariç",
+    "kaynak": "https://artsci.usu.edu/math-stats/graduates/financial-aid",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://artsci.usu.edu/math-stats/graduates/apply",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "utaustin-msba": {
+   "ise_girme": {
+    "deger": "81.4 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.mccombs.utexas.edu/wp-content/uploads/2026/03/25-MSBA-Employment-Report.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "104798 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.mccombs.utexas.edu/wp-content/uploads/2026/03/25-MSBA-Employment-Report.pdf",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "15",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/career-management/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/faq/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/class-stats/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-12",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/application-process/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası son tarih"
+   },
+   "ucret": {
+    "deger": "59700 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/tuition-financial-aid/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "eyalet dışı"
+   }
+  },
+  "utaustin-msf": {
+   "ise_girme": {
+    "deger": "94.2 / 6 ay",
+    "yil": "2025 mezunları; neredeyse hepsi ABD çalışma izinli",
+    "kaynak": "https://www.mccombs.utexas.edu/25-msf-employment-report/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "82968 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://www.mccombs.utexas.edu/25-msf-employment-report/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "28",
+    "yil": "2027",
+    "kaynak": "https://www.topmba.com/business-masters-rankings/finance",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "rapor": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/career-management/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/faq/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/class-stats/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-12",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/application-process/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "uluslararası son tarih"
+   },
+   "ucret": {
+    "deger": "59700 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/tuition-financial-aid/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "eyalet dışı"
+   }
+  },
+  "utk-msba": {
+   "destek": {
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ingilizce": {
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "90 / 6 ay",
+    "yil": "Yaklaşık, okulun sayfası",
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "87563 USD ortanca",
+    "yil": "Okulun sayfası",
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2026-12-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek için öncelikli"
+   },
+   "ucret": {
+    "deger": "54371 USD",
+    "yil": "Eyalet dışı",
+    "kaynak": "https://haslam.utk.edu/haslam-msbai/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "destek öncesi"
+   }
+  },
+  "virginia-msba": {
+   "ingilizce": {
+    "kaynak": "https://msba.virginia.edu/admissions/international-applicants/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "prestij": {
+    "deger": "45",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://msba.virginia.edu/admissions/requirements/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-05",
+    "yil": "2027 girişi",
+    "kaynak": "https://msba.virginia.edu/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "76368 USD",
+    "yil": "2026-27, kampüs günlerinin yemeği ve konaklaması dahil",
+    "kaynak": "https://msba.virginia.edu/admissions/program-cost/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "warwick-msba": {
+   "ingilizce": {
+    "kaynak": "https://www.wbs.ac.uk/courses/masters/business-with-finance/requirements/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "maas": {
+    "deger": "71541 USD ortalama",
+    "yil": "2025 mezunları, satın alma gücüne göre düzeltilmiş",
+    "kaynak": "https://www.wbs.ac.uk/news/wbs-masters-graduates-secure-high-paying-roles-in-fast-changing-job-market/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "14",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-08-02",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.wbs.ac.uk/courses/masters/business-analytics-artificial-intelligence/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "41500 GBP",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.wbs.ac.uk/courses/masters/business-analytics-artificial-intelligence/fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "washington-msba": {
+   "ingilizce": {
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/admissions-msba/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "92 / 6 ay",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "106000 USD ortalama",
+    "yil": "son açıklanan sınıf",
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "24",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/admissions-msba/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinif": {
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/student-experience-msba/class-profile/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-05",
+    "yil": "2027 girişi",
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tur"
+   },
+   "ucret": {
+    "deger": "62955 USD",
+    "yil": "2026-27",
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/program-fees-financing-msba/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "eyalet dışı"
+   }
+  },
+  "washington-msds": {
+   "prestij": {
+    "deger": "19",
+    "yil": "2026",
+    "kaynak": "https://www.topuniversities.com/university-subject-rankings/data-science-artificial-intelligence",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinav": {
+    "kaynak": "https://www.washington.edu/datasciencemasters/admission-requirements/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-19",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.washington.edu/datasciencemasters/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "vize isteyenlerin tarihi"
+   },
+   "ucret": {
+    "deger": "55980 USD",
+    "yil": "2026-27",
+    "kaynak": "https://www.washington.edu/datasciencemasters/tuitionfinancialaid/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "45 kredi"
+   },
+   "sinif": {
+    "kaynak": "https://www.washington.edu/datasciencemasters/2024-class-profile/",
+    "yil": "2024 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "wfu-stats": {
+   "cepten": {
+    "deger": "23190 USD",
+    "yil": "En çok bu kadar; asistan olan okul ücreti ödemiyor",
+    "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-01-15",
+    "yil": "2027 girişi",
+    "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   },
+   "ucret": {
+    "deger": "77300 USD",
+    "yil": "2026-27, 2 yıl, destek öncesi",
+    "kaynak": "https://finance.wfu.edu/students-parents/sfs/tuition-fees/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://prod.wp.cdn.aws.wfu.edu/sites/275/2026/08/Annual-Report-25-26-Final.pdf",
+    "yil": "2025 girişi",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "wisconsin-msba": {
+   "maas": {
+    "deger": "75629 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://business.wisc.edu/graduate/masters/business-analytics/careers/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "prestij": {
+    "deger": "42",
+    "yil": "2027, QS listesini kopyalayan siteden",
+    "kaynak": "https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-13",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://business.wisc.edu/graduate/masters/business-analytics/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "46597 USD",
+    "yil": "2026-27, okul harçlarıyla",
+    "kaynak": "https://business.wisc.edu/graduate/masters/business-analytics/admissions/",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://business.wisc.edu/graduate/masters/business-analytics/admissions/class-profile/",
+    "yil": "2027 mezunları",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  },
+  "wu-vienna": {
+   "prestij": {
+    "deger": "26",
+    "yil": "2027",
+    "kaynak": "https://www.topuniversities.com/business-masters-rankings/business-analytics",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-08",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.wu.ac.at/en/programs/masters-programs/digital-economy/application-admission",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "not": "2. tarih"
+   },
+   "ucret": {
+    "deger": "3012 EUR",
+    "yil": "2026-27, 4 dönem x 752,92 €",
+    "kaynak": "https://www.wu.ac.at/en/students/getting-organized/tuition-fees-students-union-oeh-dues",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "wyo-agecon": {
+   "cepten": {
+    "deger": "0 USD",
+    "yil": "Dönemde 200 $'dan az ek harç olabiliyor",
+    "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agecon-graduate-assistant-projects.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   },
+   "destek": {
+    "kaynak": "https://www.uwyo.edu/uw/degree-programs/agricultural-applied-economics-ms.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "sinav": {
+    "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
+    "bakildi": "2026-12-27",
+    "yil": "2026",
+    "durum": "tamam"
+   },
+   "son_tarih": {
+    "deger": "2027-02-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
+    "bakildi": "2026-12-27",
+    "durum": "tamam"
+   }
+  }
+ },
+ "kurlar": {
+  "tarih": "2026-12-24",
+  "EUR": 1.0,
+  "USD": 1.0695,
+  "GBP": 0.83718,
+  "CHF": 0.9249,
+  "CAD": 1.5362
+ },
+ "abd_kurallari": [
+  {
+   "tarih": "2026-10-08",
+   "baslik": "Optional Practical Training Fees",
+   "tur": "teklif",
+   "kaynak": "https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees"
+  },
+  {
+   "tarih": "2026-09-10",
+   "baslik": "Fee for Certain H-1B Petitions",
+   "tur": "teklif",
+   "kaynak": "https://www.federalregister.gov/documents/2026/09/10/C1-2026-17324/fee-for-certain-h-1b-petitions"
+  },
+  {
+   "tarih": "2026-08-25",
+   "baslik": "Fee for Certain H-1B Petitions",
+   "tur": "teklif",
+   "kaynak": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions"
+  },
+  {
+   "tarih": "2026-08-10",
+   "baslik": "9-11 Response and Biometric Entry-Exit Fee for H-1B and L-1 Visas",
+   "tur": "kural",
+   "kaynak": "https://www.federalregister.gov/documents/2026/08/10/2026-16231/9-11-response-and-biometric-entry-exit-fee-for-h-1b-and-l-1-visas"
+  },
+  {
+   "tarih": "2026-07-17",
+   "baslik": "Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
+   "tur": "kural",
+   "kaynak": "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant"
+  },
+  {
+   "tarih": "2025-12-29",
+   "baslik": "Weighted Selection Process for Registrants and Petitioners Seeking To File Cap-Subject H-1B Petitions",
+   "tur": "kural",
+   "kaynak": "https://www.federalregister.gov/documents/2025/12/29/2025-23853/weighted-selection-process-for-registrants-and-petitioners-seeking-to-file-cap-subject-h-1b"
+  },
+  {
+   "tarih": "2025-08-28",
+   "baslik": "Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
+   "tur": "teklif",
+   "kaynak": "https://www.federalregister.gov/documents/2025/08/28/2025-16554/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant"
+  },
+  {
+   "tarih": "2025-06-02",
+   "baslik": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Training Plan for Science, Technology, Engineering, and Mathematics (STEM) Optional Practical Training (OPT) Students",
+   "tur": "duyuru",
+   "kaynak": "https://www.federalregister.gov/documents/2025/06/02/2025-09891/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection"
+  },
+  {
+   "tarih": "2025-03-20",
+   "baslik": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Training Plan for Science, Technology, Engineering, and Mathematics (STEM) Optional Practical Training (OPT) Students",
+   "tur": "duyuru",
+   "kaynak": "https://www.federalregister.gov/documents/2025/03/20/2025-04770/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection"
+  },
+  {
+   "tarih": "2024-12-18",
+   "baslik": "Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers",
+   "tur": "kural",
+   "kaynak": "https://www.federalregister.gov/documents/2024/12/18/2024-29354/modernizing-h-1b-requirements-providing-flexibility-in-the-f-1-program-and-program-improvements"
+  },
+  {
+   "tarih": "2024-04-03",
+   "baslik": "Removal of Obsolete Procedures and Requirements Related to F, J, and M Nonimmigrants",
+   "tur": "kural",
+   "kaynak": "https://www.federalregister.gov/documents/2024/04/03/2024-06657/removal-of-obsolete-procedures-and-requirements-related-to-f-j-and-m-nonimmigrants"
+  },
+  {
+   "tarih": "2023-10-23",
+   "baslik": "Modernizing H-1B Requirements, Providing Flexibility in the F-1 Program, and Program Improvements Affecting Other Nonimmigrant Workers",
+   "tur": "teklif",
+   "kaynak": "https://www.federalregister.gov/documents/2023/10/23/2023-23381/modernizing-h-1b-requirements-providing-flexibility-in-the-f-1-program-and-program-improvements"
+  }
+ ],
+ "ingiltere_izni": {
+  "tarih": "2024-10-31",
+  "sureler": [
+   "18 months",
+   "2 years",
+   "3 years"
+  ],
+  "kaynak": "https://www.gov.uk/graduate-visa"
+ },
+ "abd_maaslari": {
+  "bu-msba": 106639,
+  "cmu-msba": 166093,
+  "columbia-msba": 215957,
+  "cornell-msba": 96697,
+  "duke-mqm": 122674,
+  "gatech-msa": 154014,
+  "georgetown-msba": 136231,
+  "mit-mban": 210825,
+  "nyu-msba": 187421,
+  "pennstate-msba": 116437,
+  "purdue-msbaim": 92641,
+  "tamu-msba": 127627,
+  "ucdavis-msba": 129249,
+  "ucla-msba": 177710,
+  "ucsd-msba": 97051,
+  "uiuc-msba": 80954,
+  "usc-msba": 127433,
+  "utaustin-msba": 90677,
+  "utk-msba": 95122,
+  "virginia-msba": 109103,
+  "washington-msba": 121357,
+  "wisconsin-msba": 91223,
+  "latech-mba": 74619,
+  "mostate-mba": 75330,
+  "msstate-mba": 71214,
+  "uark-mba": 115934,
+  "berkeley-stats": 133428,
+  "sdstate-stats": 85893
+ },
+ "guncellendi": "2026-12-27"
+}

@@ -1,0 +1,73 @@
+{
+ "kimlik": "msstate-stats",
+ "okul": "Mississippi State",
+ "program": "MS in Statistics",
+ "liste": "garanti",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Starkville, Mississippi",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "msstate.png",
+ "sayfa": "https://www.math.msstate.edu/graduate/masters-statistics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.math.msstate.edu/graduate/procedure",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bölüm başkanlığı eksik gördüğü dersi ön koşul olarak isteyebiliyor",
+   "Asistanlık için TOEFL 100 ya da IELTS 7,5 öneriyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Yarışmalı: okul ücretinin tamamı ve yılda 17.400 $'a kadar",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": null,
+  "kaynak": "https://www.math.msstate.edu/graduate/grad-financial"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.math.msstate.edu/graduate/procedure",
+   "yakin": "Domestic and International (online) Fall",
+   "yon": "sonra",
+   "not": "uluslararası"
+  },
+  "destek": {
+   "sayfa": "https://www.math.msstate.edu/graduate/grad-financial",
+   "cumle": "tuition waiver of 100% of the total"
+  }
+ }
+}

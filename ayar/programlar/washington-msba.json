@@ -1,0 +1,127 @@
+{
+ "kimlik": "washington-msba",
+ "okul": "Washington (Foster)",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Seattle, Washington",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "washington.png",
+ "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/student-experience-msba/class-profile/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 mezunları",
+  "kisi": 99,
+  "ortalama": 3.5,
+  "tur": "ortalama",
+  "deneyim_ay": 36,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 53,
+    "yakin": true
+   },
+   {
+    "ad": "Bilgisayar ve mühendislik",
+    "yuzde": 21
+   },
+   {
+    "ad": "Sosyal ve beşeri bilimler",
+    "yuzde": 17
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 5,
+    "yakin": true
+   },
+   {
+    "ad": "Matematik ve fen",
+    "yuzde": 4
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son 60 krediye bakıyor",
+   "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/admissions-msba/"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Sınavsız başvuru en az 2 yıl iş deneyimi ya da en az 3,3 ortalamalı STEM lisansı olanlar için"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Video mülakat zorunlu",
+  "is_deneyimi": "Ortalama 3 yıl",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 236948,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/program-fees-financing-msba/",
+   "yakin": "for non-residents",
+   "yon": "once",
+   "en_az": 38000,
+   "en_cok": 107000,
+   "para": "USD",
+   "not": "eyalet dışı"
+  },
+  "son_tarih": {
+   "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
+   "yakin": "Late applications may be accepted",
+   "yon": "once",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/admissions-msba/",
+   "cumle": "Test Scores: GRE/GMAT (optional)"
+  },
+  "ingilizce": {
+   "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/admissions-msba/",
+   "cumle": "IELTS exam. Minimum score requirement is 7.0"
+  },
+  "sinif": {
+   "sayfa": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/student-experience-msba/class-profile/",
+   "cumle": "Average GPA: 3.5 Average GRE: 317"
+  }
+ }
+}

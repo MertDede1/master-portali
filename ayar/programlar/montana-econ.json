@@ -1,0 +1,107 @@
+{
+ "kimlik": "montana-econ",
+ "okul": "Montana State",
+ "program": "MS in Applied Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Bozeman, Montana",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": "montana.png",
+ "sayfa": "https://www.montana.edu/econ/mastersprogram.html",
+ "siralama": null,
+ "kisi": 10,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.montana.edu/econ/studentresources/GraduateHandbook.pdf"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2024 girişi",
+  "ortalama": 3.74,
+  "tur": "ortalama",
+  "not": "Destek verilerek kabul edilenlerin ortalaması; önceki dört yılda 3,53 ile 3,76 arası"
+ },
+ "sartlar": {
+  "kaynak": "https://www.montana.edu/econ/mastersprogram.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://www.montana.edu/gradschool/policy/admissions.html"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Kişisel yazı, şart değil ama öneriliyor",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Mikro ve makro derslerinin calculus kullanmasını istiyor: ECON 4083 ve 4373 yetiyor mu, sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Yılda 7-10 kişiye ayda 1.500-1.800 $ ve okul ücretinin büyük kısmı",
+  "saat": "19",
+  "uluslararasi": "acik",
+  "son_tarih": "2027-01-15",
+  "kaynak": "https://www.montana.edu/econ/graduate-faqs.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.montana.edu/econ/mastersprogram.html",
+   "yakin": "International applicants must apply by",
+   "yon": "sonra",
+   "not": "uluslararası"
+  },
+  "sinav": {
+   "sayfa": "https://www.montana.edu/econ/graduate-faqs.html",
+   "cumle": "does not accept GRE"
+  },
+  "destek": {
+   "sayfa": "https://www.montana.edu/econ/graduate-faqs.html",
+   "cumle": "typically 7-10 funded slots"
+  }
+ }
+}

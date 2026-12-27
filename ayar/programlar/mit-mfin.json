@@ -1,0 +1,137 @@
+{
+ "kimlik": "mit-mfin",
+ "okul": "MIT",
+ "program": "Master of Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Cambridge, Massachusetts",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "mit.png",
+ "sayfa": "https://mitsloan.mit.edu/mfin/explore-program",
+ "siralama": "QS finans",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/09/MIT-Sloan-Program-Factsheets-2026-2027-combined-9.29.2026.pdf"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "kisi": 127,
+  "ortalama": 3.88,
+  "tur": "ortanca",
+  "gre": 170,
+  "gre_tur": "ortanca",
+  "gre_aralik": [
+   168,
+   170
+  ],
+  "deneyim_ay": 13,
+  "bolumler": [
+   {
+    "ad": "Ekonomi",
+    "yuzde": 32,
+    "yakin": true
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 24,
+    "yakin": true
+   },
+   {
+    "ad": "Fen ve matematik",
+    "yuzde": 17
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 14
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 8
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 4
+   }
+  ],
+  "not": "Deneyime stajlar da sayılıyor"
+ },
+ "sartlar": {
+  "kaynak": "https://mitsloan.mit.edu/mfin/admissions/suggested-background",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "2 akademik, 1 işyerinden"
+  },
+  "yazi": null,
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "4 yıl ve üstüyse MBA öneriliyor",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://mitsloan.mit.edu/mfin/admissions/tuition-and-financial-aid",
+   "yakin": "Tuition for the MIT Sloan Master of Finance",
+   "yon": "sonra",
+   "en_az": 58000,
+   "en_cok": 165000,
+   "para": "USD",
+   "not": "12 aylık yol"
+  },
+  "son_tarih": {
+   "sayfa": "https://mitsloan.mit.edu/mfin/admissions",
+   "yakin": "Deadline Decision date",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://mitsloan.mit.edu/mfin/admissions/common-questions",
+   "cumle": "or GRE, is optional"
+  }
+ }
+}

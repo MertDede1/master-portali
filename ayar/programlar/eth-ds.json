@@ -1,0 +1,50 @@
+{
+ "kimlik": "eth-ds",
+ "okul": "ETH Zürih",
+ "program": "MSc Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "Avrupa",
+ "sehir": "Zürih, İsviçre",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "eth.png",
+ "sayfa": "https://inf.ethz.ch/studies/master/master-ds.html",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": "Lisansının bilgisayar, elektrik, makine, matematik ya da fizik olmasını istiyor",
+ "sartlar": {
+  "kaynak": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İsviçre"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "kimlik": "msstate-agecon",
+ "okul": "Mississippi State",
+ "program": "MS in Agricultural Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Starkville, Mississippi",
+ "stem": null,
+ "sure_ay": 21,
+ "logo": "msstate.png",
+ "sayfa": "https://www.agecon.msstate.edu/students/mscience.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.agecon.msstate.edu/students/mscience.php",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 2.75,
+   "not": null,
+   "kaynak": "https://catalog.msstate.edu/graduate/admissions-information/requirements-quick-reference/"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Asistanlık için sayısalda 150 ve üstünü öneriyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "GRE yalnızca asistanlık isteyene zorunlu"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Sınırlı sayıda kişiye okul ücreti, sigorta ve yılda 22.000 $",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": "2027-02-01",
+  "kaynak": "https://www.agecon.msstate.edu/students/mscience.php"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.agecon.msstate.edu/students/mscience.php",
+   "yakin": "Deadline to apply is",
+   "yon": "sonra"
+  },
+  "destek": {
+   "sayfa": "https://www.agecon.msstate.edu/students/mscience.php",
+   "cumle": "A limited number of research assistantships"
+  }
+ }
+}

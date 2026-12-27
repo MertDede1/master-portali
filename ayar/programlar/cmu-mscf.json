@@ -1,0 +1,127 @@
+{
+ "kimlik": "cmu-mscf",
+ "okul": "Carnegie Mellon",
+ "program": "MS in Computational Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Pittsburgh ya da New York",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": "cmu.png",
+ "sayfa": "https://www.cmu.edu/mscf/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.cmu.edu/mscf/admissions/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "basvuru": 886,
+  "kisi": 102,
+  "ortalama": 3.8,
+  "tur": "ortalama",
+  "gre": 169,
+  "gre_tur": "ortalama",
+  "bolumler": [
+   {
+    "ad": "Matematik ve istatistik",
+    "yuzde": 45
+   },
+   {
+    "ad": "Bilişim ve bilgisayar",
+    "yuzde": 17
+   },
+   {
+    "ad": "İşletme ve finans",
+    "yuzde": 15,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 14,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 9
+   }
+  ],
+  "not": "Öğrencilerin %80'i daha önce tam zamanlı çalışmamış"
+ },
+ "sartlar": {
+  "kaynak": "https://www.cmu.edu/mscf/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE, GMAT ya da okulun kendi sınavı",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "en az biri işyerinden"
+  },
+  "yazi": "2 kısa yazı ve 90 saniyelik video",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.cmu.edu/sfs/tuition/graduate/mscf.html",
+   "yakin": "NEW YORK Academic Year Fall Spring Tuition",
+   "yon": "sonra",
+   "en_az": 65000,
+   "en_cok": 183000,
+   "para": "USD",
+   "carpan": 1.5,
+   "not": "3 dönem x 35.900 $"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.cmu.edu/mscf/admissions",
+   "yakin": "Round 2 App Deadline",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinif": {
+   "sayfa": "https://www.cmu.edu/mscf/admissions/",
+   "cumle": "GRE 169 Quant"
+  }
+ }
+}

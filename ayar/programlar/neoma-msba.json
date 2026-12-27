@@ -1,0 +1,67 @@
+{
+ "kimlik": "neoma-msba",
+ "okul": "NEOMA",
+ "program": "MSc Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Paris ve Rouen, Fransa",
+ "stem": null,
+ "sure_ay": 15,
+ "logo": "neoma.png",
+ "sayfa": "https://neoma-bs.com/programmes/msc-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://neoma-bs.com/programmes/msc-business-analytics",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Kayda alınan mülakat",
+  "is_deneyimi": null,
+  "ozel": [
+   "4 yıllık lisans yetiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Fransa"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://neoma-bs.com/programmes/msc-business-analytics",
+   "en_az": 12000,
+   "en_cok": 33000,
+   "para": "EUR",
+   "yakin": "fee for the MSc Business Analytics is",
+   "yon": "sonra",
+   "not": "1 yıllık yol"
+  },
+  "rapor": {
+   "sayfa": "https://neoma-bs.com/programmes/msc-business-analytics",
+   "yil": 2025
+  }
+ }
+}

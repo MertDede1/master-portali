@@ -1,0 +1,95 @@
+{
+ "kimlik": "ubc-mds",
+ "okul": "UBC",
+ "program": "Master of Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "Vancouver",
+ "stem": null,
+ "sure_ay": 10,
+ "logo": "ubc.png",
+ "sayfa": "https://masterdatascience.ubc.ca/",
+ "siralama": "QS veri bilimi ve yapay zekâ",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025",
+  "basvuru": 730,
+  "kabul": 339,
+  "kisi": 148
+ },
+ "sartlar": {
+  "kaynak": "https://masterdatascience.ubc.ca/admissions/prerequisites",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılda B+ istiyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "akademik ya da işyerinden"
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Calculus ya da lineer cebirden biri zorunlu, ikisi öneriliyor",
+   "Ön koşul derslerinde de en az B+ istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://masterdatascience.ubc.ca/admissions/how-apply",
+   "yakin": "Final Deadline (all programs)",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://masterdatascience.ubc.ca/admissions/frequently-asked-questions",
+   "cumle": "not require a GRE"
+  },
+  "sinif": {
+   "sayfa": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+   "cumle": "Applications 730"
+  }
+ }
+}

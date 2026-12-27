@@ -1,0 +1,93 @@
+{
+ "kimlik": "kstate-agecon",
+ "okul": "Kansas State",
+ "program": "MS in Agricultural Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Manhattan, Kansas",
+ "stem": false,
+ "sure_ay": 21,
+ "logo": "kstate.png",
+ "sayfa": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "Üç referansın iletişim bilgisi"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "GRE'de en az puan şartı yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "cogu",
+  "kapsam": "Öğrencilerin çoğuna okul ücreti, maaş ve indirimli sigorta",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": "2027-01-08",
+  "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+   "yakin": "International students can apply by",
+   "yon": "sonra",
+   "not": "uluslararası"
+  },
+  "sinav": {
+   "sayfa": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+   "cumle": "you require the GRE"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html",
+   "cumle": "IELTS academic test 6.5*"
+  },
+  "destek": {
+   "sayfa": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html",
+   "cumle": "Most of our M.S. students are offered"
+  }
+ }
+}

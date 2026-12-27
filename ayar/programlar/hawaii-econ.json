@@ -1,0 +1,79 @@
+{
+ "kimlik": "hawaii-econ",
+ "okul": "Hawaii (Mānoa)",
+ "program": "MA in Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Honolulu, Hawaii",
+ "stem": null,
+ "sure_ay": 21,
+ "logo": "hawaii.png",
+ "sayfa": "https://www.economics.hawaii.edu/grad/prospective.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.economics.hawaii.edu/grad/prospective.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://manoa.hawaii.edu/graduate/admissions-standards/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Yurt dışından gelen asistan adayından TOEFL 100 istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Birkaç kişiye okul ücretinin tamamı ve sigorta",
+  "saat": "20",
+  "uluslararasi": "acik",
+  "son_tarih": null,
+  "kaynak": "https://economics.hawaii.edu/grad/fees.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "destek": {
+   "sayfa": "https://economics.hawaii.edu/grad/fees.html",
+   "cumle": "GAs receive full tuition waivers"
+  }
+ }
+}

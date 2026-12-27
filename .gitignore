@@ -1,0 +1,7 @@
+# GitHub'a gitmeyecek dosyalar
+.DS_Store
+__pycache__/
+*.gecici
+.venv/
+.claude/
+site/

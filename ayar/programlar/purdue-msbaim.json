@@ -1,0 +1,80 @@
+{
+ "kimlik": "purdue-msbaim",
+ "okul": "Purdue (Daniels)",
+ "program": "MS in Business Analytics and Information Management",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "West Lafayette, Indiana",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "purdue.png",
+ "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/home.php",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/class-profile.php"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "okul yılını yazmıyor",
+  "ortalama": 3.4,
+  "tur": "ortalama",
+  "not": "Çoğunun 1-3 yıl deneyimi var; ekonomi ve finans mezunu da alıyor"
+ },
+ "sartlar": {
+  "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-finance/application.php",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Ortalaman 3,0 ve üstüyse sınav gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "En çok 500 sözcüklük 2 yazı",
+  "mulakat": null,
+  "is_deneyimi": "12 ay ya da 2 staj tercih ediliyor, zorunlu değil",
+  "ozel": [],
+  "staj": 2,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 243780,
+  "cip": "5213"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
+   "yakin": "Final Deadline – International (Non-US Citizen) Applicants",
+   "yon": "sonra",
+   "not": "uluslararası"
+  },
+  "sinav": {
+   "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-finance/application.php",
+   "cumle": "GMAT/GRE is not required"
+  },
+  "sinif": {
+   "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/class-profile.php",
+   "cumle": "3.4 Average GPA"
+  }
+ }
+}

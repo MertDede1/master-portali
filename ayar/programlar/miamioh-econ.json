@@ -1,0 +1,93 @@
+{
+ "kimlik": "miamioh-econ",
+ "okul": "Miami (Ohio)",
+ "program": "MA in Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Oxford, Ohio",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "miamioh.png",
+ "sayfa": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+ "siralama": null,
+ "kisi": 25,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "GRE'de en az puan şartı yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Okul ücretinde kısmi indirim ve asistanlık; başvuran herkes değerlendiriliyor",
+  "saat": "5-20",
+  "uluslararasi": "acik",
+  "son_tarih": "2027-02-01",
+  "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+   "yakin": "Priority Deadline",
+   "yon": "sonra",
+   "not": "destek için öncelikli"
+  },
+  "sinav": {
+   "sayfa": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+   "cumle": "must be complete and submitted (including GRE/TOEFL)"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+   "cumle": "of 6.5 or above on the IELTS."
+  },
+  "destek": {
+   "sayfa": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
+   "cumle": "Everyone is considered for a graduate assistantship"
+  }
+ }
+}

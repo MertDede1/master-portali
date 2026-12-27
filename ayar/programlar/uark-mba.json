@@ -1,0 +1,81 @@
+{
+ "kimlik": "uark-mba",
+ "okul": "Arkansas (Walton)",
+ "program": "MBA (tam zamanlı)",
+ "liste": "garanti",
+ "alan": "isletme",
+ "ulke": "ABD",
+ "sehir": "Fayetteville, Arkansas",
+ "stem": null,
+ "sure_ay": 11,
+ "logo": "uark.png",
+ "sayfa": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son 60 krediye bakıyor",
+   "kaynak": "https://catalog.uark.edu/graduatecatalog/admissions/"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "Şart değil, olanlara öncelik var",
+  "ozel": [
+   "İki yıldan fazla iş deneyimi olandan sınav istemiyor",
+   "Okulun sayfası bir yerde herkese, bir yerde yarışmalı diyor: yazılı sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "destek": {
+  "etiket": "yazili",
+  "kapsam": "Kabul edilen herkese okul ücretini karşılayan asistanlık ve yılda 20.674 $",
+  "saat": "20",
+  "uluslararasi": "acik",
+  "son_tarih": "2027-02-15",
+  "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 106397,
+  "cip": "5202"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+   "yakin": "is the international and priority deadline date",
+   "yon": "once",
+   "not": "uluslararası"
+  },
+  "sinav": {
+   "sayfa": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
+   "cumle": "GRE score is required"
+  },
+  "destek": {
+   "sayfa": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/index.php",
+   "cumle": "every admitted student receives a graduate assistantship"
+  }
+ }
+}

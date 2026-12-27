@@ -1,0 +1,99 @@
+{
+ "kimlik": "princeton-mfin",
+ "okul": "Princeton",
+ "program": "Master in Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Princeton, New Jersey",
+ "stem": true,
+ "sure_ay": 24,
+ "logo": "princeton.png",
+ "sayfa": "https://bcf.princeton.edu/academic-programs/master-in-finance/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://bcf.princeton.edu/academic-programs/master-in-finance/common-questions/",
+   "https://bcf.princeton.edu/bcfar/2025/inc/html/13.html"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "basvuru": 1026,
+  "kisi": 44,
+  "gre": 167,
+  "gre_tur": "ortanca",
+  "not": "Son beş yılda başvuranların yaklaşık %5'ini almış"
+ },
+ "sartlar": {
+  "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/common-questions/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "en az biri hocadan"
+  },
+  "yazi": "Kişisel yazı ve akademik amaç yazısı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://bcf.princeton.edu/academic-programs/master-in-finance/apply-for-the-master-in-finance-program/",
+   "yakin": "The deadline to apply for the Fall",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://bcf.princeton.edu/academic-programs/master-in-finance/apply-for-the-master-in-finance-program/",
+   "cumle": "GMAT test scores are accepted, but not required."
+  },
+  "sinif": {
+   "sayfa": "https://bcf.princeton.edu/academic-programs/master-in-finance/common-questions/",
+   "cumle": "median GRE score of 167"
+  }
+ }
+}

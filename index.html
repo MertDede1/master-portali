@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Master portalı</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Master">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e1c" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="simge/simge-192.png">
+  <link rel="apple-touch-icon" href="simge/simge-180.png">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="ust-ad" href="#okullar">Master portalı</a>
+    <nav class="sekmeler" aria-label="Bölümler">
+      <a href="#okullar" data-sekme="okullar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5zm4 3v5c3 2.5 7 2.5 10 0v-5"/></svg>Okullar</a>
+      <a href="#profilim" data-sekme="profilim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.5a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c.7-3.9 3.6-6 7.5-6s6.8 2.1 7.5 6"/></svg>Profilim</a>
+      <a href="#yol" data-sekme="yol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V9a4 4 0 018 0v6a3 3 0 006 0V4"/></svg>Yol haritam</a>
+      <a href="#deneme" data-sekme="deneme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9M15 4v6M8 14v6"/></svg>Şöyle olursa</a>
+      <a href="#degisenler" data-sekme="degisenler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 108-8 8 8 0 00-7 4M4 4v4h4"/></svg>Değişenler</a>
+    </nav>
+  </header>
+
+  <div id="uyarilar"></div>
+  <main id="ekran" tabindex="-1"><noscript>Bu sayfa için tarayıcında JavaScript açık olmalı.</noscript></main>
+  <footer class="alt">Kişisel bir sitedir, okullarla bağlantısı yoktur. Logolar okullarındır. <span id="guncellendi"></span></footer>
+  <div id="bildirim" role="status" hidden></div>
+
+  <!-- Sıra önemli: önce veri, sonra hesaplar, sonra ekranlar, en son hepsini çalıştıran dosya. -->
+  <script src="veri/portal.js"></script>
+  <script src="hesap.js"></script>
+  <script src="ekranlar.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>

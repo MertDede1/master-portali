@@ -1,0 +1,88 @@
+{
+ "kimlik": "wyo-agecon",
+ "okul": "Wyoming",
+ "program": "MS in Agricultural & Applied Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Laramie, Wyoming",
+ "stem": false,
+ "sure_ay": 21,
+ "logo": "wyo.png",
+ "sayfa": "https://www.uwyo.edu/uw/degree-programs/agricultural-applied-economics-ms.html",
+ "siralama": null,
+ "kisi": 7,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bu üç dersten en az B istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "cogu",
+  "kapsam": "Neredeyse herkese okul ücreti, sigorta ve ayda ortalama 1.738 $",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": "2027-02-01",
+  "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agecon-graduate-assistant-projects.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
+   "yakin": "deadline is the same as your application",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
+   "cumle": "do not require GRE"
+  },
+  "destek": {
+   "sayfa": "https://www.uwyo.edu/uw/degree-programs/agricultural-applied-economics-ms.html",
+   "cumle": "Nearly 100% of our students receive full assistantships"
+  }
+ }
+}

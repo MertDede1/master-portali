@@ -1,0 +1,75 @@
+{
+ "kimlik": "manchester-msba",
+ "okul": "Manchester (AMBS)",
+ "program": "MSc Business Analytics and AI",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Manchester",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "manchester.png",
+ "sayfa": "https://www.alliancembs.manchester.ac.uk/study/masters/msc-business-analytics-and-artificial-intelligence/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.alliancembs.manchester.ac.uk/study/masters/masters-entry-requirements/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.2,
+   "not": "Üniversitene göre 3,0 ile 3,2 arası istiyor",
+   "kaynak": "https://www.alliancembs.manchester.ac.uk/study/masters/masters-entry-requirements/international-entry-requirements/"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sayısal bir lisans ve her yıl alınmış matematik ya da istatistik dersleri istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.alliancembs.manchester.ac.uk/study/masters/msc-business-analytics-and-artificial-intelligence/",
+   "yakin": "International, including EU, students (per annum)",
+   "yon": "sonra",
+   "en_az": 22000,
+   "en_cok": 64000,
+   "para": "GBP"
+  }
+ }
+}

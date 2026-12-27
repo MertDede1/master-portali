@@ -1,0 +1,97 @@
+{
+ "kimlik": "bgsu-stats",
+ "okul": "Bowling Green State",
+ "program": "MS in Applied Statistics",
+ "liste": "garanti",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Bowling Green, Ohio",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "bgsu.png",
+ "sayfa": "https://www.bgsu.edu/academics/graduate/mathematics-statistics-masters.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "analiz",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "Tercihen üçü de hocadan"
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Son sınıf düzeyinde olasılık ve istatistik dizisi istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "cogu",
+  "kapsam": "Öğrencilerin çoğuna okul ücreti ve 9 ayda 15.000-19.000 $",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": "2027-01-31",
+  "kaynak": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/financial-support.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html",
+   "yakin": "we ask that you apply by",
+   "yon": "sonra",
+   "not": "destek için; sonrası da kabul ediliyor"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html",
+   "cumle": "IELTS score is 6.5."
+  },
+  "destek": {
+   "sayfa": "https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/financial-support.html",
+   "cumle": "majority of our full-time students are fully funded"
+  }
+ }
+}

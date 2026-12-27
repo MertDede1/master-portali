@@ -1,0 +1,126 @@
+{
+ "kimlik": "georgetown-msba",
+ "okul": "Georgetown (McDonough)",
+ "program": "MS in Business Analytics (kampüste)",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Washington, D.C.",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "georgetown.png",
+ "sayfa": "https://msb.georgetown.edu/msba/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://msb.georgetown.edu/news-story/admissions-blog/meet-the-inaugural-full-time-m-s-in-business-analytics-class/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "kisi": 56,
+  "ortalama": 3.5,
+  "tur": "ortalama",
+  "deneyim_ay": 12,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 46,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 20,
+    "yakin": true
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 11
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 9
+   },
+   {
+    "ad": "Sanat ve beşeri bilimler",
+    "yuzde": 4
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 4
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 4
+   },
+   {
+    "ad": "Sağlık",
+    "yuzde": 2
+   },
+   {
+    "ad": "Fizik ve yer bilimleri",
+    "yuzde": 2
+   }
+  ],
+  "not": "Tam zamanlı programın ilk sınıfı"
+ },
+ "sartlar": {
+  "kaynak": "https://msb.georgetown.edu/msba/admissions-financing/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "Kişisel yazı ve video",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 131496,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://msb.georgetown.edu/msba/msba-mba-tuition-financial-aid-scholarships/",
+   "yakin": "Business Analytics degree for the cohort starting in",
+   "yon": "sonra",
+   "en_az": 43000,
+   "en_cok": 121000,
+   "para": "USD"
+  },
+  "son_tarih": {
+   "sayfa": "https://msb.georgetown.edu/msba/master-of-science-in-business-analytics-full-time/",
+   "yakin": "Round 2*",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://msb.georgetown.edu/msba/admissions-financing/",
+   "cumle": "Optional Submission of a GRE"
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "kimlik": "berkeley-stats",
+ "okul": "UC Berkeley",
+ "program": "MA in Statistics",
+ "liste": "hedef",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Berkeley, Kaliforniya",
+ "stem": true,
+ "sure_ay": 9,
+ "logo": "berkeley.png",
+ "sayfa": "https://statistics.berkeley.edu/academics/masters/program",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://statistics.berkeley.edu/academics/masters/faqs"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "her yıl",
+  "kisi": 65,
+  "not": "Yılda 550-600 başvuru alıp 100-120 kişiyi kabul ediyor"
+ },
+ "sartlar": {
+  "kaynak": "https://statistics.berkeley.edu/academics/masters/faqs",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://grad.berkeley.edu/admissions/application-process/requirements/"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 110635,
+  "cip": "2705"
+ },
+ "oku": {
+  "sinav": {
+   "sayfa": "https://statistics.berkeley.edu/academics/masters/faqs",
+   "cumle": "GRE is NOT required"
+  },
+  "sinif": {
+   "sayfa": "https://statistics.berkeley.edu/academics/masters/faqs",
+   "cumle": "approximately 550-600 applications"
+  }
+ }
+}

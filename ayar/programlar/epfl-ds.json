@@ -1,0 +1,73 @@
+{
+ "kimlik": "epfl-ds",
+ "okul": "EPFL",
+ "program": "MSc Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "Avrupa",
+ "sehir": "Lozan, İsviçre",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "epfl.png",
+ "sayfa": "https://www.epfl.ch/education/master/programs/data-science/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": "Bilgisayar, yapay zekâ ya da iletişim sistemleri mezunu istiyor. EPFL'nin finans mühendisliği master'ı ekonomi mezununa açık.",
+ "sartlar": {
+  "kaynak": "https://www.epfl.ch/education/admission/admission-2/master-admission-criteria-application/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "veritabani",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Alanla ilgili bir lisans istiyor; bilgisayar bilimi bilgisi ve yazılım deneyimi bekliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İsviçre"
+ ]
+}

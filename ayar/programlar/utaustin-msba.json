@@ -1,0 +1,111 @@
+{
+ "kimlik": "utaustin-msba",
+ "okul": "UT Austin (McCombs)",
+ "program": "MS in Business Analytics and AI",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Austin, Teksas",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "utaustin.png",
+ "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/class-stats/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "kisi": 64,
+  "ortalama": 3.55,
+  "tur": "ortalama",
+  "not": "GMAT ortalaması 655"
+ },
+ "sartlar": {
+  "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri hocadan"
+  },
+  "yazi": "Yazılar",
+  "mulakat": "Video soruları",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 228778,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/tuition-financial-aid/",
+   "en_az": 36000,
+   "en_cok": 101000,
+   "para": "USD",
+   "yakin": "Non-Texas Residents Total",
+   "yon": "sonra",
+   "not": "eyalet dışı"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/application-process/",
+   "yakin": "Round 2* Step 1 Due",
+   "yon": "sonra",
+   "not": "uluslararası son tarih"
+  },
+  "sinav": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/faq/",
+   "cumle": "GMAT or GRE optional"
+  },
+  "rapor": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/career-management/",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/class-stats/",
+   "cumle": "3.55 Average Undergrad GPA"
+  }
+ }
+}

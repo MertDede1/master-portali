@@ -1,0 +1,86 @@
+{
+ "kimlik": "uiuc-msba",
+ "okul": "Illinois (Gies)",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Urbana-Champaign, Illinois",
+ "stem": true,
+ "sure_ay": 9,
+ "logo": "uiuc.png",
+ "sayfa": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yılın notlarına bakıyor",
+   "kaynak": "https://grad.illinois.edu/admissions/graduate-admissions-minimum-requirements"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik ya da işyerinden"
+  },
+  "yazi": "En çok 250 sözcük",
+  "mulakat": "Video soruları",
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul asistanlık vermiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 145637,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/tuition-fees",
+   "yakin": "tuition + campus fees *As an MSBA",
+   "yon": "once",
+   "en_az": 47000,
+   "en_cok": 132000,
+   "para": "USD",
+   "not": "okul harçlarıyla"
+  },
+  "son_tarih": {
+   "sayfa": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/admissions",
+   "yakin": "Round 2",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/admissions",
+   "cumle": "GRE score report (optional)"
+  },
+  "rapor": {
+   "sayfa": "https://giesbusiness.illinois.edu/academics/graduate/business-analytics/msba-career-outcomes",
+   "yil": 2025
+  }
+ }
+}

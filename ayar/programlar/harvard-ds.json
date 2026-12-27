@@ -1,0 +1,96 @@
+{
+ "kimlik": "harvard-ds",
+ "okul": "Harvard",
+ "program": "SM in Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Cambridge, Massachusetts",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": "harvard.png",
+ "sayfa": "https://seas.harvard.edu/masters-data-science",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://seas.harvard.edu/prospective-students/prospective-graduate-students/graduate-student-data"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "ortalama": 3.8,
+  "tur": "ortalama",
+  "not": "Yalnızca bu programın değil, mühendislik okulundaki bütün master ve doktora öğrencilerinin ortalaması"
+ },
+ "sartlar": {
+  "kaynak": "https://seas.harvard.edu/masters-data-science",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://seas.harvard.edu/masters-data-science/how-apply",
+   "yakin": "the deadline for that application is",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://seas.harvard.edu/masters-data-science/how-apply",
+   "cumle": "GRE scores are optional"
+  },
+  "sinif": {
+   "sayfa": "https://seas.harvard.edu/prospective-students/prospective-graduate-students/graduate-student-data",
+   "cumle": "average undergraduate GPA was ~3.8"
+  }
+ }
+}

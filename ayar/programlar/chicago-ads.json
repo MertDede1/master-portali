@@ -1,0 +1,115 @@
+{
+ "kimlik": "chicago-ads",
+ "okul": "Chicago",
+ "program": "MS in Applied Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Chicago, Illinois",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "chicago.png",
+ "sayfa": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/our-students/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "bolumler": [
+   {
+    "ad": "Fen",
+    "yuzde": 30
+   },
+   {
+    "ad": "Matematik",
+    "yuzde": 21
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 11,
+    "yakin": true
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 8,
+    "yakin": true
+   },
+   {
+    "ad": "Finans",
+    "yuzde": 5,
+    "yakin": true
+   }
+  ],
+  "not": "Okul yalnızca en çok görülen beş bölümü yazıyor"
+ },
+ "sartlar": {
+  "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/how-to-apply/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 104,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "biri akademik önerilir"
+  },
+  "yazi": "1 zorunlu video",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Programlama becerini gösteren bir çalışma istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://datascience.uchicago.edu/education/tuition-fees-aid/",
+   "yakin": "per course*/",
+   "yon": "sonra",
+   "en_az": 49000,
+   "en_cok": 139000,
+   "para": "USD",
+   "not": "12 ders"
+  },
+  "son_tarih": {
+   "sayfa": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/how-to-apply/",
+   "yakin": "Second Priority Application Deadline",
+   "yon": "sonra",
+   "not": "uluslararası"
+  },
+  "sinav": {
+   "sayfa": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/faqs/",
+   "cumle": "GRE/GMAT is not required"
+  }
+ }
+}

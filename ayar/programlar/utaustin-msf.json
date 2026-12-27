@@ -1,0 +1,88 @@
+{
+ "kimlik": "utaustin-msf",
+ "okul": "UT Austin (McCombs)",
+ "program": "MS in Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Austin, Teksas",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "utaustin.png",
+ "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/",
+ "siralama": "QS finans",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/class-stats/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "kisi": 91,
+  "not": "GMAT ortalaması 655, GRE toplamı 316"
+ },
+ "sartlar": {
+  "kaynak": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri hocadan"
+  },
+  "yazi": "Yazılar",
+  "mulakat": "Video soruları",
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/tuition-financial-aid/",
+   "en_az": 36000,
+   "en_cok": 101000,
+   "para": "USD",
+   "yakin": "Non-Texas Residents Total",
+   "yon": "sonra",
+   "not": "eyalet dışı"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/application-process/",
+   "yakin": "Round 2* Step 1 Due",
+   "yon": "sonra",
+   "not": "uluslararası son tarih"
+  },
+  "sinav": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/faq/",
+   "cumle": "GRE test scores are optional"
+  },
+  "rapor": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/career-management/",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-finance/admissions/class-stats/",
+   "cumle": "MSF Class Of 2027 Profile"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "kimlik": "trinity-msba",
+ "okul": "Trinity College Dublin",
+ "program": "MSc in Business Analytics and AI for Management",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "İrlanda",
+ "sehir": "Dublin",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "trinity.png",
+ "sayfa": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/programme-overview/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/programme-overview/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.2,
+   "not": null,
+   "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/faqs/"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [
+   "Güçlü sayısal beceri istiyor, programlama şart değil"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İrlanda"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/fees/",
+   "yakin": "n/a Part-Time",
+   "yon": "once",
+   "en_az": 15000,
+   "en_cok": 42000,
+   "para": "EUR"
+  }
+ }
+}

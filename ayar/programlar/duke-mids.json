@@ -1,0 +1,88 @@
+{
+ "kimlik": "duke-mids",
+ "okul": "Duke",
+ "program": "Master in Interdisciplinary Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Durham, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": 24,
+ "logo": "duke.png",
+ "sayfa": "https://datascience.duke.edu/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://gradschool.duke.edu/about/statistics/interdisciplinary-data-science-master-s-admissions-and-enrollment-statistics/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026-27",
+  "basvuru": 631,
+  "kabul": 178,
+  "kisi": 33,
+  "ortalama": 3.7,
+  "tur": "ortalama",
+  "gre": 167,
+  "gre_tur": "ortalama"
+ },
+ "sartlar": {
+  "kaynak": "https://datascience.duke.edu/admissions/faq/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Okul en az ortalama şartı koymuyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Bazı adaylar çağrılıyor",
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://datascience.duke.edu/admissions/faq/",
+   "yakin": "When is the application deadline",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://datascience.duke.edu/admissions/faq/",
+   "cumle": "The GRE is optional"
+  }
+ }
+}

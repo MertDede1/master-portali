@@ -1,0 +1,91 @@
+{
+ "kimlik": "imperial-finance",
+ "okul": "Imperial College London",
+ "program": "MSc Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "imperial.png",
+ "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+ "siralama": "QS finans",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "analiz",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.6,
+   "not": "Üniversitenin sıralamasına göre 3,0 ile 3,6 arası istiyor",
+   "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/international-entry-requirements/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": 159,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "Video mülakat, çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+   "yakin": "Next application deadline",
+   "yon": "once",
+   "en_az": 32000,
+   "en_cok": 92000,
+   "para": "GBP"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+   "yakin": "Next application deadline",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+   "cumle": "GMAT is not required"
+  },
+  "rapor": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/finance/",
+   "yil": 2025
+  }
+ }
+}

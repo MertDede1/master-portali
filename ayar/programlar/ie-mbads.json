@@ -1,0 +1,128 @@
+{
+ "kimlik": "ie-mbads",
+ "okul": "IE",
+ "program": "Master in Business Analytics & Data Science",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Madrid, İspanya",
+ "stem": null,
+ "sure_ay": 11,
+ "logo": "ie.png",
+ "sayfa": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://docs.ie.edu/career-report/2024/Career-Report-Master-in-Business-Analytics-and-Data-Science-2024.pdf"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2024 mezunları",
+  "kisi": 118,
+  "deneyim_ay": 36,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 47,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 15
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 9,
+    "yakin": true
+   },
+   {
+    "ad": "Fen",
+    "yuzde": 7
+   },
+   {
+    "ad": "Teknoloji",
+    "yuzde": 7
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 6
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 6
+   },
+   {
+    "ad": "Beşeri bilimler",
+    "yuzde": 3
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT, GRE ya da okulun kendi sınavı",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Biri yazılı, ikisi video 3 kısa soru",
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [
+   "Son tarih yok, yer doldukça kapanıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İspanya"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+   "yakin": "Conditions: Tuition is reviewed on a yearly basis",
+   "yon": "once",
+   "en_az": 27000,
+   "en_cok": 76000,
+   "para": "EUR"
+  },
+  "sinav": {
+   "sayfa": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+   "cumle": "must provide results from the GMAT"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
+   "cumle": "TOEFL (minimum score of 100"
+  }
+ }
+}

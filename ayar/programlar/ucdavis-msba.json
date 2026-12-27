@@ -1,0 +1,116 @@
+{
+ "kimlik": "ucdavis-msba",
+ "okul": "UC Davis",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "San Francisco, Kaliforniya",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "ucdavis.png",
+ "sayfa": "https://gsm.ucdavis.edu/master-science-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://gsm.ucdavis.edu/master-science-business-analytics/admissions/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "kisi": 78,
+  "ortalama": 3.3,
+  "tur": "ortalama",
+  "gre": 166,
+  "gre_tur": "ortalama",
+  "deneyim_ay": 36,
+  "bolumler": [
+   {
+    "ad": "Matematik ve bilgisayar",
+    "yuzde": 30
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 26,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 24,
+    "yakin": true
+   },
+   {
+    "ad": "Biyoloji ve tarım",
+    "yuzde": 6
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 6
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 4
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 4
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://gsm.ucdavis.edu/master-science-business-analytics/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul otomatik okumaya kapalı, bilgiler elle girildi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 110644,
+  "cip": "5213"
+ },
+ "oku": {
+  "sinif": {
+   "sayfa": "https://gsm.ucdavis.edu/master-science-business-analytics/admissions/class-profile",
+   "cumle": "GPA 3.3 Average GRE 166"
+  }
+ }
+}

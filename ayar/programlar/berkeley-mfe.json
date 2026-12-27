@@ -1,0 +1,149 @@
+{
+ "kimlik": "berkeley-mfe",
+ "okul": "UC Berkeley (Haas)",
+ "program": "Master of Financial Engineering",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Berkeley, Kaliforniya",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "berkeley.png",
+ "sayfa": "https://mfe.haas.berkeley.edu/",
+ "siralama": "QS finans",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://mfe.haas.berkeley.edu/admissions/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2025 girişi",
+  "kisi": 84,
+  "ortalama": 3.77,
+  "tur": "ortalama",
+  "deneyim_ay": 30,
+  "bolumler": [
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 20
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 19
+   },
+   {
+    "ad": "Matematik",
+    "yuzde": 18
+   },
+   {
+    "ad": "Finans",
+    "yuzde": 12,
+    "yakin": true
+   },
+   {
+    "ad": "İstatistik",
+    "yuzde": 11
+   },
+   {
+    "ad": "Aktüerya",
+    "yuzde": 6
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 4,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 4,
+    "yakin": true
+   },
+   {
+    "ad": "Fizik ve doğa bilimleri",
+    "yuzde": 4
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 4
+   }
+  ],
+  "not": "Ortalama, ABD'deki üniversitelerden gelenlerin"
+ },
+ "sartlar": {
+  "kaynak": "https://mfe.haas.berkeley.edu/admissions/prerequisites",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Yazılar ve en çok 2 dakikalık video",
+  "mulakat": null,
+  "is_deneyimi": "Tercih ediliyor, zorunlu değil",
+  "ozel": [
+   "Ocak ayında başlıyor",
+   "Eksik dersleri sonradan tamamlama planıyla da başvurulabiliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ingilizce": {
+   "sayfa": "https://mfe.haas.berkeley.edu/admissions/international",
+   "cumle": "IELTS A minimum overall band score of 7"
+  },
+  "rapor": {
+   "sayfa": "https://mfe.haas.berkeley.edu/careers/mfe-placements",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://mfe.haas.berkeley.edu/admissions/class-profile",
+   "cumle": "3.77 average undergraduate GPA"
+  }
+ }
+}

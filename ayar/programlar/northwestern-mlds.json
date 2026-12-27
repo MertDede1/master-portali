@@ -1,0 +1,128 @@
+{
+ "kimlik": "northwestern-mlds",
+ "okul": "Northwestern",
+ "program": "MS in Machine Learning and Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Evanston, Illinois",
+ "stem": true,
+ "sure_ay": 15,
+ "logo": "northwestern.png",
+ "sayfa": "https://www.mccormick.northwestern.edu/machine-learning-data-science/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/student-body-profile.html"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "bolumler": [
+   {
+    "ad": "Matematik",
+    "yuzde": 25
+   },
+   {
+    "ad": "Veri bilimi",
+    "yuzde": 23
+   },
+   {
+    "ad": "İstatistik",
+    "yuzde": 21
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 14
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 7
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 5,
+    "yakin": true
+   },
+   {
+    "ad": "Bilişim mühendisliği",
+    "yuzde": 5
+   }
+  ],
+  "not": "Öğrencilerin %52'sinin iş deneyimi yok"
+ },
+ "sartlar": {
+  "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/admissions/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "3 öneriliyor, işyerinden"
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.mccormick.northwestern.edu/machine-learning-data-science/admissions/tuition-financial-aid.html",
+   "yakin": "academic year is",
+   "yon": "sonra",
+   "en_az": 57000,
+   "en_cok": 163000,
+   "para": "USD",
+   "carpan": 4,
+   "ek": 1183,
+   "not": "4 çeyrek; son çeyrekte %5 artış"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.mccormick.northwestern.edu/machine-learning-data-science/",
+   "yakin": "Final deadline",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://www.mccormick.northwestern.edu/machine-learning-data-science/admissions/faq.html",
+   "cumle": "GMAT scores are not required."
+  },
+  "sinif": {
+   "sayfa": "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/student-body-profile.html",
+   "cumle": "No work experience 52%"
+  }
+ }
+}

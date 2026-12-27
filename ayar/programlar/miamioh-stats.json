@@ -1,0 +1,86 @@
+{
+ "kimlik": "miamioh-stats",
+ "okul": "Miami (Ohio)",
+ "program": "MS in Statistics",
+ "liste": "garanti",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Oxford, Ohio",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "miamioh.png",
+ "sayfa": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Tam asistanlık okul ücretinin tamamı ve maaş; yarım asistanlık yarısı",
+  "saat": "16-20",
+  "uluslararasi": "sor",
+  "son_tarih": "2027-02-01",
+  "kaynak": "https://miamioh.edu/cas/graduate-programs/statistics/index.html"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+   "yakin": "application deadline for fall admission is",
+   "yon": "sonra"
+  },
+  "destek": {
+   "sayfa": "https://miamioh.edu/cas/graduate-programs/statistics/index.html",
+   "cumle": "offers graduate assistantships to a number"
+  }
+ }
+}

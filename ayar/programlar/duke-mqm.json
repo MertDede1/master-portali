@@ -1,0 +1,104 @@
+{
+ "kimlik": "duke-mqm",
+ "okul": "Duke",
+ "program": "MQM: Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Durham, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "duke.png",
+ "sayfa": "https://www.fuqua.duke.edu/programs/mqm-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.fuqua.duke.edu/programs/mqm-business-analytics/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "kisi": 150,
+  "ortalama": 3.57,
+  "tur": "ortalama",
+  "gre_aralik": [
+   162,
+   170
+  ],
+  "deneyim_ay": 20
+ },
+ "sartlar": {
+  "kaynak": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/admissions-facts-dates",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GMAT, GRE, SAT ya da ACT",
+   "en_az": null,
+   "not": "Ortalaman 3,4 ve üstüyse muafiyet isteyebilirsin. Lisanstan önce girdiğin SAT ya da ACT de geçiyor"
+  },
+  "ingilizce": {
+   "toefl": 95,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": "işyerinden ya da stajdan"
+  },
+  "yazi": "Yazılar",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "En çok 3 yıl",
+  "ozel": [
+   "Uluslararası öğrenciye 1. ya da 2. tur öneriliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 198419,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/tuition-costs",
+   "yakin": "the tuition cost is",
+   "yon": "sonra",
+   "en_az": 53000,
+   "en_cok": 149000,
+   "para": "USD"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/admissions-facts-dates",
+   "yakin": "Round 2",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "rapor": {
+   "sayfa": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/career-development",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.fuqua.duke.edu/programs/mqm-business-analytics/class-profile",
+   "cumle": "3.57 Average Undergraduate GPA"
+  }
+ }
+}

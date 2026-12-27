@@ -1,0 +1,69 @@
+{
+ "kimlik": "virginia-msba",
+ "okul": "Virginia (Darden ve McIntire)",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Arlington, Virginia",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "virginia.png",
+ "sayfa": "https://msba.virginia.edu/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": "Öğrenci vizesi vermiyor; en az 2 yıl iş deneyimi istiyor",
+ "sartlar": {
+  "kaynak": "https://msba.virginia.edu/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GMAT, GRE ya da EA",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "2 yazı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "Mezuniyetten sonra en az 2 yıl",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 234076,
+  "cip": "5213"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://msba.virginia.edu/",
+   "yakin": "Application Deadline",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://msba.virginia.edu/admissions/requirements/",
+   "cumle": "experience, and optional GMAT"
+  },
+  "ingilizce": {
+   "sayfa": "https://msba.virginia.edu/admissions/international-applicants/",
+   "cumle": "TOEFL score of 100"
+  }
+ }
+}

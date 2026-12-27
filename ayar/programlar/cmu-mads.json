@@ -1,0 +1,86 @@
+{
+ "kimlik": "cmu-mads",
+ "okul": "Carnegie Mellon",
+ "program": "Master of Applied Data Science",
+ "liste": "hedef",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "Pittsburgh, Pensilvanya",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": "cmu.png",
+ "sayfa": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+ "siralama": "QS veri bilimi ve yapay zekâ",
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "2'si hocadan"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+   "yakin": "The tuition for the MADS program",
+   "yon": "sonra",
+   "en_az": 36000,
+   "en_cok": 101000,
+   "para": "USD"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+   "yakin": "with a regular deadline of",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
+   "cumle": "required to submit GRE"
+  }
+ }
+}

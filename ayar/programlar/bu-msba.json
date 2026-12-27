@@ -1,0 +1,149 @@
+{
+ "kimlik": "bu-msba",
+ "okul": "Boston University (Questrom)",
+ "program": "MS in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Boston, Massachusetts",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "bu.png",
+ "sayfa": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/admissions/class-profile/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "basvuru": 861,
+  "kisi": 91,
+  "ortalama": 3.5,
+  "tur": "ortalama",
+  "aralik": [
+   3.1,
+   4.0
+  ],
+  "gre": 165,
+  "gre_tur": "ortalama",
+  "gre_aralik": [
+   153,
+   170
+  ],
+  "deneyim_ay": 18,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 22,
+    "yakin": true
+   },
+   {
+    "ad": "Finans",
+    "yuzde": 15,
+    "yakin": true
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 15
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 12,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 8
+   },
+   {
+    "ad": "Pazarlama",
+    "yuzde": 8,
+    "yakin": true
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 7
+   },
+   {
+    "ad": "Biyoloji",
+    "yuzde": 3
+   },
+   {
+    "ad": "İş analitiği",
+    "yuzde": 3,
+    "yakin": true
+   },
+   {
+    "ad": "İletişim",
+    "yuzde": 3
+   },
+   {
+    "ad": "Bilişim",
+    "yuzde": 3
+   }
+  ],
+  "not": "Ortalama, ABD'deki üniversitelerden gelenlerin"
+ },
+ "sartlar": {
+  "kaynak": "https://www.bu.edu/questrom/graduate-programs/admissions/graduate-financial-aid/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Video soruları",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 164988,
+  "cip": "5213"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
+   "yakin": "Round 3",
+   "yon": "sonra",
+   "not": "3. tur"
+  },
+  "sinav": {
+   "sayfa": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/admissions/",
+   "cumle": "or GRE Results (Optional)"
+  },
+  "sinif": {
+   "sayfa": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/admissions/class-profile/",
+   "cumle": "3.5 Avg. GPA, Domestic Schools"
+  }
+ }
+}

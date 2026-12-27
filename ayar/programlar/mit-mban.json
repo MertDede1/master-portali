@@ -1,0 +1,145 @@
+{
+ "kimlik": "mit-mban",
+ "okul": "MIT",
+ "program": "Master of Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Cambridge, Massachusetts",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "mit.png",
+ "sayfa": "https://mitsloan.mit.edu/master-of-business-analytics/explore-program",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://cdn.cdo.mit.edu/wp-content/uploads/sites/67/2026/09/MIT-Sloan-Program-Factsheets-2026-2027-combined-9.29.2026.pdf"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "kisi": 82,
+  "ortalama": 3.91,
+  "tur": "ortanca",
+  "gre": 170,
+  "gre_tur": "ortanca",
+  "gre_aralik": [
+   168,
+   170
+  ],
+  "deneyim_ay": 12,
+  "bolumler": [
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 37
+   },
+   {
+    "ad": "Fen ve matematik",
+    "yuzde": 26
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 11,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 10
+   },
+   {
+    "ad": "Veri bilimi",
+    "yuzde": 7
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 5,
+    "yakin": true
+   },
+   {
+    "ad": "Diğer",
+    "yuzde": 5
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "2 akademik, 1 işveren"
+  },
+  "yazi": null,
+  "mulakat": "İnternetten 20-30 dakika, çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [
+   "Bütün kabul edilenler burs için değerlendiriliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 166683,
+  "cip": "5213"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://mitsloan.mit.edu/master-of-business-analytics/admissions/tuition-and-financial-aid",
+   "yakin": "tuition for the MIT Sloan Master of Business",
+   "yon": "sonra",
+   "en_az": 58000,
+   "en_cok": 165000,
+   "para": "USD"
+  },
+  "son_tarih": {
+   "sayfa": "https://mitsloan.mit.edu/master-of-business-analytics/admissions",
+   "yakin": "Deadline Decision date",
+   "yon": "sonra"
+  },
+  "sinav": {
+   "sayfa": "https://mitsloan.mit.edu/master-of-business-analytics/admissions/frequently-asked-questions",
+   "cumle": "GMAT (Focus Edition or 10th Edition), is optional"
+  },
+  "rapor": {
+   "sayfa": "https://mitsloan.mit.edu/master-of-business-analytics/explore-program",
+   "yil": 2025
+  }
+ }
+}

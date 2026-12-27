@@ -1,0 +1,78 @@
+{
+ "kimlik": "ilstu-econ",
+ "okul": "Illinois State",
+ "program": "MS in Applied Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Normal, Illinois",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "ilstu.png",
+ "sayfa": "https://illinoisstate.edu/academics/applied-economics-masters/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://illinoisstate.edu/academics/applied-economics-masters/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son 60 krediye bakıyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Asistanlara okul ücretinin tamamı ve ayda en az 1.510 $",
+  "saat": null,
+  "uluslararasi": "sor",
+  "son_tarih": "2027-03-01",
+  "kaynak": "https://illinoisstate.edu/academics/applied-economics-masters/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://illinoisstate.edu/academics/applied-economics-masters/",
+   "yakin": "Spring Term — Priority",
+   "yon": "once"
+  }
+ }
+}

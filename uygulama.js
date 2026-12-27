@@ -1,0 +1,200 @@
+/* Master portalını çalıştıran dosya: cihazdaki kayıtlar, adresler, sekmeler ve uyarılar.
+   Ekranların nasıl göründüğü ekranlar.js'te, puan ve giriş yolu hesapları hesap.js'te.
+
+   Bütün kişisel kayıtlar (ortalama, işaretler, yıldızlar) tek bir yerde, tarayıcının
+   localStorage'ında durur. Hiçbir yere gönderilmez.                                       */
+(function () {
+  "use strict";
+  const { PORTAL, Hesap: H, Ekranlar } = window;
+  const KAYIT = "master-portali";
+  const GUN = 24 * 60 * 60 * 1000;
+  const bul = (kimlik) => document.getElementById(kimlik);
+
+  if (!PORTAL) {
+    bul("ekran").textContent = "Veri dosyası açılamadı: veri/portal.js. guncelle.py'yi yeniden çalıştır.";
+    return;
+  }
+
+  // ---------------------------------------------------------------- kayıtlar
+
+  let kayitTutuluyor = true;
+
+  function kayitGetir() {
+    try {
+      return localStorage.getItem(KAYIT);
+    } catch {                       // tarayıcı kayıt tutmaya izin vermiyor
+      kayitTutuluyor = false;
+      return null;
+    }
+  }
+
+  function kayitSakla() {
+    try {
+      localStorage.setItem(KAYIT, JSON.stringify(u.profil));
+      kayitTutuluyor = true;
+    } catch {
+      kayitTutuluyor = false;
+    }
+  }
+
+  function bugun() {
+    const t = new Date();
+    return [t.getFullYear(), t.getMonth() + 1, t.getDate()].map((s) => String(s).padStart(2, "0")).join("-");
+  }
+
+  /** Site GitHub'daysa projenin adresi; bilgisayardan açıldıysa null. */
+  function depoAdresi() {
+    const kullanici = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1];
+    const proje = location.pathname.split("/")[1];
+    return kullanici && proje ? `https://github.com/${kullanici}/${proje}` : null;
+  }
+
+  // ---------------------------------------------------------------- uygulama
+
+  /* Ekranlara verilen tek nesne. Her şey buradan okunur, buradan değiştirilir. */
+  const u = {
+    portal: PORTAL,
+    programlar: PORTAL.programlar,
+    profil: H.kayitOku(kayitGetir(), PORTAL.yol),
+    bugun: bugun(),
+    depo: depoAdresi(),
+    genis: window.matchMedia("(min-width: 900px)"),
+    sonListe: "#okullar",
+    gorunum: {                      // sayfa kapanınca unutulan seçimler
+      hedef: { ulke: "", alan: "", ara: "", sira: "puan", ters: false },
+      garanti: { ulke: "", alan: "", ara: "" },
+      agirlikAcik: false, acikDonemler: null, acik: new Set(), oneriAlani: "", deneme: {},
+    },
+
+    /** Yıldızlı programlar. Listeden çıkmış bir program kayıtta kalsa da burada görünmez. */
+    yildizlilar: () => u.profil.yildiz.map((k) => u.programlar.find((p) => p.kimlik === k)).filter(Boolean),
+
+    degistir(yeni) {
+      u.profil = { ...u.profil, ...yeni };
+      kayitSakla();
+      ciz();
+    },
+
+    isaretle: (id) => u.degistir(H.isaretle(u.profil, id, PORTAL.yol)),
+
+    yildizla(p) {
+      const once = u.profil.yildiz;
+      const vardi = once.includes(p.kimlik);
+      u.degistir({ yildiz: vardi ? once.filter((k) => k !== p.kimlik) : [...once, p.kimlik] });
+      if (vardi) u.bildir(`${p.okul} istediklerinden çıktı.`, () => u.degistir({ yildiz: once }));
+    },
+
+    /** Altta kısa bir yazı gösterir; geriAl verilirse yanına düğmesini koyar. */
+    bildir(yazi, geriAl) {
+      const kutu = bul("bildirim");
+      const kapat = () => { kutu.hidden = true; };
+      kutu.replaceChildren(yazi);
+      if (geriAl) kutu.append(Ekranlar.dugme("Geri al", () => { kapat(); geriAl(); }));
+      kutu.hidden = false;
+      clearTimeout(u.bildir.sure);
+      u.bildir.sure = setTimeout(kapat, 7000);
+    },
+
+    ciz,
+  };
+
+  // ---------------------------------------------------------------- adres ve çizim
+
+  /** "#okul/mit-mban" -> { ekran: "okul", alt: "mit-mban" } */
+  function adresOku() {
+    let parcalar = [];
+    try {
+      parcalar = decodeURIComponent(location.hash.slice(1)).split("/");
+    } catch { /* bozuk adres: ilk ekran açılır */ }
+    const [ekran, alt = ""] = parcalar;
+    if (["okul", "profilim", "yol", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
+    return { ekran: "okullar", alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
+  }
+
+  const kaydirma = {};              // her ekran kaldığı yerden açılsın diye
+  let acikEkran = null;
+
+  function ciz() {
+    const { ekran, alt } = adresOku();
+    const odak = document.activeElement?.dataset?.anahtar;
+    const cizilen = {
+      okullar: () => Ekranlar.okullar(u, alt),
+      okul: () => Ekranlar.ayrinti(u, alt),
+      profilim: () => Ekranlar.profilim(u),
+      yol: () => Ekranlar.yolHaritam(u),
+      deneme: () => Ekranlar.soyleOlursa(u),
+      degisenler: () => Ekranlar.degisenler(u),
+    }[ekran]();
+    bul("ekran").replaceChildren(cizilen);
+    document.title = `${cizilen.querySelector("h1")?.textContent || "Master portalı"} | Master portalı`;
+    // Ekran yeniden çizilince klavye odağı aynı düğmede kalsın.
+    if (odak) bul("ekran").querySelector(`[data-anahtar="${CSS.escape(odak)}"]`)?.focus({ preventScroll: true });
+    uyarilariCiz();
+  }
+
+  function ekraniAc() {
+    const { ekran, alt } = adresOku();
+    if (ekran === "okullar") u.sonListe = `#okullar/${alt}`;
+    for (const sekme of document.querySelectorAll("[data-sekme]")) {
+      if (sekme.dataset.sekme === (ekran === "okul" ? "okullar" : ekran)) sekme.setAttribute("aria-current", "page");
+      else sekme.removeAttribute("aria-current");
+    }
+    const ilk = acikEkran === null;
+    acikEkran = null;               // çizerken oluşan kaydırma kaydedilmesin
+    ciz();
+    const yer = `${ekran}/${alt}`;
+    window.scrollTo(0, ekran === "okul" ? 0 : kaydirma[yer] || 0);
+    acikEkran = yer;
+    if (!ilk) bul("ekran").focus({ preventScroll: true });
+  }
+
+  // ---------------------------------------------------------------- uyarılar
+
+  function uyarilariCiz() {
+    const uyarilar = [];
+    const gecen = Math.floor((new Date(u.bugun) - new Date(PORTAL.guncellendi)) / GUN);
+    if (!kayitTutuluyor) {
+      uyarilar.push(["Tarayıcın bu sayfanın kayıt tutmasına izin vermiyor. İşaretlediklerin sayfa kapanınca silinir."]);
+    }
+    if (gecen > 14) {
+      const son = `Son güncelleme ${H.tarihYaz(PORTAL.guncellendi)}.`;
+      uyarilar.push(u.depo
+        ? [`Otomatik güncelleme durmuş. ${son} `, Ekranlar.dis(`${u.depo}/actions`, "GitHub'da yeniden aç")]
+        : [`Bu kopya ${gecen} gündür yenilenmedi. ${son} "Portalı güncelle" dosyasına çift tıkla.`]);
+    }
+    const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+    const uygulamaGibi = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
+    const kayitVar = u.profil.yildiz.length || u.profil.stajlar.length || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
+    if (safari && !uygulamaGibi && kayitVar && u.depo && !u.profil.adimlar["ana-ekran-uyarisi"]) {
+      uyarilar.push(["Safari, uzun süre açmadığın sitelerin kayıtlarını silebiliyor. Paylaş'a dokunup Ana Ekrana Ekle'yi seç, "
+        + "sonra kayıtlarını Profilim'deki Kayıtlarımı taşı ile oraya geçir. ",
+      Ekranlar.dugme("Anladım", () => u.isaretle("ana-ekran-uyarisi"))]);
+    }
+    bul("uyarilar").replaceChildren(...uyarilar.map((parcalar) => {
+      const kutu = document.createElement("p");
+      kutu.className = "uyari";
+      kutu.append(...parcalar);
+      return kutu;
+    }));
+  }
+
+  // ---------------------------------------------------------------- başlangıç
+
+  if (location.protocol.startsWith("http")) {      // dosyadan açılınca tarayıcı bunu okuyamaz
+    const bag = document.createElement("link");
+    bag.rel = "manifest";
+    bag.href = "manifest.webmanifest";
+    document.head.append(bag);
+  }
+  bul("guncellendi").textContent = `Son güncelleme: ${H.tarihYaz(PORTAL.guncellendi)}.`;
+  history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", ekraniAc);
+  window.addEventListener("scroll", () => { if (acikEkran) kaydirma[acikEkran] = window.scrollY; }, { passive: true });
+  window.addEventListener("storage", (olay) => {   // başka sekmede değişen kayıt burada da görünsün
+    if (olay.key !== KAYIT) return;
+    u.profil = H.kayitOku(olay.newValue, PORTAL.yol);
+    ciz();
+  });
+  u.genis.addEventListener("change", ciz);
+  ekraniAc();
+})();

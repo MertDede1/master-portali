@@ -1,0 +1,91 @@
+{
+ "kimlik": "minnesota-msba",
+ "okul": "Minnesota (Carlson)",
+ "program": "MS in Business Analytics & AI",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Minneapolis, Minnesota",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "minnesota.png",
+ "sayfa": "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/admissions/class-profile"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "son yılların sınıfları",
+  "ortalama": 3.54,
+  "tur": "ortanca",
+  "bolumler": [
+   {
+    "ad": "Mühendislik",
+    "yuzde": 40
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 31,
+    "yakin": true
+   },
+   {
+    "ad": "Fen",
+    "yuzde": 17
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 8,
+    "yakin": true
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 4
+   },
+   {
+    "ad": "Beşeri bilimler",
+    "yuzde": 2
+   }
+  ],
+  "not": "Çoğunun 1-4 yıl deneyimi var"
+ },
+ "sartlar": {
+  "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics/admissions/faq",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "15 Ocak'a kadar başvurup kabul edilen burs alıyor",
+   "Okul otomatik okumaya kapalı, bilgiler elle girildi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ]
+}

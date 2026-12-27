@@ -1,0 +1,81 @@
+{
+ "kimlik": "mostate-mba",
+ "okul": "Missouri State",
+ "program": "MBA",
+ "liste": "garanti",
+ "alan": "isletme",
+ "ulke": "ABD",
+ "sehir": "Springfield, Missouri",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "mostate.png",
+ "sayfa": "https://mba.missouristate.edu/AdmissionRequirements.htm",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://mba.missouristate.edu/AdmissionRequirements.htm",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 2.75,
+   "not": "Bütün derslerde ya da son 60 kredide",
+   "kaynak": "https://graduate.missouristate.edu/FutureStudents/Admissions.htm"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sınav şartı geçici olarak kaldırılmış",
+   "Asistanlığa ocak-mart arasında başvurmak öneriliyor",
+   "STEM sayılan ayrı bir MBA seçeneği var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "İşletme fakültesinde yaklaşık 50 yer: okul ücreti ve maaş",
+  "saat": "20",
+  "uluslararasi": "sor",
+  "son_tarih": null,
+  "kaynak": "https://mba.missouristate.edu/GraduateAssistantship.htm"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 179566,
+  "cip": "5202"
+ },
+ "oku": {
+  "ucret": {
+   "sayfa": "https://mba.missouristate.edu/estimated-costs.htm",
+   "yakin": "You may qualify for reduced tuition",
+   "yon": "once",
+   "en_az": 20000,
+   "en_cok": 57000,
+   "para": "USD",
+   "not": "34 kredi, tahminî"
+  },
+  "destek": {
+   "sayfa": "https://mba.missouristate.edu/GraduateAssistantship.htm",
+   "cumle": "tuition fee waiver scholarship and a stipend"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "kimlik": "boise-econ",
+ "okul": "Boise State",
+ "program": "MS in Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Boise, Idaho",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "boise.png",
+ "sayfa": "https://www.boisestate.edu/cobe-economics/graduate-programs/master-of-science-in-economics-mse/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.boisestate.edu/cobe-economics/graduate-programs/master-of-science-in-economics-mse/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "En az 2'si hocadan"
+  },
+  "yazi": "Üniversitede yazdığın bir ödev",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bir calculus ve iki istatistik dersinden B alan GRE'den muaf"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Yılda 5 kişiye; 3'üne okul ücreti, sigorta ve yaklaşık 9.500 $",
+  "saat": "20",
+  "uluslararasi": "sor",
+  "son_tarih": "2027-02-15",
+  "kaynak": "https://www.boisestate.edu/cobe-economics/graduate-programs/assitantships-and-fellowships/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "oku": {
+  "ingilizce": {
+   "sayfa": "https://www.boisestate.edu/cobe-economics/graduate-programs/master-of-science-in-economics-mse/",
+   "cumle": "IELTS – 6.5 Application"
+  },
+  "destek": {
+   "sayfa": "https://www.boisestate.edu/cobe-economics/graduate-programs/assitantships-and-fellowships/",
+   "cumle": "awards five (5) graduate assistantships"
+  }
+ }
+}

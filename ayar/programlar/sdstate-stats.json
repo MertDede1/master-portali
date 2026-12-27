@@ -1,0 +1,93 @@
+{
+ "kimlik": "sdstate-stats",
+ "okul": "South Dakota State",
+ "program": "MS in Statistics",
+ "liste": "garanti",
+ "alan": "istatistik",
+ "ulke": "ABD",
+ "sehir": "Brookings, Güney Dakota",
+ "stem": true,
+ "sure_ay": 21,
+ "logo": "sdstate.png",
+ "sayfa": "https://www.sdstate.edu/programs/graduate/statistics-ms",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Koşulsuz kabul için",
+   "kaynak": "https://www.sdstate.edu/admissions/graduate-admissions"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "İstatistik dersinin calculus kullanmasını istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "İsteyenlerin birçoğuna okul ücretinin neredeyse tamamı ve maaş",
+  "saat": "20",
+  "uluslararasi": "sor",
+  "son_tarih": "2027-02-15",
+  "kaynak": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "scorecard": {
+  "okul": 219356,
+  "cip": "2705"
+ },
+ "oku": {
+  "son_tarih": {
+   "sayfa": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+   "yakin": "desiring an assistantship should be made by",
+   "yon": "sonra",
+   "not": "destek için"
+  },
+  "destek": {
+   "sayfa": "https://www.sdstate.edu/mathematics-and-statistics/graduate-assistantships",
+   "cumle": "near-total waiver of tuition and fees"
+  }
+ }
+}

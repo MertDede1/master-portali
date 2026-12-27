@@ -1,0 +1,88 @@
+{
+ "kimlik": "hec-mif",
+ "okul": "HEC Paris",
+ "program": "Master in International Finance",
+ "liste": "hedef",
+ "alan": "finans",
+ "ulke": "Avrupa",
+ "sehir": "Paris, Fransa",
+ "stem": null,
+ "sure_ay": 10,
+ "logo": "hec.png",
+ "sayfa": "https://www.hec.edu/en/master-s-programs/master-international-finance",
+ "siralama": "QS finans",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.hec.edu/en/master-s-programs/master-international-finance"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "son sınıf",
+  "not": "GMAT ortancası 715"
+ },
+ "sartlar": {
+  "kaynak": "https://www.hec.edu/en/master-s-programs/master-economics-finance/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT, GRE ya da TAGE MAGE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "30 dakika, internetten",
+  "is_deneyimi": "En çok 3 yıl",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Fransa"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.hec.edu/en/master-s-programs/master-international-finance/fees-and-financing",
+   "yakin": "(NB : indicatives fees",
+   "yon": "once",
+   "en_az": 31000,
+   "en_cok": 87000,
+   "para": "EUR",
+   "ek": 2500
+  },
+  "son_tarih": {
+   "sayfa": "https://www.hec.edu/en/master-s-programs/master-economics-finance/admissions",
+   "yakin": "CET Round 4",
+   "yon": "once",
+   "not": "3. tur"
+  },
+  "sinif": {
+   "sayfa": "https://www.hec.edu/en/master-s-programs/master-international-finance",
+   "cumle": "715 Median GMAT"
+  }
+ }
+}

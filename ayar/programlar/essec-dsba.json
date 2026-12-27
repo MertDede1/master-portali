@@ -1,0 +1,93 @@
+{
+ "kimlik": "essec-dsba",
+ "okul": "ESSEC ve CentraleSupélec",
+ "program": "Master in Data Sciences & Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Paris, Fransa",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "essec.png",
+ "sayfa": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=career"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "son sınıflar",
+  "bolumler": [
+   {
+    "ad": "Ekonomi, işletme ve finans",
+    "yuzde": 58,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik ve fen",
+    "yuzde": 35
+   },
+   {
+    "ad": "Dil ve sosyal bilimler",
+    "yuzde": 7
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+  "bakildi": "2026-12-27",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "biri akademik, biri işyerinden"
+  },
+  "yazi": null,
+  "mulakat": "Gerekirse",
+  "is_deneyimi": null,
+  "ozel": [
+   "4 yıllık lisansla 1 yıllık yol da var: 34.180 €"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Fransa"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+   "yakin": "Tuition fee : all taxes included",
+   "yon": "once",
+   "en_az": 30000,
+   "en_cok": 86000,
+   "para": "EUR",
+   "not": "2 yıl"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
+   "cumle": "Minimum score 6.5 IELTS"
+  },
+  "sinif": {
+   "sayfa": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/?tab=career",
+   "cumle": "58% Hold degrees in Economics"
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "kimlik": "ubc-mban",
+ "okul": "UBC (Sauder)",
+ "program": "Master of Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Kanada",
+ "sehir": "Vancouver",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "ubc.png",
+ "sayfa": "https://www.sauder.ubc.ca/programs/masters-degrees/mban",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.sauder.ubc.ca/sites/default/files/2025-12/UBC%20MBAN%20Class%20of%202026%20Profile%20Book.pdf",
+   "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-business-analytics"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 mezunları",
+  "basvuru": 459,
+  "kabul": 246,
+  "kisi": 101,
+  "bolumler": [
+   {
+    "ad": "İşletme",
+    "yuzde": 50,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 16,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 11
+   },
+   {
+    "ad": "Fen",
+    "yuzde": 11
+   },
+   {
+    "ad": "Bilgisayar",
+    "yuzde": 7
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 3
+   },
+   {
+    "ad": "Beşeri bilimler",
+    "yuzde": 2
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://www.sauder.ubc.ca/master-business-analytics/application-process/mban-admission-requirements",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul B+ diyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": 155,
+   "not": "Sözelde de en az 155 istiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik ya da işyerinden"
+  },
+  "yazi": "Video yazısı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.sauder.ubc.ca/programs/masters-degrees/mban",
+   "yakin": "International student tuition",
+   "yon": "sonra",
+   "en_az": 45000,
+   "en_cok": 128000,
+   "para": "CAD"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.sauder.ubc.ca/programs/masters-degrees/mban",
+   "yakin": "Second application deadline",
+   "yon": "sonra",
+   "not": "uluslararası için önerilen"
+  },
+  "rapor": {
+   "sayfa": "https://www.sauder.ubc.ca/programs/masters-degrees/mban/career-outcomes",
+   "yil": 2023
+  },
+  "sinif": {
+   "sayfa": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-business-analytics",
+   "cumle": "Applications 459"
+  }
+ }
+}

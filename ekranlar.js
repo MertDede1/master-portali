@@ -1,0 +1,881 @@
+/* Master portalının ekranları. Her ekran bir işlevdir: uygulamayı (u) alır, sayfaya konacak parçayı döndürür.
+
+     u.portal    veri/portal.js'ten gelen her şey (programlar, yol haritası, kurlar)
+     u.profil    cihazda duran kayıtların (ortalama, işaretler, yıldızlar)
+     u.gorunum   süzgeç ve sıralama gibi geçici seçimler
+     u.degistir({ minor: true })   kaydı değiştirir ve ekranı yeniden çizer
+
+   Okullardan gelen yazı sayfaya yalnızca yazı olarak girer, hiçbir zaman kod olarak çalışmaz.
+   data-anahtar: ekran yeniden çizilince klavye odağının dönebilmesi için her düğmenin değişmeyen adı.
+
+   İçindekiler
+     1. Parçalar        : yazı, link, logo, yıldız, etiket
+     2. Okullar         : hedef ve garanti listeleri, süzgeç, ağırlıklar
+     3. İstediklerim
+     4. Okul ayrıntısı  : destek, sayılar, kimler alınıyor, giriş yolu, şartlar, çalışma izni
+     5. Profilim        : not, stajlar, dersler, sana öneriler, kayıtlarımı taşı
+     6. Yol haritam     : planım ve dönemler
+     7. Şöyle olursa
+     8. Değişenler                                                                                       */
+window.Ekranlar = (function () {
+  "use strict";
+  const H = window.Hesap;
+
+  // ---------------------------------------------------------------- 1. Parçalar
+
+  /** Sayfa parçası üretir: e("p", { class: "s" }, "yazı", başkaParça). "on" ile başlayan özellik olaydır. */
+  function e(ad, ozellikler, ...icindekiler) {
+    const oge = document.createElement(ad);
+    for (const [ozellik, deger] of Object.entries(ozellikler || {})) {
+      if (deger === false || deger === null || deger === undefined) continue;
+      if (ozellik.startsWith("on")) oge.addEventListener(ozellik.slice(2), deger);
+      else oge.setAttribute(ozellik, deger === true ? "" : deger);
+    }
+    oge.append(...icindekiler.flat(3).filter((x) => x !== false && x !== null && x !== undefined && x !== ""));
+    return oge;
+  }
+
+  const gizli = (yazi) => e("span", { class: "gizli" }, yazi);          // yalnızca ekran okuyucuya
+  const hap = (yazi, renk) => e("i", { class: `hap ${renk}` }, yazi);
+  const buyukHarfle = (yazi) => yazi.charAt(0).toLocaleUpperCase("tr") + yazi.slice(1);
+  const dugme = (yazi, tikla, ozellikler) => e("button", { type: "button", class: "dugme", onclick: tikla, ...ozellikler }, yazi);
+
+  /** Açılıp kapanan bölüm. Ekran yeniden çizilince açık olan açık kalır. */
+  function acilir(u, anahtar, ozet, ...icerik) {
+    const { acik } = u.gorunum;
+    return e("details", { open: acik.has(anahtar), ontoggle: (olay) => acik[olay.target.open ? "add" : "delete"](anahtar) },
+      e("summary", { "data-anahtar": `acilir:${anahtar}` }, ozet), icerik);
+  }
+
+  /** Değişikliği kaydeder, altta geri alma düğmesiyle haber verir. */
+  function geriAlinabilir(u, yeni, yazi) {
+    const once = u.profil;
+    u.degistir(yeni);
+    u.bildir(yazi, () => u.degistir(once));
+  }
+
+  /** Başka siteye link. Yalnızca https adresleri link olur. */
+  function dis(adres, yazi) {
+    if (!/^https:\/\//.test(adres || "")) return yazi;
+    return e("a", { href: adres, target: "_blank", rel: "noopener noreferrer" }, yazi, gizli(" (yeni sekmede açılır)"));
+  }
+
+  const siteAdi = (adres) => new URL(adres).hostname.replace(/^www\d?\./, "");
+  const kaynakLinki = (adres) => dis(adres, siteAdi(adres));
+
+  function simge(yol, boy) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    for (const [ad, deger] of Object.entries({ viewBox: "0 0 24 24", width: boy, height: boy, "aria-hidden": "true" })) {
+      svg.setAttribute(ad, deger);
+    }
+    const cizgi = document.createElementNS(svg.namespaceURI, "path");
+    cizgi.setAttribute("d", yol);
+    svg.append(cizgi);
+    return svg;
+  }
+
+  const YILDIZ = "M12 3.4l2.65 5.4 5.95.85-4.3 4.2 1 5.9L12 16.95 6.7 19.75l1-5.9-4.3-4.2 5.95-.85z";
+  const GERI = "M15 5l-7 7 7 7";
+
+  /** Okulun logosu. Logo yoksa ya da açılmazsa baş harfleri görünür. */
+  function logo(p, buyuk) {
+    const kutu = e("span", { class: buyuk ? "logo buyuk" : "logo", "aria-hidden": "true" });
+    const harfler = () => kutu.replaceChildren(p.okul.split(" ").map((s) => s[0]).filter((h) => /\p{Lu}/u.test(h)).slice(0, 2).join(""));
+    if (p.logo) kutu.append(e("img", { src: `logolar/${p.logo}`, alt: "", loading: "lazy", onerror: harfler }));
+    else harfler();
+    return kutu;
+  }
+
+  function yildiz(u, p) {
+    const secili = u.profil.yildiz.includes(p.kimlik);
+    return e("button", { type: "button", class: "yildiz", "aria-pressed": String(secili), "data-anahtar": `yildiz:${p.kimlik}`,
+      "aria-label": `${p.okul}, ${p.program}: istediklerimde`, title: secili ? "İstediklerimden çıkar" : "İstediklerime ekle",
+      onclick: () => u.yildizla(p) }, simge(YILDIZ, 24));
+  }
+
+  const ZORLUK_RENGI = { zor: "sari", denk: "mavi", güvenli: "yesil", "uygun değil": "sari" };
+  const zorlukHapi = (zorluk) => hap(zorluk.etiket, ZORLUK_RENGI[zorluk.etiket] || "gri");
+  const zorluguBelli = (zorluk) => zorluk.etiket in ZORLUK_RENGI;      // "bilgi yok" gibi etiketler telefonda yer tutmasın
+
+  /** Bir programın listede gereken hesapları. */
+  function hazirla(u, p) {
+    return { p, puan: H.puan(p, u.profil.agirlik, u.portal.kurlar), zorluk: H.zorluk(p, u.profil, u.portal.yol) };
+  }
+
+  /** Listelerde bütün ücretler dolarla: "62.955 $" ya da çevrildiyse "≈ 65.200 $". */
+  function dolarla(bilgi, kurlar) {
+    if (!bilgi) return "yok";
+    const tutar = H.dolar(bilgi, kurlar);
+    if (tutar === 0) return H.paraYaz("0 USD");
+    if (tutar === null || bilgi.deger.endsWith("USD")) return H.paraYaz(bilgi.deger);
+    return `≈\u00a0${H.paraYaz(`${Math.round(tutar / 100) * 100} USD`)}`;
+  }
+
+  const gecti = (u, tarih) => tarih < u.bugun;
+  const sonTarihYaz = (u, bilgi) => (bilgi ? H.tarihYaz(bilgi.deger) + (gecti(u, bilgi.deger) ? " (geçti)" : "") : "yok");
+
+  // ---------------------------------------------------------------- 2. Okullar
+
+  const BOLUMLER = { hedef: "Hedef", garanti: "Garanti", istediklerim: "İstediklerim" };
+  const ALANLAR = { is_analitigi: "İş analitiği", veri_bilimi: "Veri bilimi", finans: "Finans", istatistik: "İstatistik",
+    ekonomi: "Ekonomi", isletme: "İşletme (MBA)" };
+  const DESTEK = { yazili: ["yazılı garanti", "yesil"], cogu: ["çoğu alıyor", "mavi"], sinirli: ["sınırlı sayıda", "gri"] };
+  const AGIRLIKLAR = { ise_girme: ["İşe girme oranı"], prestij: ["Prestij"], ucret: ["Ücret", "Ucuz olan daha çok puan alır."],
+    uygunluk: ["Hedefine uygunluk", "En çok ABD'deki STEM programları, sonra İngiltere, İrlanda ve Kanada."] };
+
+  // Listenin sıralanabildiği bilgiler. azalan: büyük olan üstte.
+  const SIRALAMA = {
+    puan: { ad: "Puan", azalan: true, deger: (s) => s.puan.puan },
+    ucret: { ad: "Ücret", deger: (s, u) => H.dolar(s.p.bilgiler.ucret, u.portal.kurlar) },
+    prestij: { ad: "Prestij", deger: (s) => (s.p.bilgiler.prestij ? Number(s.p.bilgiler.prestij.deger) : null) },
+    ise_girme: { ad: "İşe girme", azalan: true, deger: (s) => (s.p.bilgiler.ise_girme ? parseFloat(s.p.bilgiler.ise_girme.deger) : null) },
+    son_tarih: { ad: "Son tarih", deger: (s) => s.p.bilgiler.son_tarih?.deger ?? null },
+    okul: { ad: "Okul", deger: (s) => s.p.okul },
+  };
+
+  function sirala(satirlar, secim, u) {
+    const { deger, azalan } = SIRALAMA[secim.sira];
+    const yon = Boolean(azalan) === secim.ters ? 1 : -1;
+    const ada = (a, b) => a.p.okul.localeCompare(b.p.okul, "tr");
+    return [...satirlar].sort((a, b) => {
+      const [x, y] = [deger(a, u), deger(b, u)];
+      if (x === null || y === null) return (x === null) - (y === null) || ada(a, b);     // bilgisi olmayan hep sonda
+      return yon * (typeof x === "string" ? x.localeCompare(y, "tr") : x - y) || ada(a, b);
+    });
+  }
+
+  /** Aramada büyük harf, nokta ve şapka fark etmesin: "Zürih" ile "zurih" aynı. */
+  const sade = (yazi) => yazi.replace(/[İIı]/g, "i").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const ulkeUyar = (p, ulke) => !ulke || p.ulke === ulke || (ulke === "Avrupa" && p.ulke === "İrlanda");
+
+  function okullar(u, bolum) {
+    const sayilar = { hedef: 0, garanti: 0, istediklerim: u.yildizlilar().length };
+    for (const p of u.programlar) sayilar[p.liste] += 1;
+    const liste = e("div");
+    const doldur = () => liste.replaceChildren(...(bolum === "istediklerim" ? istediklerim(u) : programListesi(u, bolum)));
+    doldur();
+    return e("div", null,
+      e("div", { class: "baslik" }, e("h1", null, "Okullar"),
+        bolum === "hedef" && dugme("Ağırlıklar", () => { u.gorunum.agirlikAcik = !u.gorunum.agirlikAcik; u.ciz(); },
+          { "aria-expanded": String(u.gorunum.agirlikAcik), "data-anahtar": "agirliklar" })),
+      e("nav", { class: "bolumler", "aria-label": "Listeler" }, Object.entries(BOLUMLER).map(([anahtar, ad]) => e("a",
+        { href: `#okullar/${anahtar}`, "aria-current": anahtar === bolum && "page" }, ad, " ", e("span", null, sayilar[anahtar])))),
+      bolum === "hedef" && u.gorunum.agirlikAcik && agirlikPaneli(u, doldur),
+      bolum === "garanti" && e("p", { class: "aciklama" }, "Garanti olan destek, kabul değil. Önce desteği kesin olan, sonra cebinden az çıkan."),
+      bolum === "hedef" && !H.gecerliNot(u.profil) && e("p", { class: "aciklama" }, "Hangisinin sana zor, hangisinin denk olduğunu görmek için ",
+        e("a", { href: "#profilim" }, "Profilim"), " ekranına notunu ya da hedefini gir."),
+      bolum !== "istediklerim" && suzgec(u, bolum, doldur),
+      liste);
+  }
+
+  function agirlikPaneli(u, doldur) {
+    const kaydiricilar = Object.entries(AGIRLIKLAR).map(([anahtar, [ad, alt]]) => kaydirici({
+      ad, alt, en_az: 0, en_cok: 100, adim: 5, deger: u.profil.agirlik[anahtar], yaz: String, anahtar: `agirlik:${anahtar}`,
+      surerken: (sayi) => { u.profil.agirlik = { ...u.profil.agirlik, [anahtar]: sayi }; doldur(); },
+      birakinca: () => u.degistir({}),
+    }));
+    return e("section", { class: "panel", "aria-label": "Ağırlıklar" },
+      e("p", { class: "aciklama" }, "Senin için önemli olanı artır, liste hemen yeniden sıralanır. Toplamın 100 olması gerekmez."),
+      e("div", { class: "kaydiricilar" }, kaydiricilar),
+      dugme("İlk ayarlara dön", () => u.degistir({ agirlik: { ...H.AGIRLIK } }), { "data-anahtar": "agirlik-ilk" }));
+  }
+
+  /** Kaydırmalı ayar. surerken her harekette, birakinca parmağını çekince çalışır. */
+  function kaydirici({ ad, alt, en_az, en_cok, adim, deger, bos, yaz, anahtar, surerken, birakinca }) {
+    const sonuc = e("output", null, deger === null ? "girilmedi" : yaz(deger));
+    const girdi = e("input", { type: "range", min: en_az, max: en_cok, step: adim, value: deger ?? bos, "data-anahtar": anahtar,
+      "aria-valuetext": sonuc.textContent, onchange: birakinca, oninput: () => {
+        sonuc.textContent = yaz(Number(girdi.value));
+        girdi.setAttribute("aria-valuetext", sonuc.textContent);
+        surerken(Number(girdi.value));
+      } });
+    return e("label", { class: "kaydirici" }, e("span", null, ad), sonuc, girdi, alt && e("small", null, alt));
+  }
+
+  function suzgec(u, bolum, doldur) {
+    const secim = u.gorunum[bolum];
+    const programlar = u.programlar.filter((p) => p.liste === bolum);
+    const ulkeler = ["", "ABD", "İngiltere", "Kanada", "Avrupa"].filter((ulke) => programlar.some((p) => ulkeUyar(p, ulke)));
+    const secici = (anahtar, ad, secenekler) => e("select", { "aria-label": ad, "data-anahtar": `${bolum}:${anahtar}`,
+      onchange: (olay) => { Object.assign(secim, { [anahtar]: olay.target.value }, anahtar === "sira" && { ters: false }); u.ciz(); } },
+    secenekler.map(([deger, yazi]) => e("option", { value: deger, selected: secim[anahtar] === deger }, yazi)));
+    return e("div", { class: "suzgec" },
+      e("div", { class: "cipler", role: "group", "aria-label": "Ülke" }, ulkeler.map((ulke) => e("button", { type: "button",
+        "aria-pressed": String(secim.ulke === ulke), "data-anahtar": `${bolum}:ulke:${ulke}`,
+        onclick: () => { secim.ulke = ulke; u.ciz(); } }, ulke || "Tümü"))),
+      e("div", { class: "secimler" },
+        e("input", { type: "search", placeholder: "Okul ara", "aria-label": "Okul ara", value: secim.ara, "data-anahtar": `${bolum}:ara`,
+          oninput: (olay) => { secim.ara = olay.target.value; doldur(); } }),
+        secici("alan", "Alan", [["", "Tüm alanlar"], ...Object.entries(ALANLAR).filter(([a]) => programlar.some((p) => p.alan === a))]),
+        bolum === "hedef" && !u.genis.matches && secici("sira", "Sıralama",
+          ["puan", "ucret", "prestij", "ise_girme"].map((a) => [a, `${SIRALAMA[a].ad}${{ puan: "a", ucret: "e", prestij: "e", ise_girme: "ye" }[a]} göre`]))));
+  }
+
+  /** Hedef ya da garanti listesi. Sana kapalı programlar en altta, nedeniyle durur. */
+  function programListesi(u, bolum) {
+    const secim = u.gorunum[bolum];
+    const uyan = u.programlar.filter((p) => p.liste === bolum && ulkeUyar(p, secim.ulke) && (!secim.alan || p.alan === secim.alan)
+      && sade(`${p.okul} ${p.program} ${p.sehir} ${p.ulke}`).includes(sade(secim.ara.trim())));
+    if (!uyan.length) {
+      return [e("div", { class: "bos" }, e("p", null, "Aradığına uyan program yok."),
+        dugme("Süzgeci temizle", () => { Object.assign(secim, { ulke: "", alan: "", ara: "" }); u.ciz(); }))];
+    }
+    const acik = uyan.filter((p) => !p.engel);
+    const kapali = uyan.filter((p) => p.engel);
+    const sirali = bolum === "hedef" ? sirala(acik.map((p) => hazirla(u, p)), secim, u)
+      : H.garantiSirala(acik, u.portal.kurlar).map((p) => hazirla(u, p));
+    const cizilen = u.genis.matches ? (bolum === "hedef" ? hedefTablo : garantiTablo)(u, sirali)
+      : e("ul", { class: "kartlar" }, sirali.map((s) => (bolum === "hedef" ? hedefKart : garantiKart)(u, s)));
+    return [sirali.length > 0 && cizilen,
+      kapali.length > 0 && e("section", { class: "kapali" }, e("h2", null, "Sana uygun olmayanlar"),
+        e("ul", { class: "kartlar" }, kapali.map((p) => kart(u, p, [e("p", null, p.engel)]))))].filter(Boolean);
+  }
+
+  /** Listelerdeki satır: logo, ad, altında ne verilirse; sağında puan ve yıldız. */
+  function kart(u, p, altindakiler, sagda) {
+    return e("li", null,
+      e("a", { class: "kart", href: `#okul/${p.kimlik}` }, logo(p),
+        e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program), altindakiler), sagda),
+      yildiz(u, p));
+  }
+
+  function hedefKart(u, { p, puan, zorluk }) {
+    const { prestij, ucret, ise_girme } = p.bilgiler;
+    return kart(u, p, [
+      e("p", null, `${prestij ? `QS ${prestij.deger}` : "QS sırası yok"}, ${ucret ? dolarla(ucret, u.portal.kurlar) : "ücret yok"}`),
+      e("p", { class: ise_girme ? null : "s" }, ise_girme ? `İşe girme ${H.oranYaz(ise_girme.deger).oran}` : "İşe girme oranı yok"),
+    ], e("span", { class: "kart-sag" },
+      puan.puan === null ? e("small", null, "puan yok") : e("strong", null, gizli("Puan "), puan.puan),
+      zorluguBelli(zorluk) && zorlukHapi(zorluk),
+      puan.eksik.length > 0 && e("small", null, "eksik veri")));
+  }
+
+  function garantiKart(u, { p, zorluk }) {
+    const eksik = H.eksikZorunlular(p, u.profil, u.portal.yol);
+    return kart(u, p, [
+      e("small", null, p.sehir),
+      e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket]), zorluguBelli(zorluk) && zorlukHapi(zorluk)),
+      e("p", null, p.destek.kapsam),
+      e("p", { class: "s" }, `Destekle okul ücreti: ${dolarla(p.bilgiler.cepten, u.portal.kurlar)}`),
+      p.destek.uluslararasi === "sor" && e("p", { class: "s" }, "Uluslararası öğrenciye açık mı, okula sor"),
+      eksik.length > 0 && e("p", { class: "s" }, `Zorunlu ders eksik: ${eksik.join(", ")}`),
+    ]);
+  }
+
+  /** Bilgisayardaki tablo. Sütun: [başlık, hücre(satır), sıralama anahtarı, sınıf adı]. */
+  function tablo(u, satirlar, sutunlar, secim) {
+    const baslik = ([ad, , anahtar, sinif]) => {
+      if (!anahtar) return e("th", { scope: "col", class: sinif }, ad);
+      const secili = secim.sira === anahtar;
+      const azalan = Boolean(SIRALAMA[anahtar].azalan) !== secim.ters;
+      const tikla = () => { Object.assign(secim, secili ? { ters: !secim.ters } : { sira: anahtar, ters: false }); u.ciz(); };
+      return e("th", { scope: "col", "aria-sort": secili && (azalan ? "descending" : "ascending") },
+        e("button", { type: "button", onclick: tikla, "data-anahtar": `sutun:${anahtar}` }, ad,
+          e("span", { class: "ok", "aria-hidden": "true" }, secili ? (azalan ? "▼" : "▲") : "")));
+    };
+    return e("table", { class: "tablo" },
+      e("thead", null, e("tr", null, sutunlar.map(baslik), e("th", { scope: "col" }, gizli("Yıldız")))),
+      e("tbody", null, satirlar.map((s) => e("tr", null, sutunlar.map(([, hucre, , sinif], sira) => e(sira ? "td" : "th",
+        sira ? { class: sinif } : { scope: "row" }, hucre(s))), e("td", null, yildiz(u, s.p))))));
+  }
+
+  const okulHucresi = ({ p }) => e("a", { class: "kart", href: `#okul/${p.kimlik}` }, logo(p),
+    e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program)));
+
+  function hedefTablo(u, satirlar) {
+    return tablo(u, satirlar, [
+      ["Okul", okulHucresi, "okul"],
+      ["Puan", ({ puan }) => [puan.puan === null ? e("span", { class: "s" }, "yok") : e("strong", null, puan.puan),
+        puan.eksik.length > 0 && e("small", null, "eksik veri")], "puan"],
+      ["Zorluk", ({ zorluk }) => zorlukHapi(zorluk)],
+      ["QS sırası", ({ p }) => p.bilgiler.prestij?.deger || "yok", "prestij"],
+      ["Ücret", ({ p }) => dolarla(p.bilgiler.ucret, u.portal.kurlar), "ucret"],
+      ["İşe girme", ({ p }) => {
+        if (!p.bilgiler.ise_girme) return e("span", { class: "s" }, "yok");
+        const { oran, sure } = H.oranYaz(p.bilgiler.ise_girme.deger);
+        return [oran, e("small", null, sure)];
+      }, "ise_girme"],
+      ["Şehir", ({ p }) => p.sehir, null, "sehir"],      // dar pencerede gizlenir
+      ["Son tarih", ({ p }) => sonTarihYaz(u, p.bilgiler.son_tarih), "son_tarih"],
+    ], u.gorunum.hedef);
+  }
+
+  function garantiTablo(u, satirlar) {
+    return tablo(u, satirlar, [
+      ["Okul", okulHucresi],
+      ["Destek", ({ p }) => [hap(...DESTEK[p.destek.etiket]), e("p", null, p.destek.kapsam),
+        p.destek.uluslararasi === "sor" && e("p", { class: "s" }, "Uluslararası öğrenciye açık mı, okula sor")]],
+      ["Destekle okul ücreti", ({ p }) => dolarla(p.bilgiler.cepten, u.portal.kurlar)],
+      ["Zorluk", ({ zorluk }) => [zorlukHapi(zorluk), zorluk.etiket === "zor" && e("small", null, zorluk.neden)]],
+      ["Şehir", ({ p }) => p.sehir],
+      ["Son tarih", ({ p }) => sonTarihYaz(u, p.bilgiler.son_tarih)],
+    ], u.gorunum.garanti);
+  }
+
+  // ---------------------------------------------------------------- 3. İstediklerim
+
+  function istediklerim(u) {
+    const secili = u.yildizlilar();
+    if (!secili.length) {
+      return [e("div", { class: "bos" }, e("h2", null, "Henüz yıldızladığın program yok"),
+        e("p", null, "Hedef ya da Garanti listesinde bir programın yanındaki yıldıza dokun. Program giriş yoluyla birlikte buraya gelir."),
+        e("a", { class: "dugme", href: "#okullar/hedef" }, "Hedef okullara git"))];
+    }
+    const eksikler = H.ortakEksikler(secili, u.profil, u.portal.yol).slice(0, 5);
+    return [
+      eksikler.length > 0 && e("section", { class: "panel" }, e("h2", null, "Önce şunlar"),
+        e("p", { class: "aciklama" }, "İstediğin programların ortak dersleri, en çok istenenden başlayarak."),
+        eksikler.map((k) => e("div", { class: "r" },
+          e("span", null, k.baslik, e("small", null, `${k.sayi} programda ${k.zorunlu === k.sayi ? "zorunlu" : k.zorunlu ? `var, ${H.ekli(k.zorunlu)} zorunlu tutuyor` : "öneriliyor"}`)),
+          hap(...DURUM[k.durum])))),
+      e("ul", { class: "kartlar istenen" }, secili.map((p) => {
+        const { toplam, biten, siradaki } = H.ozet(p, u.profil, u.portal.yol);
+        const tarih = p.bilgiler.son_tarih && H.seninTarihin(p.bilgiler.son_tarih.deger);
+        return kart(u, p, p.engel ? [e("p", null, `Sana uygun değil: ${p.engel}`)] : [
+          e("p", null, ilerleme(biten, toplam)),
+          e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${(biten / toplam) * 100}%` })),
+          siradaki && e("p", null, `Sırada: ${siradaki.simdi}`),
+          e("p", { class: "s" }, tarih ? `Başvuru: ${H.tarihYaz(tarih)} (tahmin)` : "Başvuru tarihini okul yazmıyor"),
+        ]);
+      })),
+    ].filter(Boolean);
+  }
+
+  function ilerleme(biten, toplam) {
+    if (!biten) return `${toplam} adım, hiçbiri tamam değil`;
+    return biten === toplam ? `${toplam} adımın hepsi tamam` : `${toplam} adımın ${H.ekli(biten)} tamam`;
+  }
+
+  // ---------------------------------------------------------------- 4. Okul ayrıntısı
+
+  const DURUM = { tamam: ["tamam", "yesil"], planinda: ["planında", "mavi"], eksik: ["eksik", "sari"], sor: ["okula sor", "gri"] };
+  const SCORECARD_ALANI = { 5213: "iş analitiği", 5202: "işletme yönetimi", 2705: "istatistik" };
+
+  function ayrinti(u, kimlik) {
+    const p = u.programlar.find((x) => x.kimlik === kimlik);
+    const geri = e("a", { class: "geri", href: u.sonListe }, simge(GERI, 20), "Okullar");
+    if (!p) return e("div", null, geri, e("div", { class: "bos" }, e("h1", null, "Bu program listede yok"), e("p", null, "Kaldırılmış ya da adresi değişmiş olabilir.")));
+    const { puan, zorluk } = hazirla(u, p);
+    const stem = p.stem === true ? "STEM" : p.stem === false ? "STEM değil" : p.ulke === "ABD" ? "STEM olduğu yazmıyor" : null;
+    return e("article", { class: "ayrinti" }, geri,
+      e("header", { class: "ayrinti-ust" }, logo(p, true),
+        e("div", { class: "kart-orta" }, e("h1", null, p.okul), e("p", null, p.program),
+          e("small", null, [p.sehir, p.ulke === "Avrupa" ? null : p.ulke, p.sure_ay && `${p.sure_ay} ay`, stem].filter(Boolean).join(", "))),
+        yildiz(u, p)),
+      p.engel ? e("p", { class: "uyari" }, e("b", null, "Sana uygun değil. "), `${p.engel}.`.replace("..", "."))
+        : e("div", { class: "ozet" },
+          p.liste === "hedef" && e("div", { class: "ozet-puan" }, e("strong", null, puan.puan ?? "yok"), e("small", null, "puan")),
+          e("div", null, zorlukHapi(zorluk), e("p", null, `${zorluk.neden}.`), p.liste === "hedef" && puanDokumu(u, p, puan))),
+      minorUyarisi(u, p),
+      e("div", { class: "ayrinti-govde" },
+        e("div", { class: "alan-bilgi" }, p.destek && destekKutusu(u, p), sayilar(u, p), kimlerAliniyor(u, p)),
+        !p.engel && girisYolu(u, p),
+        e("div", { class: "alan-sart" }, sartlar(p), calismaIzni(u, p))));
+  }
+
+  /** "Math minor'ı bırakırsan..." uyarısı, yalnızca gerçekten bir zorunlu dersi etkiliyorsa. */
+  function minorUyarisi(u, p) {
+    if (p.engel || !u.profil.minor) return null;
+    const simdi = H.eksikZorunlular(p, u.profil, u.portal.yol);
+    const kapali = H.eksikZorunlular(p, { ...u.profil, minor: false }, u.portal.yol).filter((ders) => !simdi.includes(ders));
+    return kapali.length > 0 && e("p", { class: "uyari" }, `Math minor'ı bırakırsan zorunlu dersler eksik kalır: ${kapali.join(", ")}.`);
+  }
+
+  function puanDokumu(u, p, puan) {
+    const olcu = H.olculer(p, u.portal.kurlar);
+    return e("details", { class: "dokum" }, e("summary", null, puan.puan === null ? "Neden puanı yok?" : "Puan nasıl çıktı?"),
+      e("table", null, e("thead", null, e("tr", null, ["Ölçü", "100 üzerinden", "Ağırlık"].map((ad) => e("th", { scope: "col" }, ad)))),
+        e("tbody", null, Object.entries(AGIRLIKLAR).map(([anahtar, [ad]]) => e("tr", null, e("th", { scope: "row" }, ad),
+          e("td", null, olcu[anahtar] === null ? "veri yok" : Math.round(olcu[anahtar])), e("td", null, u.profil.agirlik[anahtar]))))),
+      puan.eksik.length > 0 && e("p", null, puan.puan === null ? "İki ölçü birden eksik olunca puan verilmez." : "Eksik ölçü hesaba katılmadı."));
+  }
+
+  /** Solda adı, sağda değeri, altında açıklaması olan satır. */
+  function satir(ad, deger, alt) {
+    const aciklama = [alt].flat().filter(Boolean);
+    return e("div", { class: "satir" }, e("div", { class: "r" }, e("span", { class: "s" }, ad), e("b", null, deger)),
+      aciklama.length > 0 && e("small", null, aciklama));
+  }
+
+  function destekKutusu(u, p) {
+    const d = p.destek;
+    const kontrol = p.bilgiler.destek?.durum === "kontrol";
+    return e("section", { class: "destek" }, e("h2", null, "Destek"), hap(...DESTEK[d.etiket]), kontrol && hap("kontrol et", "sari"),
+      e("p", null, `${d.kapsam}.`),
+      kontrol && e("p", { class: "uyari" }, `${p.bilgiler.destek.neden}. Desteğin sürdüğünü okuldan doğrula.`),
+      satir("Destekle okul ücreti", dolarla(p.bilgiler.cepten, u.portal.kurlar), p.bilgiler.cepten?.yil),
+      satir("Karşılığında", d.saat ? `haftada ${d.saat} saat` : "okul yazmıyor"),
+      satir("Uluslararası öğrenci", d.uluslararasi === "acik" ? "alabiliyor" : "okula sor"),
+      satir("Destek için son tarih", d.son_tarih ? H.tarihYaz(d.son_tarih) + (gecti(u, d.son_tarih) ? " (geçti)" : "") : "okul yazmıyor"),
+      e("small", null, "Kaynak: ", kaynakLinki(d.kaynak), `, ${H.tarihYaz(p.sartlar.bakildi)}`));
+  }
+
+  /** Kaynağı, yılı ve son kontrol tarihiyle bir sayı. Yoksa "yok" der. */
+  function bilgiSatiri(ad, bilgi, yaz, ek) {
+    if (!bilgi) return satir(ad, e("span", { class: "s" }, "yok"), "Okulun sayfasında bulunamadı.");
+    const durum = { kontrol: hap("kontrol et", "sari"), eski: hap("yenisi çıkmış olabilir", "sari") }[bilgi.durum];
+    return satir(ad, [yaz(bilgi.deger), durum && [" ", durum]], [
+      bilgi.durum === "kontrol" && `${bilgi.neden}; eski değer duruyor. `,
+      `${buyukHarfle([ek, bilgi.yil, bilgi.not].filter(Boolean).join(", "))}. `,
+      kaynakLinki(bilgi.kaynak), `, ${H.tarihYaz(bilgi.bakildi)}${bilgi.elle ? ", elle girildi" : ""}`]);
+  }
+
+  function sayilar(u, p) {
+    const b = p.bilgiler;
+    const { kurlar } = u.portal;
+    const parayla = (deger) => (deger.endsWith("USD") || H.dolar({ deger }, kurlar) === null ? H.paraYaz(deger)
+      : `${H.paraYaz(deger)} (${dolarla({ deger }, kurlar)})`);
+    return e("section", null, e("h2", null, "Sayılar"),
+      bilgiSatiri("Okul ücreti", b.ucret, parayla, p.destek ? "Destek öncesi" : "Programın tamamı"),
+      p.liste === "hedef" && bilgiSatiri("Prestij", b.prestij, (deger) => `QS ${deger}`, p.siralama),
+      bilgiSatiri("İşe girme", b.ise_girme, (deger) => `${H.oranYaz(deger).oran}, ${H.oranYaz(deger).sure}`),
+      b.maas && bilgiSatiri("Maaş", b.maas, (deger) => {
+        const [sayi, para, tur] = deger.split(" ");
+        return `${H.paraYaz(`${sayi} ${para}`)}, ${tur}`;
+      }),
+      p.abd_maasi && satir("ABD'nin resmî verisi", H.paraYaz(`${p.abd_maasi.deger} USD`), [
+        `Bu okulda ${SCORECARD_ALANI[p.abd_maasi.alan]} alan kodundan mezun olanların 1 yıl sonraki ortanca maaşı. Uluslararası öğrencileri kapsamıyor. `,
+        kaynakLinki(`https://collegescorecard.ed.gov/school/?${p.abd_maasi.okul}`), `, ${H.tarihYaz(u.portal.guncellendi)}`]),
+      bilgiSatiri("Bu yılki son tarih", b.son_tarih, () => sonTarihYaz(u, b.son_tarih)),
+      b.son_tarih && satir("Senin son tarihin", `${H.tarihYaz(H.seninTarihin(b.son_tarih.deger))}`, "Bu yılki tarihten tahmin. Okul 2030 güzünde kesinleştirir."));
+  }
+
+  /** Okulun kendi yayımladığı sınıf bilgisi: aldığı öğrencilerin notu, sınavı, deneyimi ve bölümü. */
+  function kimlerAliniyor(u, p) {
+    const s = p.sinif;
+    if (!s && !p.kisi) return e("section", null, e("h2", null, "Kimler alınıyor"), e("p", { class: "aciklama" }, "Okulun sayfasında sınıf bilgisi bulunamadı."));
+    const { ortalama, tur, aralik, gre, gre_tur, gre_aralik, deneyim_ay, basvuru, kabul, kisi, bolumler } = s || {};
+    const not = H.gecerliNot(u.profil);
+    const kontrol = p.bilgiler.sinif;
+    const eskimis = kontrol && kontrol.durum !== "tamam";
+    const yakin = (bolumler || []).filter((b) => b.yakin).reduce((t, b) => t + b.yuzde, 0);
+    return e("section", null, e("h2", null, "Kimler alınıyor"),
+      eskimis && e("p", null, hap("yenisi çıkmış olabilir", "sari")),
+      ortalama && satir("Not ortalaması", `${H.notYaz(ortalama)} ${tur}`, [aralik && `${H.notYaz(aralik[0])} ile ${H.notYaz(aralik[1])} arası. `,
+        not && `${buyukHarfle(not.ad)} ${H.notYaz(not.sayi)}.`]),
+      (gre || gre_aralik) && satir("GRE sayısal", gre ? `${gre} ${gre_tur}` : `${gre_aralik.join("-")} arası`,
+        [gre && gre_aralik && `Çoğu ${gre_aralik.join("-")} arası. `, u.profil.gre !== null && `Seninki ${u.profil.gre}.`]),
+      deneyim_ay && satir("İş deneyimi", `ortalama ${H.sureYaz(deneyim_ay)}`),
+      basvuru && satir("Başvuran", `${H.sayiYaz(basvuru)} kişi`, kabul && `${H.sayiYaz(kabul)} kişi kabul edilmiş, başvuranların %${H.ekli(Math.round((kabul / basvuru) * 100))}.`),
+      (kisi || p.kisi) && satir("Sınıf", kisi ? `${kisi} kişi` : `en çok ${p.kisi} kişi`, kisi && p.kisi && `En çok ${p.kisi} kişi alıyor.`),
+      bolumler && e("div", { class: "satir" }, e("div", { class: "r" }, e("span", { class: "s" }, "Hangi bölümlerden"),
+        yakin > 0 && e("b", null, `%${H.ekli(yakin)} sana yakın`)), dagilim(bolumler)),
+      s?.not && e("p", { class: "aciklama" }, `${s.not}.`),
+      s ? e("small", null, "Kaynak: ", s.kaynaklar.map((adres, sira) => [sira > 0 && ", ", kaynakLinki(adres)]), `, ${s.yil}, ${H.tarihYaz(eskimis ? s.bakildi : kontrol?.bakildi || s.bakildi)}`)
+        : e("small", null, "Kaynak: ", kaynakLinki(p.sartlar.kaynak), `, ${H.tarihYaz(p.sartlar.bakildi)}`));
+  }
+
+  /** Bölümlerin payı. Mavi çubuk ve kalın yazı: ekonomi ya da işletme alanından. */
+  const dagilim = (bolumler) => e("ul", { class: "dagilim" }, bolumler.map((b) => e("li", { class: b.yakin && "yakin" },
+    e("span", null, b.ad, b.yakin && gizli(" (sana yakın)")), e("span", null, `%${b.yuzde}`),
+    e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${b.yuzde}%` })))));
+
+  // Giriş yolu: solda zaman, ortada duraklar, sonunda okulun logosu.
+  function girisYolu(u, p) {
+    const adimlar = H.girisYolu(p, u.profil, u.portal.yol);
+    const biten = adimlar.filter((a) => a.durum === "tamam").length;
+    let oncekiZaman = null;
+    const satirlar = adimlar.map((a) => {
+      const ayniZaman = a.zaman === oncekiZaman;
+      oncekiZaman = a.zaman;
+      const zorunluluk = a.zorunlu === true ? "zorunlu" : a.zorunlu === false && (["ders", "deneyim"].includes(a.tur) ? "önerilen" : "isteğe bağlı");
+      const ozellik = { class: `durak ${a.durum}`, "data-anahtar": `adim:${a.id}` };
+      const durak = a.tur === "ortalama" ? e("span", ozellik)      // ortalama işaretlenmez, girdiğin nottan hesaplanır
+        : e("input", { ...ozellik, type: "checkbox", checked: a.durum === "tamam", onchange: () => u.isaretle(a.id) });
+      return e("li", { class: a.durum === "tamam" ? "adim bitti" : "adim" }, e("label", null,
+        e("span", { class: "zaman" }, ayniZaman ? gizli(a.zaman) : a.zaman), durak,
+        e("span", { class: "adim-yazi" },
+          e("span", { class: "adim-ad" }, e("b", null, a.baslik), DURUM[a.durum] && hap(...DURUM[a.durum])),
+          (zorunluluk || a.ayrinti) && e("small", null, zorunluluk && `${buyukHarfle(zorunluluk)}. `, a.ayrinti))));
+    });
+    return e("section", { class: "alan-yol" }, e("h2", null, "Bu programı istiyorsan"),
+      e("p", { class: "aciklama" }, `${ilerleme(biten, adimlar.length)}. Yaptıkça işaretle; bir dersi burada işaretlersen öbür programlarda da tamam olur.`),
+      e("ol", { class: "yol" }, satirlar,
+        e("li", { class: "varis" }, e("span", { class: "zaman" }, "Master"), logo(p), e("span", null, e("b", null, p.okul), e("small", null, p.program)))),
+      e("p", { class: "aciklama" }, "Bunlar girmek için gerekenler; hepsini yapmak kabul demek değil."));
+  }
+
+  function sartlar(p) {
+    const s = p.sartlar;
+    const yok = () => e("span", { class: "s" }, "okul yazmıyor");
+    const { en_az } = s.ortalama;
+    const sinavAdi = s.sinav.tur || "GRE ya da GMAT";
+    const sinav = { zorunlu: `${sinavAdi} zorunlu`, istege_bagli: `${sinavAdi} isteğe bağlı`, kosullu: `${sinavAdi}, bazı adaylar muaf`, yok: "istemiyor" };
+    const dil = [s.ingilizce.toefl !== null && `TOEFL ${s.ingilizce.toefl}`, s.ingilizce.ielts !== null && `IELTS ${H.sayiYaz(s.ingilizce.ielts)}`].filter(Boolean).join(" ya da ");
+    return e("section", null, e("h2", null, "Okulun yazdığı şartlar"),
+      satir("Not ortalaması", en_az === null ? yok() : `en az ${H.notYaz(en_az)}`, [s.ortalama.not && `${s.ortalama.not}. `, s.ortalama.kaynak && kaynakLinki(s.ortalama.kaynak)]),
+      satir("Sınav", sinav[s.sinav.durum] || yok(), [s.sinav.en_az !== null && `${H.enAzSinav(s.sinav)}. `, s.sinav.not && `${s.sinav.not}.`]),
+      satir("İngilizce sınavı", s.ingilizce.muaf ? "ABD'de okuduğun için muafsın" : dil || yok(),
+        s.ingilizce.muaf === null && dil && "ABD'de okuyan muaf mı, okul yazmıyor."),
+      satir("Referans mektubu", s.referans.sayi ?? (s.referans.not ? "istiyor" : yok()), s.referans.not && `${buyukHarfle(s.referans.not)}.`),
+      satir("Yazı ya da video", s.yazi || yok()),
+      satir("Mülakat", s.mulakat || yok()),
+      satir("İş deneyimi", s.is_deneyimi || yok()),
+      s.ozel.length > 0 && e("ul", { class: "notlar" }, s.ozel.map((not) => e("li", null, `${not}.`))),
+      e("small", null, "Kaynak: ", kaynakLinki(s.kaynak), `, ${H.tarihYaz(s.bakildi)}`),
+      e("p", null, dis(p.sayfa, "Programın sayfasını aç")));
+  }
+
+  function calismaIzni(u, p) {
+    const stem = { true: "Mezuniyetten sonra 12 ay çalışma izni (OPT), program STEM sayıldığı için 24 ay daha.",
+      false: "Mezuniyetten sonra 12 ay çalışma izni (OPT). Program STEM sayılmadığı için uzatması yok.",
+      null: "Mezuniyetten sonra 12 ay çalışma izni (OPT). STEM ise 24 ay daha var; okul STEM olduğunu yazmıyor, sor." };
+    return e("section", null, e("h2", null, "Mezun olunca"), p.izin.map((ulke) => {
+      const izin = u.portal.izin.ulkeler[ulke];
+      return e("div", { class: "satir" }, e("b", null, ulke), e("p", null, ulke === "ABD" ? stem[p.stem] : izin.ozet),
+        e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `, ${H.tarihYaz(u.portal.izin.bakildi)}`),
+        (izin.teklifler || []).map((t) => e("p", { class: "teklif" }, hap("teklif", "sari"), " ", e("b", null, t.ad), ". ", t.ayrinti, " ", dis(t.kaynak, "Resmî belge"))));
+    }));
+  }
+
+  // ---------------------------------------------------------------- 5. Profilim
+
+  // Öneri gruplarının başlığı ve açıklaması. Sıra ekrandaki sıradır.
+  const ONERI_GRUPLARI = {
+    zor: ["Zor, ama denemeye değer", "QS'te ilk 10'da ya da aldığı öğrencilerin notu seninkinden yüksek."],
+    denk: ["Sana denk", "Notun, aldığı öğrencilerinkine yakın ya da üstünde."],
+    guvenli: ["Güvenli", "Notun, aldığı öğrencilerin ortalamasının üstünde. Yine de kesin kabul demek değil."],
+    notsuz: ["Not ortalaması yazmayanlar", "Yazdığı şartları tutuyorsun, ama aldığı öğrencilerin notunu açıklamıyor."],
+    destek: ["Asistanlık ya da burs verenler", "Garanti listesinden, desteği en kesin olan önce."],
+  };
+
+  // Öğrencilerin kendi yazdığı kabul kayıtları: [adres, ad, açıklama]. GradCafe'nin şartları link vermeyi yasaklıyor, adresi yazıyla durur.
+  const OGRENCI_SITELERI = [
+    [null, "The GradCafe: thegradcafe.com/survey", "Her alandan; okul ve bölüm adıyla aranıyor. Site link verilmesini istemiyor, adresi tarayıcına yaz."],
+    ["https://gmatclub.com/forum/decision-tracker/summary-by-school.html", "GMAT Club karar takibi", "İşletme okulları, okul okul. Üyelik istemeden okunuyor."],
+    ["https://quantnet.com/tracker/", "QuantNet Tracker", "Finans mühendisliği ve finans masterları."],
+  ];
+
+  /** Solda senin bilgilerin, sağda onlara göre öneriler. Telefonda alt alta gelir. */
+  function profilim(u) {
+    const sonuc = e("div");
+    const doldur = () => sonuc.replaceChildren(...oneriler(u));
+    doldur();
+    return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Profilim")),
+      e("div", { class: "iki-sutun" }, e("div", null, notPaneli(u, doldur), stajPaneli(u), dersPaneli(u)), sonuc),
+      kayitTasima(u));
+  }
+
+  function notPaneli(u, doldur) {
+    const { profil } = u;
+    return e("section", { class: "panel form" }, e("h2", null, "Notun ve sınavın"),
+      e("p", { class: "aciklama" }, "Yalnızca bu cihazda durur, hiçbir yere gönderilmez."),
+      e("div", { class: "yan-yana" },
+        sayiAlani(u, "ortalama", "Not ortalaman", "4 üzerinden; yoksa boş bırak", "decimal", 0, 4, (s) => Math.round(s * 100) / 100),
+        sayiAlani(u, "gre", "GRE sayısal", "130-170; girmediysen boş bırak", "numeric", 130, 170, Math.round)),
+      profil.ortalama === null && kaydirici({ ad: "Hedeflediğin ortalama", alt: "Notun çıkana kadar öneriler buna göre.", en_az: 2.5, en_cok: 4, adim: 0.05,
+        bos: H.ORNEK_HEDEF, deger: profil.hedef, yaz: H.notYaz, anahtar: "hedef", birakinca: () => u.degistir({}),
+        surerken: (sayi) => { u.profil = { ...u.profil, hedef: sayi }; doldur(); } }));
+  }
+
+  function sayiAlani(u, anahtar, ad, ipucu, klavye, en_az, en_cok, yuvarla) {
+    const alt = e("small", { id: `${anahtar}-ipucu` }, ipucu);
+    const girdi = e("input", { type: "text", inputmode: klavye, autocomplete: "off", value: u.profil[anahtar] === null ? "" : String(u.profil[anahtar]).replace(".", ","),
+      "data-anahtar": `alan:${anahtar}`, "aria-describedby": alt.id, onchange: () => {
+        const yazi = girdi.value.trim().replace(",", ".");
+        const sayi = Number(yazi);
+        if (yazi !== "" && !(sayi >= en_az && sayi <= en_cok)) {
+          girdi.setAttribute("aria-invalid", "true");
+          alt.textContent = `${en_az} ile ${en_cok} arasında bir sayı yaz. Kaydedilmedi.`;
+          return;
+        }
+        u.degistir({ [anahtar]: yazi === "" ? null : yuvarla(sayi) });
+      } });
+    return e("label", { class: "alan" }, e("span", null, ad), girdi, alt);
+  }
+
+  const secenekler = (liste, secili) => liste.map(([deger, yazi]) => e("option", { value: deger, selected: deger === secili }, yazi));
+
+  function stajPaneli(u) {
+    const { stajlar } = u.profil;
+    const alan = e("select", null, secenekler(Object.entries(H.STAJ_ALANLARI).map(([anahtar, { ad }]) => [anahtar, ad])));
+    const ay = e("select", null, secenekler(Array.from({ length: 12 }, (_, i) => [i + 1, `${i + 1} ay`]), 3));
+    const yer = e("input", { type: "text", maxlength: 60, autocomplete: "off", "data-anahtar": "staj-yer" });
+    const ekle = () => {
+      u.gorunum.acik.delete("staj-ekle");
+      geriAlinabilir(u, { stajlar: [...stajlar, { alan: alan.value, ay: Number(ay.value), ad: yer.value.trim() }] }, "Stajın eklendi.");
+    };
+    return e("section", { class: "panel form" }, e("h2", null, "Stajlarım"),
+      stajlar.length === 0 && e("p", { class: "aciklama" }, "Yaptıkça ekle, alanı uyan programlar öne çıkar."),
+      stajlar.length > 0 && e("ul", null, stajlar.map((s, sira) => e("li", { class: "r staj" },
+        e("span", null, H.STAJ_ALANLARI[s.alan].ad, e("small", null, [`${s.ay} ay`, s.ad].filter(Boolean).join(", "))),
+        dugme("Sil", () => geriAlinabilir(u, { stajlar: stajlar.filter((_, i) => i !== sira) }, "Staj silindi."),
+          { "aria-label": `${H.STAJ_ALANLARI[s.alan].ad} stajını sil`, "data-anahtar": `staj-sil:${sira}` })))),
+      stajlar.length < 12 && acilir(u, "staj-ekle", "Staj ekle", e("div", { class: "form" },
+        e("div", { class: "yan-yana" }, e("label", { class: "alan" }, e("span", null, "Alanı"), alan), e("label", { class: "alan" }, e("span", null, "Süresi"), ay)),
+        e("label", { class: "alan" }, e("span", null, "Nerede (isteğe bağlı)"), yer),
+        dugme("Ekle", ekle, { "data-anahtar": "staj-ekle" }))));
+  }
+
+  /** Bitirdiğin dersler ve harfleri. Önce okulların istediği dersler, sonra planındaki öbürleri. */
+  function dersPaneli(u) {
+    const { profil } = u;
+    const { yol } = u.portal;
+    const istenen = new Set(Object.values(yol.konular).flatMap((konu) => konu.dersler));
+    const planda = H.donemler(profil, yol).flatMap((d) => d.dersler.map((ders) => ders.kod));
+    const obur = [...new Set([...planda, ...Object.keys(profil.tamam)])].filter((kod) => !istenen.has(kod));
+    const grup = (anahtar, ad, kodlar) => acilir(u, anahtar, [ad, e("small", null, `${kodlar.length} dersten ${kodlar.filter((kod) => profil.tamam[kod]).length} tanesi işaretli`)],
+      e("ul", { class: "isler" }, kodlar.map((kod) => dersSatiri(u, kod))));
+    const { hepsi, sayisal } = H.dersOrtalamasi(profil, yol);
+    return e("section", { class: "panel form" }, e("h2", null, "Aldığım dersler"),
+      e("p", { class: "aciklama" }, "Bitirdiğini işaretle, harfini seç."),
+      grup("dersler-istenen", "Okulların istediği dersler", [...istenen]),
+      grup("dersler-obur", "Planındaki öbür dersler", obur),
+      hepsi && e("div", null, e("p", null, `Girdiğin harflerden ortalaman ${H.notYaz(hepsi.ortalama)} (${hepsi.kredi} kredi).`,
+        sayisal && ` Matematik ve istatistikte ${H.notYaz(sayisal.ortalama)}.`),
+      profil.ortalama !== hepsi.ortalama && dugme("Ortalamam olarak kullan", () => geriAlinabilir(u, { ortalama: hepsi.ortalama }, "Ortalaman değişti."), { "data-anahtar": "harften-ortalama" })));
+  }
+
+  function dersSatiri(u, kod) {
+    const { profil } = u;
+    const { ad, kredi, secmeli } = u.portal.yol.dersler[kod];
+    const alindi = Boolean(profil.tamam[kod]);
+    const harfSec = (olay) => {
+      const { [kod]: _, ...notlar } = profil.notlar;
+      u.degistir({ notlar: olay.target.value ? { ...notlar, [kod]: olay.target.value } : notlar });
+    };
+    return e("li", { class: "ders" }, e("label", { class: "is" },
+      e("input", { type: "checkbox", checked: alindi, "data-anahtar": `ders:${kod}`, onchange: () => u.degistir({ tamam: { ...profil.tamam, [kod]: !alindi } }) }),
+      e("span", null, secmeli ? ad : `${kod}, ${ad}`, e("small", null, `${kredi} kredi`))),
+    alindi && e("select", { "aria-label": `${secmeli ? ad : kod} harf notu`, "data-anahtar": `harf:${kod}`, onchange: harfSec },
+      secenekler([["", "harf yok"], ...Object.keys(H.HARFLER).map((harf) => [harf, harf])], profil.notlar[kod] || "")));
+  }
+
+  /** Sağdaki bölüm: seni ne ilerletir, öneri grupları ve öğrenci sitelerinin linkleri. */
+  function oneriler(u) {
+    const { gorunum } = u;
+    const not = H.gecerliNot(u.profil);
+    const gruplar = H.oner(u.programlar.filter((p) => !gorunum.oneriAlani || p.alan === gorunum.oneriAlani), u.profil, u.portal.yol, u.portal.kurlar);
+    const dolu = Object.entries(ONERI_GRUPLARI).filter(([ad]) => gruplar[ad].length);
+    const bos = Object.entries(ONERI_GRUPLARI).filter(([ad]) => !gruplar[ad].length).map(([, [baslik]]) => baslik);
+    const neye = not ? `${buyukHarfle(not.ad)} ${H.notYaz(not.sayi)}. ` : `Örnek olarak ${H.notYaz(H.ORNEK_HEDEF)} ortalamaya göre; notunu ya da hedefini girince değişir. `;
+    const alanSec = (olay) => { gorunum.oneriAlani = olay.target.value; u.ciz(); };
+    return [
+      ilerletenler(u),
+      e("section", null,
+        e("div", { class: "baslik" }, e("h2", null, "Sana öneriler"),
+          e("select", { class: "secim", "aria-label": "Alan", "data-anahtar": "oneri-alani", onchange: alanSec },
+            secenekler([["", "Tüm alanlar"], ...Object.entries(ALANLAR)], gorunum.oneriAlani))),
+        e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez."),
+        dolu.map(([ad, [baslik, alt]]) => e("section", { class: "oneri-grubu" }, e("h3", null, baslik), e("p", { class: "aciklama" }, alt),
+          e("ul", { class: "kartlar" }, gruplar[ad].map((oneri) => oneriKarti(u, oneri))))),
+        bos.length > 0 && e("p", { class: "aciklama" }, `${gorunum.oneriAlani ? "Bu alanda" : "Şu an"} boş olan gruplar: ${bos.join("; ")}.`)),
+      ogrenciSiteleri(),
+    ].filter(Boolean);
+  }
+
+  function oneriKarti(u, { p, artilar, eksiler }) {
+    const { prestij, ucret, cepten } = p.bilgiler;
+    const { en_az } = p.sartlar.ortalama;
+    const alinan = p.sinif?.ortalama ? `sınıf ${H.TUR_ADI[p.sinif.tur]} ${H.notYaz(p.sinif.ortalama)}` : en_az !== null && `en az ${H.notYaz(en_az)} istiyor`;
+    const gerekce = (sinif, okunus, yazilar) => yazilar.map((yazi) => e("p", { class: sinif }, gizli(`${okunus}: `), yazi));
+    return kart(u, p, [
+      p.liste === "hedef" ? e("p", null, [prestij && `QS ${prestij.deger}`, ucret && dolarla(ucret, u.portal.kurlar), alinan].filter(Boolean).join(", "))
+        : [e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket])), e("p", null, `Destekle okul ücreti ${dolarla(cepten, u.portal.kurlar)}${alinan ? `, ${alinan}` : ""}`)],
+      gerekce("arti", "Artı", artilar), gerekce("eksi", "Eksi", eksiler),
+    ]);
+  }
+
+  /** En çok üç iş: yapınca en çok programı açan önce. */
+  function ilerletenler(u) {
+    const isler = H.ilerleten(u.programlar, u.profil, u.portal.yol).slice(0, 3);
+    return isler.length > 0 && e("section", { class: "panel" }, e("h2", null, "Seni en çok ne ilerletir"),
+      isler.map((is) => e("div", { class: "r" }, e("span", null, is.baslik, e("small", null, is.neden)),
+        is.degisim && dugme("Planıma ekle", () => geriAlinabilir(u, is.degisim, "Planına eklendi."), { "data-anahtar": `ilerlet:${is.id}` }))));
+  }
+
+  const ogrenciSiteleri = () => e("section", null, e("h2", null, "Öğrencilerin kabul kayıtları"),
+    e("p", { class: "aciklama" }, "Bu sitelerde öğrenciler \"şu ortalamayla şuraya kabul aldım\" diye yazıyor. Yazılanları kimse doğrulamıyor, o yüzden önerilerde kullanılmıyor; fikir almak için bak."),
+    e("ul", { class: "belgeler" }, OGRENCI_SITELERI.map(([adres, ad, alt]) => e("li", null, dis(adres, ad), e("small", null, alt)))));
+
+  function kayitTasima(u) {
+    const cikan = e("textarea", { rows: 3, readonly: true, hidden: true, "aria-label": "Kayıt metnin", onfocus: () => cikan.select() });
+    const gelen = e("textarea", { rows: 3, placeholder: "MP1: ile başlayan metni buraya yapıştır", "aria-label": "Öbür cihazın metni", spellcheck: "false" });
+    const hata = e("p", { class: "uyari", role: "alert", hidden: true });
+    const kopyala = async () => {
+      cikan.value = H.tasiYaz(u.profil);
+      cikan.hidden = false;
+      cikan.select();
+      let oldu = false;
+      try {
+        await navigator.clipboard.writeText(cikan.value);
+        oldu = true;
+      } catch {
+        oldu = document.execCommand("copy");      // eski tarayıcılar için
+      }
+      u.bildir(oldu ? "Metin kopyalandı. Öbür cihazda Getir kutusuna yapıştır." : "Metin seçildi. Kopyala deyip öbür cihaza yapıştır.");
+    };
+    const yukle = () => {
+      try {
+        geriAlinabilir(u, H.tasiOku(gelen.value, u.portal.yol), "Kayıtların geldi.");
+      } catch (sorun) {
+        hata.textContent = sorun.message;
+        hata.hidden = false;
+      }
+    };
+    return e("section", { class: "panel tasima" }, e("h2", null, "Kayıtlarımı taşı"),
+      e("p", { class: "aciklama" }, "Yıldızların, işaretlerin, notun ve stajların başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
+      e("div", { class: "iki-kutu" },
+        e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
+        e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),
+          e("small", null, "Bu cihazdaki kayıtların yerine geçer."))));
+  }
+
+  // ---------------------------------------------------------------- 6. Yol haritam
+
+  function yolHaritam(u) {
+    const { yol } = u.portal;
+    const donemler = H.donemler(u.profil, yol);
+    const simdiki = H.simdikiDonem(yol, u.bugun);
+    const siradaki = simdiki || donemler[0].ad;
+    u.gorunum.acikDonemler ||= new Set([siradaki]);
+    return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Yol haritam")),
+      e("div", { class: "iki-sutun" }, planFormu(u),
+        e("section", null, e("h2", null, "Dönem dönem"),
+          e("p", { class: "aciklama" }, `Louisiana Tech ${yol.katalog.yil} kataloğuna göre. Ders planını her dönem danışmanınla doğrula.`),
+          e("ol", { class: "yol donemler" }, donemler.map((d) => donemSatiri(u, d, d.ad === siradaki && (simdiki ? "şimdi" : "sırada")))),
+          e("small", null, "Kaynak: ", dis(yol.katalog.bolum, "Business Economics"), ", ", dis(yol.katalog.minor, "math minor"), ", ",
+            dis(yol.katalog.dersler, "ders açıklamaları"), `, ${H.tarihYaz(yol.katalog.bakildi)}`))));
+  }
+
+  function donemSatiri(u, donem, simdi) {
+    const { acikDonemler } = u.gorunum;
+    const toplam = donem.dersler.length + donem.isler.length;
+    const biten = [...donem.dersler, ...donem.isler].filter((x) => x.bitti).length;
+    const kutu = (id, bitti, ad, alt) => e("li", null, e("label", { class: bitti ? "is bitti" : "is" },
+      e("input", { type: "checkbox", checked: bitti, "data-anahtar": `is:${id}`, onchange: () => u.isaretle(id) }),
+      e("span", null, ad, alt && e("small", null, alt))));
+    const dersler = donem.dersler.map((d) => kutu(d.kod, d.bitti, d.secmeli ? d.ad : `${d.kod}, ${d.ad}`, d.not && `${d.not}.`));
+    const isler = donem.isler.map((is) => kutu(is.id, is.bitti, is.ad, (is.ayrinti || is.kaynak) && [is.ayrinti, is.kaynak && [" ", dis(is.kaynak, "Kaynak")]]));
+    const ozet = donem.dersler.length ? `${donem.dersler.length} ders, ${donem.kredi} kredi` : donem.isler[0]?.ad || "";
+    return e("li", { class: `adim donem${biten === toplam ? " bitti" : ""}` },
+      e("span", { class: "zaman" }, donem.ad, simdi && hap(simdi, "mavi")),
+      e("span", { class: `durak ${biten === toplam ? "tamam" : simdi ? "planinda" : ""}` }),
+      e("details", { open: acikDonemler.has(donem.ad), ontoggle: (olay) => acikDonemler[olay.target.open ? "add" : "delete"](donem.ad) },
+        e("summary", { "data-anahtar": `donem:${donem.ad}` }, gizli(`${donem.ad}: `), ozet, biten > 0 && e("small", null, `${toplam} işin ${H.ekli(biten)} bitti`)),
+        e("ul", { class: "isler" }, dersler, isler)));
+  }
+
+  function planFormu(u) {
+    const { profil } = u;
+    const { yol } = u.portal;
+    return e("section", { class: "panel form" }, e("h2", null, "Planım"),
+      e("p", { class: "aciklama" }, "Notun, harflerin ve stajların ", e("a", { href: "#profilim" }, "Profilim"), " ekranında."),
+      e("fieldset", null, e("legend", null, "Matematiğe hangi dersle başlıyorsun?"),
+        Object.entries(yol.planlar).map(([anahtar, plan]) => e("label", { class: "secenek" },
+          e("input", { type: "radio", name: "plan", checked: profil.plan === anahtar, "data-anahtar": `plan:${anahtar}`, onchange: () => u.degistir({ plan: anahtar }) }),
+          e("span", null, plan.ad.replace(" ile başla", ""), e("small", null, plan.kime)))),
+        e("small", null, dis(yol.katalog.yerlestirme, "Yerleştirme kuralı"))),
+      planAnahtarlari(u, profil, (yeni) => u.degistir(yeni)));
+  }
+
+  /** Math minor, programlama ve staj: hem planda hem "Şöyle olursa"da kullanılır. */
+  function planAnahtarlari(u, deger, degisince) {
+    const acKapa = (anahtar, ad, alt) => e("label", { class: "secenek" },
+      e("input", { type: "checkbox", role: "switch", checked: deger[anahtar], "data-anahtar": `ayar:${anahtar}`, onchange: () => degisince({ [anahtar]: !deger[anahtar] }) }),
+      e("span", null, ad, e("small", null, alt)));
+    return [acKapa("minor", "Math minor", "24 kredi: calculus, lineer cebir, olasılık"),
+      acKapa("programlama", "Programlama dersleri", "CIS 3153 ve CIS 3233, iki işletme seçmelisi yerine"),
+      e("fieldset", null, e("legend", null, "Başvuruya kadar yapacağın staj"), e("div", { class: "cipler" }, [0, 1, 2].map((sayi) => e("button",
+        { type: "button", "aria-pressed": String(deger.staj === sayi), "data-anahtar": `ayar:staj:${sayi}`, onclick: () => degisince({ staj: sayi }) }, sayi))))];
+  }
+
+  // ---------------------------------------------------------------- 7. Şöyle olursa
+
+  function soyleOlursa(u) {
+    const sonuc = e("div", { "aria-live": "polite" });
+    const deneme = () => ({ ...u.profil, ...u.gorunum.deneme });
+    const doldur = () => sonuc.replaceChildren(...denemeSonucu(u, deneme()));
+    const dene = (yeni) => Object.assign(u.gorunum.deneme, yeni);
+    const simdi = deneme();
+    const [notAlani, notAdi] = u.profil.ortalama === null ? ["hedef", "Hedeflediğin ortalama"] : ["ortalama", "Not ortalaman"];
+    doldur();
+    return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Şöyle olursa")),
+      e("div", { class: "iki-sutun" },
+        e("section", { class: "panel form" }, e("p", { class: "aciklama" }, "Bir şeyi değiştir, sonucu hemen gör. Deneme kaydedilmez."),
+          kaydirici({ ad: notAdi, en_az: 2.5, en_cok: 4, adim: 0.05, bos: H.ORNEK_HEDEF, deger: simdi[notAlani], yaz: H.notYaz,
+            anahtar: "dene:ortalama", surerken: (sayi) => { dene({ [notAlani]: sayi }); doldur(); } }),
+          kaydirici({ ad: "GRE sayısal", en_az: 145, en_cok: 170, adim: 1, bos: 160, deger: simdi.gre, yaz: String,
+            anahtar: "dene:gre", surerken: (sayi) => { dene({ gre: sayi }); doldur(); } }),
+          planAnahtarlari(u, simdi, (yeni) => { dene(yeni); u.ciz(); })),
+        sonuc));
+  }
+
+  function denemeSonucu(u, deneme) {
+    const alanlar = ["ortalama", "hedef", "gre", "minor", "programlama", "staj"];
+    const ayni = alanlar.every((a) => deneme[a] === u.profil[a]);
+    const sonuc = H.dene(u.programlar, u.profil, deneme, u.portal.yol);
+    const acik = u.programlar.filter((p) => !p.engel);
+    const sayac = (ad, [once, sonra], toplam) => e("div", { class: "sayac" },
+      e("strong", null, once === sonra ? sonra : [once, e("span", { class: "s", "aria-hidden": "true" }, " → "), gizli(" iken "), sonra]),
+      e("span", null, ad, e("small", null, `${toplam} program içinde`)));
+    return [
+      e("section", null, e("h2", null, "Zorunlu dersleri planında olan"),
+        sayac("Bütün programlar", sonuc.dersTamam, acik.length),
+        sayac("Garanti seçenekler", sonuc.garantiAcik, acik.filter((p) => p.liste === "garanti").length)),
+      e("section", null, e("h2", null, "Zorluğu değişenler"),
+        sonuc.degisen.length === 0 && e("p", { class: "aciklama" }, ayni ? "Şu an profilindeki değerler görünüyor." : "Bu değişiklik hiçbir programın zorluğunu değiştirmiyor."),
+        e("ul", { class: "kartlar" }, sonuc.degisen.map(({ kimlik, once, sonra }) => kart(u, u.programlar.find((p) => p.kimlik === kimlik),
+          [e("p", { class: "haplar" }, zorlukHapi({ etiket: once }), e("span", { class: "s", "aria-hidden": "true" }, "→"), gizli("yerine"), zorlukHapi({ etiket: sonra }))])))),
+      !ayni && e("div", { class: "dugmeler" },
+        dugme("Bunu profilim yap", () => {
+          u.gorunum.deneme = {};
+          geriAlinabilir(u, Object.fromEntries(alanlar.map((a) => [a, deneme[a]])), "Profilin değişti.");
+        }, { class: "dugme ana", "data-anahtar": "dene-kaydet" }),
+        dugme("Profilime dön", () => { u.gorunum.deneme = {}; u.ciz(); }, { "data-anahtar": "dene-sil" })),
+    ].filter(Boolean);
+  }
+
+  // ---------------------------------------------------------------- 8. Değişenler
+
+  const BILGI_ADI = { ucret: "okul ücreti", son_tarih: "son tarih", ise_girme: "işe girme oranı", prestij: "QS sırası", maas: "maaş",
+    cepten: "destekle okul ücreti", sinav: "sınav şartı", ingilizce: "İngilizce şartı", destek: "destek", rapor: "işe girme raporu", sinif: "sınıf profili" };
+  const ELLE_YAZILAN = ["ucret", "cepten", "prestij", "ise_girme", "maas", "son_tarih", "rapor"];      // bunlar elle.csv'de, öbürleri programın dosyasında
+
+  function degerYaz(bilgi, deger) {
+    if (deger === null || deger === undefined) return "yok";
+    if (bilgi === "ucret" || bilgi === "cepten") return H.paraYaz(deger);
+    if (bilgi === "son_tarih") return H.tarihYaz(deger);
+    if (bilgi === "ise_girme") return H.oranYaz(deger).oran;
+    if (bilgi === "maas") return H.paraYaz(deger.split(" ").slice(0, 2).join(" "));
+    return String(deger);
+  }
+
+  function degisenler(u) {
+    const { portal } = u;
+    const bekleyen = (durum) => u.programlar.flatMap((p) => Object.entries(p.bilgiler).filter(([, b]) => b.durum === durum).map(([ad, b]) => ({ p, ad, b })));
+    const kontrol = bekleyen("kontrol");
+    const eski = bekleyen("eski");
+    const haber = ({ p, ad }, alt) => e("li", null, e("span", { class: "kart" }, logo(p),
+      e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program), e("p", null, `${buyukHarfle(BILGI_ADI[ad] || ad)}: `, alt))));
+    const duzelt = ({ p, ad }) => {
+      const dosya = ELLE_YAZILAN.includes(ad) ? "elle.csv" : `ayar/programlar/${p.kimlik}.json`;
+      return u.depo ? dis(`${u.depo}/edit/main/${dosya}`, `${dosya} dosyasında düzelt`) : `doğrusunu ${dosya} dosyasına yaz`;
+    };
+    return e("div", { class: "dar" }, e("div", { class: "baslik" }, e("h1", null, "Değişenler")),
+      e("section", null, e("h2", null, kontrol.length ? `Kontrol bekleyen ${kontrol.length} bilgi` : "Kontrol bekleyen bilgi yok"),
+        kontrol.length === 0 && e("p", { class: "aciklama" }, `${H.tarihYaz(portal.guncellendi)} kontrolünde okunan bütün bilgiler yerindeydi.`),
+        e("ul", { class: "kartlar" }, kontrol.map((k) => haber(k, [`${k.b.neden}. `, dis(k.b.kaynak, "Okulun sayfası"), ", ", duzelt(k)])))),
+      eski.length > 0 && e("section", null, e("details", null, e("summary", null, `Yenisi çıkmış olabilecek ${eski.length} bilgi`),
+        e("p", { class: "aciklama" }, "Elle girilmiş ve 13 aydan eski değerler."),
+        e("ul", { class: "kartlar" }, eski.map((k) => haber(k, [`${[k.b.deger && degerYaz(k.ad, k.b.deger), k.b.yil].filter(Boolean).join(", ")}. `, dis(k.b.kaynak, "Okulun sayfası")]))))),
+      e("section", null, e("h2", null, "Son değişiklikler"),
+        portal.degisenler.length === 0 && e("p", { class: "aciklama" }, "Henüz yok. Haftalık kontrol bir ücreti, son tarihi ya da kuralı değişmiş bulunca buraya yazar."),
+        e("ul", { class: "kartlar" }, portal.degisenler.map((d) => {
+          const p = u.programlar.find((x) => x.kimlik === d.program);
+          if (p) return haber({ p, ad: d.bilgi }, [`${degerYaz(d.bilgi, d.eski)} → ${degerYaz(d.bilgi, d.yeni)}`, e("small", null, `${H.tarihYaz(d.tarih)}, `, kaynakLinki(d.kaynak))]);
+          return d.ulke ? belge({ ...d, baslik: `${d.ulke}: ${d.baslik}` }, portal) : null;
+        }))),
+      e("section", null, e("h2", null, "ABD'de çalışma izni belgeleri"),
+        e("p", { class: "aciklama" }, "Resmî Gazete'deki son belgeler, İngilizce adlarıyla. \"Teklif\" henüz kesinleşmemiş demek."),
+        e("ul", { class: "belgeler" }, portal.abd_kurallari.map((b) => belge(b, portal)))));
+  }
+
+  function belge(b, portal) {
+    const not = portal.izin.belge_notlari[b.kaynak];
+    return e("li", null, e("p", null, dis(b.kaynak, b.baslik), " ", hap(b.tur, b.tur === "teklif" ? "sari" : "gri")),
+      e("small", null, H.tarihYaz(b.tarih)), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
+  }
+
+  return { okullar, ayrinti, profilim, yolHaritam, soyleOlursa, degisenler, dis, dugme };
+})();

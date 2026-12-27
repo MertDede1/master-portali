@@ -1,0 +1,124 @@
+{
+ "kimlik": "esade-msba",
+ "okul": "ESADE",
+ "program": "MSc in Business Analytics",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Barselona, İspanya",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "esade.png",
+ "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/class-profile",
+   "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2027 mezunları",
+  "bolumler": [
+   {
+    "ad": "İşletme ve yönetim",
+    "yuzde": 50,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 21,
+    "yakin": true
+   },
+   {
+    "ad": "Mühendislik",
+    "yuzde": 17
+   },
+   {
+    "ad": "Teknoloji",
+    "yuzde": 7
+   },
+   {
+    "ad": "Fen ve sağlık",
+    "yuzde": 3
+   },
+   {
+    "ad": "Hukuk",
+    "yuzde": 1
+   },
+   {
+    "ad": "Sosyal bilimler",
+    "yuzde": 1
+   }
+  ],
+  "not": "GMAT ortalaması 615, GRE ortalaması 160-162 dolayında"
+ },
+ "sartlar": {
+  "kaynak": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT, GRE ya da okulun kendi sınavı",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Var",
+  "is_deneyimi": "En çok 2 yıl",
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İspanya"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/fees-and-financing",
+   "yakin": "MSc in Business Analytics",
+   "yon": "sonra",
+   "en_az": 23000,
+   "en_cok": 66000,
+   "para": "EUR"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+   "yakin": "4th Deadline",
+   "yon": "sonra",
+   "not": "4. tur"
+  },
+  "ingilizce": {
+   "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+   "cumle": "each section) IELTS: 7.0"
+  },
+  "rapor": {
+   "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/your-career-future",
+   "yil": 2025
+  },
+  "sinif": {
+   "sayfa": "https://www.esade.edu/master-of-science/en/program/masters-in-business-analytics/admissions",
+   "cumle": "tends to be around 615"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "bakildi": "2026-12-27",
+ "ulkeler": {
+  "ABD": {
+   "ozet": "Mezuniyetten sonra 12 ay çalışma izni (OPT). Program STEM sayılıyorsa 24 ay daha.",
+   "kaynak": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-extension-for-stem-students-stem-opt",
+   "teklifler": [
+    {
+     "ad": "OPT için okula 70.000 $ ücret",
+     "ayrinti": "8 Ekim 2026'da önerildi: ilk OPT için 70.000 $, sonrakiler için 30.000 $. 27 Aralık 2026'da kesinleşmemişti.",
+     "kaynak": "https://www.federalregister.gov/documents/2026/10/08/2026-20660/optional-practical-training-fees"
+    },
+    {
+     "ad": "H-1B için 103.265 $ ek ücret",
+     "ayrinti": "25 Ağustos 2026'da önerildi. 27 Aralık 2026'da kesinleşmemişti.",
+     "kaynak": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions"
+    }
+   ]
+  },
+  "İngiltere": {
+   "ozet": "Graduate vizesi: 1 Ocak 2027'den sonra başvuran master mezununa 18 ay. İş teklifi gerekmiyor.",
+   "kaynak": "https://www.gov.uk/graduate-visa"
+  },
+  "İrlanda": {
+   "ozet": "Master mezununa 12 ay, sonra 12 ay daha: toplam 24 ay.",
+   "kaynak": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/student-permission/"
+  },
+  "Kanada": {
+   "ozet": "En az 8 aylık master mezununa 3 yıla kadar çalışma izni.",
+   "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html"
+  },
+  "Fransa": {
+   "ozet": "İş aramak için 1 yıl, uzatılmıyor. Bulduğun iş okuduğun alanla ilgili ve belli bir maaşın üstünde olmalı.",
+   "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en"
+  },
+  "Almanya": {
+   "ozet": "İş aramak için 18 ay. Bu sürede her işte çalışabilirsin.",
+   "kaynak": "https://www.make-it-in-germany.com/en/staying-in-germany-after-studies"
+  },
+  "Hollanda": {
+   "ozet": "1 yıllık arama yılı izni. Bu sürede serbestçe çalışabilirsin.",
+   "kaynak": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+  },
+  "İspanya": {
+   "ozet": "İş aramak için 24 aya kadar. Ararken çalışma hakkı yok.",
+   "kaynak": "https://www.inclusion.gob.es/en/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial"
+  },
+  "İtalya": {
+   "ozet": "İş aramak için 9-12 ay.",
+   "kaynak": "https://integrazionemigranti.gov.it/it-it/Ricerca-norme/Dettaglio-norma/id/14/Studio"
+  },
+  "İsviçre": {
+   "ozet": "Mezuniyetten sonra 6 ay iş arama izni. Bu sürede haftada en çok 15 saat çalışabilirsin.",
+   "kaynak": "https://www.epfl.ch/education/studies/en/epfl-studies/immigration-en/law-foreigners/"
+  },
+  "Danimarka": {
+   "ozet": "1 Ekim 2026'dan sonraki başvurularda iş aramak için 1 yıl. Bazı ülkelerin vatandaşlarına daha uzun olabilir.",
+   "kaynak": "https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende"
+  },
+  "Avusturya": {
+   "ozet": "İş aramak için bir kereye özgü 12 ay.",
+   "kaynak": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/"
+  }
+ },
+ "belge_notlari": {
+  "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant": {
+   "not": "Mahkeme bu kuralı 16 Kasım 2026'da iptal etti.",
+   "kaynak": "https://www.nafsa.org/legal-defense-DS"
+  }
+ }
+}

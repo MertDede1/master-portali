@@ -1,0 +1,79 @@
+{
+ "kimlik": "imperial-stats",
+ "okul": "Imperial College London",
+ "program": "MSc Statistics",
+ "liste": "hedef",
+ "alan": "istatistik",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "imperial.png",
+ "sayfa": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+ "siralama": "QS istatistik ve yöneylem",
+ "kisi": null,
+ "engel": "Lisansının istatistik, matematik, mühendislik, fizik ya da bilgisayar olmasını istiyor",
+ "sartlar": {
+  "kaynak": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "analiz",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+   "yakin": "Overseas fee - Statistics streams",
+   "yon": "sonra",
+   "en_az": 27000,
+   "en_cok": 76000,
+   "para": "GBP"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+   "yakin": "Round 2 closes on",
+   "yon": "sonra",
+   "not": "2. tur"
+  }
+ }
+}

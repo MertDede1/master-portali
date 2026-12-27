@@ -1,0 +1,130 @@
+{
+ "kimlik": "imperial-msba",
+ "okul": "Imperial College London",
+ "program": "MSc Business Analytics & AI",
+ "liste": "hedef",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "imperial.png",
+ "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+ "siralama": "QS iş analitiği",
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://www.imperial.ac.uk/business-school/blogs/articles/2026/meet-the-specialised-masters-class-of-2027/"
+  ],
+  "bakildi": "2026-12-27",
+  "yil": "2026 girişi",
+  "kisi": 151,
+  "bolumler": [
+   {
+    "ad": "Mühendislik ve teknoloji",
+    "yuzde": 45
+   },
+   {
+    "ad": "İşletme",
+    "yuzde": 17,
+    "yakin": true
+   },
+   {
+    "ad": "Ekonomi",
+    "yuzde": 17,
+    "yakin": true
+   },
+   {
+    "ad": "Fen ve matematik",
+    "yuzde": 11
+   },
+   {
+    "ad": "Finans ve muhasebe",
+    "yuzde": 9,
+    "yakin": true
+   },
+   {
+    "ad": "Sanat",
+    "yuzde": 1
+   }
+  ]
+ },
+ "sartlar": {
+  "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+  "bakildi": "2026-12-27",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.6,
+   "not": "Üniversitenin sıralamasına göre 3,0 ile 3,6 arası istiyor",
+   "kaynak": "https://www.imperial.ac.uk/business-school/study/masters/international-entry-requirements/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Sonuç gönderirsen ilk %10'a giren puan bekliyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "Video mülakat, çağrılırsan",
+  "is_deneyimi": "En çok 3 yıl",
+  "ozel": [
+   "Olasılık, istatistik, ileri calculus ve lineer cebirden en az ikisi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "oku": {
+  "ucret": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+   "yakin": "Next application deadline",
+   "yon": "once",
+   "en_az": 31000,
+   "en_cok": 87000,
+   "para": "GBP"
+  },
+  "son_tarih": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+   "yakin": "Next application deadline",
+   "yon": "sonra",
+   "not": "2. tur"
+  },
+  "sinav": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+   "cumle": "GMAT is not required"
+  },
+  "rapor": {
+   "sayfa": "https://www.imperial.ac.uk/business-school/study/masters/business-analytics/",
+   "yil": 2025
+  }
+ }
+}
