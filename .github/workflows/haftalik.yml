@@ -11,6 +11,10 @@ on:
         description: "Bilerek program sildim"
         type: boolean
         default: false
+      eposta:
+        description: "Bana deneme e-postası gönder"
+        type: boolean
+        default: false
   push:
     branches: [main]            # elle.csv ya da başka bir dosya değişince site yeniden yayımlanır
 
@@ -73,6 +77,27 @@ jobs:
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/haftalik.yml/enable"
         env:
           GH_TOKEN: ${{ github.token }}
+
+  # Ayrı iş: burada bir sorun çıkarsa site yine de yayımlanır.
+  hatirlat:
+    name: Elle bakılacakları bildir
+    needs: guncelle
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write             # listeyi açıp kapatmak için
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main             # az önce kaydedilen yeni sayılarla
+      - name: Listeyi eşitle
+        run: python3 hatirlat.py
+      - name: Deneme e-postası gönder
+        if: inputs.eposta
+        run: python3 hatirlat.py --dene
 
   yayimla:
     name: Siteyi yayımla

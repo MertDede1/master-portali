@@ -33,6 +33,15 @@ Programın adı, `ayar/programlar` içindeki dosyasının adıdır (`mit-mban` g
 
 **Yılda bir** bakılacaklar: işe girme oranı ve maaş (okulun yeni raporu), QS sıraları, garanti seçeneklerin destek tutarı, sınıf profilleri. 13 aydan eski olanları Değişenler ekranı listeler.
 
+## E-posta hatırlatması
+
+Bir bilgi 13 aydan eski kalınca ya da "kontrol et" durumuna düşünce haftalık iş **Issues** sekmesinde bir liste açar, GitHub da depo sahibine e-posta gönderir. Listede okulun adı, bakılacak sayfa ve düzeltme linki yazar.
+
+- Aynı madde için ikinci kez e-posta gelmez, yeni madde eklenince gelir.
+- Düzeltilen madde bir sonraki çalışmada silinir, hepsi bitince liste kapanır.
+- E-postanın geldiğini görmek için **Run workflow** altında "Bana deneme e-postası gönder" kutusunu işaretle.
+- Gelmiyorsa GitHub'da **Settings > Notifications** altında "Participating, @mentions and custom" için e-postanın açık olduğuna ve istenmeyen klasörüne bak.
+
 ## Program eklemek ve silmek
 
 - **Eklemek:** `ayar/programlar` içinden benzer bir programın dosyasını kopyala. Dosyanın adıyla içindeki `kimlik` aynı olsun. Bilgileri okulun sayfasından yaz, bulamadığına `null` de.
@@ -53,6 +62,7 @@ Programın adı, `ayar/programlar` içindeki dosyasının adıdır (`mit-mban` g
 | Dosya | İşi |
 |---|---|
 | `guncelle.py` | sayfaları okur, eski ve yeni sayıları birleştirir |
+| `hatirlat.py` | elle bakılacakların listesini açar, günceller, kapatır |
 | `elle.csv` | elle yazılan sayılar |
 | `ayar/programlar/` | her programın şartları ve sayfadan okuma tarifi |
 | `ayar/yol.json` | Louisiana Tech dersleri ve dönem planı |
