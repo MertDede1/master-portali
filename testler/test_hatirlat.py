@@ -1,5 +1,6 @@
 """hatirlat.py testleri: neyin listeye girdiği ve e-postanın ne zaman gittiği. GitHub'a bağlanmaz."""
 
+import json
 import re
 import sys
 import unittest
@@ -95,6 +96,31 @@ class EPosta(unittest.TestCase):
     def test_duzelen_madde_sessizce_silinir_hepsi_duzelince_kapanir(self):
         self.assertEqual(self.calistir(self.A, self.liste(self.A | self.B))[0], ["edit"])
         self.assertEqual(self.calistir({}, self.liste(self.A))[0], ["close"])
+
+
+class ListeyiBul(unittest.TestCase):
+    def ara(self, *kayitlar):
+        with mock.patch.object(hatirlat, "gh", return_value=json.dumps(kayitlar)) as gh:
+            return hatirlat.acik_liste(DEPO), gh.call_args.args
+
+    def test_acik_liste_dogrudan_sorguyla_bulunur(self):
+        """'gh issue list --app' listeyi bulamıyordu; her hafta yeni liste açılırdı."""
+        liste = {"number": 7, "title": hatirlat.BASLIK, "body": "x"}
+        bulunan, komut = self.ara({"number": 9, "title": "başka", "body": None}, liste)
+        self.assertEqual(bulunan, liste)
+        self.assertEqual(komut[0], "api")
+        self.assertIn("state=open", komut[1])
+        self.assertIn("creator=github-actions%5Bbot%5D", komut[1])      # başkasının açtığına dokunulmaz
+
+    def test_liste_yoksa_none(self):
+        self.assertIsNone(self.ara()[0])
+
+    def test_deneme_listeyi_bulamazsa_durur(self):
+        with (mock.patch.object(hatirlat, "acik_liste", return_value=None), mock.patch.object(hatirlat.time, "sleep"),
+              mock.patch.object(hatirlat, "gh", return_value="https://github.com/biri/master-portali/issues/3") as gh):
+            with self.assertRaises(SystemExit):
+                hatirlat.dene(DEPO)
+        self.assertEqual(gh.call_args.args[1], "close")                  # açık deneme listesi bırakmaz
 
 
 class HaftalikIs(unittest.TestCase):

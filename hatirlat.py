@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -95,10 +96,10 @@ def gh(*komut, yazi=None):
     return subprocess.run(["gh", *komut, *ek], input=yazi, text=True, stdout=subprocess.PIPE, check=True).stdout.strip()
 
 
-def acik_liste(depo):
+def acik_liste(depo, baslik=BASLIK):
     """Haftalık işin açtığı liste. Depo herkese açık: başkasının aynı adla açtığına dokunulmaz."""
-    cevap = gh("issue", "list", "--repo", depo, "--state", "open", "--app", "github-actions", "--limit", "50", "--json", "number,title,body")
-    return next((i for i in json.loads(cevap) if i["title"] == BASLIK), None)
+    cevap = gh("api", f"repos/{depo}/issues?state=open&per_page=100&creator=github-actions%5Bbot%5D")
+    return next((i for i in json.loads(cevap) if i["title"] == baslik), None)
 
 
 def esitle(liste, depo):
@@ -122,11 +123,25 @@ def esitle(liste, depo):
 
 
 def dene(depo):
+    """Gerçek listenin geçtiği bütün adımları örnek bir listeyle dener."""
+    baslik = "Deneme: portal hatırlatması"
     yazi = (f"@{depo.split('/')[0]}, bu bir denemedir, yapman gereken bir şey yok. Portalda bir bilgi eskiyince "
             "böyle bir e-posta alacaksın; içinde okulun adı ve bakılacak sayfanın linki olacak.")
-    adres = gh("issue", "create", "--repo", depo, "--title", "Deneme: portal hatırlatması", yazi=yazi)
-    gh("issue", "close", adres.rsplit("/", 1)[-1], "--repo", depo)
-    print("Deneme listesi açılıp kapatıldı:", adres)
+    adres = gh("issue", "create", "--repo", depo, "--title", baslik, yazi=yazi)
+    no = adres.rsplit("/", 1)[-1]
+    bulundu = False
+    try:
+        for _ in range(5):                  # yeni liste sorguda birkaç saniye sonra görünebilir
+            time.sleep(2)
+            if acik_liste(depo, baslik):
+                bulundu = True
+                break
+        gh("issue", "edit", no, "--repo", depo, yazi=yazi + "\n\nDüzenleme de çalıştı.")
+    finally:
+        gh("issue", "close", no, "--repo", depo, "--comment", "Deneme bitti.")
+    if not bulundu:
+        raise SystemExit("::error::Deneme listesi açıldı ama sorguda bulunamadı.")
+    print("Deneme listesi açıldı, bulundu, düzenlendi ve kapatıldı:", adres)
 
 
 if __name__ == "__main__":
