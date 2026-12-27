@@ -563,9 +563,10 @@ window.Ekranlar = (function () {
     const sonuc = e("div");
     const doldur = () => sonuc.replaceChildren(...oneriler(u));
     doldur();
-    return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Profilim")),
+    return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Profilim"),
+      e("a", { class: "dugme", href: "#gelisimim", "data-anahtar": "gelisim-ac" }, "Gelişimim")),
       e("div", { class: "iki-sutun" }, e("div", null, notPaneli(u, doldur), stajPaneli(u), beceriPaneli(u), dersPaneli(u)), sonuc),
-      kayitTasima(u));
+      kayitTasima(u), yedekPaneli(u));
   }
 
   function notPaneli(u, doldur) {
@@ -790,6 +791,161 @@ window.Ekranlar = (function () {
         e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
         e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),
           e("small", null, "Bu cihazdaki kayıtların yerine geçer."))));
+  }
+
+  // ---------------------------------------------------------------- 5b. Yedek
+
+  /** Dosyayı cihaza indirir; hiçbir yere göndermez. Blob ve download bağlantısı iPhone Safari'de de çalışan yol. */
+  function yedekIndir(u) {
+    const kayit = H.yedekKaydi(u.profil, u.bugun);
+    const adres = URL.createObjectURL(new Blob([H.tasiYaz(kayit)], { type: "application/octet-stream" }));
+    const bag = e("a", { href: adres, download: H.yedekAdi(u.bugun), hidden: true });
+    document.body.append(bag);
+    bag.click();
+    bag.remove();
+    setTimeout(() => URL.revokeObjectURL(adres), 60000);      // hemen silinirse Safari dosyayı alamayabilir
+    const geri = u.gorunum.yedekGeri;
+    const geriAlinabilirdi = geri?.sonra === u.profil;
+    u.degistir({ sonYedek: kayit.sonYedek });
+    if (geriAlinabilirdi) {                   // indirmek, geri yüklemeyi geri alma hakkını bitirmesin
+      geri.sonra = u.profil;
+      u.ciz();
+    }
+    u.bildir("Yedek dosyasını indirdin.");
+  }
+
+  const yedekDugmesi = (u) => dugme("Yedeği indir", () => yedekIndir(u), { "data-anahtar": "yedek-indir" });
+
+  /** Son yedeğin tarihi ve gerekiyorsa yenisi için öneri. */
+  function yedekDurumu(u) {
+    const { sonYedek } = u.profil;
+    return [e("p", null, sonYedek ? `Son yedeği ${H.tarihYaz(sonYedek.gun)} günü indirdin.` : "Henüz yedek indirmedin."),
+      H.yedekEski(u.profil) && e("p", { class: "uyari" }, sonYedek
+        ? "Son yedekten sonra çeyrek kapattın. Yeni bir yedek indirmeni öneririm."
+        : "Kapattığın çeyrek var. Bir yedek indirmeni öneririm.")];
+  }
+
+  /** Seçilen dosyayı okur. Kayda dokunmaz: sonuç onay için u.gorunum.yedekAdayi'nda bekler. */
+  async function yedekSec(u, dosya) {
+    let aday;
+    try {
+      if (dosya.size > H.YEDEK_SINIRI) throw new Error("Dosya çok büyük, portalın yedeği olamaz.");
+      const metin = await dosya.text().catch(() => { throw new Error("Dosya okunamadı. Yeniden seçmeyi dene."); });
+      aday = { profil: H.yedekOku(metin, u.portal.yol) };
+    } catch (sorun) {
+      aday = { hata: `${sorun.message} Kayıtların olduğu gibi duruyor.` };
+    }
+    u.gorunum.yedekAdayi = aday;
+    u.ciz();
+    document.querySelector?.('[data-anahtar="yedek-vazgec"]')?.focus();      // Enter'a basınca kayıtların üzerine yazılmasın
+  }
+
+  function yedekPaneli(u) {
+    const aday = u.gorunum.yedekAdayi;
+    // Geri alma düğmesi, yüklemeden sonra başka bir şey değiştirmediysen durur.
+    const geri = u.gorunum.yedekGeri?.sonra === u.profil ? u.gorunum.yedekGeri : null;
+    const girdi = e("input", { type: "file", accept: ".txt,text/plain", hidden: true, "data-anahtar": "yedek-dosya", onchange: () => {
+      const [dosya] = girdi.files;
+      girdi.value = "";                     // aynı dosya yeniden seçilebilsin
+      return dosya && yedekSec(u, dosya);
+    } });
+    const sayilar = ({ ceyrek, ders }) => `${ceyrek} kapanan çeyrek, ${ders} biten ders`;
+    const yukle = () => {
+      const once = u.profil;
+      u.gorunum.yedekAdayi = null;
+      geriAlinabilir(u, aday.profil, "Yedeği geri yükledin.");
+      u.gorunum.yedekGeri = { once, sonra: u.profil };
+      u.ciz();
+    };
+    const vazgec = () => { u.gorunum.yedekAdayi = null; u.ciz(); };
+    const geriAl = () => {
+      u.gorunum.yedekGeri = null;
+      geriAlinabilir(u, geri.once, "Geri yüklemeyi geri aldın.");
+    };
+    const onay = () => {
+      const dosyada = H.yedekOzeti(aday.profil);
+      return e("div", null, e("h3", null, "Dosyada ne var"),
+        e("p", null, `${sayilar(dosyada)}.`),
+        e("p", null, dosyada.gun ? `Dosyadaki son yedek tarihi: ${H.tarihYaz(dosyada.gun)}.` : "Dosyada yedek tarihi yazmıyor."),
+        e("p", { class: "s" }, `Bu cihazda şu an: ${sayilar(H.yedekOzeti(u.profil))}.`),
+        e("p", { class: "uyari" }, "Geri yüklersen bu cihazdaki bütün kayıtlarının üzerine dosyadakiler yazılır."),
+        e("div", { class: "dugmeler" },
+          dugme("Evet, geri yükle", yukle, { "data-anahtar": "yedek-yukle", "data-yedek": "yedek-sec" }),
+          dugme("Vazgeç", vazgec, { "data-anahtar": "yedek-vazgec", "data-yedek": "yedek-sec" })));
+    };
+    return e("section", { class: "panel tasima yedek" }, e("h2", null, "Yedek"),
+      e("p", { class: "aciklama" }, "Kayıtlarını dosya olarak cihazına indir. Dosya hiçbir yere gönderilmez; içinde notun da var, herkese açık bir yere koyma."),
+      yedekDurumu(u),
+      e("p", { class: "aciklama" }, "Dosyanın kaydedildiğini buradan göremiyorum. İndirilenler klasöründe olduğuna bak."),
+      e("div", { class: "dugmeler" }, yedekDugmesi(u), dugme("Yedekten geri yükle", () => girdi.click(), { "data-anahtar": "yedek-sec" }),
+        geri && dugme("Geri yüklemeyi geri al", geriAl, { "data-anahtar": "yedek-geri", "data-yedek": "yedek-sec" })),
+      girdi,
+      aday?.hata && e("p", { class: "uyari", role: "alert" }, aday.hata),
+      aday?.profil && onay());
+  }
+
+  // ---------------------------------------------------------------- 5c. Gelişimim
+
+  /** Yatay çubuk. oran 0 ile 1 arası. */
+  function gidisCubugu(oran) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    const dolu = document.createElementNS(svg.namespaceURI, "rect");
+    dolu.setAttribute("width", `${Math.round(Math.min(1, oran) * 1000) / 10}%`);
+    dolu.setAttribute("height", "100%");
+    svg.append(dolu);
+    return svg;
+  }
+
+  /** Ortalama ve biten kredinin gidişi. Sayısı olmayan satıra çubuk çizilmez. Ekran okuyucu tabloyu okur. */
+  function gidis(u, satirlar) {
+    const hedefKredi = u.portal.yol.kurallar.mezuniyet_kredisi;
+    const olculer = [
+      { ad: "Not ortalaman", aciklama: "Tam çubuk 4,0.", enCok: 4, deger: (k) => k.ortalama, yaz: H.notYaz },
+      { ad: "Biten kredi", aciklama: `Tam çubuk ${hedefKredi} kredi.`, enCok: hedefKredi, deger: (k) => k.biten, yaz: String },
+    ];
+    const hucre = (olcu, kayit) => (!kayit ? "kapatılmadı" : olcu.deger(kayit) === null ? "girilmedi" : olcu.yaz(olcu.deger(kayit)));
+    const cubuk = (olcu, kayit) => (kayit && olcu.deger(kayit) !== null ? gidisCubugu(olcu.deger(kayit) / olcu.enCok) : e("span"));
+    return e("section", null, e("h2", null, "Gidişin"),
+      olculer.map((olcu) => e("div", { "aria-hidden": "true" }, e("h3", null, olcu.ad), e("p", { class: "aciklama" }, olcu.aciklama),
+        e("ul", { class: "gidis" }, satirlar.map(({ ad, kayit }) => e("li", null,
+          e("span", null, ad), cubuk(olcu, kayit), e("span", null, hucre(olcu, kayit))))))),
+      e("div", { class: "gizli" }, e("table", null, e("caption", null, "Not ortalaman ve biten kredin, çeyrek çeyrek"),
+        e("thead", null, e("tr", null, ["Çeyrek", ...olculer.map((o) => o.ad)].map((ad) => e("th", { scope: "col" }, ad)))),
+        e("tbody", null, satirlar.map(({ ad, kayit }) => e("tr", null, e("th", { scope: "row" }, ad),
+          olculer.map((olcu) => e("td", null, hucre(olcu, kayit)))))))));
+  }
+
+  /** Kendi adresi olan ekran: #gelisimim. Yalnızca profil.kapananlar okunur, hiçbir sayı yeniden hesaplanmaz. */
+  function gelisimim(u) {
+    const { yol } = u.portal;
+    const satirlar = H.gelisimSatirlari(u.profil.kapananlar, yol);
+    const ust = [e("a", { class: "geri", href: "#profilim", "data-anahtar": "gelisim-geri" }, simge(GERI, 20), "Profilim"),
+      e("div", { class: "baslik" }, e("h1", null, "Gelişimim"))];
+    if (!satirlar.length) {
+      const ilk = yol.donemler.find((d) => d.ders);
+      return e("div", { class: "dar" }, ust,
+        e("p", null, "Kapattığın her çeyreğin sayıları burada yan yana durur; neyin nasıl değiştiğini görürsün."),
+        e("p", null, ilk.baslar <= u.bugun ? "İlk kapanışı şimdi yapabilirsin."
+          : `İlk kapanışı ${ilk.ad} çeyreği başlayınca, ${H.tarihYaz(ilk.baslar)} gününden itibaren yapabilirsin.`),
+        e("p", null, e("a", { class: "dugme", href: "#yol", "data-anahtar": "gelisim-yol" }, "Yol haritam")));
+    }
+    const ortalamasiz = satirlar.some((s) => s.kayit && s.kayit.ortalama === null);
+    return e("div", { class: "dar" }, ust,
+      e("p", { class: "aciklama" }, "Sayılar çeyreği kapattığın gün saklananlar; sonradan yeniden hesaplanmaz. "
+        + "Denk ve güvenli okul sayıları, okulların verisi değişince de bir kapanıştan öbürüne oynayabilir."),
+      ortalamasiz && e("p", { class: "aciklama" }, "Ortalama girmeden kapattığın çeyrekte denk ve güvenli sayıları gerçek notuna göre değil: "
+        + "hedef girdiysen ona göre sayıldı, girmediysen 0 görünebilir."),
+      gidis(u, satirlar),
+      e("section", null, e("h2", null, "Çeyrek çeyrek"), satirlar.map(({ ad, kayit }) => e("section", null, e("h3", null, ad),
+        kayit ? [
+          satir("Not ortalaman", kayit.ortalama === null ? "girilmedi" : H.notYaz(kayit.ortalama)),
+          satir("Biten kredi", String(kayit.biten)),
+          satir("Staj sayısı", String(kayit.staj)),
+          satir("Beceri sayısı", String(kayit.beceri)),
+          satir("Denk okul sayısı", String(kayit.denk)),
+          satir("Güvenli okul sayısı", String(kayit.guvenli)),
+        ] : e("p", { class: "aciklama" }, "kapatılmadı")))));
   }
 
   // ---------------------------------------------------------------- 6. Yol haritam
@@ -1038,12 +1194,16 @@ window.Ekranlar = (function () {
       beceriPaneli(u),
       // Özet, yalnızca ait olduğu kayıt hâlâ duruyorsa görünür.
       kayit && son?.kayit === kayit && kapanisOzeti(u, ad, son),
+      kayit && son?.kayit === kayit && e("section", { class: "panel yedek" }, e("h2", null, "Yedek al"),
+        e("p", { class: "aciklama" }, "İstersen kayıtlarını şimdi dosya olarak indir. Zorunlu değil."),
+        yedekDurumu(u),
+        e("div", { class: "dugmeler" }, yedekDugmesi(u))),
       kayit && e("section", null, e("h2", null, "Kapanışta saklanan"),
         satir("Not ortalaman", kayit.ortalama === null ? "girilmedi" : H.notYaz(kayit.ortalama)),
         satir("Biten kredi", String(kayit.biten)),
         satir("Staj ve beceri", `${kayit.staj} staj, ${kayit.beceri} beceri`),
         satir("Okullar", `${kayit.denk} denk, ${kayit.guvenli} güvenli`),
-        kayit.ortalama === null && e("p", { class: "aciklama" }, "Ortalaman girilmediği için okullar, hedeflediğin ortalamaya göre sayıldı.")),
+        kayit.ortalama === null && e("p", { class: "aciklama" }, "Ortalaman girilmediği için okullar hedeflediğin ortalamaya göre sayıldı; hedefin de yoksa 0 görünebilir.")),
       !sonraki && e("div", { class: "dugmeler" },
         dugme(kayit ? "Yeniden kapat" : "Çeyreği kapat", kapat, { class: "dugme ana", "data-anahtar": "ceyrek-kapat" }),
         kayit && dugme("Kapatmayı geri al", geriAl, { "data-anahtar": "ceyrek-geri-al", "data-yedek": "ceyrek-kapat" })));
@@ -1198,5 +1358,5 @@ window.Ekranlar = (function () {
       e("small", null, H.tarihYaz(b.tarih)), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
   }
 
-  return { okullar, ayrinti, profilim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
+  return { okullar, ayrinti, profilim, gelisimim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
 })();

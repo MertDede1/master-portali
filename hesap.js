@@ -675,7 +675,7 @@
 
   function bosProfil() {
     return { ortalama: null, hedef: null, gre: null, aleks: "76", minor: true, programlama: true, staj: 2, rota: {}, dersAdi: {}, ekKredi: {},
-      tamam: {}, notlar: {}, stajlar: [], beceriler: [], kapananlar: {}, adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
+      tamam: {}, notlar: {}, stajlar: [], beceriler: [], kapananlar: {}, sonYedek: null, adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
   }
 
   /** Dışarıdan gelen kaydın yalnızca beklenen alanlarını alır, bozuk olanı boş bırakır. */
@@ -708,6 +708,7 @@
       for (const satir of ham.beceriler) profil.beceriler = beceriKoy(profil.beceriler, nesne(satir)).beceriler || profil.beceriler;
     }
     profil.kapananlar = kapananlarAyikla(ham.kapananlar, yol);
+    profil.sonYedek = sonYedekAyikla(ham.sonYedek);
     if (Array.isArray(ham.yildiz)) profil.yildiz = [...new Set(ham.yildiz.filter((k) => typeof k === "string" && k.length < 80))];
     for (const ad of Object.keys(AGIRLIK)) {
       if (aralik(nesne(ham.agirlik)[ad], 0, 100)) profil.agirlik[ad] = Math.round(ham.agirlik[ad]);
@@ -745,9 +746,64 @@
     }
   }
 
+  // Yedek: taşıma metninin dosya hâli. İkinci bir biçim yok.
+  const YEDEK_SINIRI = 1024 * 1024;       // bayt; gerçek bir yedek bunun çok altında kalır
+
+  /** Dosya adında yalnızca portalın adı ve tarih var. */
+  const yedekAdi = (gun) => `master-portali-yedek-${gun}.txt`;
+
+  /** Kapanan her çeyreğin kısa izi. Okul listesi sonradan boşaltıldığı için ize katılmaz. */
+  const kapanisIzleri = (kapananlar) => Object.entries(kapananlar)
+    .map(([ad, k]) => iz([ad, k.gun, k.ortalama, k.biten, k.staj, k.beceri, k.denk, k.guvenli]));
+
+  /** Yedek alınırken profilin alacağı hâl. Dosyaya da bu yazılır, geri yükleyince aynısı gelir. */
+  function yedekKaydi(profil, gun) {
+    return { ...profil, sonYedek: { gun, kapanislar: kapanisIzleri(profil.kapananlar) } };
+  }
+
+  /** Son yedekte olmayan bir kapanış var mı? Kapatmayı geri almak yeni yedek istemez. */
+  function yedekEski(profil) {
+    const yedekte = profil.sonYedek?.kapanislar || [];
+    return kapanisIzleri(profil.kapananlar).some((i) => !yedekte.includes(i));
+  }
+
+  /** Tarihi bozuk olan kayıt atılır. */
+  function sonYedekAyikla(ham) {
+    if (!ham || typeof ham.gun !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(ham.gun) || Number.isNaN(Date.parse(ham.gun))) return null;
+    const izler = Array.isArray(ham.kapanislar) ? ham.kapanislar : [];
+    return { gun: ham.gun, kapanislar: izler.filter((i) => typeof i === "string" && /^[0-9a-z]{1,8}$/.test(i)).slice(0, 40) };
+  }
+
+  /** Dosyanın içini profile çevirir. Olmazsa nedenini söyleyen hata verir. */
+  function yedekOku(metin, yol) {
+    const temiz = String(metin).replace(/\s+/g, "");
+    if (!temiz) throw new Error("Dosya boş.");
+    if (!temiz.startsWith("MP1:")) throw new Error("Bu dosya portalın yedeği değil.");
+    try {
+      return tasiOku(temiz, yol);
+    } catch {
+      throw new Error("Yedek dosyası bozuk ya da yarım kalmış.");
+    }
+  }
+
+  /** Geri yüklemeden önce gösterilen sayılar. F alınan ders bitmiş sayılmaz. */
+  function yedekOzeti(profil) {
+    return { ceyrek: Object.keys(profil.kapananlar).length, ders: Object.keys(profil.tamam).filter((kod) => dersBitti(profil, kod)).length,
+      gun: profil.sonYedek?.gun || null };
+  }
+
+  /** İlk kapanıştan son kapanışa kadar bütün ders çeyrekleri. Kapatılmayanın kaydı null. */
+  function gelisimSatirlari(kapananlar, yol) {
+    const adlar = yol.donemler.filter((d) => d.ders).map((d) => d.ad);
+    const kapali = adlar.flatMap((ad, sira) => (Object.hasOwn(kapananlar, ad) ? [sira] : []));
+    if (!kapali.length) return [];
+    return adlar.slice(kapali[0], kapali.at(-1) + 1).map((ad) => ({ ad, kayit: Object.hasOwn(kapananlar, ad) ? kapananlar[ad] : null }));
+  }
+
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
     ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku,
     HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,
-    kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki };
+    kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki,
+    YEDEK_SINIRI, yedekAdi, yedekKaydi, yedekEski, yedekOku, yedekOzeti, gelisimSatirlari };
 });

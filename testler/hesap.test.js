@@ -782,3 +782,56 @@ test("kapanış: okul listesi yalnızca son iki kapanışta durur, sayılar heps
   assert.deepEqual(Object.values(k).map((x) => x.biten), [6, 6, 6]);
   assert.deepEqual(["Bahar 2027", "Yaz 2027", "Güz 2027"].map((ad) => H.sonrakiKapanis(k, ad, YOL)), ["Yaz 2027", "Güz 2027", null]);
 });
+
+// ------------------------------------------------------------------ yedek ve gelişim
+
+const yedeklik = (ek = {}) => profil({ ortalama: 3.5, tamam: { "ENGL 1013": true }, yildiz: ["wfu-stats"],
+  kapananlar: { "Bahar 2027": satirOrnegi }, ...ek });
+
+test("yedek: dosyaya yazılan kayıt aynen geri gelir", () => {
+  const kayit = H.yedekKaydi(yedeklik(), "2027-06-10");
+  assert.deepEqual(H.yedekOku(H.tasiYaz(kayit), YOL), kayit);
+  assert.equal(kayit.sonYedek.gun, "2027-06-10");
+  assert.equal(H.yedekAdi("2027-06-10"), "master-portali-yedek-2027-06-10.txt");
+});
+
+test("yedek: boş, başka türden ve yarım dosyanın nedeni ayrı yazılır", () => {
+  const metin = H.tasiYaz(yedeklik());
+  for (const [bozuk, neden] of [["", /boş/], ["  \n", /boş/], ["merhaba", /yedeği değil/], ['{"ortalama":1}', /yedeği değil/],
+    ["MP1:%%%", /bozuk/], [metin.slice(0, -6), /bozuk/]]) {
+    assert.throws(() => H.yedekOku(bozuk, YOL), neden, bozuk);
+  }
+});
+
+test("yedek: eski kayıtta sonYedek boş gelir, bozuğu atılır", () => {
+  const eski = yedeklik();
+  delete eski.sonYedek;
+  assert.deepEqual(H.kayitOku(JSON.stringify(eski), YOL), { ...eski, sonYedek: null });
+  const oku = (sonYedek) => H.kayitOku(JSON.stringify({ sonYedek }), YOL).sonYedek;
+  for (const bozuk of ["x", 5, [], {}, { gun: "dün" }, { gun: 20270610 }, { gun: "2027-99-99" }]) assert.equal(oku(bozuk), null, JSON.stringify(bozuk));
+  assert.deepEqual(oku({ gun: "2027-06-10", kapanislar: "x" }), { gun: "2027-06-10", kapanislar: [] });
+  assert.deepEqual(oku({ gun: "2027-06-10", kapanislar: ["abc", 5, "<img>"] }), { gun: "2027-06-10", kapanislar: ["abc"] });
+});
+
+test("yedek: yalnızca yedekte olmayan kapanış yeni yedek ister", () => {
+  assert.equal(H.yedekEski(profil()), false);
+  assert.equal(H.yedekEski(yedeklik()), true);
+  const alinan = H.yedekKaydi(yedeklik(), GUN_);
+  assert.equal(H.yedekEski(alinan), false);
+  const yaz = H.kapanisEkle(alinan.kapananlar, "Yaz 2027", satirOrnegi, YOL);
+  assert.equal(H.yedekEski({ ...alinan, kapananlar: yaz }), true);                          // aynı gün kapatılsa da
+  assert.equal(H.yedekEski({ ...alinan, kapananlar: {} }), false);                          // kapatmayı geri almak
+  assert.equal(H.yedekEski({ ...alinan, kapananlar: { "Bahar 2027": { ...satirOrnegi, biten: 9 } } }), true);
+});
+
+test("yedek özeti: F alınan ders biten sayılmaz", () => {
+  const p = yedeklik({ tamam: { "ENGL 1013": true, "MATH 2413": true }, notlar: { "MATH 2413": "F" } });
+  assert.deepEqual(H.yedekOzeti(p), { ceyrek: 1, ders: 1, gun: null });
+});
+
+test("gelişim satırları: boş, tek ve aralıklı kapanış", () => {
+  assert.deepEqual(H.gelisimSatirlari({}, YOL), []);
+  assert.deepEqual(H.gelisimSatirlari({ "Yaz 2027": satirOrnegi }, YOL).map((s) => s.ad), ["Yaz 2027"]);
+  const aralikli = H.gelisimSatirlari({ "Güz 2027": satirOrnegi, "Bahar 2027": satirOrnegi }, YOL);
+  assert.deepEqual(aralikli.map((s) => [s.ad, s.kayit === null]), [["Bahar 2027", false], ["Yaz 2027", true], ["Güz 2027", false]]);
+});

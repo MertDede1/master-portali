@@ -111,7 +111,7 @@
       parcalar = decodeURIComponent(location.hash.slice(1)).split("/");
     } catch { /* bozuk adres: ilk ekran açılır */ }
     const [ekran, alt = ""] = parcalar;
-    if (["okul", "profilim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
+    if (["okul", "profilim", "gelisimim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
     return { ekran: "okullar", alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
   }
 
@@ -126,6 +126,7 @@
       okullar: () => Ekranlar.okullar(u, alt),
       okul: () => Ekranlar.ayrinti(u, alt),
       profilim: () => Ekranlar.profilim(u),
+      gelisimim: () => Ekranlar.gelisimim(u),
       yol: () => Ekranlar.yolHaritam(u),
       ceyrek: () => Ekranlar.ceyrekKapat(u, alt),
       deneme: () => Ekranlar.soyleOlursa(u),
@@ -143,11 +144,12 @@
     const { ekran, alt } = adresOku();
     if (ekran === "okullar") u.sonListe = `#okullar/${alt}`;
     for (const sekme of document.querySelectorAll("[data-sekme]")) {
-      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
+      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol", gelisimim: "profilim" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
       else sekme.removeAttribute("aria-current");
     }
     const ilk = acikEkran === null;
     acikEkran = null;               // çizerken oluşan kaydırma kaydedilmesin
+    u.gorunum.yedekAdayi = null;    // onaylamadığın yedek dosyası ekran değişince unutulur
     ciz();
     const yer = `${ekran}/${alt}`;
     window.scrollTo(0, ekran === "okul" || ekran === "ceyrek" ? 0 : kaydirma[yer] || 0);

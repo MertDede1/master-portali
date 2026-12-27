@@ -339,3 +339,105 @@ test("okulun bilgisi de değiştiyse özet nedeni ayıramadığını söyler", (
   assert.match(metin, /Okulun bilgisi de değişti/);
   assert.doesNotMatch(metin, /Hiçbir şey değişmedi/);
 });
+
+// ---------------------------------------------------------------- yedek
+
+/** İndirme düğmesine basar; tarayıcının indirme parçaları sahtesiyle değiştirilir. */
+function indir(agac) {
+  const asil = { sure: globalThis.setTimeout, ac: URL.createObjectURL, kapat: URL.revokeObjectURL };
+  const sonuc = {};
+  globalThis.setTimeout = (f) => f();
+  URL.createObjectURL = (blob) => { sonuc.blob = blob; return "blob:deneme"; };
+  URL.revokeObjectURL = () => {};
+  document.body = { append: (bag) => { sonuc.bag = bag; bag.click = () => {}; bag.remove = () => {}; } };
+  try {
+    dugmeBul(agac, "yedek-indir").olaylar.click({});
+  } finally {
+    Object.assign(globalThis, { setTimeout: asil.sure });
+    Object.assign(URL, { createObjectURL: asil.ac, revokeObjectURL: asil.kapat });
+  }
+  return sonuc;
+}
+
+const dosyaSec = (u, metin, boyut = metin.length) => {
+  const girdi = dugmeBul(Ekranlar.profilim(u), "yedek-dosya");
+  girdi.files = [{ size: boyut, text: () => Promise.resolve(metin) }];
+  return girdi.olaylar.change();
+};
+
+test("yedek indirilir: adında yalnızca portal ve tarih, içi taşıma metni", async () => {
+  const u = kapatan({ ortalama: 3.5 });
+  const { blob, bag } = indir(Ekranlar.profilim(u));
+  assert.strictEqual(bag.attrs.download, "master-portali-yedek-2027-06-10.txt");
+  assert.deepStrictEqual(H.tasiOku(await blob.text(), yol), u.profil);
+  const metin = yazi(Ekranlar.profilim(u));
+  assert.match(metin, /10 Haziran 2027 günü indirdin/);
+  assert.doesNotMatch(metin, /güvende/);
+});
+
+test("geri yükleme onaydan önce kayda dokunmaz, sonra geri alınır", async () => {
+  const u = kapatan({ ortalama: 2.5 });
+  const once = u.profil;
+  const dosyadaki = H.yedekKaydi(profil({ tamam: { "ENGL 1013": true } }), "2027-06-01");
+  await dosyaSec(u, H.tasiYaz(dosyadaki));
+  assert.strictEqual(u.profil, once);
+  const metin = yazi(Ekranlar.profilim(u));
+  assert.match(metin, /0 kapanan çeyrek, 1 biten ders/);
+  assert.match(metin, /1 Haziran 2027/);
+  assert.match(metin, /üzerine/);
+  dugmeBul(Ekranlar.profilim(u), "yedek-yukle").olaylar.click({});
+  assert.deepStrictEqual(u.profil, dosyadaki);
+  indir(Ekranlar.profilim(u));                       // indirmek geri alma düğmesini kaldırmaz
+  dugmeBul(Ekranlar.profilim(u), "yedek-geri").olaylar.click({});
+  assert.deepStrictEqual(u.profil, once);
+});
+
+test("bozuk, boş, büyük ve başka türden dosya kayda dokunmaz, nedeni yazar", async () => {
+  const u = kapatan({ ortalama: 2.5 });
+  const once = u.profil;
+  for (const [metin, boyut, neden] of [["", 0, /Dosya boş/], ["resim", 5, /yedeği değil/], ["MP1:%%%", 7, /bozuk/],
+    ["x", H.YEDEK_SINIRI + 1, /çok büyük/]]) {
+    await dosyaSec(u, metin, boyut);
+    const agac = Ekranlar.profilim(u);
+    assert.match(yazi(agac), neden);
+    assert.strictEqual(dugmeBul(agac, "yedek-yukle"), undefined);
+    assert.strictEqual(u.profil, once);
+  }
+});
+
+test("kapatınca yedek önerilir, zorunlu değil; indirince öneri kalkar", () => {
+  const u = kapatan();
+  bas(u, "ceyrek-kapat");
+  assert.match(yazi(ekran(u)), /Zorunlu değil/);
+  assert.match(yazi(ekran(u)), /Bir yedek indirmeni öneririm/);
+  indir(ekran(u));
+  assert.doesNotMatch(yazi(ekran(u)), /indirmeni öneririm/);
+  assert.match(yazi(ekran(u)), /Ne değişti/);
+});
+
+// ---------------------------------------------------------------- Gelişimim
+const kapanisSatiri = (ek = {}) => ({ gun: "2027-06-01", ortalama: 3, biten: 6, staj: 0, beceri: 1, denk: 2, guvenli: 3, okullar: {}, ...ek });
+const gelisim = (kapananlar, ek = {}) => Ekranlar.gelisimim(uygulama(profil({ kapananlar, ...ek })));
+const cizimSatirlari = (agac) => bul(sinifli(agac, "gidis")[0], (x) => x.tag === "li");
+
+test("Gelişimim boşken ilk kapanış tarihini takvimden yazar", () => {
+  const agac = gelisim({});
+  assert.match(yazi(agac), /9 Mart 2027/);
+  assert.strictEqual(sinifli(agac, "gidis").length, 0);
+});
+
+test("Gelişimim: aradaki çeyrek 'kapatılmadı', boş ortalama çizilmez", () => {
+  const agac = gelisim({ "Bahar 2027": kapanisSatiri({ ortalama: null }), "Güz 2027": kapanisSatiri() });
+  const satirlar = cizimSatirlari(agac);
+  assert.deepStrictEqual(satirlar.map(yazi), ["Bahar 2027girilmedi", "Yaz 2027kapatılmadı", "Güz 20273,0"]);
+  assert.deepStrictEqual(satirlar.map((li) => bul(li, (x) => x.tag === "rect").length), [0, 0, 1]);
+  assert.strictEqual(bul(agac, (x) => x.tag === "table").length, 1);
+});
+
+test("Gelişimim tek kayıtta çizilir ve yalnızca kapananları okur", () => {
+  const kapananlar = { "Bahar 2027": kapanisSatiri() };
+  const agac = gelisim(kapananlar);
+  assert.strictEqual(cizimSatirlari(agac).length, 1);
+  assert.strictEqual(yazi(gelisim(kapananlar, { ortalama: 2, tamam: { "ENGL 1013": true }, beceriler: [] })), yazi(agac));
+  assert.doesNotMatch(yazi(agac), /başarı|kabul/i);
+});

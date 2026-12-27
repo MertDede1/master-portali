@@ -399,6 +399,13 @@ textarea { display: block; width: 100%; margin: 6px 0; padding: 10px; border: 1p
 .iki-kutu .dugme { margin-top: 6px; }
 .belgeler li { padding: 10px 0; border-top: 1px solid var(--cizgi); }
 .belgeler li:first-child { border-top: 0; }
+.yedek > p { margin-top: 8px; }
+.yedek h3 { margin-top: 14px; }
+.gidis { margin: 6px 0 14px; }
+.gidis li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 74px; gap: 8px; align-items: center; padding: 4px 0; font-size: 13px; }
+.gidis li > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.gidis svg { display: block; width: 100%; height: 10px; border-radius: 99px; background: var(--cizgi); }
+.gidis rect { fill: var(--mavi); stroke: none; }
 details > summary { list-style-position: outside; }
 
 /* ---------------------------------------------------------------- uyarılar */
