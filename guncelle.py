@@ -339,10 +339,14 @@ def otomatik_satir(bilgi, tarif, eski, okunan, acilmadi, bugun):
             satir |= {"deger": deger, "yil": okundugu_yil(bilgi, deger, bugun), "kaynak": tarif["sayfa"]}
         neden = neden or (f"Sayfada {okunan} yazıyor, eskisinden çok farklı" if okunan else "Sayfada bulunamadı")
 
-    if satir["durum"] == "kontrol":
-        satir["neden"] = neden
-    else:
+    if satir["durum"] == "tamam":
         satir["bakildi"] = gun
+        satir.pop("okunamadi", None)
+    elif not okunan and eski and eski["durum"] == "tamam" and "okunamadi" not in eski:
+        # Okulun sitesi arada bir açılmıyor ya da başka sayfa veriyor. İlkinde beklenir, üst üste ikincisinde uyarılır.
+        satir |= {"durum": "tamam", "okunamadi": gun}
+    else:
+        satir["neden"] = neden
     return satir
 
 
@@ -616,6 +620,10 @@ def main():
     print(f"{len(programlar)} program, {len(yeni_degisen) + len(haberler)} değişiklik, {len(kontrol)} kontrol bekleyen.")
     for kimlik, bilgi, neden in kontrol:
         print(f"  kontrol: {kimlik}, {bilgi}: {neden}")
+    for kimlik, satirlar in bilgiler["programlar"].items():
+        for bilgi, satir in satirlar.items():
+            if satir["durum"] == "tamam" and "okunamadi" in satir:
+                print(f"  bu kez okunamadı, bir dahakine yeniden bakılacak: {kimlik}, {bilgi}")
 
 
 def calistir():

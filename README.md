@@ -10,7 +10,7 @@ Kişisel bir sitedir, okullarla bağlantısı yoktur. Logolar okullarındır.
 
 Her pazartesi `guncelle.py` okulların sayfalarını okur. Testler geçerse site yeniden yayımlanır, geçmezse son sağlam hâliyle kalır.
 
-Bir sayı sayfada bulunamazsa ya da bir anda çok değişirse eski değer korunur ve sitedeki **Değişenler** ekranı kontrol etmeni ister.
+Bir bilgi sayfada üst üste iki kez bulunamazsa ya da bir sayı bir anda çok değişirse eskisi korunur ve sitedeki **Değişenler** ekranı kontrol etmeni ister. Tek seferlik aksamalar için uyarı çıkmaz.
 
 Pazartesiyi beklemeden güncellemek için: **Actions > Haftalık güncelleme > Run workflow**.
 

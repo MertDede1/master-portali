@@ -193,11 +193,31 @@ class Birlestir(unittest.TestCase):
         yeni, _ = guncelle.birlestir({"mit": ornek_program()}, yeni, {("mit", "ucret"): "61000 USD"}, {}, BUGUN)
         self.assertNotIn("not", yeni["programlar"]["mit"]["ucret"])
 
-    def test_okunamayinca_eski_deger_ve_eski_tarih_kalir(self):
-        yeni, degisen = guncelle.birlestir({"mit": ornek_program()}, self.eski(), {("mit", "ucret"): None}, {}, BUGUN)
+    def test_ilk_okunamayista_beklenir_ikincisinde_uyarilir(self):
+        """Okulun sitesi arada bir başka sayfa veriyor. Tek seferlik aksama "kontrol et" yazdırmasın."""
+        def oku(eski, okunan, gun):
+            yeni, degisen = guncelle.birlestir({"mit": ornek_program()}, eski, {("mit", "ucret"): okunan}, {}, gun)
+            self.assertEqual(degisen, [])
+            return yeni, yeni["programlar"]["mit"]["ucret"]
+
+        ilk, satir = oku(self.eski(), None, BUGUN)
+        self.assertEqual((satir["deger"], satir["durum"], satir["bakildi"], satir["okunamadi"]), ("60000 USD", "tamam", "2026-12-20", "2026-12-27"))
+        self.assertNotIn("neden", satir)
+        ikinci, satir = oku(ilk, None, date(2027, 1, 4))
+        self.assertEqual((satir["deger"], satir["durum"], satir["bakildi"], satir["neden"]), ("60000 USD", "kontrol", "2026-12-20", "Sayfada bulunamadı"))
+        _, satir = oku(ikinci, None, date(2027, 1, 11))
+        self.assertEqual(satir["durum"], "kontrol")
+        # Yeniden okununca uyarı da bekleme de silinir; sonraki aksama yine ilk sayılır.
+        for onceki in (ilk, ikinci):
+            duzelen, satir = oku(onceki, "60000 USD", date(2027, 1, 11))
+            self.assertEqual((satir["durum"], satir["bakildi"]), ("tamam", "2027-01-11"))
+            self.assertFalse({"neden", "okunamadi"} & set(satir))
+            self.assertEqual(oku(duzelen, None, date(2027, 1, 18))[1]["durum"], "tamam")
+
+    def test_supheli_deger_beklemeden_uyarilir(self):
+        yeni, _ = guncelle.birlestir({"mit": ornek_program()}, self.eski(), {("mit", "ucret"): "90000 USD"}, {}, BUGUN)
         satir = yeni["programlar"]["mit"]["ucret"]
-        self.assertEqual((satir["deger"], satir["durum"], satir["bakildi"]), ("60000 USD", "kontrol", "2026-12-20"))
-        self.assertEqual(degisen, [])
+        self.assertEqual((satir["deger"], satir["durum"], satir["neden"]), ("60000 USD", "kontrol", "Sayfada 90000 USD yazıyor, eskisinden çok farklı"))
 
     def test_elle_girilen_deger_kazanir(self):
         elle = {("mit", "ucret"): {"deger": "70000 USD", "yil": "2027-28", "kaynak": "https://mit.edu"}}
@@ -247,6 +267,8 @@ class Birlestir(unittest.TestCase):
         yeni, _ = guncelle.birlestir({"mit": program}, {"programlar": {}}, {("mit", "sinif"): True}, {}, BUGUN)
         self.assertEqual(yeni["programlar"]["mit"]["sinif"]["durum"], "tamam")
         yeni, _ = guncelle.birlestir({"mit": program}, yeni, {("mit", "sinif"): False}, {}, date(2027, 9, 6))
+        self.assertEqual(yeni["programlar"]["mit"]["sinif"]["durum"], "tamam")
+        yeni, _ = guncelle.birlestir({"mit": program}, yeni, {("mit", "sinif"): False}, {}, date(2027, 9, 13))
         self.assertEqual((yeni["programlar"]["mit"]["sinif"]["durum"], yeni["programlar"]["mit"]["sinif"]["bakildi"]), ("kontrol", "2026-12-27"))
 
 
