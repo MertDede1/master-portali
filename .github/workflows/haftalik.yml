@@ -51,7 +51,7 @@ jobs:
       - name: Dosyaları ve güncellemeyi dene
         run: python -m unittest discover -s testler
       - name: Hesapları dene
-        run: node --test testler/hesap.test.js
+        run: node --test testler/hesap.test.js testler/rota.test.js
 
       - name: Yeni sayıları kaydet
         run: |
@@ -65,7 +65,7 @@ jobs:
       - name: Siteyi hazırla
         run: |
           mkdir -p site/veri
-          cp -R index.html stil.css hesap.js ekranlar.js uygulama.js manifest.webmanifest simge logolar site/
+          cp -R index.html stil.css rota.js hesap.js ekranlar.js uygulama.js manifest.webmanifest simge logolar site/
           cp veri/portal.js site/veri/
       - uses: actions/upload-pages-artifact@v5
         with:

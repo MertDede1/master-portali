@@ -26,7 +26,7 @@
     "zorunlu": false
    },
    {
-    "konu": "programlama",
+    "konu": "ekonometri",
     "zorunlu": false
    },
    {
@@ -43,7 +43,7 @@
    "durum": "kosullu",
    "tur": "GRE",
    "en_az": null,
-   "not": null
+   "not": "Zorunlu; istatistik derslerinden A alanlar ve Carnegie Mellon mezunları muafiyet isteyebiliyor"
   },
   "ingilizce": {
    "toefl": null,

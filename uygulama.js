@@ -1,7 +1,7 @@
 /* Master portalını çalıştıran dosya: cihazdaki kayıtlar, adresler, sekmeler ve uyarılar.
-   Ekranların nasıl göründüğü ekranlar.js'te, puan ve giriş yolu hesapları hesap.js'te.
+   Ekranların nasıl göründüğü ekranlar.js'te, puan ve giriş yolu hesapları hesap.js'te, ders önerileri rota.js'te.
 
-   Bütün kişisel kayıtlar (ortalama, işaretler, yıldızlar) tek bir yerde, tarayıcının
+   Bütün kişisel kayıtlar (ortalama, ders rotası, işaretler, yıldızlar) tek bir yerde, tarayıcının
    localStorage'ında durur. Hiçbir yere gönderilmez.                                       */
 (function () {
   "use strict";
@@ -49,6 +49,8 @@
     return kullanici && proje ? `https://github.com/${kullanici}/${proje}` : null;
   }
 
+  PORTAL.yol.bugun = bugun();       // rota.js başlamış çeyreğe ders önermesin
+
   // ---------------------------------------------------------------- uygulama
 
   /* Ekranlara verilen tek nesne. Her şey buradan okunur, buradan değiştirilir. */
@@ -56,7 +58,7 @@
     portal: PORTAL,
     programlar: PORTAL.programlar,
     profil: H.kayitOku(kayitGetir(), PORTAL.yol),
-    bugun: bugun(),
+    bugun: PORTAL.yol.bugun,
     depo: depoAdresi(),
     genis: window.matchMedia("(min-width: 900px)"),
     sonListe: "#okullar",
@@ -72,7 +74,9 @@
     degistir(yeni) {
       u.profil = { ...u.profil, ...yeni };
       kayitSakla();
-      ciz();
+      bul("bildirim").hidden = true;       // eski "Geri al" bu değişikliği de silmesin
+      if (basili) cizimBekliyor = true;
+      else ciz();
     },
 
     isaretle: (id) => u.degistir(H.isaretle(u.profil, id, PORTAL.yol)),
@@ -115,8 +119,9 @@
   let acikEkran = null;
 
   function ciz() {
+    cizimBekliyor = false;
     const { ekran, alt } = adresOku();
-    const odak = document.activeElement?.dataset?.anahtar;
+    const { anahtar: odak, yedek } = document.activeElement?.dataset || {};
     const cizilen = {
       okullar: () => Ekranlar.okullar(u, alt),
       okul: () => Ekranlar.ayrinti(u, alt),
@@ -127,8 +132,9 @@
     }[ekran]();
     bul("ekran").replaceChildren(cizilen);
     document.title = `${cizilen.querySelector("h1")?.textContent || "Master portalı"} | Master portalı`;
-    // Ekran yeniden çizilince klavye odağı aynı düğmede kalsın.
-    if (odak) bul("ekran").querySelector(`[data-anahtar="${CSS.escape(odak)}"]`)?.focus({ preventScroll: true });
+    // Ekran yeniden çizilince klavye odağı aynı düğmede kalsın; düğme gittiyse yedeğine geçsin.
+    const dugmesi = (ad) => (ad ? bul("ekran").querySelector(`[data-anahtar="${CSS.escape(ad)}"]`) : null);
+    (dugmesi(odak) || dugmesi(yedek))?.focus({ preventScroll: true });
     uyarilariCiz();
   }
 
@@ -148,6 +154,36 @@
     if (!ilk) bul("ekran").focus({ preventScroll: true });
   }
 
+  /* Kutuya yazıp başka bir düğmeye basınca önce kutu kaydedilir. Ekran o anda yeniden çizilirse basılan düğme
+     ortadan kalkar ve tıklama boşa gider. O yüzden çizim, fare ya da Tab tuşu bırakılana kadar bekler. */
+  let basili = false;
+  let listeAcik = false;            // basılan yer bir seçim listesiyse seçim yapılana kadar da beklenir
+  let cizimBekliyor = false;
+
+  function bas(olay) {
+    basili = true;
+    listeAcik = Boolean(olay.type === "mousedown" && olay.target.closest?.("select"));
+  }
+
+  function birak() {
+    setTimeout(() => {              // önce tıklama işlensin
+      if (listeAcik) return;
+      basili = false;
+      if (cizimBekliyor) ciz();
+    });
+  }
+
+  window.addEventListener("mousedown", bas, true);
+  window.addEventListener("mouseup", birak, true);
+  window.addEventListener("dragend", birak, true);
+  window.addEventListener("keyup", birak, true);
+  window.addEventListener("keydown", (olay) => {
+    if (olay.key === "Tab") bas(olay);
+    else if (!olay.target.matches?.("select")) basili = listeAcik = false;
+  }, true);
+  window.addEventListener("click", (olay) => { if (!olay.target.closest("select")) basili = listeAcik = false; }, true);
+  window.addEventListener("change", (olay) => { if (olay.target.matches("select")) basili = listeAcik = false; }, true);
+
   // ---------------------------------------------------------------- uyarılar
 
   function uyarilariCiz() {
@@ -164,7 +200,7 @@
     }
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
     const uygulamaGibi = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
-    const kayitVar = u.profil.yildiz.length || u.profil.stajlar.length || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
+    const kayitVar = u.profil.yildiz.length || Object.keys(u.profil.rota).length || u.profil.stajlar.length || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
     if (safari && !uygulamaGibi && kayitVar && u.depo && !u.profil.adimlar["ana-ekran-uyarisi"]) {
       uyarilar.push(["Safari, uzun süre açmadığın sitelerin kayıtlarını silebiliyor. Paylaş'a dokunup Ana Ekrana Ekle'yi seç, "
         + "sonra kayıtlarını Profilim'deki Kayıtlarımı taşı ile oraya geçir. ",
@@ -193,6 +229,7 @@
   window.addEventListener("storage", (olay) => {   // başka sekmede değişen kayıt burada da görünsün
     if (olay.key !== KAYIT) return;
     u.profil = H.kayitOku(olay.newValue, PORTAL.yol);
+    bul("bildirim").hidden = true;
     ciz();
   });
   u.genis.addEventListener("change", ciz);

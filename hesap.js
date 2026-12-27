@@ -1,22 +1,22 @@
-/* Master portalının hesapları: puan, zorluk, giriş yolu, öneriler, yol haritası, cihazdaki kayıtlar.
+/* Master portalının hesapları: puan, zorluk, giriş yolu, öneriler, cihazdaki kayıtlar.
    Sayfaya dokunmaz; yalnızca verilen bilgiden sonuç çıkarır, bu yüzden tek başına denenebilir.
    Tarayıcıda window.Hesap, testte require("../hesap.js") ile kullanılır.
+   Hangi dersin hangi çeyrekte alınacağı rota.js'te.
 
    İçindekiler
      1. Yazım      : para, tarih ve oranı Türkçe yazar
      2. Puan       : hedef okulların 0-100 puanı
-     3. Dersler    : hangi ders tamam, planında ya da eksik; harf notlarından ortalama
+     3. Dersler    : hangi konu tamam, rotanda ya da eksik; harf notlarından ortalama
      4. Zorluk     : zor, denk, güvenli
      5. Giriş yolu : bir programa girmek için adımlar
      6. Denemeler  : ortak eksikler, "şöyle olursa", garanti sırası
-     7. Öneriler   : profiline göre okullar, nedenleri ve seni ilerletecek işler
+     7. Öneriler   : profiline göre okullar, nedenleri, seni ilerletecek işler, önerilen dersin gerekçesi
      8. Kayıtlar   : profilin cihazda saklanması ve taşınması            */
 
 (function (kok, kur) {
-  const hesap = kur();
-  if (typeof module === "object" && module.exports) module.exports = hesap;
-  else kok.Hesap = hesap;
-})(typeof window === "undefined" ? globalThis : window, function () {
+  if (typeof module === "object" && module.exports) module.exports = kur(require("./rota.js"));
+  else kok.Hesap = kur(kok.Rota);
+})(typeof window === "undefined" ? globalThis : window, function (R) {
   "use strict";
 
   // ---------------------------------------------------------------- 1. Yazım
@@ -108,15 +108,14 @@
   /** Louisiana Tech'te harflerin karşılığı. Okul + ve - işaretlerini ortalamaya katmıyor. */
   const HARFLER = { A: 4, B: 3, C: 2, D: 1, F: 0 };
 
-  /** F ile kalınan ders bitmiş sayılmaz. */
-  const dersBitti = (profil, kod) => Boolean(profil.tamam[kod]) && profil.notlar[kod] !== "F";
+  const { dersBitti } = R;
 
   /** Bitirdiğin derslere girdiğin harflerden ortalama: hepsi ve yalnızca matematik ile istatistik. Harf yoksa null. */
   function dersOrtalamasi(profil, yol) {
     const notlular = Object.keys(profil.notlar).filter((kod) => profil.tamam[kod]);
     const hesapla = (kodlar) => {
-      const kredi = kodlar.reduce((t, kod) => t + yol.dersler[kod].kredi, 0);
-      const toplam = kodlar.reduce((t, kod) => t + yol.dersler[kod].kredi * HARFLER[profil.notlar[kod]], 0);
+      const kredi = kodlar.reduce((t, kod) => t + R.krediOku(kod, profil, yol), 0);
+      const toplam = kodlar.reduce((t, kod) => t + R.krediOku(kod, profil, yol) * HARFLER[profil.notlar[kod]], 0);
       return kredi ? { ortalama: Math.round((toplam / kredi) * 100) / 100, kredi } : null;
     };
     return { hepsi: hesapla(notlular), sayisal: hesapla(notlular.filter((kod) => /^(MATH|STAT|QA) /.test(kod))) };
@@ -133,35 +132,28 @@
     return Math.max(profil.stajlar.length, ["staj-2029", "staj-2030"].filter((id) => profil.adimlar[id]).length);
   }
 
-  /** Seçtiğin planda her dersin dönemi: { "MATH 2413": "Bahar 2028", ... } */
-  function dersZamanlari(profil, yol) {
-    const plan = yol.planlar[profil.plan][profil.minor ? "minorlu" : "minorsuz"];
-    const zamanlar = {};
-    for (const [donem, kodlar] of Object.entries(plan)) {
-      for (const kod of kodlar) zamanlar[(profil.programlama && yol.programlama[kod]) || kod] = donem;
-    }
-    return zamanlar;
-  }
-
-  /** Bir konunun (örneğin lineer cebir) derslerine bakıp tamam, planinda ya da eksik der. */
+  /** Bir konunun (örneğin lineer cebir) dersleri ne durumda?
+      tamam: bitti. rotada: bir çeyreğe koydun. secilecek: bölümün, minor'ın ya da hedefin istiyor, çeyreğini daha seçmedin.
+      eksik: bunların hiçbiri. zaman, rotandaki çeyrek ya da önerilen çeyrektir. */
   function konuDurumu(konu, profil, yol) {
-    const zamanlar = dersZamanlari(profil, yol);
-    const dersler = yol.konular[konu].dersler.map((kod) => ({
-      kod, ad: yol.dersler[kod].ad, zaman: zamanlar[kod] || null,
-      durum: dersBitti(profil, kod) ? "tamam" : zamanlar[kod] ? "planinda" : "eksik",
-    }));
-    let durum = "planinda";
-    if (!dersler.length) durum = profil.adimlar[`konu:${konu}`] ? "tamam" : "eksik";
-    else if (dersler.every((d) => d.durum === "tamam")) durum = "tamam";
-    else if (dersler.some((d) => d.durum === "eksik")) durum = "eksik";
-    return { durum, dersler };
+    const rotada = R.rotaZamanlari(profil);
+    const gerekli = R.gerekenler(profil, yol);
+    const dersler = yol.konular[konu].dersler.map((kod) => {
+      const durum = dersBitti(profil, kod) ? "tamam" : kod in rotada ? "rotada" : kod in gerekli ? "secilecek" : "eksik";
+      return { kod, ad: yol.dersler[kod].ad, durum, zaman: rotada[kod] || (durum === "secilecek" && R.oneriler(profil, yol).zaman[kod]) || null };
+    });
+    if (!dersler.length) return { durum: profil.adimlar[`konu:${konu}`] ? "tamam" : "eksik", dersler };
+    // Konunun durumu, en geride kalan dersinin durumudur.
+    return { durum: ["eksik", "secilecek", "rotada", "tamam"].find((durum) => dersler.some((d) => d.durum === durum)), dersler };
   }
 
-  /** Eksik dersin nasıl kapanacağını söyler: hangi düğme ya da kime sorulacak. */
+  /** Eksik dersin nasıl kapanacağını söyler. */
   function eksikCaresi(eksik, profil, yol) {
-    if (eksik.every((d) => Object.values(yol.programlama).includes(d.kod))) return "Yol haritam'da programlama derslerini açarsan planına girer.";
-    if (!profil.minor && eksik.every((d) => yol.dersler[d.kod].minor)) return "Yol haritam'da math minor'ı açarsan planına girer.";
-    return "Eklemek için danışmanına sor.";
+    if (eksik.every((d) => yol.programlama.includes(d.kod))) return "Yol haritam'da programlama derslerini açarsan önerilere girer.";
+    if (!profil.minor && eksik.every((d) => yol.dersler[d.kod].grup === "minor")) return "Yol haritam'da math minor'ı açarsan önerilere girer.";
+    if (!eksik.length) return "Eklemek için danışmanına sor.";
+    return `Yol haritam'da bir çeyreğin altındaki Başka ders seç listesinden ekleyebilirsin.${
+      profil.minor && eksik.every((d) => yol.dersler[d.kod].minor_sayilir) ? " Math minor'ına da sayılır." : ""}`;
   }
 
   /** Bir adımı, konuyu ya da dersi işaretler; işaretliyse geri alır. Yeni bir profil döndürür.
@@ -190,28 +182,6 @@
   function eksikZorunlular(p, profil, yol) {
     return p.sartlar.dersler.filter((d) => d.zorunlu && konuDurumu(d.konu, profil, yol).durum === "eksik")
       .map((d) => yol.konular[d.konu].ad);
-  }
-
-  /** Yol haritası: her dönemin dersleri ve yapılacak işleri. */
-  function donemler(profil, yol) {
-    const zamanlar = dersZamanlari(profil, yol);
-    return yol.donemler.map((donem) => {
-      const dersler = Object.keys(zamanlar).filter((kod) => zamanlar[kod] === donem.ad)
-        .map((kod) => ({ kod, ...yol.dersler[kod], bitti: dersBitti(profil, kod) }));
-      const isler = yol.isler.filter((is) => is.donem === donem.ad
-        && (!is.minor || profil.minor)
-        && (!is.en_az_ortalama || profil.ortalama === null || profil.ortalama >= is.en_az_ortalama)
-        && !(is.id === "staj-2030" && profil.staj < 2) && !(is.id === "staj-basvuru-2030" && profil.staj < 2)
-        && !(is.id === "staj-2029" && profil.staj < 1) && !(is.id === "staj-basvuru-2029" && profil.staj < 1));
-      return { ...donem, dersler, kredi: dersler.reduce((t, d) => t + d.kredi, 0),
-        isler: isler.map((is) => ({ ...is, bitti: Boolean(profil.adimlar[is.id]) })) };
-    });
-  }
-
-  /** Bugün hangi dönemdeyiz? Okul başlamadıysa null. */
-  function simdikiDonem(yol, bugun) {
-    const gecen = yol.donemler.filter((d) => d.baslar <= bugun);
-    return gecen.length ? gecen[gecen.length - 1].ad : null;
   }
 
   // ---------------------------------------------------------------- 4. Zorluk
@@ -271,7 +241,7 @@
   function girisYolu(p, profil, yol) {
     const sart = p.sartlar;
     const sirasi = (donem) => yol.donemler.findIndex((d) => d.ad === donem);
-    const tarihSirasi = (tarih) => sirasi(simdikiDonem(yol, tarih)) + Number(tarih.slice(8)) / 100;
+    const tarihSirasi = (tarih) => sirasi(R.simdikiDonem(yol, tarih)) + Number(tarih.slice(8)) / 100;
     const adimlar = [];
     const ekle = (id, tur, baslik, ayrinti, zaman, sira, zorunlu, durum = "yapilacak", simdi = baslik) => {
       adimlar.push({ id, tur, baslik, ayrinti, zaman, sira, zorunlu, durum: profil.adimlar[id] ? "tamam" : durum, simdi });
@@ -279,7 +249,7 @@
     const yazmiyor = [];
 
     // Dersler ve math minor
-    const minorDersleri = sart.dersler.filter((d) => yol.konular[d.konu].dersler.some((kod) => yol.dersler[kod].minor));
+    const minorDersleri = sart.dersler.filter((d) => yol.konular[d.konu].dersler.some((kod) => yol.dersler[kod].grup === "minor"));
     if (minorDersleri.length) {
       ekle("minor", "ders", "Math minor'ı ekle", "Calculus, lineer cebir ve olasılık dersleri minor'la geliyor.", "Güz 2027",
         sirasi("Güz 2027"), null, profil.minor ? "planinda" : "eksik");
@@ -287,16 +257,16 @@
     for (const { konu, zorunlu } of sart.dersler) {
       const { durum, dersler } = konuDurumu(konu, profil, yol);
       const eksik = dersler.filter((d) => d.durum === "eksik");
-      const zaman = dersler.filter((d) => d.zaman).map((d) => d.zaman).sort((a, b) => sirasi(a) - sirasi(b)).pop();
+      const son = dersler.filter((d) => d.zaman).sort((a, b) => sirasi(a.zaman) - sirasi(b.zaman)).pop();      // en geç alınanı
       let ayrinti = dersler.map((d) => `${d.kod} ${d.ad}`).join(", ");
       if (!dersler.length) ayrinti = "Hangi ders karşılıyor, danışmanına sor.";
       else if (durum === "eksik") {
-        ayrinti = `Planında yok: ${eksik.map((d) => `${d.kod} ${d.ad}`).join(", ")}. ${eksikCaresi(eksik, profil, yol)}`;
+        ayrinti = `Rotanda yok: ${eksik.map((d) => `${d.kod} ${d.ad}`).join(", ")}. ${eksikCaresi(eksik, profil, yol)}`;
       }
-      const planda = durum !== "eksik" && zaman;
-      ekle(`konu:${konu}`, "ders", yol.konular[konu].ad, ayrinti, planda ? zaman : "Bahar 2030'dan önce",
-        planda ? sirasi(zaman) + 0.1 : sirasi("Bahar 2030") + 0.9, zorunlu, durum,
-        dersler.find((d) => d.durum !== "tamam")?.ad);
+      let [zaman, sira] = ["Bahar 2030'dan önce", sirasi("Bahar 2030") + 0.9];
+      if (durum !== "eksik" && son) [zaman, sira] = [son.zaman + (son.durum === "secilecek" ? " (öneri)" : ""), sirasi(son.zaman) + 0.1];
+      else if (durum === "tamam") [zaman, sira] = ["Bitti", -1];
+      ekle(`konu:${konu}`, "ders", yol.konular[konu].ad, ayrinti, zaman, sira, zorunlu, durum, dersler.find((d) => d.durum !== "tamam")?.ad);
     }
 
     // Not ortalaması. Hedefin yetiyorsa "planında", gerçekten girdiğin not yetiyorsa "tamam".
@@ -448,9 +418,11 @@
     const dersler = p.sartlar.dersler.map((d) => ({ ...d, ad: yol.konular[d.konu].ad, durum: konuDurumu(d.konu, profil, yol).durum }));
     const eksikler = (zorunlu) => dersler.filter((d) => d.durum === "eksik" && d.zorunlu === zorunlu).map((d) => d.ad).join(", ");
     if (eksikler(true)) eksiler.push(`Zorunlu ders eksik: ${eksikler(true)}`);
-    if (eksikler(false)) eksiler.push(`Önerdiği ders planında yok: ${eksikler(false)}`);
+    if (eksikler(false)) eksiler.push(`Önerdiği ders alacakların arasında yok: ${eksikler(false)}`);
     if (dersler.length && dersler.every((d) => d.durum !== "eksik")) {
-      artilar.push(`İstediği ${dersler.length > 1 ? `${dersler.length} dersin hepsi` : "ders"} ${dersler.every((d) => d.durum === "tamam") ? "tamam" : "planında"}`);
+      const hepsi = (...durumlar) => dersler.every((d) => durumlar.includes(d.durum));
+      const nerede = hepsi("tamam") ? "tamam" : hepsi("tamam", "rotada") ? "rotanda" : "alacakların arasında";
+      artilar.push(`İstediği ${dersler.length > 1 ? `${dersler.length} dersin hepsi` : "ders"} ${nerede}`);
     }
 
     const uyanStaj = profil.stajlar.find((s) => STAJ_ALANLARI[s.alan].yakin.includes(p.alan));
@@ -514,7 +486,7 @@
     const isler = [];
     const ekle = (id, sayi, baslik, neden, degisim = null) => { if (sayi > 0) isler.push({ id, sayi, baslik, neden, degisim }); };
 
-    for (const [id, baslik] of [["programlama", "Programlama derslerini planına ekle"], ["minor", "Math minor'ı planına ekle"]]) {
+    for (const [id, baslik] of [["programlama", "Programlama derslerini hedeflerine ekle"], ["minor", "Math minor'ı hedeflerine ekle"]]) {
       if (profil[id]) continue;
       const sayi = dersiTam({ ...profil, [id]: true }) - dersiTam(profil);
       ekle(id, sayi, baslik, `${sayi} programın daha zorunlu dersleri tamamlanır.`, { [id]: true });
@@ -538,10 +510,31 @@
     return isler.sort((a, b) => b.sayi - a.sayi);
   }
 
+  const DERS_GEREKCESI = { bolum: "Bölüm dersi", minor: "Math minor dersi", programlama: "Programlama hedefin için", baslangic: "Başlangıç matematiği",
+    onkosul: "Seçtiğin bir dersin ön koşulu", serbest: "Serbest seçmeli" };
+
+  /** Bir ders sana neden öneriliyor: neyin parçası, kaç program istiyor, hangi derslerin önünü açıyor. */
+  function dersNedeni(kod, programlar, profil, yol) {
+    const { onkosul = [], grup, not } = yol.dersler[kod];
+    const gerekli = R.gerekenler(profil, yol);
+    const konular = Object.keys(yol.konular).filter((konu) => yol.konular[konu].dersler.includes(kod));
+    const istekler = programlar.filter((p) => !p.engel).map((p) => p.sartlar.dersler.filter((d) => konular.includes(d.konu))).filter((d) => d.length);
+    const zorunlu = istekler.filter((dersler) => dersler.some((d) => d.zorunlu)).length;
+    const acilan = Object.keys(gerekli).filter((k) => (yol.dersler[k].onkosul || []).some((secenekler) => secenekler.includes(kod)));
+    const aleks = onkosul.flat().find((k) => k.startsWith("ALEKS ") && R.yerlestirme(profil, yol).sayilan.includes(k));
+    return [
+      `${gerekli[kod] === "secmeli" ? yol.secmeliler[grup].ad : DERS_GEREKCESI[gerekli[kod]]}.`,
+      istekler.length > 0 && `${istekler.length} program istiyor${zorunlu ? `, ${ekli(zorunlu)} zorunlu tutuyor` : ""}.`,
+      acilan.length > 0 && `${acilan.slice(0, 3).join(", ")} için ön koşul.`,
+      aleks && `ALEKS'ten ${aleks.slice(6)} ve üstü almana bağlı.`,
+      not && `${not}.`,
+    ].filter(Boolean).join(" ");
+  }
+
   // ---------------------------------------------------------------- 8. Kayıtlar
 
   function bosProfil() {
-    return { ortalama: null, hedef: null, gre: null, plan: "1023", minor: true, programlama: false, staj: 2,
+    return { ortalama: null, hedef: null, gre: null, aleks: "76", minor: true, programlama: true, staj: 2, rota: {}, dersAdi: {}, ekKredi: {},
       tamam: {}, notlar: {}, stajlar: [], adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
   }
 
@@ -550,18 +543,19 @@
     const profil = bosProfil();
     const nesne = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
     const aralik = (x, enAz, enCok) => typeof x === "number" && x >= enAz && x <= enCok;
-    const isaretliler = (x) => Object.fromEntries(Object.entries(nesne(x))
-      .filter(([ad, deger]) => deger === true && ad.length < 80 && ad !== "__proto__"));
+    const isaretliler = (x, uygun) => Object.fromEntries(Object.entries(nesne(x))
+      .filter(([ad, deger]) => deger === true && ad.length < 80 && ad !== "__proto__" && uygun(ad)));
 
     if (aralik(ham.ortalama, 0, 4)) profil.ortalama = ham.ortalama;
     if (aralik(ham.hedef, 2, 4)) profil.hedef = ham.hedef;
     if (aralik(ham.gre, 130, 170)) profil.gre = Math.round(ham.gre);
-    if (Object.keys(yol.planlar).includes(ham.plan)) profil.plan = ham.plan;
+    Object.assign(profil, R.rotaAyikla(ham, yol));
     if (typeof ham.minor === "boolean") profil.minor = ham.minor;
-    if (typeof ham.programlama === "boolean") profil.programlama = ham.programlama;
+    // Eski kayıtlarda (aleks alanı yok) programlama hep kapalı geliyordu, yani onu sen kapatmadın.
+    if (typeof ham.programlama === "boolean" && (ham.programlama || "aleks" in ham)) profil.programlama = ham.programlama;
     if (aralik(ham.staj, 0, 2)) profil.staj = Math.round(ham.staj);
-    profil.tamam = isaretliler(ham.tamam);
-    profil.adimlar = isaretliler(ham.adimlar);
+    profil.tamam = isaretliler(ham.tamam, (kod) => Object.hasOwn(yol.dersler, kod));
+    profil.adimlar = isaretliler(ham.adimlar, () => true);
     profil.notlar = Object.fromEntries(Object.entries(nesne(ham.notlar))
       .filter(([kod, harf]) => Object.hasOwn(yol.dersler, kod) && typeof harf === "string" && Object.hasOwn(HARFLER, harf)));
     if (Array.isArray(ham.stajlar)) {
@@ -607,6 +601,6 @@
   }
 
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
-    konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, donemler, simdikiDonem, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
-    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, bosProfil, kayitOku, tasiYaz, tasiOku };
+    konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
+    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku };
 });

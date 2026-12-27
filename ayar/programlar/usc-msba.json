@@ -31,7 +31,7 @@
   "dersler": [
    {
     "konu": "istatistik",
-    "zorunlu": false
+    "zorunlu": true
    }
   ],
   "ortalama": {

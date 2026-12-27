@@ -1,122 +1,126 @@
-"""Yol haritasını denetler: ders sırası kataloğa uyuyor mu, krediler tutuyor mu?
+"""Ders listesini denetler: katalogdaki bölüm ve minor kuralları tutuyor mu, ön koşullar yerinde mi?
 
+Rotayı kullanıcı kurar, öneriyi rota.js dağıtır; onun testleri rota.test.js'te.
 Çalıştırmak için portal klasöründe:
     python -m unittest testler.test_yol
 """
 
-import functools
 import json
 import unittest
 from pathlib import Path
 
 PORTAL = Path(__file__).resolve().parent.parent
 
-# Bölümün bütün planlarda istediği dersler (katalog 2026-27, Business Economics).
+# Bölümün adıyla istediği dersler (katalog 2026-27, Business Economics). FYE 1001'i üniversite istiyor.
 BOLUM = {
-    "ENGL 1013", "ENGL 1023", "COMM 1013", "HUM1", "HUM2", "MATH 1253", "BISC 1013", "BUSN 1103", "CIS 1253",
-    "FEN1", "FEN2", "ECON 2013", "ECON 2023", "ACCT 2013", "ACCT 2023", "BLAW 2553", "QA 2333", "SANAT",
-    "ENGL 3053", "BUSN 3201", "CIS 3103", "CIS 3483", "ECON 3123", "FINC 3183", "MGMT 3103", "MGMT 3333",
-    "MKTG 3003", "ISL1", "ISL2", "BUSN 4953", "ECON 3503", "ECON 4083", "ECON 4373", "ECON1", "ECON2",
-    "MUHFIN", "ULUS",
+    "ENGL 1013", "ENGL 1023", "COMM 1013", "MATH 1253", "BISC 1013", "BUSN 1103", "CIS 1253", "ECON 2013", "ECON 2023",
+    "ACCT 2013", "ACCT 2023", "BLAW 2553", "QA 2333", "ENGL 3053", "BUSN 3201", "CIS 3103", "CIS 3483", "ECON 3123",
+    "FINC 3183", "MGMT 3103", "MGMT 3333", "MKTG 3003", "BUSN 4953", "ECON 3503", "ECON 4083", "ECON 4373", "FYE 1001",
 }
+# Bölümün seçmeli bıraktığı dersler ve sayıları.
+SECMELILER = {"ECON": 2, "MUHFIN": 1, "ULUS": 1, "ISL": 2, "HUM": 2, "FEN": 2, "SANAT": 1}
+OBUR_GRUPLAR = {"baslangic", "minor", "serbest", "matematik", "ek"}
+ALEKS = {"ALEKS 46", "ALEKS 61", "ALEKS 76"}
 
 
-def her_plan(denetim):
-    """Denetimi altı planda ayrı ayrı çalıştırır. Kalan olursa hangi plan olduğu yazar."""
-    @functools.wraps(denetim)
-    def hepsi(self):
-        for baslangic, planlar in self.yol["planlar"].items():
-            for tur in ("minorlu", "minorsuz"):
-                with self.subTest(baslangic=baslangic, tur=tur):
-                    denetim(self, baslangic, tur, planlar[tur])
-    return hepsi
-
-
-class YolHaritasi(unittest.TestCase):
+class DersListesi(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.yol = json.loads((PORTAL / "ayar" / "yol.json").read_text(encoding="utf-8"))
         cls.dersler = cls.yol["dersler"]
-        cls.ders_donemleri = [d["ad"] for d in cls.yol["donemler"] if d["ders"]]
+
+    def gruptakiler(self, grup):
+        return [kod for kod, ders in self.dersler.items() if ders["grup"] == grup]
 
     def kredi(self, kodlar):
         return sum(self.dersler[k]["kredi"] for k in kodlar)
 
-    def test_alti_plan_var(self):
-        self.assertEqual(set(self.yol["planlar"]), {"1023", "1013", "1233"})
-        for planlar in self.yol["planlar"].values():
-            self.assertLessEqual({"minorlu", "minorsuz"}, set(planlar))
+    # ---------------------------------------------------------------- dönemler
 
-    def test_donemler_dogru_sirada(self):
-        self.assertEqual(self.ders_donemleri[0], "Bahar 2027")
-        self.assertEqual(self.ders_donemleri[-1], "Bahar 2031")
-        self.assertEqual(len(self.ders_donemleri), 13)
+    def test_ceyrekler_sirali_ve_eksiksiz(self):
+        adlar = [d["ad"] for d in self.yol["donemler"]]
+        self.assertEqual(adlar[:4], ["Okuldan önce", "Bahar 2027", "Yaz 2027", "Güz 2027"])
+        self.assertEqual(adlar[-2:], ["Bahar 2031", "Güz 2031"])
+        self.assertEqual(len(adlar), len(set(adlar)))
+        baslangiclar = [d["baslar"] for d in self.yol["donemler"]]
+        self.assertEqual(baslangiclar, sorted(baslangiclar))
+        self.assertEqual([d["ad"] for d in self.yol["donemler"] if not d["ders"]], ["Okuldan önce", "Güz 2031"])
 
-    @her_plan
-    def test_planlar_donem_sirasinda(self, baslangic, tur, plan):
-        self.assertEqual(list(plan), self.ders_donemleri)
+    def test_yaz_2027_zorunlu_obur_yazlar_istege_bagli(self):
+        self.assertEqual([d["ad"] for d in self.yol["donemler"] if d.get("istege_bagli")], ["Yaz 2028", "Yaz 2029", "Yaz 2030"])
 
-    @her_plan
-    def test_her_ders_bir_kez(self, baslangic, tur, plan):
-        hepsi = [k for kodlar in plan.values() for k in kodlar]
-        self.assertEqual(len(hepsi), len(set(hepsi)))
-        self.assertLessEqual(set(hepsi), set(self.dersler))
+    def test_ders_gunleri_ceyregin_icinde(self):
+        ceyrekler = [d for d in self.yol["donemler"] if "ilk_ders" in d]
+        self.assertEqual(len(ceyrekler), 14)          # okul takvimi 2030 yazına kadar yayımlanmış
+        for d, sonraki in zip(ceyrekler, ceyrekler[1:] + [None]):
+            with self.subTest(d["ad"]):
+                self.assertTrue(d["baslar"] < d["ilk_ders"] < d["son_ders"])
+                if sonraki:
+                    self.assertLess(d["son_ders"], sonraki["baslar"])
 
-    @her_plan
-    def test_on_kosul_daha_once(self, baslangic, tur, plan):
-        """Her dersin ön koşulu önceki bir dönemde. İç liste: içinden biri yeter."""
-        biten = set(self.yol["planlar"][baslangic]["sayilan"])
-        alinan = 0
-        for donem, kodlar in plan.items():
-            for kod in kodlar:
-                ders = self.dersler[kod]
-                for secenek in ders.get("onkosul", []):
-                    self.assertTrue(biten & set(secenek), f"{donem}: {kod} için {secenek} yok")
-                self.assertGreaterEqual(alinan, ders.get("en_az_kredi", 0), f"{donem}: {kod}")
-            biten |= set(kodlar)
-            alinan += self.kredi(kodlar)
+    # ---------------------------------------------------------------- bölüm ve minor kuralları
 
-    @her_plan
-    def test_donem_yuku(self, baslangic, tur, plan):
-        """Tam zamanlı sayılmak için en az 8, ağır gelmesin diye en çok 14 kredi."""
-        for donem, kodlar in plan.items():
-            self.assertTrue(8 <= self.kredi(kodlar) <= 14, f"{donem}: {self.kredi(kodlar)} kredi")
+    def test_her_dersin_grubu_belli(self):
+        for kod, ders in self.dersler.items():
+            with self.subTest(kod):
+                self.assertIn(ders["grup"], {"bolum"} | set(SECMELILER) | OBUR_GRUPLAR)
+                self.assertTrue(ders["ad"])
+                self.assertIn(ders["kredi"], (1, 2, 3))
 
-    @her_plan
-    def test_bolum_dersleri_tam(self, baslangic, tur, plan):
-        hepsi = {k for kodlar in plan.values() for k in kodlar}
-        self.assertLessEqual(BOLUM, hepsi)
-        self.assertGreaterEqual(self.kredi(hepsi), 120)
+    def test_bolum_kurali(self):
+        """Adıyla istenen dersler, seçmeliler, 3 kredi başlangıç matematiği ve 8 serbest kredi: 120. FYE bunun üstüne geliyor."""
+        self.assertEqual(set(self.gruptakiler("bolum")), BOLUM)
+        self.assertEqual({ad: s["kac"] for ad, s in self.yol["secmeliler"].items()}, SECMELILER)
+        toplam = self.kredi(BOLUM - {"FYE 1001"}) + 3 * sum(SECMELILER.values()) + self.dersler["MATH 1023"]["kredi"] + 8
+        self.assertEqual(toplam, self.yol["kurallar"]["mezuniyet_kredisi"])
+        self.assertEqual(self.kredi(self.gruptakiler("serbest")), 8)
 
-    @her_plan
-    def test_minor_kurali(self, baslangic, tur, plan):
+    def test_her_secmelinin_yeri_var(self):
+        """Listede olmayan bir seçmeliyi de yazabilmen için her türde yeteri kadar boş yer olmalı."""
+        for tur, kac in SECMELILER.items():
+            with self.subTest(tur):
+                bos = [k for k in self.gruptakiler(tur) if self.dersler[k].get("secmeli")]
+                self.assertGreaterEqual(len(bos), kac)
+        turler = list(self.yol["secmeliler"])        # fazladan alınan işletme dersi ISL'ye sayılır, o yüzden ISL onlardan sonra
+        self.assertTrue(all(turler.index(t) < turler.index("ISL") for t, s in self.yol["secmeliler"].items() if s.get("isletme")))
+
+    def test_minor_kurali(self):
         """24 kredi; 2413 ve 2423 zorunlu, 9 kredisi 3000 üstü, istatistik en çok 6."""
-        sayilan = [k for kodlar in plan.values() for k in kodlar if self.dersler[k].get("minor")]
-        if tur == "minorsuz":
-            self.assertEqual(sayilan, [])
-            return
-        self.assertEqual(self.kredi(sayilan), 24)
-        self.assertLessEqual({"MATH 2413", "MATH 2423"}, set(sayilan))
-        ust = [k for k in sayilan if int(k.split()[1]) > 3000]
-        self.assertGreaterEqual(self.kredi(ust), 9)
-        self.assertLessEqual(self.kredi([k for k in sayilan if k.startswith("STAT")]), 6)
-        self.assertNotIn("STAT 4023", sayilan)
+        onerilen = self.gruptakiler("minor")
+        self.assertEqual(self.kredi(onerilen), self.yol["kurallar"]["minor_kredisi"])
+        self.assertEqual(onerilen[:2], ["MATH 2413", "MATH 2423"])
+        self.assertGreaterEqual(self.kredi([k for k in onerilen if int(k.split()[1]) > 3000]), self.yol["kurallar"]["minor_ust_duzey"])
+        self.assertLessEqual(self.kredi([k for k in onerilen if k.startswith("STAT")]), 6)
+        for kod, ders in self.dersler.items():
+            if ders.get("minor_sayilir"):
+                self.assertGreater(int(kod.split()[1]), 2423, kod)
 
-    @her_plan
-    def test_bir_donemde_iki_agir_matematik_yok(self, baslangic, tur, plan):
-        """Calculus zinciri sürerken aynı döneme ikinci bir minor dersi konmaz."""
-        for donem, kodlar in plan.items():
-            agir = [k for k in kodlar if self.dersler[k].get("minor") and k < "MATH 2999"]
-            self.assertLessEqual(len(agir), 1, donem)
+    def test_ust_duzey_dersler_60_kredi_istiyor(self):
+        for kod, ders in self.dersler.items():
+            if not ders.get("secmeli") and kod.split()[1].startswith("4"):
+                self.assertEqual(ders.get("en_az_kredi"), 60, kod)
 
-    @her_plan
-    def test_basvurudan_once_temel_dersler(self, baslangic, tur, plan):
-        """Programların en çok istediği dersler 2030 yazından önce bitmiş olmalı."""
-        once = {k for d, kodlar in plan.items() if d not in ("Güz 2030", "Kış 2030-31", "Bahar 2031") for k in kodlar}
-        istenen = {"QA 2333", "ISL1", "ISL2", "ECON 3503"}
-        if tur == "minorlu":
-            istenen |= {"MATH 2413", "MATH 2423", "MATH 2433", "MATH 2443", "MATH 3083", "STAT 4053"}
-        self.assertLessEqual(istenen, once)
+    # ---------------------------------------------------------------- ön koşullar
+
+    def test_on_kosullar_tanimli_ve_daha_yukarida(self):
+        """Liste öneri sırası olduğu için her dersin ön koşulu ondan önce gelmeli."""
+        sira = {kod: i for i, kod in enumerate(self.dersler)}
+        for kod, ders in self.dersler.items():
+            for secenekler in ders.get("onkosul", []) + ders.get("birlikte", []):
+                with self.subTest(kod, secenekler=secenekler):
+                    self.assertTrue(all(k in self.dersler or k in ALEKS for k in secenekler))
+                    self.assertTrue(any(k in ALEKS or sira[k] < sira[kod] for k in secenekler))
+
+    def test_aleks_basamaklari(self):
+        basamaklar = {b["id"]: b for b in self.yol["yerlestirme"]}
+        self.assertEqual(list(basamaklar), ["76", "61", "46", "0"])
+        self.assertEqual({k: b["kredi"] for k, b in basamaklar.items()}, {"76": 3, "61": 3, "46": 0, "0": 0})
+        for b in basamaklar.values():
+            self.assertTrue(set(b["sayilan"]) <= ALEKS | {"MATH 1013"})
+        self.assertIn("ALEKS 76", self.dersler["MATH 2413"]["onkosul"][0])
+        self.assertNotIn("ALEKS 76", basamaklar["61"]["sayilan"])
+
+    # ---------------------------------------------------------------- konular ve yapılacaklar
 
     def test_konularin_dersleri_tanimli(self):
         for konu in self.yol["konular"].values():
@@ -124,28 +128,22 @@ class YolHaritasi(unittest.TestCase):
             for kod in konu["dersler"]:
                 self.assertIn(kod, self.dersler)
 
-    def test_programlama_secmelileri(self):
-        """Programlama açıkken işletme seçmelilerinin yerine CIS 3153 ve 3233 gelir."""
-        self.assertEqual(self.yol["programlama"], {"ISL1": "CIS 3153", "ISL2": "CIS 3233"})
-
-    @her_plan
-    def test_programlama_giris_dersinden_sonra(self, baslangic, tur, plan):
-        sira = [k for kodlar in plan.values() for k in kodlar]
-        self.assertLess(sira.index("CIS 1253"), sira.index("ISL1"))
-        donem = {k: i for i, kodlar in enumerate(plan.values()) for k in kodlar}
-        self.assertLess(donem["CIS 1253"], donem["ISL1"])
-        self.assertLess(donem["ISL1"], donem["ISL2"])
+    def test_programlama_dersleri_isletme_secmelisi_sayiliyor(self):
+        self.assertEqual(self.yol["programlama"], ["CIS 3153", "CIS 3233"])
+        self.assertEqual({self.dersler[kod]["grup"] for kod in self.yol["programlama"]}, {"ISL"})
 
     def test_isler(self):
         adlar = [d["ad"] for d in self.yol["donemler"]]
-        kimlikler = [i["id"] for i in self.yol["isler"]]
-        self.assertEqual(len(kimlikler), len(set(kimlikler)))
+        isler = {i["id"]: i for i in self.yol["isler"]}
+        self.assertEqual(len(isler), len(self.yol["isler"]))
         for i in self.yol["isler"]:
             with self.subTest(i=i["id"]):
                 self.assertIn(i["donem"], adlar)
                 self.assertTrue(i["ad"])
                 if i.get("kaynak"):
                     self.assertTrue(i["kaynak"].startswith("https://"))
+        self.assertTrue(isler["danisman-gunu"]["ad"].startswith("8 Mart 2027"))
+        self.assertEqual(isler["aleks-okul"]["donem"], "Bahar 2027")
 
 
 if __name__ == "__main__":

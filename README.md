@@ -65,9 +65,10 @@ Bir bilgi 13 aydan eski kalınca ya da "kontrol et" durumuna düşünce haftalı
 | `hatirlat.py` | elle bakılacakların listesini açar, günceller, kapatır |
 | `elle.csv` | elle yazılan sayılar |
 | `ayar/programlar/` | her programın şartları ve sayfadan okuma tarifi |
-| `ayar/yol.json` | Louisiana Tech dersleri ve dönem planı |
+| `ayar/yol.json` | Louisiana Tech dersleri, öneri sırası ve çeyrekler |
 | `ayar/izin.json` | mezuniyet sonrası çalışma izni kuralları |
 | `veri/` | güncellemenin yazdığı dosyalar, elle değiştirme |
+| `rota.js` | ders önerileri, uyarılar ve çeyrekler |
 | `hesap.js` | puan, zorluk, öneri ve giriş yolu hesapları |
 | `ekranlar.js`, `uygulama.js`, `stil.css` | site |
 | `testler/` | yayından önce çalışan testler |
@@ -79,7 +80,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r gerekli.txt
 .venv/bin/python guncelle.py
 .venv/bin/python -m unittest discover -s testler
-node --test testler/hesap.test.js
+node --test testler/hesap.test.js testler/rota.test.js
 ```
 
 Sonra `index.html` dosyasını tarayıcıda aç. Notların, stajların ve yıldızların yalnızca kendi cihazında durur, bu klasöre yazılmaz.

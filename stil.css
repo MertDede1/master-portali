@@ -3,7 +3,7 @@
    Önce telefon yazılır; en alttaki "Geniş ekran" bölümü bilgisayar için değiştirir.
 
    İçindekiler: temel, üst çubuk ve sekmeler, ortak parçalar, okul listesi, tablo,
-                okul ayrıntısı, yol, form, uyarılar, geniş ekran                          */
+                okul ayrıntısı, yol, çeyrekler, form, uyarılar, geniş ekran                */
 
 /* ---------------------------------------------------------------- temel */
 
@@ -257,7 +257,7 @@ h2 + .satir { border-top: 0; }
 
 .yol { --zaman: 78px; --durak: 26px; margin: 14px 0; }
 .adim { position: relative; padding-bottom: 20px; }
-.adim > label, .donem, .varis { display: grid; grid-template-columns: var(--zaman) var(--durak) minmax(0, 1fr); gap: 0 11px; }
+.adim > label, .varis { display: grid; grid-template-columns: var(--zaman) var(--durak) minmax(0, 1fr); gap: 0 11px; }
 .adim::before {                                /* duraktan sonrakine inen çizgi */
   content: "";
   position: absolute;
@@ -281,10 +281,11 @@ h2 + .satir { border-top: 0; }
   background: var(--kart);
 }
 input.durak { cursor: pointer; }
-.durak.planinda { border-color: var(--mavi); }
+.durak.planinda, .durak.rotada { border-color: var(--mavi); }
+.durak.secilecek { border-style: dashed; }
 .durak.eksik { border-color: var(--sari); background: var(--sari-zemin); }
 .durak.tamam { border-color: var(--yesil); background: var(--yesil); }
-.durak.tamam::after, .is input:checked::after {
+.durak.tamam::after, .is input:checked::after, .kutu:checked::after {
   content: "";
   position: absolute;
   inset: 0 0 12%;
@@ -302,18 +303,50 @@ input.durak { cursor: pointer; }
 .varis .logo { margin-left: calc((var(--durak) - 46px) / 2); }
 .varis > span:last-child { padding-left: 10px; }
 
-/* dönemler (Yol haritam) */
-.donem .durak { width: 18px; height: 18px; margin: 4px; }
-.donem .zaman .hap { margin-top: 3px; }
-.donem summary { position: relative; min-height: 30px; padding: 2px 26px 0 0; font-weight: 600; list-style: none; }
+/* ---------------------------------------------------------------- çeyrekler (Yol haritam) */
+
+/* Düz mavi çizgi: derslerini seçtin. Kesik çizgi: daha seçmedin. Yeşil: bitti. */
+.donem { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 14px; }
+.donem::before { left: 8px; top: 24px; bottom: -5px; }
+.donem.secildi::before { background: var(--mavi); }
+.donem.secilmedi::before { background: linear-gradient(var(--cizgi-koyu) 50%, transparent 50%) 0 0 / 2px 9px; }
+.donem:last-child::before { display: none; }
+.donem .durak { width: 18px; height: 18px; margin-top: 5px; }
+.donem.secilmedi .durak { border-style: dashed; }
+.donem summary { position: relative; padding: 2px 28px 2px 0; list-style: none; }
 .donem summary::-webkit-details-marker { display: none; }
-.donem summary::after { content: ""; position: absolute; right: 6px; top: 7px; width: 8px; height: 8px; border: solid var(--soluk); border-width: 0 2px 2px 0; rotate: 45deg; }
-.donem [open] > summary::after { top: 11px; rotate: 225deg; }
-.donem summary small { font-weight: 400; }
+.donem summary::after { content: ""; position: absolute; right: 6px; top: 9px; width: 8px; height: 8px; border: solid var(--soluk); border-width: 0 2px 2px 0; rotate: 45deg; }
+.donem [open] > summary::after { top: 13px; rotate: 225deg; }
+.donem summary b { margin-right: 8px; font-size: 16.5px; }
+.donem .icinde { display: block; font-size: 14px; }
+.donem.secilmedi .icinde { color: var(--soluk); }
+.donem [open] .icinde { display: none; }
+.donem details > div { padding-bottom: 6px; }
+.donem section { margin-top: 14px; }
+.donem h3 { margin-bottom: 2px; }
+.donem .r { align-items: flex-start; padding: 8px 0; font-size: 14.5px; }
+.donem .r .dugme { flex: none; }
+.donem li + li { border-top: 1px solid var(--cizgi); }
+.rota-ders { display: grid; grid-template-columns: 22px minmax(0, 1fr) 102px; gap: 10px; align-items: start; padding: 8px 0; font-size: 14.5px; }
+.rota-ders label { display: block; }
+.rota-ders.bitti label { color: var(--soluk); }
+.rota-ders input[type="text"] { width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--cizgi-koyu); border-radius: 10px; background: var(--kart); font-size: 16px; }
+.rota-ders input[type="text"] + small, .rota-ders datalist + small { margin-top: 3px; }
+.rota-ders small + .secim { margin-top: 5px; }
+.ders-uyari { margin-top: 3px; font-size: 13.5px; color: var(--sari); }
+.baska { display: flex; gap: 8px; margin-top: 8px; }
+.baska .secim { flex: 1; height: 40px; }
+.rota-gerek .r { align-items: center; padding: 8px 0; border-top: 1px solid var(--cizgi); font-size: 14.5px; }
+.rota-gerek li:first-child { border-top: 0; }
+.rota-gerek .r .secim { width: 138px; }
+.rota-hedef summary small { font-weight: 400; }
+.rota-hedef > details { margin-left: 16px; }          /* ok işareti kutunun kenarına binmesin */
+.rota-hedef > details > :not(summary) { margin-left: -16px; padding-top: 6px; }
+
 .isler { padding-top: 4px; }
 .is { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 7px 0; font-size: 14.5px; }
-.is input { appearance: none; position: relative; width: 22px; height: 22px; margin: 0; border: 2px solid var(--cizgi-koyu); border-radius: 6px; background: var(--kart); }
-.is input:checked { border-color: var(--yesil); background: var(--yesil); }
+.is input, .kutu { appearance: none; position: relative; width: 22px; height: 22px; margin: 0; border: 2px solid var(--cizgi-koyu); border-radius: 6px; background: var(--kart); }
+.is input:checked, .kutu:checked { border-color: var(--yesil); background: var(--yesil); }
 .is.bitti > span { color: var(--soluk); }
 
 /* ---------------------------------------------------------------- form ve denemeler */
@@ -417,6 +450,11 @@ details > summary { list-style-position: outside; }
   .iki-sutun { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 48px; align-items: start; }
   .iki-sutun > .panel { position: sticky; top: 16px; padding: 18px; }
   .iki-sutun > div > section:first-child { margin-top: 12px; }
+  .rota { display: grid; grid-template: "hedef yol" auto "gerek yol" 1fr / 340px minmax(0, 1fr); gap: 0 48px; align-items: start; }
+  .rota-hedef { grid-area: hedef; }
+  .rota-yol { grid-area: yol; margin-top: 12px; }
+  .rota-gerek { grid-area: gerek; }
+  .rota > .panel { padding: 18px; }
   .iki-kutu { grid-template-columns: 1fr 1fr; gap: 36px; }
   .tasima { padding: 18px; }
   .dar { max-width: 760px; }

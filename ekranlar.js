@@ -7,6 +7,7 @@
 
    Okullardan gelen yazı sayfaya yalnızca yazı olarak girer, hiçbir zaman kod olarak çalışmaz.
    data-anahtar: ekran yeniden çizilince klavye odağının dönebilmesi için her düğmenin değişmeyen adı.
+   data-yedek: o düğme artık yoksa odağın gideceği yer.
 
    İçindekiler
      1. Parçalar        : yazı, link, logo, yıldız, etiket
@@ -14,12 +15,13 @@
      3. İstediklerim
      4. Okul ayrıntısı  : destek, sayılar, kimler alınıyor, giriş yolu, şartlar, çalışma izni
      5. Profilim        : not, stajlar, dersler, sana öneriler, kayıtlarımı taşı
-     6. Yol haritam     : planım ve dönemler
+     6. Yol haritam     : hedeflerim, çeyrek çeyrek rotam, almam gerekenler
      7. Şöyle olursa
      8. Değişenler                                                                                       */
 window.Ekranlar = (function () {
   "use strict";
   const H = window.Hesap;
+  const R = window.Rota;
 
   // ---------------------------------------------------------------- 1. Parçalar
 
@@ -348,7 +350,8 @@ window.Ekranlar = (function () {
 
   // ---------------------------------------------------------------- 4. Okul ayrıntısı
 
-  const DURUM = { tamam: ["tamam", "yesil"], planinda: ["planında", "mavi"], eksik: ["eksik", "sari"], sor: ["okula sor", "gri"] };
+  const DURUM = { tamam: ["tamam", "yesil"], planinda: ["planında", "mavi"], rotada: ["rotanda", "mavi"], secilecek: ["çeyreğini seç", "gri"],
+    eksik: ["eksik", "sari"], sor: ["okula sor", "gri"] };
   const SCORECARD_ALANI = { 5213: "iş analitiği", 5202: "işletme yönetimi", 2705: "istatistik" };
 
   function ayrinti(u, kimlik) {
@@ -489,7 +492,8 @@ window.Ekranlar = (function () {
           (zorunluluk || a.ayrinti) && e("small", null, zorunluluk && `${buyukHarfle(zorunluluk)}. `, a.ayrinti))));
     });
     return e("section", { class: "alan-yol" }, e("h2", null, "Bu programı istiyorsan"),
-      e("p", { class: "aciklama" }, `${ilerleme(biten, adimlar.length)}. Yaptıkça işaretle; bir dersi burada işaretlersen öbür programlarda da tamam olur.`),
+      e("p", { class: "aciklama" }, `${ilerleme(biten, adimlar.length)}. Yaptıkça işaretle; bir dersi burada işaretlersen öbür programlarda da tamam olur. `,
+        "Derslerin çeyreğini ", e("a", { href: "#yol" }, "Yol haritam"), "'da seçersin."),
       e("ol", { class: "yol" }, satirlar,
         e("li", { class: "varis" }, e("span", { class: "zaman" }, "Master"), logo(p), e("span", null, e("b", null, p.okul), e("small", null, p.program)))),
       e("p", { class: "aciklama" }, "Bunlar girmek için gerekenler; hepsini yapmak kabul demek değil."));
@@ -607,20 +611,19 @@ window.Ekranlar = (function () {
         dugme("Ekle", ekle, { "data-anahtar": "staj-ekle" }))));
   }
 
-  /** Bitirdiğin dersler ve harfleri. Önce okulların istediği dersler, sonra planındaki öbürleri. */
+  /** Bitirdiğin dersler ve harfleri. Önce okulların istediği dersler, sonra rotandaki ve alman gereken öbürleri. */
   function dersPaneli(u) {
     const { profil } = u;
     const { yol } = u.portal;
     const istenen = new Set(Object.values(yol.konular).flatMap((konu) => konu.dersler));
-    const planda = H.donemler(profil, yol).flatMap((d) => d.dersler.map((ders) => ders.kod));
-    const obur = [...new Set([...planda, ...Object.keys(profil.tamam)])].filter((kod) => !istenen.has(kod));
+    const obur = [...new Set([...Object.keys(R.gerekenler(profil, yol)), ...Object.keys(profil.tamam)])].filter((kod) => !istenen.has(kod));
     const grup = (anahtar, ad, kodlar) => acilir(u, anahtar, [ad, e("small", null, `${kodlar.length} dersten ${kodlar.filter((kod) => profil.tamam[kod]).length} tanesi işaretli`)],
       e("ul", { class: "isler" }, kodlar.map((kod) => dersSatiri(u, kod))));
     const { hepsi, sayisal } = H.dersOrtalamasi(profil, yol);
     return e("section", { class: "panel form" }, e("h2", null, "Aldığım dersler"),
       e("p", { class: "aciklama" }, "Bitirdiğini işaretle, harfini seç."),
       grup("dersler-istenen", "Okulların istediği dersler", [...istenen]),
-      grup("dersler-obur", "Planındaki öbür dersler", obur),
+      grup("dersler-obur", "Öbür derslerin", obur),
       hepsi && e("div", null, e("p", null, `Girdiğin harflerden ortalaman ${H.notYaz(hepsi.ortalama)} (${hepsi.kredi} kredi).`,
         sayisal && ` Matematik ve istatistikte ${H.notYaz(sayisal.ortalama)}.`),
       profil.ortalama !== hepsi.ortalama && dugme("Ortalamam olarak kullan", () => geriAlinabilir(u, { ortalama: hepsi.ortalama }, "Ortalaman değişti."), { "data-anahtar": "harften-ortalama" })));
@@ -628,7 +631,7 @@ window.Ekranlar = (function () {
 
   function dersSatiri(u, kod) {
     const { profil } = u;
-    const { ad, kredi, secmeli } = u.portal.yol.dersler[kod];
+    const { baslik, kisa, kredi } = R.dersBilgisi(kod, profil, u.portal.yol);
     const alindi = Boolean(profil.tamam[kod]);
     const harfSec = (olay) => {
       const { [kod]: _, ...notlar } = profil.notlar;
@@ -636,8 +639,8 @@ window.Ekranlar = (function () {
     };
     return e("li", { class: "ders" }, e("label", { class: "is" },
       e("input", { type: "checkbox", checked: alindi, "data-anahtar": `ders:${kod}`, onchange: () => u.degistir({ tamam: { ...profil.tamam, [kod]: !alindi } }) }),
-      e("span", null, secmeli ? ad : `${kod}, ${ad}`, e("small", null, `${kredi} kredi`))),
-    alindi && e("select", { "aria-label": `${secmeli ? ad : kod} harf notu`, "data-anahtar": `harf:${kod}`, onchange: harfSec },
+      e("span", null, baslik, e("small", null, `${kredi} kredi`))),
+    alindi && e("select", { "aria-label": `${kisa} harf notu`, "data-anahtar": `harf:${kod}`, onchange: harfSec },
       secenekler([["", "harf yok"], ...Object.keys(H.HARFLER).map((harf) => [harf, harf])], profil.notlar[kod] || "")));
   }
 
@@ -681,7 +684,7 @@ window.Ekranlar = (function () {
     const isler = H.ilerleten(u.programlar, u.profil, u.portal.yol).slice(0, 3);
     return isler.length > 0 && e("section", { class: "panel" }, e("h2", null, "Seni en çok ne ilerletir"),
       isler.map((is) => e("div", { class: "r" }, e("span", null, is.baslik, e("small", null, is.neden)),
-        is.degisim && dugme("Planıma ekle", () => geriAlinabilir(u, is.degisim, "Planına eklendi."), { "data-anahtar": `ilerlet:${is.id}` }))));
+        is.degisim && dugme("Hedeflerime ekle", () => geriAlinabilir(u, is.degisim, "Hedeflerine eklendi."), { "data-anahtar": `ilerlet:${is.id}` }))));
   }
 
   const ogrenciSiteleri = () => e("section", null, e("h2", null, "Öğrencilerin kabul kayıtları"),
@@ -714,7 +717,7 @@ window.Ekranlar = (function () {
       }
     };
     return e("section", { class: "panel tasima" }, e("h2", null, "Kayıtlarımı taşı"),
-      e("p", { class: "aciklama" }, "Yıldızların, işaretlerin, notun ve stajların başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
+      e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun ve stajların başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
       e("div", { class: "iki-kutu" },
         e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
         e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),
@@ -723,54 +726,171 @@ window.Ekranlar = (function () {
 
   // ---------------------------------------------------------------- 6. Yol haritam
 
+  /** Dersleri kullanıcı seçer; öneriler ve uyarılar rota.js'ten gelir. Telefonda sıra: hedefler, rota, gerekenler. */
   function yolHaritam(u) {
     const { yol } = u.portal;
-    const donemler = H.donemler(u.profil, yol);
-    const simdiki = H.simdikiDonem(yol, u.bugun);
-    const siradaki = simdiki || donemler[0].ad;
-    u.gorunum.acikDonemler ||= new Set([siradaki]);
+    const donemler = R.donemler(u.profil, yol);
+    const simdi = donemler.findIndex((d) => d.ad === R.simdikiDonem(yol, u.bugun));      // harita başlamadıysa -1
+    const etiketler = { [simdi]: "şimdi", [simdi + 1]: "sırada" };
+    u.gorunum.acikDonemler ||= new Set([donemler[simdi]?.ad, donemler[simdi + 1]?.ad]);
     return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Yol haritam")),
-      e("div", { class: "iki-sutun" }, planFormu(u),
-        e("section", null, e("h2", null, "Dönem dönem"),
-          e("p", { class: "aciklama" }, `Louisiana Tech ${yol.katalog.yil} kataloğuna göre. Ders planını her dönem danışmanınla doğrula.`),
-          e("ol", { class: "yol donemler" }, donemler.map((d) => donemSatiri(u, d, d.ad === siradaki && (simdiki ? "şimdi" : "sırada")))),
-          e("small", null, "Kaynak: ", dis(yol.katalog.bolum, "Business Economics"), ", ", dis(yol.katalog.minor, "math minor"), ", ",
-            dis(yol.katalog.dersler, "ders açıklamaları"), `, ${H.tarihYaz(yol.katalog.bakildi)}`))));
+      e("div", { class: "rota" }, hedefPaneli(u),
+        e("section", { class: "rota-yol" }, e("h2", null, "Çeyrek çeyrek rotan"),
+          e("p", { class: "aciklama" }, "Dersleri sen seçersin. Öneriler bölümünün, hedeflerinin ve masterların istediği derslerden çıkar, sen seçtikçe yeniden dağılır. Bitirdiğin dersi işaretle."),
+          e("ol", { class: "yol donemler" }, donemler.map((d, sira) => ceyrek(u, d, etiketler[sira]))),
+          e("p", { class: "aciklama" }, "Hangi dersin hangi çeyrekte açıldığı okulun kayıt ekranında yazar. Seçtiklerini her çeyrek danışmanınla doğrula. "
+            + "Rotan bu cihazda durur, öbür cihaza Profilim'deki Kayıtlarımı taşı ile geçer."),
+          e("small", null, `Louisiana Tech ${yol.katalog.yil} kataloğu: `, dis(yol.katalog.bolum, "Business Economics"), ", ", dis(yol.katalog.minor, "math minor"), ", ",
+            dis(yol.katalog.dersler, "ders açıklamaları"), ", ", dis(yol.katalog.kurallar, "kredi kuralları"), ", ", dis(yol.katalog.takvim, "takvim"),
+            `, ${H.tarihYaz(yol.katalog.bakildi)}`)),
+        gerekenlerPaneli(u)));
   }
 
-  function donemSatiri(u, donem, simdi) {
+  /** Dersi bir çeyreğe koyar ya da taşır; donem null ise rotadan çıkarır. */
+  function rotaDegistir(u, kod, donem) {
+    const { yol } = u.portal;
+    const { kisa } = R.dersBilgisi(kod, u.profil, yol);
+    geriAlinabilir(u, R.rotayaKoy(u.profil, kod, donem, yol), donem ? `${kisa} şimdi ${donem} çeyreğinde.` : `${kisa} rotandan çıktı.`);
+  }
+
+  /** Haritadaki bir çeyrek. Kapalıyken seçtiklerin, daha seçmediysen önerilenler görünür. */
+  function ceyrek(u, d, etiket) {
     const { acikDonemler } = u.gorunum;
-    const toplam = donem.dersler.length + donem.isler.length;
-    const biten = [...donem.dersler, ...donem.isler].filter((x) => x.bitti).length;
-    const kutu = (id, bitti, ad, alt) => e("li", null, e("label", { class: bitti ? "is bitti" : "is" },
-      e("input", { type: "checkbox", checked: bitti, "data-anahtar": `is:${id}`, onchange: () => u.isaretle(id) }),
-      e("span", null, ad, alt && e("small", null, alt))));
-    const dersler = donem.dersler.map((d) => kutu(d.kod, d.bitti, d.secmeli ? d.ad : `${d.kod}, ${d.ad}`, d.not && `${d.not}.`));
-    const isler = donem.isler.map((is) => kutu(is.id, is.bitti, is.ad, (is.ayrinti || is.kaynak) && [is.ayrinti, is.kaynak && [" ", dis(is.kaynak, "Kaynak")]]));
-    const ozet = donem.dersler.length ? `${donem.dersler.length} ders, ${donem.kredi} kredi` : donem.isler[0]?.ad || "";
-    return e("li", { class: `adim donem${biten === toplam ? " bitti" : ""}` },
-      e("span", { class: "zaman" }, donem.ad, simdi && hap(simdi, "mavi")),
-      e("span", { class: `durak ${biten === toplam ? "tamam" : simdi ? "planinda" : ""}` }),
-      e("details", { open: acikDonemler.has(donem.ad), ontoggle: (olay) => acikDonemler[olay.target.open ? "add" : "delete"](donem.ad) },
-        e("summary", { "data-anahtar": `donem:${donem.ad}` }, gizli(`${donem.ad}: `), ozet, biten > 0 && e("small", null, `${toplam} işin ${H.ekli(biten)} bitti`)),
-        e("ul", { class: "isler" }, dersler, isler)));
+    const hepsi = [...d.dersler, ...d.isler];
+    const biten = hepsi.filter((x) => x.bitti).length;
+    const durum = biten > 0 && biten === hepsi.length && !d.oneriler.length ? "bitti" : d.dersler.length ? "secildi" : d.ders ? "secilmedi" : "";
+    const kisalar = (dersler) => dersler.map((ders) => ders.kisa).join(", ");
+    const icinde = d.dersler.length ? kisalar(d.dersler) : d.oneriler.length ? `Önerilen: ${kisalar(d.oneriler)}` : d.isler[0]?.ad;
+    const sayilar = [d.dersler.length > 0 ? `${d.dersler.length} ders, ${d.kredi} kredi` : d.istege_bagli ? "isteğe bağlı" : d.oneriler.length > 0 && "daha ders seçmedin",
+      biten > 0 && `${hepsi.length} işin ${H.ekli(biten)} bitti`].filter(Boolean).join(", ");
+    const govde = e("div");
+    const doldur = () => { if (!govde.childNodes.length) govde.append(...ceyrekIci(u, d)); };      // kapalı çeyreğin içi açılınca çizilir
+    if (acikDonemler.has(d.ad)) doldur();
+    const acKapa = (olay) => { acikDonemler[olay.target.open ? "add" : "delete"](d.ad); if (olay.target.open) doldur(); };
+    return e("li", { class: `adim donem ${durum}` },
+      e("span", { class: `durak ${{ bitti: "tamam", secildi: "planinda" }[durum] || ""}` }),
+      e("details", { open: acikDonemler.has(d.ad), ontoggle: acKapa },
+        e("summary", { "data-anahtar": `donem:${d.ad}` }, e("b", null, d.ad), etiket && hap(etiket, "mavi"),
+          icinde && e("span", { class: "icinde" }, icinde), sayilar && e("small", null, `${buyukHarfle(sayilar)}.`)),
+        govde));
   }
 
-  function planFormu(u) {
+  /** Çeyreğin içi: seçtiklerin, önerilenler, başka ders listesi ve yapılacak işler. */
+  function ceyrekIci(u, d) {
+    const bolum = (baslik, ...icerik) => e("section", null, e("h3", null, baslik), icerik);
+    const bosNotu = d.istege_bagli ? "Bu yaz için öneri yok. Buraya ders koyarsan öbür çeyrekler hafifler."
+      : d.basladi ? "Çeyrek başladığı için yeni öneri yok. Aldığın dersleri listeden ekleyebilirsin." : "Bu çeyrek için başka öneri yok.";
+    return [
+      d.ilk_ders && e("p", { class: "aciklama" }, `İlk ders ${H.tarihYaz(d.ilk_ders)}, son ders ${H.tarihYaz(d.son_ders)}.`),
+      d.dersler.length > 0 && bolum("Seçtiklerin", e("ul", null, d.dersler.map((ders) => secilenDers(u, d, ders))), d.notlar.map((not) => e("p", { class: "uyari" }, not))),
+      d.ders && bolum("Önerilenler", d.oneriler.length ? e("ul", null, d.oneriler.map((ders, sira) => onerilenDers(u, d, ders, sira))) : e("p", { class: "aciklama" }, bosNotu),
+        baskaDers(u, d)),
+      d.isler.length > 0 && bolum("Yapılacaklar", e("ul", null, d.isler.map((is) => e("li", null, e("label", { class: is.bitti ? "is bitti" : "is" },
+        e("input", { type: "checkbox", checked: is.bitti, "data-anahtar": `is:${is.id}`, onchange: () => u.isaretle(is.id) }),
+        e("span", null, is.ad, (is.ayrinti || is.kaynak) && e("small", null, is.ayrinti, is.kaynak && [" ", dis(is.kaynak, "Kaynak")]))))))),
+    ].filter(Boolean);
+  }
+
+  /** Rotandaki ders. Seçmelinin adını kendin yazarsın; listede olmayan dersin kredisini de seçersin. */
+  function secilenDers(u, d, ders) {
+    const { kod } = ders;
+    const { profil } = u;
+    const kimlik = `is-${kod.replace(" ", "-")}`;
+    const adYaz = (olay) => {
+      const { [kod]: _, ...adlar } = profil.dersAdi;
+      const ad = olay.target.value.trim();
+      u.degistir({ dersAdi: ad ? { ...adlar, [kod]: ad } : adlar });
+    };
+    const bosAdi = u.portal.yol.dersler[kod].ad;
+    const alan = ders.secmeli && [
+      e("input", { type: "text", maxlength: 60, autocomplete: "off", value: profil.dersAdi[kod] || "", placeholder: bosAdi, "aria-label": `${bosAdi}: dersin adı`,
+        list: ders.secenekler && `${kimlik}-liste`, "data-anahtar": `ad:${kod}`, onchange: adYaz }),
+      ders.secenekler && e("datalist", { id: `${kimlik}-liste` }, ders.secenekler.map((ad) => e("option", { value: ad })))];
+    const krediSec = ders.grup === "ek" && e("select", { class: "secim", "aria-label": `${ders.kisa}: kredisi`, "data-anahtar": `kredi:${kod}`,
+      onchange: (olay) => u.degistir({ ekKredi: { ...profil.ekKredi, [kod]: Number(olay.target.value) } }) }, secenekler([1, 2, 3, 4].map((k) => [k, `${k} kredi`]), ders.kredi));
+    const adsiz = ders.secmeli && !profil.dersAdi[kod];
+    const alt = [ders.secmeli && !adsiz && `${bosAdi}.`, !krediSec && `${ders.kredi} kredi.`, adsiz && "Adını yaz.", !ders.bitti && (adsiz || !ders.secmeli) && ders.not && `${ders.not}.`];
+    return e("li", { class: ders.bitti ? "rota-ders bitti" : "rota-ders" },
+      e("input", { type: "checkbox", class: "kutu", id: kimlik, checked: ders.bitti, "aria-label": `${ders.baslik}: bitirdim`, "data-anahtar": `is:${kod}`, onchange: () => u.isaretle(kod) }),
+      e("div", null, alan || e("label", { for: kimlik }, ders.baslik), e("small", null, alt.filter(Boolean).join(" ")), krediSec,
+        ders.uyarilar.map((uyari) => e("p", { class: "ders-uyari" }, uyari))),
+      ceyrekSec(u, ders, { yazi: "Değiştir", simdiki: d.ad, anahtar: `tasi:${kod}`, yedek: `donem:${d.ad}` }));
+  }
+
+  const onerilenDers = (u, d, ders, sira) => e("li", { class: "r" },
+    e("div", null, ders.baslik, e("small", null, `${ders.kredi} kredi. ${H.dersNedeni(ders.kod, u.programlar, u.profil, u.portal.yol)}`)),
+    dugme("Ekle", () => rotaDegistir(u, ders.kod, d.ad), { "aria-label": `${ders.baslik}: ${d.ad} çeyreğine ekle`, "data-anahtar": `oner:${d.ad}:${sira}`, "data-yedek": `donem:${d.ad}` }));
+
+  function baskaDers(u, d) {
+    const liste = e("select", { class: "secim", "aria-label": `${d.ad} için başka ders`, "data-anahtar": `baska:${d.ad}` }, e("option", { value: "" }, "Başka ders seç"),
+      R.secilebilirler(u.profil, u.portal.yol).map((grup) => e("optgroup", { label: grup.ad }, grup.dersler.map((ders) => e("option", { value: ders.kod }, ders.baslik)))));
+    return e("div", { class: "baska" }, liste, dugme("Ekle", () => (liste.value ? rotaDegistir(u, liste.value, d.ad) : liste.focus()),
+      { "aria-label": `Seçtiğin dersi ${d.ad} çeyreğine ekle`, "data-anahtar": `baska-ekle:${d.ad}` }));
+  }
+
+  /** Dersin çeyreğini seçtiren liste. Rotadaysa sonunda "Rotadan çıkar" da vardır. */
+  function ceyrekSec(u, { kod, baslik }, { yazi, simdiki, anahtar, yedek }) {
+    const { yol } = u.portal;
+    const onerilen = R.oneriler(u.profil, yol).zaman[kod];
+    const ceyrekler = yol.donemler.filter((d) => d.ders && !(yazi && d.ad === simdiki)).map((d) => d.ad);
+    return e("select", { class: "secim", "aria-label": `${baslik}: çeyreği`, "data-anahtar": anahtar, "data-yedek": yedek,
+      onchange: (olay) => rotaDegistir(u, kod, olay.target.value === "cikar" ? null : olay.target.value) },
+    yazi && e("option", { value: "", selected: true, disabled: true }, yazi),
+    ceyrekler.map((ad) => e("option", { value: ad, selected: !yazi && ad === simdiki }, ad === onerilen ? `${ad} (öneri)` : ad)),
+    simdiki && e("option", { value: "cikar" }, "Rotadan çıkar"));
+  }
+
+  const GEREKEN_GRUPLARI = { baslangic: ["Başlangıç matematiği"], bolum: ["Bölüm dersleri"], minor: ["Math minor", "Başka bir ileri matematik dersi koyarsan listenin sonundakinin yerine geçer."],
+    programlama: ["Programlama"], secmeli: ["Seçmeliler", "Başka bir seçmeli koyarsan önerilen listeden çıkar."], onkosul: ["Seçtiklerinin ön koşulları"], serbest: ["Serbest dersler"] };
+
+  /** Mezuniyete kadar bütün dersler, grup grup. Çeyreği buradan da seçilir. */
+  function gerekenlerPaneli(u) {
     const { profil } = u;
     const { yol } = u.portal;
-    return e("section", { class: "panel form" }, e("h2", null, "Planım"),
-      e("p", { class: "aciklama" }, "Notun, harflerin ve stajların ", e("a", { href: "#profilim" }, "Profilim"), " ekranında."),
-      e("fieldset", null, e("legend", null, "Matematiğe hangi dersle başlıyorsun?"),
-        Object.entries(yol.planlar).map(([anahtar, plan]) => e("label", { class: "secenek" },
-          e("input", { type: "radio", name: "plan", checked: profil.plan === anahtar, "data-anahtar": `plan:${anahtar}`, onchange: () => u.degistir({ plan: anahtar }) }),
-          e("span", null, plan.ad.replace(" ile başla", ""), e("small", null, plan.kime)))),
-        e("small", null, dis(yol.katalog.yerlestirme, "Yerleştirme kuralı"))),
-      planAnahtarlari(u, profil, (yeni) => u.degistir(yeni)));
+    const gerekli = R.gerekenler(profil, yol);
+    const rotada = R.rotaZamanlari(profil);
+    const { sigmayan } = R.oneriler(profil, yol);
+    const kredi = R.toplamKredi(profil, yol);
+    const satir = (kod) => {
+      const ders = R.dersBilgisi(kod, profil, yol);
+      const tur = yol.secmeliler[ders.grup];
+      return e("li", { class: "r" }, e("span", null, ders.baslik, e("small", null, [`${ders.kredi} kredi`, tur && gerekli[kod] === "secmeli" && !ders.secmeli && tur.ad.toLocaleLowerCase("tr")].filter(Boolean).join(", "))),
+        R.dersBitti(profil, kod) ? hap(...DURUM.tamam)
+          : ceyrekSec(u, ders, { yazi: rotada[kod] ? null : "Çeyrek seç", simdiki: rotada[kod], anahtar: `gerek:${kod}` }));
+    };
+    const grup = ([anahtar, [ad, aciklama]]) => {
+      const kodlar = Object.keys(gerekli).filter((kod) => gerekli[kod] === anahtar);
+      const secilen = kodlar.filter((kod) => rotada[kod] || R.dersBitti(profil, kod)).length;
+      const durum = !secilen ? `${kodlar.length} ders, daha seçmedin` : secilen === kodlar.length ? `${kodlar.length} ders, hepsi tamam ya da rotanda` : `${kodlar.length} dersten ${H.ekli(secilen)} rotanda`;
+      return kodlar.length > 0 && acilir(u, `gereken:${anahtar}`, [ad, e("small", null, durum)], aciklama && e("p", { class: "aciklama" }, aciklama), e("ul", null, kodlar.map(satir)));
+    };
+    return e("section", { class: "panel form rota-gerek" }, e("h2", null, "Alman gerekenler"),
+      e("p", { class: "aciklama" }, `Şu an ${kredi.rotada} kredin var${kredi.aleks ? ` (${H.ekli(kredi.aleks)} ALEKS'ten)` : ""}. Listedekilerin hepsiyle ${kredi.toplam} oluyor, mezuniyet için en az ${yol.kurallar.mezuniyet_kredisi} gerekiyor.`),
+      e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${(kredi.rotada / kredi.toplam) * 100}%` })),
+      sigmayan.length > 0 && e("p", { class: "uyari" }, `Kalan çeyreklere sığmayan ${sigmayan.length} ders var: ${sigmayan.slice(0, 5).map((kod) => R.dersBilgisi(kod, profil, yol).kisa).join(", ")}${sigmayan.length > 5 ? "…" : "."} `,
+        "Yaz çeyreğine ders koymayı ya da bir çeyrekte dört ders almayı dene."),
+      Object.entries(GEREKEN_GRUPLARI).map(grup));
   }
 
-  /** Math minor, programlama ve staj: hem planda hem "Şöyle olursa"da kullanılır. */
-  function planAnahtarlari(u, deger, degisince) {
+  /** ALEKS sonucun, math minor, programlama ve staj. Telefonda kapalı durur, özeti görünür. */
+  function hedefPaneli(u) {
+    const { profil } = u;
+    const { yol } = u.portal;
+    const icerik = [
+      e("p", { class: "aciklama" }, "Öneriler buna göre değişir. Notun, harflerin ve stajların ", e("a", { href: "#profilim" }, "Profilim"), " ekranında."),
+      e("fieldset", null, e("legend", null, "ALEKS sonucun, girene kadar hedefin"),
+        yol.yerlestirme.map(({ id, ad, alt }) => e("label", { class: "secenek" },
+          e("input", { type: "radio", name: "aleks", checked: profil.aleks === id, "data-anahtar": `aleks:${id}`, onchange: () => u.degistir({ aleks: id }) }),
+          e("span", null, ad, e("small", null, `${alt}.`)))),
+        e("small", null, dis(yol.katalog.yerlestirme, "Yerleştirme kuralı"))),
+      hedefAnahtarlari(profil, (yeni) => u.degistir(yeni))];
+    if (u.genis.matches) return e("section", { class: "panel form rota-hedef" }, e("h2", null, "Hedeflerim"), icerik);
+    const ozet = [`ALEKS ${R.yerlestirme(profil, yol).ad}`, profil.minor && "math minor", profil.programlama && "programlama", `${profil.staj || "hiç"} staj`].filter(Boolean).join(", ");
+    return e("section", { class: "panel rota-hedef" }, acilir(u, "hedefler", [e("b", null, "Hedeflerim"), e("small", null, ozet)], e("div", { class: "form" }, icerik)));
+  }
+
+  /** Math minor, programlama ve staj: hem hedeflerinde hem "Şöyle olursa"da kullanılır. */
+  function hedefAnahtarlari(deger, degisince) {
     const acKapa = (anahtar, ad, alt) => e("label", { class: "secenek" },
       e("input", { type: "checkbox", role: "switch", checked: deger[anahtar], "data-anahtar": `ayar:${anahtar}`, onchange: () => degisince({ [anahtar]: !deger[anahtar] }) }),
       e("span", null, ad, e("small", null, alt)));
@@ -797,7 +917,7 @@ window.Ekranlar = (function () {
             anahtar: "dene:ortalama", surerken: (sayi) => { dene({ [notAlani]: sayi }); doldur(); } }),
           kaydirici({ ad: "GRE sayısal", en_az: 145, en_cok: 170, adim: 1, bos: 160, deger: simdi.gre, yaz: String,
             anahtar: "dene:gre", surerken: (sayi) => { dene({ gre: sayi }); doldur(); } }),
-          planAnahtarlari(u, simdi, (yeni) => { dene(yeni); u.ciz(); })),
+          hedefAnahtarlari(simdi, (yeni) => { dene(yeni); u.ciz(); })),
         sonuc));
   }
 
@@ -810,7 +930,7 @@ window.Ekranlar = (function () {
       e("strong", null, once === sonra ? sonra : [once, e("span", { class: "s", "aria-hidden": "true" }, " → "), gizli(" iken "), sonra]),
       e("span", null, ad, e("small", null, `${toplam} program içinde`)));
     return [
-      e("section", null, e("h2", null, "Zorunlu dersleri planında olan"),
+      e("section", null, e("h2", null, "Zorunlu dersi eksik olmayan"),
         sayac("Bütün programlar", sonuc.dersTamam, acik.length),
         sayac("Garanti seçenekler", sonuc.garantiAcik, acik.filter((p) => p.liste === "garanti").length)),
       e("section", null, e("h2", null, "Zorluğu değişenler"),

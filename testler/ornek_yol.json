@@ -5,745 +5,184 @@
   "bolum": "https://catalog.latech.edu/preview_program.php?catoid=25&poid=9648",
   "minor": "https://catalog.latech.edu/preview_program.php?catoid=25&poid=9734",
   "dersler": "https://catalog.latech.edu/content.php?catoid=25&navoid=1244",
-  "yerlestirme": "https://www.latech.edu/admissions/admitted-students/orientation/freshmen.php"
+  "kurallar": "https://catalog.latech.edu/content.php?catoid=25&navoid=1213",
+  "takvim": "https://catalog.latech.edu/content.php?catoid=13&navoid=941",
+  "yerlestirme": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"
  },
- "donemler": [
-  {
-   "ad": "Bahar 2027",
-   "baslar": "2027-03-01",
-   "ders": true
-  },
-  {
-   "ad": "Güz 2027",
-   "baslar": "2027-09-01",
-   "ders": true
-  },
-  {
-   "ad": "Kış 2027-28",
-   "baslar": "2027-12-01",
-   "ders": true
-  },
-  {
-   "ad": "Bahar 2028",
-   "baslar": "2028-03-01",
-   "ders": true
-  },
-  {
-   "ad": "Güz 2028",
-   "baslar": "2028-09-01",
-   "ders": true
-  },
-  {
-   "ad": "Kış 2028-29",
-   "baslar": "2028-12-01",
-   "ders": true
-  },
-  {
-   "ad": "Bahar 2029",
-   "baslar": "2029-03-01",
-   "ders": true
-  },
-  {
-   "ad": "Yaz 2029",
-   "baslar": "2029-06-01",
-   "ders": false
-  },
-  {
-   "ad": "Güz 2029",
-   "baslar": "2029-09-01",
-   "ders": true
-  },
-  {
-   "ad": "Kış 2029-30",
-   "baslar": "2029-12-01",
-   "ders": true
-  },
-  {
-   "ad": "Bahar 2030",
-   "baslar": "2030-03-01",
-   "ders": true
-  },
-  {
-   "ad": "Yaz 2030",
-   "baslar": "2030-06-01",
-   "ders": false
-  },
-  {
-   "ad": "Güz 2030",
-   "baslar": "2030-09-01",
-   "ders": true
-  },
-  {
-   "ad": "Kış 2030-31",
-   "baslar": "2030-12-01",
-   "ders": true
-  },
-  {
-   "ad": "Bahar 2031",
-   "baslar": "2031-03-01",
-   "ders": true
-  },
-  {
-   "ad": "Güz 2031",
-   "baslar": "2031-09-01",
-   "ders": false
-  }
+ "kurallar": {
+  "mezuniyet_kredisi": 120,
+  "minor_kredisi": 24,
+  "minor_ust_duzey": 9,
+  "en_cok_kredi": 12,
+  "tam_zamanli": 8,
+  "basvurudan_once": "Bahar 2030"
+ },
+ "yerlestirme": [
+  {"id": "76", "ad": "76 ve üstü", "alt": "Calculus I ile başlarsın", "sayilan": ["ALEKS 46", "ALEKS 61", "ALEKS 76", "MATH 1013"], "kredi": 3},
+  {"id": "61", "ad": "61-75", "alt": "Precalculus ile başlarsın", "sayilan": ["ALEKS 46", "ALEKS 61", "MATH 1013"], "kredi": 3},
+  {"id": "46", "ad": "46-60", "alt": "College Algebra ya da Applied Algebra ile başlarsın", "sayilan": ["ALEKS 46"], "kredi": 0},
+  {"id": "0", "ad": "45 ve altı", "alt": "Lise ortalaman 3,0 ve üstüyse Applied Algebra ile başlarsın", "sayilan": [], "kredi": 0}
  ],
+ "donemler": [
+  {"ad": "Okuldan önce", "baslar": "2026-12-01", "ders": false},
+  {"ad": "Bahar 2027", "baslar": "2027-03-09", "ders": true, "ilk_ders": "2027-03-10", "son_ders": "2027-05-21", "en_cok_ders": 3},
+  {"ad": "Yaz 2027", "baslar": "2027-06-02", "ders": true, "ilk_ders": "2027-06-03", "son_ders": "2027-08-13", "en_cok_ders": 3},
+  {"ad": "Güz 2027", "baslar": "2027-09-08", "ders": true, "ilk_ders": "2027-09-09", "son_ders": "2027-11-18"},
+  {"ad": "Kış 2027-28", "baslar": "2027-11-30", "ders": true, "ilk_ders": "2027-12-01", "son_ders": "2028-02-24"},
+  {"ad": "Bahar 2028", "baslar": "2028-03-07", "ders": true, "ilk_ders": "2028-03-08", "son_ders": "2028-05-19"},
+  {"ad": "Yaz 2028", "baslar": "2028-05-31", "ders": true, "istege_bagli": true, "ilk_ders": "2028-06-01", "son_ders": "2028-08-11"},
+  {"ad": "Güz 2028", "baslar": "2028-09-06", "ders": true, "ilk_ders": "2028-09-07", "son_ders": "2028-11-16"},
+  {"ad": "Kış 2028-29", "baslar": "2028-11-28", "ders": true, "ilk_ders": "2028-11-29", "son_ders": "2029-02-27"},
+  {"ad": "Bahar 2029", "baslar": "2029-03-06", "ders": true, "ilk_ders": "2029-03-07", "son_ders": "2029-05-18"},
+  {"ad": "Yaz 2029", "baslar": "2029-05-30", "ders": true, "istege_bagli": true, "ilk_ders": "2029-05-31", "son_ders": "2029-08-10"},
+  {"ad": "Güz 2029", "baslar": "2029-09-05", "ders": true, "ilk_ders": "2029-09-06", "son_ders": "2029-11-15"},
+  {"ad": "Kış 2029-30", "baslar": "2029-11-27", "ders": true, "ilk_ders": "2029-11-28", "son_ders": "2030-02-19"},
+  {"ad": "Bahar 2030", "baslar": "2030-03-12", "ders": true, "ilk_ders": "2030-03-13", "son_ders": "2030-05-24"},
+  {"ad": "Yaz 2030", "baslar": "2030-06-05", "ders": true, "istege_bagli": true, "ilk_ders": "2030-06-06", "son_ders": "2030-08-16"},
+  {"ad": "Güz 2030", "baslar": "2030-09-01", "ders": true},
+  {"ad": "Kış 2030-31", "baslar": "2030-12-01", "ders": true},
+  {"ad": "Bahar 2031", "baslar": "2031-03-01", "ders": true},
+  {"ad": "Güz 2031", "baslar": "2031-09-01", "ders": false}
+ ],
+ "secmeliler": {
+  "ECON": {"ad": "Ekonomi seçmelisi", "kac": 2, "isletme": true},
+  "MUHFIN": {"ad": "Muhasebe ya da finans seçmelisi", "kac": 1, "isletme": true},
+  "ULUS": {"ad": "Uluslararası ders", "kac": 1, "isletme": true},
+  "ISL": {"ad": "İşletme seçmelisi", "kac": 2},
+  "HUM": {"ad": "Beşeri bilimler dersi", "kac": 2},
+  "FEN": {"ad": "Fen dersi", "kac": 2},
+  "SANAT": {"ad": "Sanat dersi", "kac": 1}
+ },
+ "programlama": ["CIS 3153", "CIS 3233"],
  "dersler": {
-  "ENGL 1013": {
-   "ad": "Freshman Composition I",
-   "kredi": 3
-  },
-  "ENGL 1023": {
-   "ad": "Freshman Composition II",
-   "kredi": 3,
-   "onkosul": [
-    ["ENGL 1013"]
-   ]
-  },
-  "COMM 1013": {
-   "ad": "Principles of Communication Studies",
-   "kredi": 3
-  },
-  "HUM1": {
-   "ad": "Beşeri bilimler dersi (tarih, felsefe, edebiyat ya da dil)",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "HUM2": {
-   "ad": "İkinci beşeri bilimler dersi",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "MATH 1023": {
-   "ad": "Applied Algebra for College Students",
-   "kredi": 3
-  },
-  "MATH 1013": {
-   "ad": "College Algebra",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1023", "SAT 540"]
-   ]
-  },
-  "MATH 1233": {
-   "ad": "Precalculus",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1013"]
-   ],
-   "not": "Lisede trigonometri almadıysan önce MATH 1123 gerekiyor"
-  },
-  "MATH 1253": {
-   "ad": "Algebra for Management and Social Sciences",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1013", "MATH 1023"]
-   ]
-  },
-  "BISC 1013": {
-   "ad": "Fundamentals of Biology I",
-   "kredi": 3
-  },
-  "FEN1": {
-   "ad": "Fen dersi 1 (biyoloji ya da fizik bilimleri)",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "FEN2": {
-   "ad": "Fen dersi 2 (fizik bilimleri)",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "BUSN 1103": {
-   "ad": "Introduction to Business and Entrepreneurship",
-   "kredi": 3
-  },
-  "CIS 1253": {
-   "ad": "IT Solutions for Business",
-   "kredi": 3
-  },
-  "ECON 2013": {
-   "ad": "Principles of Macroeconomics",
-   "kredi": 3
-  },
-  "ECON 2023": {
-   "ad": "Principles of Microeconomics",
-   "kredi": 3
-  },
-  "ACCT 2013": {
-   "ad": "Principles of Financial Accounting",
-   "kredi": 3
-  },
-  "ACCT 2023": {
-   "ad": "Principles of Managerial Accounting",
-   "kredi": 3,
-   "onkosul": [
-    ["ACCT 2013"]
-   ]
-  },
-  "BLAW 2553": {
-   "ad": "Legal Environment of Business",
-   "kredi": 3
-  },
-  "QA 2333": {
-   "ad": "Basic Business Statistics",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1253"]
-   ]
-  },
-  "SANAT": {
-   "ad": "Sanat dersi (resim, müzik, dans ya da tiyatro)",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "ENGL 3053": {
-   "ad": "Business and Professional Writing",
-   "kredi": 3,
-   "onkosul": [
-    ["ENGL 1023"]
-   ]
-  },
-  "BUSN 3201": {
-   "ad": "Career Preparation Seminar",
-   "kredi": 1,
-   "en_az_kredi": 30
-  },
-  "CIS 3103": {
-   "ad": "Principles of Information Systems",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 1253"]
-   ],
-   "en_az_kredi": 60
-  },
-  "CIS 3483": {
-   "ad": "Principles of Business Analytics",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 1253"],
-    ["QA 2333"]
-   ]
-  },
-  "ECON 3123": {
-   "ad": "Monetary Economics",
-   "kredi": 3,
-   "onkosul": [
-    ["ECON 2013"],
-    ["ECON 2023"]
-   ]
-  },
-  "FINC 3183": {
-   "ad": "Business Finance",
-   "kredi": 3,
-   "onkosul": [
-    ["ACCT 2023"],
-    ["ECON 2023"],
-    ["MATH 1253"]
-   ]
-  },
-  "MGMT 3103": {
-   "ad": "Management of Organizations",
-   "kredi": 3,
-   "en_az_kredi": 60
-  },
-  "MGMT 3333": {
-   "ad": "Operations Management",
-   "kredi": 3,
-   "onkosul": [
-    ["QA 2333"]
-   ]
-  },
-  "MKTG 3003": {
-   "ad": "Marketing Principles and Policies",
-   "kredi": 3
-  },
-  "ISL1": {
-   "ad": "İşletme seçmelisi (3000 ya da 4000 düzeyi)",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 1253"]
-   ],
-   "secmeli": true
-  },
-  "ISL2": {
-   "ad": "İkinci işletme seçmelisi (3000 ya da 4000 düzeyi)",
-   "kredi": 3,
-   "onkosul": [
-    ["ISL1"]
-   ],
-   "secmeli": true
-  },
-  "CIS 3153": {
-   "ad": "Problem Solving and Introduction to Programming",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 1253"]
-   ],
-   "not": "İşletme seçmelisi yerine sayılmasını danışmanına onaylat"
-  },
-  "CIS 3233": {
-   "ad": "Database System Management",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 3153"]
-   ],
-   "not": "İşletme seçmelisi yerine sayılmasını danışmanına onaylat"
-  },
-  "BUSN 4953": {
-   "ad": "Business Administration Capstone",
-   "kredi": 3,
-   "onkosul": [
-    ["ACCT 2023"],
-    ["BUSN 3201"],
-    ["CIS 3103"],
-    ["ECON 2013"],
-    ["ECON 2023"],
-    ["FINC 3183"],
-    ["MGMT 3103"],
-    ["MGMT 3333"]
-   ],
-   "en_az_kredi": 60
-  },
-  "ECON 3503": {
-   "ad": "Econometrics",
-   "kredi": 3,
-   "onkosul": [
-    ["QA 2333"],
-    ["ECON 3123"]
-   ]
-  },
-  "ECON 4083": {
-   "ad": "Intermediate Micro",
-   "kredi": 3,
-   "onkosul": [
-    ["ECON 2023"]
-   ],
-   "en_az_kredi": 60
-  },
-  "ECON 4373": {
-   "ad": "Intermediate Macro",
-   "kredi": 3,
-   "onkosul": [
-    ["ECON 3123"]
-   ],
-   "en_az_kredi": 60
-  },
-  "ECON1": {
-   "ad": "Ekonomi seçmelisi; önerim ECON 3803 Game Theory",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1253"]
-   ],
-   "secmeli": true
-  },
-  "ECON2": {
-   "ad": "Ekonomi seçmelisi; önerim ECON 4523 Descriptive and Predictive Analytics",
-   "kredi": 3,
-   "onkosul": [
-    ["CIS 3483"]
-   ],
-   "en_az_kredi": 60,
-   "secmeli": true
-  },
-  "MUHFIN": {
-   "ad": "Muhasebe ya da finans seçmelisi; örneğin FINC 4143 Investments",
-   "kredi": 3,
-   "onkosul": [
-    ["FINC 3183"]
-   ],
-   "en_az_kredi": 60,
-   "secmeli": true
-  },
-  "ULUS": {
-   "ad": "Uluslararası ders; örneğin ECON 4853 International Economics",
-   "kredi": 3,
-   "onkosul": [
-    ["ECON 2013"]
-   ],
-   "en_az_kredi": 60,
-   "secmeli": true
-  },
-  "SEC1": {
-   "ad": "Serbest seçmeli",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "SEC2": {
-   "ad": "Serbest seçmeli (2 kredi)",
-   "kredi": 2,
-   "secmeli": true
-  },
-  "SEC3": {
-   "ad": "Serbest seçmeli",
-   "kredi": 3,
-   "secmeli": true
-  },
-  "MATH 2413": {
-   "ad": "Calculus I",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 1233"]
-   ],
-   "minor": true
-  },
-  "MATH 2423": {
-   "ad": "Calculus II",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2413"]
-   ],
-   "minor": true
-  },
-  "MATH 2433": {
-   "ad": "Calculus III",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2423"]
-   ],
-   "minor": true
-  },
-  "MATH 2443": {
-   "ad": "Calculus IV",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2433"]
-   ],
-   "minor": true
-  },
-  "MATH 3083": {
-   "ad": "Introduction to Linear Algebra",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2423"]
-   ],
-   "minor": true
-  },
-  "MATH 4053": {
-   "ad": "Linear Algebra",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 3083"]
-   ],
-   "en_az_kredi": 60,
-   "minor": true
-  },
-  "MATH 3153": {
-   "ad": "Financial Mathematics",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2423"]
-   ],
-   "minor": true
-  },
-  "STAT 4053": {
-   "ad": "Statistical Methods",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2423"]
-   ],
-   "en_az_kredi": 60,
-   "minor": true
-  },
-  "MATH 2453": {
-   "ad": "Differential Equations",
-   "kredi": 3,
-   "onkosul": [
-    ["MATH 2443"]
-   ],
-   "not": "Planında yok, eklemek istersen danışmanına sor"
-  }
+  "MATH 1023": {"ad": "Applied Algebra for College Students", "kredi": 3, "grup": "baslangic"},
+  "MATH 1013": {"ad": "College Algebra", "kredi": 3, "grup": "baslangic", "onkosul": [["MATH 1023", "ALEKS 46"]]},
+  "MATH 1233": {"ad": "Precalculus", "kredi": 3, "grup": "baslangic", "onkosul": [["MATH 1013"]], "not": "Lisede trigonometri almadıysan önce MATH 1123 gerekiyor"},
+  "MATH 2413": {"ad": "Calculus I", "kredi": 3, "grup": "minor", "onkosul": [["MATH 1233", "MATH 2403", "ALEKS 76"]]},
+  "ENGL 1013": {"ad": "Freshman Composition I", "kredi": 3, "grup": "bolum"},
+  "BUSN 1103": {"ad": "Introduction to Business and Entrepreneurship", "kredi": 3, "grup": "bolum"},
+  "FYE 1001": {"ad": "The Experience", "kredi": 1, "grup": "bolum", "not": "Bütün birinci sınıflar alıyor"},
+  "MATH 2423": {"ad": "Calculus II", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2413"]]},
+  "ENGL 1023": {"ad": "Freshman Composition II", "kredi": 3, "grup": "bolum", "onkosul": [["ENGL 1013"]]},
+  "CIS 1253": {"ad": "IT Solutions for Business", "kredi": 3, "grup": "bolum"},
+  "MATH 2433": {"ad": "Calculus III", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2423"]]},
+  "MATH 1253": {"ad": "Algebra for Management and Social Sciences", "kredi": 3, "grup": "bolum", "onkosul": [["MATH 1023", "MATH 1013"]]},
+  "ECON 2013": {"ad": "Principles of Macroeconomics", "kredi": 3, "grup": "bolum"},
+  "MATH 2443": {"ad": "Calculus IV", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2433"]]},
+  "QA 2333": {"ad": "Basic Business Statistics", "kredi": 3, "grup": "bolum", "onkosul": [["MATH 1253"]]},
+  "COMM 1013": {"ad": "Principles of Communication Studies", "kredi": 3, "grup": "bolum", "birlikte": [["FYE 1001"]]},
+  "ECON 2023": {"ad": "Principles of Microeconomics", "kredi": 3, "grup": "bolum"},
+  "MATH 3083": {"ad": "Introduction to Linear Algebra", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2423"]]},
+  "CIS 3153": {"ad": "Problem Solving and Introduction to Programming", "kredi": 3, "grup": "ISL", "onkosul": [["CIS 1253"]]},
+  "ACCT 2013": {"ad": "Principles of Financial Accounting", "kredi": 3, "grup": "bolum"},
+  "BUSN 3201": {"ad": "Career Preparation Seminar", "kredi": 1, "grup": "bolum", "en_az_kredi": 30},
+  "STAT 4053": {"ad": "Statistical Methods", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2423"]], "en_az_kredi": 60},
+  "CIS 3233": {"ad": "Database System Management", "kredi": 3, "grup": "ISL", "onkosul": [["CIS 3153"]]},
+  "ECON 3123": {"ad": "Monetary Economics", "kredi": 3, "grup": "bolum", "onkosul": [["ECON 2013"], ["ECON 2023"]]},
+  "ACCT 2023": {"ad": "Principles of Managerial Accounting", "kredi": 3, "grup": "bolum", "onkosul": [["ACCT 2013"]]},
+  "CIS 3483": {"ad": "Principles of Business Analytics", "kredi": 3, "grup": "bolum", "onkosul": [["CIS 1253"], ["QA 2333"]]},
+  "ECON 3503": {"ad": "Econometrics", "kredi": 3, "grup": "bolum", "onkosul": [["QA 2333"], ["ECON 3123"]]},
+  "FINC 3183": {"ad": "Business Finance", "kredi": 3, "grup": "bolum", "onkosul": [["ACCT 2023"], ["ECON 2023"], ["MATH 1253"]]},
+  "MATH 4053": {"ad": "Linear Algebra", "kredi": 3, "grup": "minor", "onkosul": [["MATH 3083"]], "en_az_kredi": 60},
+  "ECON 4083": {"ad": "Intermediate Micro", "kredi": 3, "grup": "bolum", "onkosul": [["ECON 2023"]], "en_az_kredi": 60},
+  "CIS 3103": {"ad": "Principles of Information Systems", "kredi": 3, "grup": "bolum", "onkosul": [["CIS 1253"]], "en_az_kredi": 60},
+  "ECON 4373": {"ad": "Intermediate Macro", "kredi": 3, "grup": "bolum", "onkosul": [["ECON 3123"]], "en_az_kredi": 60},
+  "MGMT 3333": {"ad": "Operations Management", "kredi": 3, "grup": "bolum", "onkosul": [["QA 2333"]]},
+  "MKTG 3003": {"ad": "Marketing Principles and Policies", "kredi": 3, "grup": "bolum", "en_az_kredi": 60},
+  "MATH 3153": {"ad": "Financial Mathematics", "kredi": 3, "grup": "minor", "onkosul": [["MATH 2423"]]},
+  "ECON 4523": {"ad": "Descriptive and Predictive Analytics", "kredi": 3, "grup": "ECON", "onkosul": [["CIS 3483"]], "en_az_kredi": 60, "oneri": true},
+  "HUM1": {"ad": "Beşeri bilimler dersi 1", "kredi": 3, "grup": "HUM", "secmeli": true, "not": "Tarih, felsefe, edebiyat, yabancı dil, din ya da iletişim"},
+  "ECON 3803": {"ad": "Game Theory", "kredi": 3, "grup": "ECON", "onkosul": [["MATH 1253"]], "oneri": true},
+  "MGMT 3103": {"ad": "Management of Organizations", "kredi": 3, "grup": "bolum", "en_az_kredi": 60},
+  "BISC 1013": {"ad": "Fundamentals of Biology I", "kredi": 3, "grup": "bolum"},
+  "ENGL 3053": {"ad": "Business and Professional Writing", "kredi": 3, "grup": "bolum", "onkosul": [["ENGL 1023"]]},
+  "FINC 4143": {"ad": "Investments", "kredi": 3, "grup": "MUHFIN", "onkosul": [["FINC 3183"]], "en_az_kredi": 60, "oneri": true},
+  "FEN1": {"ad": "Fen dersi 1", "kredi": 3, "grup": "FEN", "secmeli": true, "not": "Biyoloji ya da fizik bilimleri; ikisi de fizik bilimiyse aynı daldan"},
+  "ECON 4853": {"ad": "International Economics", "kredi": 3, "grup": "ULUS", "onkosul": [["ECON 2013"]], "en_az_kredi": 60, "oneri": true},
+  "FEN2": {"ad": "Fen dersi 2", "kredi": 3, "grup": "FEN", "secmeli": true, "not": "Kimya, fizik, jeoloji, astronomi ya da meteoroloji"},
+  "HUM2": {"ad": "Beşeri bilimler dersi 2", "kredi": 3, "grup": "HUM", "secmeli": true, "not": "Tarih, felsefe, edebiyat, yabancı dil, din ya da iletişim"},
+  "BUSN 4953": {"ad": "Business Administration Capstone", "kredi": 3, "grup": "bolum", "onkosul": [["ACCT 2023"], ["BUSN 3201"], ["CIS 3103"], ["ECON 2013"], ["ECON 2023"], ["FINC 3183"], ["MGMT 3103"], ["MGMT 3333"], ["MKTG 3003"]], "en_az_kredi": 60},
+  "BLAW 2553": {"ad": "Legal Environment of Business", "kredi": 3, "grup": "bolum"},
+  "SANAT": {"ad": "Sanat dersi", "kredi": 3, "grup": "SANAT", "secmeli": true, "secenekler": ["ART 2903, Art Appreciation", "KINE 2803, Dance Appreciation", "MUGN 2903, Music Appreciation", "THTR 2903, Theatre Appreciation"], "not": "Resim, dans, müzik ya da tiyatro"},
+  "SEC1": {"ad": "Serbest seçmeli 1", "kredi": 3, "grup": "serbest", "secmeli": true},
+  "SEC2": {"ad": "Serbest seçmeli 2", "kredi": 2, "grup": "serbest", "secmeli": true},
+  "SEC3": {"ad": "Serbest seçmeli 3", "kredi": 3, "grup": "serbest", "secmeli": true},
+  "ECON 3993": {"ad": "Environmental Economics", "kredi": 3, "grup": "ECON", "onkosul": [["ECON 2013", "ECON 2023"]]},
+  "ECON 4033": {"ad": "Economics of Industrial Organization", "kredi": 3, "grup": "ECON", "onkosul": [["ECON 2023"]], "en_az_kredi": 60},
+  "ECON 4063": {"ad": "Comparative Economic Systems", "kredi": 3, "grup": "ECON", "onkosul": [["ECON 2023"]], "en_az_kredi": 60},
+  "ECON1": {"ad": "Ekonomi seçmelisi 1", "kredi": 3, "grup": "ECON", "secmeli": true, "not": "3000 ya da 4000 düzeyi"},
+  "ECON2": {"ad": "Ekonomi seçmelisi 2", "kredi": 3, "grup": "ECON", "secmeli": true, "not": "3000 ya da 4000 düzeyi"},
+  "FINC 3193": {"ad": "Intermediate Financial Management", "kredi": 3, "grup": "MUHFIN", "onkosul": [["FINC 3183"]]},
+  "FINC 4213": {"ad": "Portfolio Risk Management", "kredi": 3, "grup": "MUHFIN", "onkosul": [["FINC 4143"]], "en_az_kredi": 60},
+  "FINC 4303": {"ad": "Financial Data Analytics", "kredi": 3, "grup": "MUHFIN", "onkosul": [["FINC 3193"]], "en_az_kredi": 60},
+  "FINC 4513": {"ad": "Research Methods in Finance", "kredi": 3, "grup": "MUHFIN", "onkosul": [["ECON 3503"], ["FINC 3183"]], "en_az_kredi": 60},
+  "MUHFIN": {"ad": "Muhasebe ya da finans seçmelisi", "kredi": 3, "grup": "MUHFIN", "secmeli": true},
+  "FINC 4853": {"ad": "International Finance", "kredi": 3, "grup": "ULUS", "onkosul": [["FINC 3183"]], "en_az_kredi": 60},
+  "ULUS": {"ad": "Uluslararası ders", "kredi": 3, "grup": "ULUS", "secmeli": true, "secenekler": ["ACCT 4853, International Accounting", "CIS 4853", "MGMT 4853", "MKTG 4853"], "not": "Kodu 4853 ile biten dersler"},
+  "CIS 3203": {"ad": "Principles of AI Agent Management", "kredi": 3, "grup": "ISL", "onkosul": [["CIS 1253"]]},
+  "CIS 4193": {"ad": "Visual Analytics", "kredi": 3, "grup": "ISL", "onkosul": [["CIS 3483"]], "en_az_kredi": 60},
+  "CIS 4313": {"ad": "AI Governance and Management", "kredi": 3, "grup": "ISL", "onkosul": [["CIS 3103"], ["CIS 3203"]], "en_az_kredi": 60},
+  "CIS 4493": {"ad": "Information Technology Project Management", "kredi": 3, "grup": "ISL", "en_az_kredi": 60},
+  "BUSN 4253": {"ad": "Critical Thinking in Business", "kredi": 3, "grup": "ISL", "en_az_kredi": 60},
+  "ISL1": {"ad": "İşletme seçmelisi 1", "kredi": 3, "grup": "ISL", "secmeli": true, "not": "3000 ya da 4000 düzeyinde bir işletme dersi"},
+  "ISL2": {"ad": "İşletme seçmelisi 2", "kredi": 3, "grup": "ISL", "secmeli": true, "not": "3000 ya da 4000 düzeyinde bir işletme dersi"},
+  "MATH 1123": {"ad": "Trigonometry", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 1013", "ALEKS 61"]]},
+  "MATH 2403": {"ad": "Calculus 0", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 1013"]], "not": "Precalculus yerine de olur. Lisede trigonometri almadıysan önce MATH 1123"},
+  "MATH 2453": {"ad": "Differential Equations", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 2443"]], "minor_sayilir": true},
+  "MATH 3073": {"ad": "Fundamentals of Mathematics", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 2423"]], "minor_sayilir": true},
+  "MATH 3113": {"ad": "Discrete Mathematics I", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 2423"]], "minor_sayilir": true},
+  "MATH 4823": {"ad": "Introduction to Real Analysis", "kredi": 3, "grup": "matematik", "onkosul": [["MATH 2443"], ["MATH 3073", "MATH 3113"]], "en_az_kredi": 60, "minor_sayilir": true},
+  "EK1": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK2": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK3": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK4": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK5": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK6": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK7": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true},
+  "EK8": {"ad": "Listede olmayan ders", "kredi": 3, "grup": "ek", "secmeli": true}
  },
  "konular": {
-  "calculus": {
-   "ad": "Calculus",
-   "dersler": ["MATH 2413", "MATH 2423"]
-  },
-  "cok_degiskenli": {
-   "ad": "Çok değişkenli calculus",
-   "dersler": ["MATH 2433", "MATH 2443"]
-  },
-  "lineer_cebir": {
-   "ad": "Lineer cebir",
-   "dersler": ["MATH 3083"]
-  },
-  "olasilik": {
-   "ad": "Olasılık",
-   "dersler": ["STAT 4053"]
-  },
-  "istatistik": {
-   "ad": "İstatistik",
-   "dersler": ["QA 2333"]
-  },
-  "programlama": {
-   "ad": "Programlama",
-   "dersler": ["CIS 3153"]
-  },
-  "veritabani": {
-   "ad": "Veritabanı (SQL)",
-   "dersler": ["CIS 3233"]
-  },
-  "finans": {
-   "ad": "Finans",
-   "dersler": ["FINC 3183"]
-  },
-  "muhasebe": {
-   "ad": "Muhasebe",
-   "dersler": ["ACCT 2013", "ACCT 2023"]
-  },
-  "mikro_makro": {
-   "ad": "Mikro ve makro iktisat",
-   "dersler": ["ECON 2013", "ECON 2023"]
-  },
-  "ekonometri": {
-   "ad": "Ekonometri",
-   "dersler": ["ECON 3503"]
-  },
-  "ara_iktisat": {
-   "ad": "Orta düzey mikro ve makro",
-   "dersler": ["ECON 4083", "ECON 4373"]
-  },
-  "diferansiyel": {
-   "ad": "Diferansiyel denklemler",
-   "dersler": ["MATH 2453"]
-  },
-  "analiz": {
-   "ad": "Matematiksel analiz",
-   "dersler": []
-  }
- },
- "programlama": {
-  "ISL1": "CIS 3153",
-  "ISL2": "CIS 3233"
- },
- "planlar": {
-  "1023": {
-   "ad": "MATH 1023 ile başla",
-   "kime": "SAT ya da ACT puanın yoksa",
-   "sayilan": [],
-   "minorlu": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1023", "BUSN 1103"],
-    "Güz 2027": ["MATH 1013", "ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 1233", "MATH 1253", "ECON 2023"],
-    "Bahar 2028": ["MATH 2413", "QA 2333", "ACCT 2013", "COMM 1013"],
-    "Güz 2028": ["MATH 2423", "ACCT 2023", "ISL1", "HUM1"],
-    "Kış 2028-29": ["MATH 3083", "ISL2", "ECON 3123", "BISC 1013", "BUSN 3201"],
-    "Bahar 2029": ["MATH 2433", "FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["MATH 2443", "ECON 3503", "MKTG 3003", "FEN1"],
-    "Kış 2029-30": ["STAT 4053", "ECON 4083", "CIS 3103", "HUM2"],
-    "Bahar 2030": ["MATH 4053", "ECON 4373", "MGMT 3333", "ENGL 3053"],
-    "Güz 2030": ["MATH 3153", "ECON2", "MGMT 3103"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "FEN2"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   },
-   "minorsuz": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1023", "BUSN 1103"],
-    "Güz 2027": ["ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 1253", "ECON 2023", "COMM 1013"],
-    "Bahar 2028": ["QA 2333", "ACCT 2013", "HUM1"],
-    "Güz 2028": ["ACCT 2023", "ISL1", "BISC 1013"],
-    "Kış 2028-29": ["ISL2", "ECON 3123", "FEN1", "BUSN 3201"],
-    "Bahar 2029": ["FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["ECON 3503", "MKTG 3003", "SEC1"],
-    "Kış 2029-30": ["ECON 4083", "CIS 3103", "HUM2", "SEC2"],
-    "Bahar 2030": ["ECON 4373", "MGMT 3333", "ENGL 3053"],
-    "Güz 2030": ["ECON2", "MGMT 3103", "FEN2"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "SEC3"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   }
-  },
-  "1013": {
-   "ad": "MATH 1013 ile başla",
-   "kime": "SAT matematik 540-600 ya da ACT matematik 22-25",
-   "sayilan": ["SAT 540"],
-   "minorlu": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1013", "BUSN 1103"],
-    "Güz 2027": ["MATH 1233", "ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 2413", "MATH 1253", "ECON 2023"],
-    "Bahar 2028": ["MATH 2423", "QA 2333", "ACCT 2013", "COMM 1013"],
-    "Güz 2028": ["MATH 3083", "ACCT 2023", "ISL1", "HUM1"],
-    "Kış 2028-29": ["MATH 2433", "ISL2", "ECON 3123", "BISC 1013", "BUSN 3201"],
-    "Bahar 2029": ["MATH 2443", "FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["STAT 4053", "ECON 3503", "MKTG 3003", "FEN1"],
-    "Kış 2029-30": ["MATH 4053", "ECON 4083", "CIS 3103", "HUM2"],
-    "Bahar 2030": ["MATH 3153", "ECON 4373", "MGMT 3333"],
-    "Güz 2030": ["ECON2", "MGMT 3103", "ENGL 3053"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "FEN2"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   },
-   "minorsuz": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1013", "BUSN 1103"],
-    "Güz 2027": ["ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 1253", "ECON 2023", "COMM 1013"],
-    "Bahar 2028": ["QA 2333", "ACCT 2013", "HUM1"],
-    "Güz 2028": ["ACCT 2023", "ISL1", "BISC 1013"],
-    "Kış 2028-29": ["ISL2", "ECON 3123", "FEN1", "BUSN 3201"],
-    "Bahar 2029": ["FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["ECON 3503", "MKTG 3003", "SEC1"],
-    "Kış 2029-30": ["ECON 4083", "CIS 3103", "HUM2", "SEC2"],
-    "Bahar 2030": ["ECON 4373", "MGMT 3333", "ENGL 3053"],
-    "Güz 2030": ["ECON2", "MGMT 3103", "FEN2"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "SEC3"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   }
-  },
-  "1233": {
-   "ad": "MATH 1233 ile başla",
-   "kime": "SAT matematik 610 ya da ACT matematik 26 ve üstü",
-   "sayilan": ["SAT 540", "MATH 1013"],
-   "minorlu": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1233", "BUSN 1103"],
-    "Güz 2027": ["MATH 2413", "ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 2423", "MATH 1253", "ECON 2023"],
-    "Bahar 2028": ["MATH 3083", "QA 2333", "ACCT 2013", "COMM 1013"],
-    "Güz 2028": ["MATH 2433", "ACCT 2023", "ISL1", "HUM1"],
-    "Kış 2028-29": ["MATH 2443", "ISL2", "ECON 3123", "BISC 1013", "BUSN 3201"],
-    "Bahar 2029": ["STAT 4053", "FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["MATH 4053", "ECON 3503", "MKTG 3003", "FEN1"],
-    "Kış 2029-30": ["MATH 3153", "ECON 4083", "CIS 3103"],
-    "Bahar 2030": ["ECON 4373", "MGMT 3333", "HUM2"],
-    "Güz 2030": ["ECON2", "MGMT 3103", "ENGL 3053"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "FEN2"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   },
-   "minorsuz": {
-    "Bahar 2027": ["ENGL 1013", "MATH 1233", "BUSN 1103"],
-    "Güz 2027": ["ENGL 1023", "CIS 1253", "ECON 2013"],
-    "Kış 2027-28": ["MATH 1253", "ECON 2023", "COMM 1013"],
-    "Bahar 2028": ["QA 2333", "ACCT 2013", "HUM1"],
-    "Güz 2028": ["ACCT 2023", "ISL1", "BISC 1013"],
-    "Kış 2028-29": ["ISL2", "ECON 3123", "FEN1", "BUSN 3201"],
-    "Bahar 2029": ["FINC 3183", "CIS 3483", "SANAT"],
-    "Güz 2029": ["ECON 3503", "MKTG 3003", "SEC1"],
-    "Kış 2029-30": ["ECON 4083", "CIS 3103", "HUM2", "SEC2"],
-    "Bahar 2030": ["ECON 4373", "MGMT 3333", "ENGL 3053"],
-    "Güz 2030": ["ECON2", "MGMT 3103", "FEN2"],
-    "Kış 2030-31": ["ECON1", "MUHFIN", "SEC3"],
-    "Bahar 2031": ["BUSN 4953", "ULUS", "BLAW 2553"]
-   }
-  }
+  "calculus": {"ad": "Calculus", "dersler": ["MATH 2413", "MATH 2423"]},
+  "cok_degiskenli": {"ad": "Çok değişkenli calculus", "dersler": ["MATH 2433", "MATH 2443"]},
+  "lineer_cebir": {"ad": "Lineer cebir", "dersler": ["MATH 3083"]},
+  "olasilik": {"ad": "Olasılık", "dersler": ["STAT 4053"]},
+  "istatistik": {"ad": "İstatistik", "dersler": ["QA 2333"]},
+  "programlama": {"ad": "Programlama", "dersler": ["CIS 3153"]},
+  "veritabani": {"ad": "Veritabanı (SQL)", "dersler": ["CIS 3233"]},
+  "finans": {"ad": "Finans", "dersler": ["FINC 3183"]},
+  "muhasebe": {"ad": "Muhasebe", "dersler": ["ACCT 2013", "ACCT 2023"]},
+  "mikro_makro": {"ad": "Mikro ve makro iktisat", "dersler": ["ECON 2013", "ECON 2023"]},
+  "ekonometri": {"ad": "Ekonometri", "dersler": ["ECON 3503"]},
+  "ara_iktisat": {"ad": "Orta düzey mikro ve makro", "dersler": ["ECON 4083", "ECON 4373"]},
+  "diferansiyel": {"ad": "Diferansiyel denklemler", "dersler": ["MATH 2453"]},
+  "analiz": {"ad": "Matematiksel analiz", "dersler": ["MATH 4823"]}
  },
  "isler": [
-  {
-   "id": "danisman-gunu",
-   "donem": "Bahar 2027",
-   "ad": "26 Şubat 2027: yeni öğrenci danışman günü",
-   "ayrinti": "Şunları sor: matematiğe hangi dersle başlıyorsun, daha yukarıdan başlarsan MATH 1023'ün yerine ne sayılıyor, CIS 3153 işletme seçmelisi oluyor mu.",
-   "kaynak": "https://www.latech.edu/admissions/admitted-students/orientation/freshmen.php"
-  },
-  {
-   "id": "ilk-ders",
-   "donem": "Bahar 2027",
-   "ad": "10 Mart 2027: dersler başlıyor",
-   "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=941"
-  },
-  {
-   "id": "guz-kaydi",
-   "donem": "Bahar 2027",
-   "ad": "3 Mayıs 2027: güz dersi kaydı açılıyor",
-   "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=941"
-  },
-  {
-   "id": "minor",
-   "donem": "Güz 2027",
-   "ad": "Math minor'ı danışmanına kaydettir",
-   "ayrinti": "24 kredi, her dersten en az C gerekiyor.",
-   "kaynak": "https://catalog.latech.edu/preview_program.php?catoid=25&poid=9734",
-   "minor": true
-  },
-  {
-   "id": "staj-basvuru-2029",
-   "donem": "Güz 2028",
-   "ad": "2029 yazı için staj başvurularına başla"
-  },
-  {
-   "id": "staj-2029",
-   "donem": "Yaz 2029",
-   "ad": "Staj: veri analizi, finans ya da danışmanlık",
-   "ayrinti": "F-1 öğrencisiysen işe başlamadan önce okulun uluslararası ofisinden CPT izni al. Bunun için bir tam yıl okumuş olman gerekiyor.",
-   "kaynak": "https://studyinthestates.dhs.gov/students/work/training-opportunities-in-the-united-states"
-  },
-  {
-   "id": "staj-basvuru-2030",
-   "donem": "Güz 2029",
-   "ad": "2030 yazı için staj başvurularına başla"
-  },
-  {
-   "id": "sinav-calis",
-   "donem": "Bahar 2030",
-   "ad": "GRE ya da GMAT'a çalışmaya başla"
-  },
-  {
-   "id": "referans-belirle",
-   "donem": "Bahar 2030",
-   "ad": "Referans isteyeceğin üç kişiyi belirle",
-   "ayrinti": "Çoğu program iki ya da üç mektup istiyor. En az ikisi hocan olsun."
-  },
-  {
-   "id": "staj-2030",
-   "donem": "Yaz 2030",
-   "ad": "İkinci staj",
-   "ayrinti": "F-1 öğrencisiysen yine önce CPT izni.",
-   "kaynak": "https://studyinthestates.dhs.gov/students/work/training-opportunities-in-the-united-states"
-  },
-  {
-   "id": "sinav",
-   "donem": "Yaz 2030",
-   "ad": "GRE ya da GMAT'a gir",
-   "ayrinti": "Tek sınav, sınav isteyen bütün programlar için yeter."
-  },
-  {
-   "id": "ingilizce",
-   "donem": "Yaz 2030",
-   "ad": "TOEFL ya da IELTS'e gir",
-   "ayrinti": "Yalnızca ABD'de okuyanı muaf tutmayan okullar için. Hangileri olduğu programın giriş yolunda yazıyor."
-  },
-  {
-   "id": "mba-ders",
-   "donem": "Güz 2030",
-   "ad": "Seçenek: Louisiana Tech'te MBA derslerine başla",
-   "ayrinti": "30 krediden azın kalıyor. Ortalaman 3,2 ve üstüyse mezun olmadan en çok 12 kredi alabilirsin, GMAT istenmiyor.",
-   "kaynak": "https://www.latech.edu/business/current-students/concurrent-enrollment.php",
-   "en_az_ortalama": 3.2
-  },
-  {
-   "id": "basvuru-listesi",
-   "donem": "Güz 2030",
-   "ad": "Başvuracağın programları kesinleştir",
-   "ayrinti": "İstediklerim listenden seç. Son tarihlerin çoğu Aralık ile Mart arasında."
-  },
-  {
-   "id": "yazilar",
-   "donem": "Güz 2030",
-   "ad": "Mektupları iste, yazıları ve özgeçmişi bitir"
-  },
-  {
-   "id": "basvurular",
-   "donem": "Kış 2030-31",
-   "ad": "Başvuruları gönder",
-   "ayrinti": "Her programın kendi son tarihi giriş yolunda yazıyor."
-  },
-  {
-   "id": "karar",
-   "donem": "Bahar 2031",
-   "ad": "Kabulleri ve destek tekliflerini karşılaştır, yerini ayır"
-  },
-  {
-   "id": "mezuniyet",
-   "donem": "Bahar 2031",
-   "ad": "Mezuniyet"
-  },
-  {
-   "id": "vize",
-   "donem": "Bahar 2031",
-   "ad": "Vize ya da okul değiştirme işlemlerine başla",
-   "ayrinti": "Kabul aldığın okulun uluslararası ofisi yol gösterir."
-  },
-  {
-   "id": "master",
-   "donem": "Güz 2031",
-   "ad": "Master başlıyor"
-  }
+  {"id": "aleks-ilk", "donem": "Okuldan önce", "ad": "ALEKS'e kaydol, ilk denemeni evde yap", "ayrinti": "25 dolar artı vergi. Evdeki deneme yerleştirmede sayılmıyor, ama nerede olduğunu gösteriyor.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
+  {"id": "aleks-calis", "donem": "Okuldan önce", "ad": "ALEKS'in kendi derslerinde çalış, hedefin 76", "ayrinti": "İkinci denemeden önce en az 8 saat, üçüncü ve dördüncüden önce 5'er saat çalışman şart. İki deneme arasında 48 saat bekleniyor. Toplam dört hakkın var, birini okuldaki sınava sakla.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
+  {"id": "uluslararasi-ofis", "donem": "Okuldan önce", "ad": "Uluslararası ofise yaz çeyreğini sor", "ayrinti": "F-1 öğrencisi baharda başlarsa ilk yazında da tam zamanlı okumak zorunda olabiliyor. Öyleyse Yaz 2027'de en az 8 kredi gerekir.", "kaynak": "https://studyinthestates.dhs.gov/2015/08/questions-designated-school-officials-can-f-student-take-classes-summer"},
+  {"id": "danisman-gunu", "donem": "Okuldan önce", "ad": "8 Mart 2027: danışman günü", "ayrinti": "Şunları sor: Calculus I'e ALEKS sonucundan sonra nasıl kaydolacaksın, ALEKS'ten gelen MATH 1013 kredisi MATH 1023'ün yerine geçiyor mu, Calculus alınca MATH 1253 yine gerekiyor mu, yazın hangi dersler açılıyor."},
+  {"id": "aleks-okul", "donem": "Bahar 2027", "ad": "9 Mart 2027: ALEKS'e okulda gir", "ayrinti": "Yalnızca okulda gözetimli girdiğin sınav sayılıyor. Calculus I için 76 gerekiyor. Dizüstünü şarjlı götür, yoksa almıyorlar.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
+  {"id": "ilk-ders", "donem": "Bahar 2027", "ad": "10 Mart 2027: dersler başlıyor", "ayrinti": "Ders ekleyip çıkarmanın son günü 12 Mart.", "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=941"},
+  {"id": "yaz-kaydi", "donem": "Bahar 2027", "ad": "Yaz derslerine kaydol", "ayrinti": "Okul yaz kaydını baharla birlikte açıyor. Yazın hangi derslerin açıldığını kayıt ekranında görürsün.", "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=940"},
+  {"id": "guz-kaydi", "donem": "Bahar 2027", "ad": "Güz derslerine kaydol", "ayrinti": "Kayıt 3 Mayıs 2027'de açılıyor, birinci sınıfların günü 11-12 Mayıs.", "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=941"},
+  {"id": "yaz-ders", "donem": "Yaz 2027", "ad": "3 Haziran 2027: yaz dersleri başlıyor", "ayrinti": "Ders ekleyip çıkarmanın son günü 7 Haziran.", "kaynak": "https://catalog.latech.edu/content.php?catoid=13&navoid=942"},
+  {"id": "minor", "donem": "Güz 2027", "ad": "Math minor'ı danışmanına kaydettir", "ayrinti": "24 kredi, her dersten en az C gerekiyor.", "kaynak": "https://catalog.latech.edu/preview_program.php?catoid=25&poid=9734", "minor": true},
+  {"id": "staj-basvuru-2029", "donem": "Güz 2028", "ad": "2029 yazı için staj başvurularına başla"},
+  {"id": "staj-2029", "donem": "Yaz 2029", "ad": "Staj: veri analizi, finans ya da danışmanlık", "ayrinti": "F-1 öğrencisiysen işe başlamadan önce okulun uluslararası ofisinden CPT izni al. Bunun için bir tam yıl okumuş olman gerekiyor.", "kaynak": "https://studyinthestates.dhs.gov/students/work/training-opportunities-in-the-united-states"},
+  {"id": "staj-basvuru-2030", "donem": "Güz 2029", "ad": "2030 yazı için staj başvurularına başla"},
+  {"id": "sinav-calis", "donem": "Bahar 2030", "ad": "GRE ya da GMAT'a çalışmaya başla"},
+  {"id": "referans-belirle", "donem": "Bahar 2030", "ad": "Referans isteyeceğin üç kişiyi belirle", "ayrinti": "Çoğu program iki ya da üç mektup istiyor. En az ikisi hocan olsun."},
+  {"id": "staj-2030", "donem": "Yaz 2030", "ad": "İkinci staj", "ayrinti": "F-1 öğrencisiysen yine önce CPT izni.", "kaynak": "https://studyinthestates.dhs.gov/students/work/training-opportunities-in-the-united-states"},
+  {"id": "sinav", "donem": "Yaz 2030", "ad": "GRE ya da GMAT'a gir", "ayrinti": "Tek sınav, sınav isteyen bütün programlar için yeter."},
+  {"id": "ingilizce", "donem": "Yaz 2030", "ad": "TOEFL ya da IELTS'e gir", "ayrinti": "Yalnızca ABD'de okuyanı muaf tutmayan okullar için. Hangileri olduğu programın giriş yolunda yazıyor."},
+  {"id": "mba-ders", "donem": "Güz 2030", "ad": "Seçenek: Louisiana Tech'te MBA derslerine başla", "ayrinti": "30 krediden azın kalıyor. Ortalaman 3,2 ve üstüyse mezun olmadan en çok 12 kredi alabilirsin, GMAT istenmiyor.", "kaynak": "https://www.latech.edu/business/current-students/concurrent-enrollment.php", "en_az_ortalama": 3.2},
+  {"id": "basvuru-listesi", "donem": "Güz 2030", "ad": "Başvuracağın programları kesinleştir", "ayrinti": "İstediklerim listenden seç. Son tarihlerin çoğu Aralık ile Mart arasında."},
+  {"id": "yazilar", "donem": "Güz 2030", "ad": "Mektupları iste, yazıları ve özgeçmişi bitir"},
+  {"id": "basvurular", "donem": "Kış 2030-31", "ad": "Başvuruları gönder", "ayrinti": "Her programın kendi son tarihi giriş yolunda yazıyor."},
+  {"id": "karar", "donem": "Bahar 2031", "ad": "Kabulleri ve destek tekliflerini karşılaştır, yerini ayır"},
+  {"id": "mezuniyet", "donem": "Bahar 2031", "ad": "Mezuniyet"},
+  {"id": "vize", "donem": "Bahar 2031", "ad": "Vize ya da okul değiştirme işlemlerine başla", "ayrinti": "Kabul aldığın okulun uluslararası ofisi yol gösterir."},
+  {"id": "master", "donem": "Güz 2031", "ad": "Master başlıyor"}
  ]
 }

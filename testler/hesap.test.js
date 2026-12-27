@@ -6,10 +6,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const H = require("../hesap.js");
+const R = require("../rota.js");
 
 const PORTAL = path.join(__dirname, "..");
 const oku = (...yol) => JSON.parse(fs.readFileSync(path.join(PORTAL, ...yol), "utf8"));
-const YOL = oku("testler", "ornek_yol.json");      // donmuş kopya: ders planını değiştirirsen aşağıdaki hesaplar bozulmasın
+const YOL = oku("testler", "ornek_yol.json");      // donmuş kopya: ders listesini değiştirirsen aşağıdaki hesaplar bozulmasın
 const GERCEK_YOL = oku("ayar", "yol.json");
 const GERCEK = fs.readdirSync(path.join(PORTAL, "ayar", "programlar"))
   .filter((d) => d.endsWith(".json")).map((d) => ({ ...oku("ayar", "programlar", d), bilgiler: {} }));
@@ -104,14 +105,14 @@ test("sana kapalı programa puan verilmez", () => {
 
 test("QS ilk 10 ve eksik zorunlu ders zor sayılır", () => {
   assert.equal(H.zorluk(program({ bilgiler: { prestij: "10" } }), profil({ ortalama: 4 }), YOL).etiket, "zor");
-  const eksik = H.zorluk(WFU, profil({ ortalama: 4 }), YOL);
+  const eksik = H.zorluk(WFU, profil({ ortalama: 4, programlama: false }), YOL);
   assert.equal(eksik.etiket, "zor");
   assert.match(eksik.neden, /Programlama/);
 });
 
 test("önerilen ders eksikse zorluk değişmez", () => {
   const p = program({ bilgiler: { prestij: "30" }, ...sinifNotu(3.5) }, { dersler: [{ konu: "programlama", zorunlu: false }], ortalama: enAz(3) });
-  assert.equal(H.zorluk(p, profil({ ortalama: 3.5 }), YOL).etiket, "denk");
+  assert.equal(H.zorluk(p, profil({ ortalama: 3.5, programlama: false }), YOL).etiket, "denk");
 });
 
 test("not ortalaması: sınırın altı zor, 0,1'den fazla geride zor, üstünde güvenli", () => {
@@ -181,7 +182,7 @@ test("sana kapalı program zorluk yerine nedenini söyler", () => {
 
 test("math minor kapanınca Wake Forest'ta calculus ve lineer cebir eksik kalır", () => {
   for (const konu of ["konu:calculus", "konu:cok_degiskenli", "konu:lineer_cebir"]) {
-    assert.equal(adim(WFU, profil(), konu).durum, "planinda", konu);
+    assert.equal(adim(WFU, profil(), konu).durum, "secilecek", konu);
     assert.equal(adim(WFU, profil({ minor: false }), konu).durum, "eksik", konu);
   }
   assert.equal(adim(WFU, profil(), "minor").durum, "planinda");
@@ -189,11 +190,22 @@ test("math minor kapanınca Wake Forest'ta calculus ve lineer cebir eksik kalır
   assert.equal(adim(WFU, profil({ minor: false }), "minor").durum, "eksik");
 });
 
-test("programlama dersini seçince eksik kapanır, seçmezse hangi ders olduğu yazar", () => {
-  const eksik = adim(WFU, profil(), "konu:programlama");
-  assert.equal(eksik.durum, "eksik");
-  assert.match(eksik.ayrinti, /CIS 3153/);
-  assert.equal(adim(WFU, profil({ programlama: true }), "konu:programlama").durum, "planinda");
+test("ders hedeflerindeyse çeyreğini seçmen beklenir, rotana koyunca çeyreği yazar, ikisi de yoksa eksik", () => {
+  const durumu = (fazla) => { const a = adim(WFU, profil(fazla), "konu:programlama"); return [a.durum, a.zaman]; };
+  const oneri = R.oneriler(profil(), YOL).zaman["CIS 3153"];
+  assert.deepEqual(durumu({}), ["secilecek", `${oneri} (öneri)`]);
+  assert.deepEqual(durumu({ rota: { "Güz 2028": ["CIS 3153"] } }), ["rotada", "Güz 2028"]);
+  assert.deepEqual(durumu({ programlama: false, rota: { "Güz 2028": ["CIS 3153"] } }), ["rotada", "Güz 2028"]);
+  assert.deepEqual(durumu({ programlama: false }), ["eksik", "Bahar 2030'dan önce"]);
+  assert.match(adim(WFU, profil({ programlama: false }), "konu:programlama").ayrinti, /CIS 3153/);
+  assert.deepEqual(durumu({ tamam: { "CIS 3153": true } }), ["tamam", "Bitti"]);
+});
+
+test("iki dersli konu: yalnızca biri rotadaysa öbürünün çeyreğini seçmen beklenir", () => {
+  const biri = adim(WFU, profil({ rota: { "Bahar 2027": ["MATH 2413"] } }), "konu:calculus");
+  assert.deepEqual([biri.durum, biri.zaman], ["secilecek", "Yaz 2027 (öneri)"]);
+  const ikisi = adim(WFU, profil({ rota: { "Bahar 2027": ["MATH 2413"], "Güz 2027": ["MATH 2423"] } }), "konu:calculus");
+  assert.deepEqual([ikisi.durum, ikisi.zaman], ["rotada", "Güz 2027"]);
 });
 
 test("işaretlenen ders bütün programlarda tamam olur, minor kapansa da kalır", () => {
@@ -202,7 +214,7 @@ test("işaretlenen ders bütün programlarda tamam olur, minor kapansa da kalır
   assert.equal(adim(WFU, bitti, "konu:calculus").durum, "tamam");
   assert.equal(adim(baska, bitti, "konu:calculus").durum, "tamam");
   assert.equal(adim(WFU, { ...bitti, minor: false }, "konu:calculus").durum, "tamam");
-  assert.equal(adim(WFU, profil({ tamam: { "MATH 2413": true } }), "konu:calculus").durum, "planinda");
+  assert.equal(adim(WFU, profil({ tamam: { "MATH 2413": true } }), "konu:calculus").durum, "secilecek");
 });
 
 test("okulun istemediği adım görünmez, yazmadığı uydurulmaz", () => {
@@ -283,20 +295,18 @@ test("adımlar zamana göre sıralı, şartları farklı iki programın yolu far
 test("işaretlenen adım tamam olur, sayı ve sıradaki adım değişir", () => {
   const once = H.ozet(WFU, profil(), YOL);
   assert.equal(once.biten, 0);
-  assert.equal(once.siradaki.baslik, "Math minor'ı ekle");
-  const sonra = H.ozet(WFU, profil({ adimlar: { minor: true, "basvuru:wfu-stats": true } }), YOL);
-  assert.equal(sonra.biten, 2);
+  assert.equal(once.siradaki.baslik, "Calculus");
+  const sonra = H.ozet(WFU, profil({ adimlar: { minor: true, "basvuru:wfu-stats": true }, tamam: { "MATH 2413": true, "MATH 2423": true } }), YOL);
+  assert.equal(sonra.biten, 3);
   assert.equal(sonra.toplam, once.toplam);
-  assert.notEqual(sonra.siradaki.id, "minor");
+  assert.ok(!["minor", "konu:calculus"].includes(sonra.siradaki.id));
 });
 
 test("sırada bekleyen adım, konunun ilk bitmemiş dersini söyler", () => {
-  const minorTamam = { adimlar: { minor: true } };
-  // İstatistik Bahar 2028'de, Calculus'un son dersi Güz 2028'de bitiyor: önce istatistik gelir.
-  assert.equal(H.ozet(WFU, profil(minorTamam), YOL).siradaki.simdi, "Basic Business Statistics");
-  const devam = profil({ ...minorTamam, tamam: { "QA 2333": true, "MATH 2413": true } });
-  assert.equal(H.ozet(WFU, devam, YOL).siradaki.simdi, "Calculus II");
-  assert.equal(H.ozet(WFU, profil(), YOL).siradaki.simdi, "Math minor'ı ekle");
+  const siradaki = (tamam) => H.ozet(WFU, profil({ tamam }), YOL).siradaki.simdi;
+  assert.equal(siradaki({}), "Calculus I");
+  assert.equal(siradaki({ "MATH 2413": true }), "Calculus II");
+  assert.equal(siradaki({ "MATH 2413": true, "MATH 2423": true }), "Math minor'ı ekle");       // Güz 2027
 });
 
 test("konu işaretlenince dersleri, dersleri silinince konu geri alınır", () => {
@@ -314,27 +324,30 @@ test("ders dışındaki adım kendi adıyla işaretlenir, eldeki profil değişm
   const sonra = H.isaretle(once, "referans:wfu-stats", YOL);
   assert.deepEqual([once.adimlar, sonra.adimlar], [{}, { "referans:wfu-stats": true }]);
   assert.deepEqual(H.isaretle(sonra, "referans:wfu-stats", YOL).adimlar, {});
-  assert.deepEqual(H.isaretle(once, "konu:analiz", YOL).adimlar, { "konu:analiz": true });   // dersi olmayan konu
+  const derssiz = { ...YOL, konular: { ...YOL.konular, analiz: { ad: "Analiz", dersler: [] } } };
+  assert.deepEqual(H.isaretle(once, "konu:analiz", derssiz).adimlar, { "konu:analiz": true });   // dersi olmayan konu
 });
 
 test("eksik dersin yanında nasıl kapanacağı yazar", () => {
-  assert.match(adim(WFU, profil(), "konu:programlama").ayrinti, /programlama derslerini aç/);
+  assert.match(adim(WFU, profil({ programlama: false }), "konu:programlama").ayrinti, /programlama derslerini aç/);
   assert.match(adim(WFU, profil({ minor: false }), "konu:lineer_cebir").ayrinti, /math minor'ı aç/);
   const dif = program({}, { dersler: [{ konu: "diferansiyel", zorunlu: false }] });
-  assert.match(adim(dif, profil(), "konu:diferansiyel").ayrinti, /danışmanına sor/);
+  assert.match(adim(dif, profil(), "konu:diferansiyel").ayrinti, /Başka ders seç.*minor'ına da sayıl/);
+  assert.doesNotMatch(adim(dif, profil({ minor: false }), "konu:diferansiyel").ayrinti, /minor/);
 });
 
 test("listedeki her programın yolu kurulabiliyor", () => {
   assert.ok(GERCEK.length > 0);
   for (const p of GERCEK) {
-    for (const pr of [profil(), profil({ minor: false, programlama: true, ortalama: 3.6, gre: 165, plan: "1233" })]) {
+    for (const pr of [profil(), profil({ minor: false, programlama: false, ortalama: 3.6, gre: 165, aleks: "61" }),
+      profil({ rota: { "Bahar 2027": ["MATH 2413", "QA 2333"] }, tamam: { "MATH 2423": true, "ECON 2013": true } })]) {
       const yol = H.girisYolu(p, pr, GERCEK_YOL);
       const idler = yol.map((a) => a.id);
       assert.equal(new Set(idler).size, idler.length, p.kimlik);
       assert.ok(idler.includes(`basvuru:${p.kimlik}`), p.kimlik);
       for (const a of yol) {
         assert.ok(a.baslik && a.zaman && Number.isFinite(a.sira), `${p.kimlik} ${a.id}`);
-        assert.ok(["tamam", "planinda", "eksik", "yapilacak", "sor"].includes(a.durum), `${p.kimlik} ${a.id}`);
+        assert.ok(["tamam", "planinda", "rotada", "secilecek", "eksik", "yapilacak", "sor"].includes(a.durum), `${p.kimlik} ${a.id}`);
         assert.ok(!/undefined|null|NaN/.test(`${a.baslik} ${a.ayrinti} ${a.zaman}`), `${p.kimlik} ${a.id}: ${a.ayrinti}`);
       }
     }
@@ -350,24 +363,27 @@ test("harf notlarından ortalama: kredi ağırlıklı, yalnızca biten ve notu g
   assert.deepEqual(hepsi, { ortalama: 3.29, kredi: 7 });          // (1x2 + 3x3 + 3x4) / 7; bitmemiş ECON 2013 sayılmaz
   assert.deepEqual(sayisal, { ortalama: 3, kredi: 3 });
   assert.deepEqual(H.dersOrtalamasi(profil(), YOL), { hepsi: null, sayisal: null });
+  const ek = profil({ tamam: { EK1: true, "ENGL 1013": true }, notlar: { EK1: "B", "ENGL 1013": "A" }, ekKredi: { EK1: 1 } });
+  assert.deepEqual(H.dersOrtalamasi(ek, YOL).hepsi, { ortalama: 3.75, kredi: 4 });          // kredisini senin seçtiğin ders
 });
 
 test("F alınan ders bitmiş sayılmaz ama ortalamaya girer", () => {
   const p = profil({ tamam: { "MATH 2413": true, "MATH 2423": true }, notlar: { "MATH 2413": "A", "MATH 2423": "F" } });
-  assert.equal(adim(WFU, p, "konu:calculus").durum, "planinda");
+  assert.equal(adim(WFU, p, "konu:calculus").durum, "secilecek");
   assert.equal(adim(WFU, { ...p, notlar: { "MATH 2413": "A", "MATH 2423": "D" } }, "konu:calculus").durum, "tamam");
   assert.equal(H.dersOrtalamasi(p, YOL).hepsi.ortalama, 2);
 });
 
 test("F alınan ders yol haritasında bitmemiş görünür; yeniden işaretlenince F silinir", () => {
-  const kaldi = profil({ tamam: { "ECON 2013": true }, notlar: { "ECON 2013": "F" } });
-  const bitti = (pr) => H.donemler(pr, YOL).flatMap((d) => d.dersler).find((d) => d.kod === "ECON 2013").bitti;
+  const rota = { "Güz 2027": ["ECON 2013"] };
+  const kaldi = profil({ rota, tamam: { "ECON 2013": true }, notlar: { "ECON 2013": "F" } });
+  const bitti = (pr) => R.donemler(pr, YOL).flatMap((d) => d.dersler).find((d) => d.kod === "ECON 2013").bitti;
   assert.equal(bitti(kaldi), false);
   const gecti = H.isaretle(kaldi, "ECON 2013", YOL);
   assert.equal(bitti(gecti), true);
   assert.deepEqual(gecti.notlar, {});
   // Yanlışlıkla kaldırılan işaret geri konunca harf yerinde durur.
-  const a = profil({ tamam: { "ECON 2013": true }, notlar: { "ECON 2013": "A" } });
+  const a = profil({ rota, tamam: { "ECON 2013": true }, notlar: { "ECON 2013": "A" } });
   const geri = H.isaretle(H.isaretle(a, "ECON 2013", YOL), "ECON 2013", YOL);
   assert.deepEqual([geri.tamam, geri.notlar], [a.tamam, a.notlar]);
 });
@@ -399,14 +415,16 @@ test("öneri nedenleri: bölümü yakın sınıf artı, uzak sınıf eksi", () =
 test("öneri nedenleri: dersler, GRE, staj ve iş deneyimi", () => {
   const p = program({ alan: "finans", sinif: sinif({ gre: 165, gre_tur: "ortalama", deneyim_ay: 36 }) }, {
     dersler: [{ konu: "calculus", zorunlu: true }, { konu: "programlama", zorunlu: false }], is_deneyimi: "2 staj", staj: 2 });
-  const planli = nedenler(p, profil({ gre: 168 }));
+  const planli = nedenler(p, profil({ gre: 168, programlama: false }));
   assert.match(planli.artilar.join("|"), /GRE'n 168.*165/);
   assert.match(planli.artilar.join("|"), /2 staj planında/);
-  assert.match(planli.eksiler.join("|"), /Programlama/);
+  assert.match(planli.eksiler.join("|"), /Önerdiği ders alacakların arasında yok: Programlama/);
   assert.match(planli.eksiler.join("|"), /3 yıl/);
-  const bitmis = nedenler(p, profil({ gre: 160, programlama: true, stajlar: [{ alan: "finans", ay: 3, ad: "" }, { alan: "veri", ay: 2, ad: "" }] }));
+  const bitmis = nedenler(p, profil({ gre: 160, stajlar: [{ alan: "finans", ay: 3, ad: "" }, { alan: "veri", ay: 2, ad: "" }] }));
   assert.match(bitmis.eksiler.join("|"), /GRE'n 160.*165/);
-  assert.match(bitmis.artilar.join("|"), /İstediği 2 dersin hepsi planında/);
+  assert.match(bitmis.artilar.join("|"), /İstediği 2 dersin hepsi alacakların arasında/);
+  const rotada = { "Bahar 2027": ["MATH 2413"], "Yaz 2027": ["MATH 2423"], "Bahar 2028": ["CIS 3153"] };
+  assert.match(nedenler(p, profil({ rota: rotada })).artilar.join("|"), /İstediği 2 dersin hepsi rotanda/);
   assert.match(bitmis.artilar.join("|"), /[Ff]inans stajın/);
   assert.match(nedenler(program({ sinif: sinif({ deneyim_ay: 5 }) }), profil()).artilar.join(), /yeni mezun/);
   const oneren = { is_deneyimi: "Tercih ediliyor, zorunlu değil", deneyim_onerilen: true };
@@ -429,7 +447,7 @@ test("öneriler zorluğa göre ayrılır, kapalı ve şartı tutmayan program ö
     program({ kimlik: "notu-yuksek", okul: "I", bilgiler: { prestij: "4", ...TAM } }, { ortalama: enAz(3.8) }),
     program({ kimlik: "burslu", okul: "K", liste: "garanti", destek: { etiket: "yazili" }, bilgiler: { cepten: "0 USD" } }, { ortalama: enAz(3) }),
   ];
-  const oneri = H.oner(liste, profil({ ortalama: 3.65 }), YOL, KUR);
+  const oneri = H.oner(liste, profil({ ortalama: 3.65, programlama: false }), YOL, KUR);
   const kimlikler = (grup) => oneri[grup].map((o) => o.p.kimlik).sort();
   assert.deepEqual(kimlikler("zor"), ["geride", "ilk10"]);
   assert.deepEqual(kimlikler("denk"), ["dengi"]);
@@ -465,7 +483,7 @@ test("not da hedef de yokken öneri örnek hedefle çıkar", () => {
 test("listedeki programlarla öneri: her not için dolu, hiçbiri kapalı değil, yazılar düzgün", () => {
   const portal = JSON.parse(fs.readFileSync(path.join(PORTAL, "veri", "portal.js"), "utf8").replace(/^window\.PORTAL = /, "").replace(/;\s*$/, ""));
   for (const ortalama of [2.6, 3, 3.3, 3.5, 3.7, 3.9, 4]) {
-    for (const pr of [profil({ ortalama }), profil({ ortalama, gre: 168, programlama: true, stajlar: [{ alan: "finans", ay: 3, ad: "" }] })]) {
+    for (const pr of [profil({ ortalama, programlama: false }), profil({ ortalama, gre: 168, stajlar: [{ alan: "finans", ay: 3, ad: "" }] })]) {
       const oneri = H.oner(portal.programlar, pr, GERCEK_YOL, portal.kurlar);
       const hepsi = Object.values(oneri).flat();
       assert.ok(hepsi.length > 0, `${ortalama} için öneri yok`);
@@ -487,9 +505,10 @@ test("seni ne ilerletir: en çok programı açan iş önce gelir, yapılmış i�
     p("d", {}, sinifNotu(3.75)), p("e", {}, sinifNotu(3.75)), p("f", {}, sinifNotu(3.75)),
   ];
   const isler = (pr) => H.ilerleten(liste, pr, YOL).map((i) => [i.id, i.sayi]);
-  assert.deepEqual(isler(profil({ ortalama: 3.6 })), [["ortalama", 3], ["programlama", 2], ["sinav", 1]]);
-  assert.deepEqual(isler(profil({ ortalama: 3.6, programlama: true, gre: 168 })), [["ortalama", 3]]);
-  assert.deepEqual(isler(profil({ ortalama: 4, programlama: true, gre: 168 })), []);
+  assert.deepEqual(isler(profil({ ortalama: 3.6, programlama: false })), [["ortalama", 3], ["programlama", 2], ["sinav", 1]]);
+  assert.deepEqual(isler(profil({ ortalama: 3.6, gre: 168 })), [["ortalama", 3]]);
+  assert.deepEqual(isler(profil({ ortalama: 3.6, programlama: false, gre: 168, rota: { "Bahar 2028": ["CIS 3153"] } })), [["ortalama", 3]]);      // rotanda zaten var
+  assert.deepEqual(isler(profil({ ortalama: 4, gre: 168 })), []);
   const minorsuz = H.ilerleten([p("a", { dersler: [{ konu: "calculus", zorunlu: true }] })], profil({ ortalama: 4, minor: false, gre: 168 }), YOL);
   assert.deepEqual(minorsuz.map((i) => [i.id, i.sayi, i.degisim]), [["minor", 1, { minor: true }]]);
 });
@@ -499,52 +518,43 @@ test("seni ne ilerletir: en çok programı açan iş önce gelir, yapılmış i�
 test("ortak eksikler en çok istenenden başlar, biten konu listeden çıkar", () => {
   const a = program({ kimlik: "a" }, { dersler: [{ konu: "lineer_cebir", zorunlu: true }, { konu: "programlama", zorunlu: true }] });
   const b = program({ kimlik: "b" }, { dersler: [{ konu: "lineer_cebir", zorunlu: false }] });
-  const liste = H.ortakEksikler([a, b], profil(), YOL);
-  assert.deepEqual(liste.map((e) => [e.konu, e.sayi, e.durum]), [["lineer_cebir", 2, "planinda"], ["programlama", 1, "eksik"]]);
+  const liste = H.ortakEksikler([a, b], profil({ programlama: false, rota: { "Bahar 2028": ["MATH 3083"] } }), YOL);
+  assert.deepEqual(liste.map((e) => [e.konu, e.sayi, e.durum]), [["lineer_cebir", 2, "rotada"], ["programlama", 1, "eksik"]]);
   assert.deepEqual(H.ortakEksikler([a, b], profil({ tamam: { "MATH 3083": true } }), YOL).map((e) => e.konu), ["programlama"]);
   assert.deepEqual(H.ortakEksikler([], profil(), YOL), []);
 });
 
 test("şöyle olursa: minor kapanınca dersi karşılanan program ve açık destek azalır", () => {
   const p = program({ kimlik: "hedef", bilgiler: { prestij: "30" }, ...sinifNotu(3.5) }, { dersler: [{ konu: "calculus", zorunlu: true }] });
-  const asil = profil({ ortalama: 3.6, programlama: true });
+  const asil = profil({ ortalama: 3.6 });
   const sonuc = H.dene([p, WFU], asil, { ...asil, minor: false }, YOL);
   assert.deepEqual(sonuc.dersTamam, [2, 0]);
   assert.deepEqual(sonuc.garantiAcik, [1, 0]);
   assert.deepEqual(sonuc.degisen.map((d) => [d.kimlik, d.once, d.sonra]), [["hedef", "güvenli", "zor"], ["wfu-stats", "bilgi yok", "zor"]]);
   assert.deepEqual(H.dene([p, WFU], asil, asil, YOL).degisen, []);
+  const rotada = { ...asil, rota: { "Bahar 2027": ["MATH 2413"], "Yaz 2027": ["MATH 2423"] } };
+  assert.deepEqual(H.dene([p], rotada, { ...rotada, minor: false }, YOL).dersTamam, [1, 1]);       // dersi rotana koyduysan minor'a bağlı değil
+});
+
+test("önerilen dersin yanında gerekçesi yazar", () => {
+  const liste = [program({ kimlik: "a" }, { dersler: [{ konu: "calculus", zorunlu: true }] }), program({ kimlik: "b" }, { dersler: [{ konu: "calculus", zorunlu: false }] }),
+    program({ kimlik: "kapali", engel: "Vize vermiyor" }, { dersler: [{ konu: "calculus", zorunlu: true }] })];
+  const neden = (kod, fazla) => H.dersNedeni(kod, liste, profil(fazla), YOL);
+  assert.match(neden("MATH 2413"), /^Math minor dersi\. 2 program istiyor, 1'i zorunlu tutuyor\..*MATH 2423 için ön koşul\..*ALEKS'ten 76/);
+  assert.doesNotMatch(neden("MATH 2413", { aleks: "61" }), /ALEKS/);
+  assert.match(neden("ENGL 1013"), /^Bölüm dersi\. ENGL 1023 için ön koşul\.$/);
+  assert.match(neden("ECON 3803"), /^Ekonomi seçmelisi\.$/);
+  assert.match(neden("CIS 3153"), /^Programlama hedefin için\..*CIS 3233/);
+  assert.match(neden("HUM1"), /Tarih, felsefe/);
+  for (const kod of Object.keys(R.gerekenler(profil({ minor: false, aleks: "0" }), YOL))) {
+    assert.doesNotMatch(H.dersNedeni(kod, GERCEK, profil({ minor: false, aleks: "0" }), YOL), /undefined|null|NaN|\.\./, kod);
+  }
 });
 
 test("garanti seçenekler önce desteğin kesinliğine, sonra cepten çıkana göre sıralanır", () => {
   const g = (kimlik, etiket, cepten) => program({ kimlik, liste: "garanti", destek: { etiket }, bilgiler: cepten ? { cepten } : {} });
   const liste = [g("sinirli", "sinirli", "0 USD"), g("yok", "yazili"), g("pahali", "yazili", "30000 USD"), g("ucuz", "yazili", "10000 CAD")];
   assert.deepEqual(H.garantiSirala(liste, KUR).map((p) => p.kimlik), ["ucuz", "pahali", "yok", "sinirli"]);
-});
-
-// ------------------------------------------------------------------ yol haritası
-
-test("dönemler: seçilen plan, seçmeli yerine programlama, staj sayısı", () => {
-  const donemler = H.donemler(profil({ plan: "1013", programlama: true, staj: 1 }), YOL);
-  assert.equal(donemler[0].ad, "Bahar 2027");
-  assert.ok(donemler[0].dersler.some((d) => d.kod === "MATH 1013"));
-  const hepsi = donemler.flatMap((d) => d.dersler.map((x) => x.kod));
-  assert.ok(hepsi.includes("CIS 3153") && hepsi.includes("CIS 3233") && !hepsi.includes("ISL1"));
-  const isler = donemler.flatMap((d) => d.isler.map((i) => i.id));
-  assert.ok(isler.includes("staj-2029") && !isler.includes("staj-2030"));
-  assert.ok(!H.donemler(profil({ minor: false }), YOL).some((d) => d.isler.some((i) => i.id === "minor")));
-});
-
-test("MBA dersi seçeneği ortalaman 3,2'nin altındaysa görünmez", () => {
-  const varMi = (ortalama) => H.donemler(profil({ ortalama }), YOL).some((d) => d.isler.some((i) => i.id === "mba-ders"));
-  assert.deepEqual([varMi(null), varMi(3.2), varMi(3.1)], [true, true, false]);
-});
-
-test("içinde bulunulan dönem", () => {
-  assert.equal(H.simdikiDonem(YOL, "2026-12-27"), null);
-  assert.equal(H.simdikiDonem(YOL, "2027-03-10"), "Bahar 2027");
-  assert.equal(H.simdikiDonem(YOL, "2027-07-15"), "Bahar 2027");
-  assert.equal(H.simdikiDonem(YOL, "2028-01-02"), "Kış 2027-28");
-  assert.equal(H.simdikiDonem(YOL, "2029-07-01"), "Yaz 2029");
 });
 
 // ------------------------------------------------------------------ yazım
@@ -573,9 +583,10 @@ test("bozuk kayıt boş profille açılır, doğru alanlar korunur", () => {
   for (const bozuk of [null, undefined, "", "{", "[]", "7", '"a"', "null"]) {
     assert.deepEqual(H.kayitOku(bozuk, YOL), H.bosProfil(), String(bozuk));
   }
-  const okunan = H.kayitOku(JSON.stringify({ ortalama: 9, gre: "abc", plan: "9999", minor: "evet", staj: 1, yildiz: ["mit-mban", "mit-mban", 5],
-    tamam: { "MATH 2413": true, x: "y" }, adimlar: [], agirlik: { prestij: 200, ucret: 40 }, yabanci: 1 }), YOL);
-  assert.deepEqual([okunan.ortalama, okunan.gre, okunan.plan, okunan.minor, okunan.staj], [null, null, "1023", true, 1]);
+  const okunan = H.kayitOku(JSON.stringify({ ortalama: 9, gre: "abc", aleks: "9999", minor: "evet", rota: { "Bahar 2027": ["MATH 2413", "YOK 1"], "Bahar 1999": ["ENGL 1013"] }, staj: 1, yildiz: ["mit-mban", "mit-mban", 5],
+    tamam: { "MATH 2413": true, x: "y", "YOK 1": true }, adimlar: [], agirlik: { prestij: 200, ucret: 40 }, yabanci: 1 }), YOL);
+  assert.deepEqual([okunan.ortalama, okunan.gre, okunan.aleks, okunan.minor, okunan.staj], [null, null, "76", true, 1]);
+  assert.deepEqual(okunan.rota, { "Bahar 2027": ["MATH 2413"] });
   assert.deepEqual(okunan.yildiz, ["mit-mban"]);
   assert.deepEqual(okunan.tamam, { "MATH 2413": true });
   assert.deepEqual(okunan.adimlar, {});
@@ -595,6 +606,12 @@ test("profilin yeni alanları: eski kayıt açılır, bozuk not, hedef ve staj a
   assert.equal(H.kayitOku(JSON.stringify({ stajlar: Array(50).fill({ alan: "veri", ay: 1 }) }), YOL).stajlar.length, 12);
 });
 
+test("programlama hedefi: eski kayıtta kapalı duran açılır, yeni kayıtta kapattıysan kapalı kalır", () => {
+  assert.equal(H.kayitOku(JSON.stringify({ plan: "1023", programlama: false }), YOL).programlama, true);
+  assert.equal(H.kayitOku(JSON.stringify({ aleks: "76", programlama: false }), YOL).programlama, false);
+  assert.equal(H.kayitOku(JSON.stringify({ ...H.bosProfil(), programlama: false }), YOL).programlama, false);
+});
+
 test("kaydın içindeki tehlikeli anahtar profili bozmaz", () => {
   const okunan = H.kayitOku('{"tamam":{"__proto__":true,"constructor":true,"MATH 2413":true},"yildiz":["__proto__"]}', YOL);
   assert.equal(okunan.tamam["MATH 2413"], true);
@@ -605,7 +622,8 @@ test("kaydın içindeki tehlikeli anahtar profili bozmaz", () => {
 test("kayıtlarımı taşı: aynı kayıt geri gelir, bozuk metin hata verir", () => {
   const dolu = { ...H.bosProfil(), ortalama: 3.7, gre: 166, yildiz: ["wfu-stats", "mit-mban"], tamam: { "MATH 2413": true },
     adimlar: { "basvuru:wfu-stats": true, sinav: true }, minor: false, hedef: 3.8, notlar: { "MATH 2413": "A" },
-    stajlar: [{ alan: "finans", ay: 3, ad: "Şöyle bir şirket" }] };
+    stajlar: [{ alan: "finans", ay: 3, ad: "Şöyle bir şirket" }], aleks: "61", programlama: false,
+    rota: { "Bahar 2027": ["MATH 1233", "ENGL 1013"], "Güz 2028": ["EK1", "HUM1"] }, dersAdi: { HUM1: "HIST 1013, Dünya Tarihi" }, ekKredi: { EK1: 2 } };
   const metin = H.tasiYaz(dolu);
   assert.match(metin, /^MP1:/);
   assert.deepEqual(H.tasiOku(metin, YOL), dolu);
