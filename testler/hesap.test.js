@@ -835,3 +835,80 @@ test("gelişim satırları: boş, tek ve aralıklı kapanış", () => {
   const aralikli = H.gelisimSatirlari({ "Güz 2027": satirOrnegi, "Bahar 2027": satirOrnegi }, YOL);
   assert.deepEqual(aralikli.map((s) => [s.ad, s.kayit === null]), [["Bahar 2027", false], ["Yaz 2027", true], ["Güz 2027", false]]);
 });
+
+// ------------------------------------------------------------------ Bugün
+
+const bugunde = (gun, pr = profil()) => H.bugunDurumu([], pr, GERCEK_YOL, gun);
+const isAdlari = (gun, pr) => bugunde(gun, pr).isler.map((i) => i.anahtar);
+const ornekKapanis = { gun: "2027-08-20", ortalama: null, biten: 0, staj: 0, beceri: 0, denk: 0, guvenli: 0, okullar: {} };
+const OKUL_ONCESI = { "aleks-ilk": true, "aleks-calis": true, "uluslararasi-ofis": true, "danisman-gunu": true };
+
+test("Bugün, okuldan önce: ilk üç yapılacak; bitince rota, rota dolunca iş yok", () => {
+  assert.equal(bugunde("2026-12-28").durum, "okuldan-once");
+  assert.deepEqual(isAdlari("2026-12-28"), ["is:aleks-ilk", "is:aleks-calis", "is:uluslararasi-ofis"]);
+  assert.deepEqual(isAdlari("2026-12-28", profil({ adimlar: OKUL_ONCESI })), ["rota:Bahar 2027"]);
+  const dolu = profil({ adimlar: OKUL_ONCESI, rota: { "Bahar 2027": ["MATH 2413", "ENGL 1013", "BUSN 1103"] } });
+  assert.deepEqual(isAdlari("2026-12-28", dolu), []);
+});
+
+test("Bugün: ilk gün ve çeyrek ortası", () => {
+  assert.deepEqual(isAdlari("2027-03-10"), ["is:ilk-ders", "is:yaz-kaydi", "is:guz-kaydi"]);
+  assert.equal(isAdlari("2027-04-15", profil({ rota: { "Bahar 2027": ["ENGL 1013"] } }))[0], "dersler");
+});
+
+test("Bugün: bitmiş son çeyrek ilk iştir ve tek kapatma işi çıkar", () => {
+  assert.equal(bugunde("2027-05-25").durum, "ara");
+  assert.equal(isAdlari("2027-05-25")[0], "kapat:Bahar 2027");
+  assert.deepEqual(isAdlari("2027-09-10").filter((a) => a.startsWith("kapat:")), ["kapat:Yaz 2027"]);
+  assert.match(bugunde("2027-09-10").isler[0].neden, /Bahar 2027/);          // daha eski açık çeyreği de söyler
+});
+
+test("Bugün: sonrası kapatılan çeyrek iş olmaz, yedek gerekir", () => {
+  const adlar = isAdlari("2027-09-10", profil({ kapananlar: { "Yaz 2027": ornekKapanis } }));
+  assert.ok(!adlar.some((a) => a.startsWith("kapat:")));
+  assert.ok(adlar.includes("yedek"));
+});
+
+test("Bugün: isteğe bağlı yaz, rotada ders yoksa kapatma istemez", () => {
+  const kapananlar = { "Bahar 2028": ornekKapanis };
+  assert.ok(!isAdlari("2028-08-20", profil({ kapananlar })).some((a) => a.startsWith("kapat:")));
+  assert.equal(isAdlari("2028-08-20", profil({ kapananlar, rota: { "Yaz 2028": ["CIS 4493"] } }))[0], "kapat:Yaz 2028");
+});
+
+test("Bugün: mezuniyet ve takvim sonrası", () => {
+  const mezun = bugunde("2031-04-01", profil({ adimlar: { mezuniyet: true } }));
+  assert.equal(mezun.durum, "mezun");
+  assert.ok(!mezun.isler.some((i) => /^(rota|ilerlet):/.test(i.anahtar)));
+  const tamam = H.yedekKaydi(profil({ kapananlar: { "Bahar 2031": ornekKapanis } }), "2031-12-01");
+  assert.equal(bugunde("2032-01-01", tamam).durum, "takvim-bitti");
+  assert.deepEqual(isAdlari("2032-01-01", tamam), []);
+});
+
+test("Bugün: her tarihte en çok üç iş, aynı iş iki kez yok", () => {
+  for (const gun of ["2026-11-01", "2026-12-28", "2027-03-10", "2027-08-20", "2028-07-01", "2029-07-01", "2030-09-15", "2031-04-01", "2033-01-01"]) {
+    const adlar = isAdlari(gun);
+    assert.ok(adlar.length <= 3, gun);
+    assert.equal(new Set(adlar).size, adlar.length, gun);
+  }
+});
+
+test("Bugün: günü geçen iş çıkmaz, yaklaşan öne geçer", () => {
+  assert.equal(isAdlari("2027-03-01")[0], "is:danisman-gunu");
+  assert.equal(isAdlari("2027-03-09")[0], "is:aleks-okul");
+  for (const gun of ["2027-04-15", "2027-05-25", "2027-08-20"]) {
+    assert.ok(!isAdlari(gun).some((a) => ["is:aleks-okul", "is:ilk-ders", "is:yaz-ders"].includes(a)), gun);
+  }
+});
+
+test("Bugün: bir çeyreğin dersleri için iki ayrı iş çıkmaz", () => {
+  const kapananlar = { "Yaz 2027": ornekKapanis };
+  for (const gun of ["2027-09-08", "2027-09-09", "2027-09-10", "2027-10-10"]) {
+    const adlar = isAdlari(gun, profil({ kapananlar, rota: { "Güz 2027": ["ENGL 1023"] } }));
+    assert.ok(!(adlar.includes("dersler") && adlar.includes("rota:Güz 2027")), gun);
+  }
+});
+
+test("Bugün: mezuniyet işaretlenince son çeyreği kapatmak ilk iş", () => {
+  assert.equal(isAdlari("2031-05-28", profil({ adimlar: { mezuniyet: true } }))[0], "kapat:Bahar 2031");
+  assert.notEqual(isAdlari("2031-05-28")[0], "kapat:Bahar 2031");
+});

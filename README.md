@@ -12,6 +12,8 @@ Her pazartesi `guncelle.py` okulların sayfalarını okur. Testler geçerse site
 
 Bir bilgi sayfada üst üste iki kez bulunamazsa ya da bir sayı bir anda çok değişirse eskisi korunur ve sitedeki **Değişenler** ekranı kontrol etmeni ister. Tek seferlik aksamalar için uyarı çıkmaz.
 
+Site **Bugün** ekranıyla açılır. **Değişenler**'e oradan ya da sayfanın altından gidilir.
+
 Pazartesiyi beklemeden güncellemek için: **Actions > Haftalık güncelleme > Run workflow**.
 
 ## Bir sayıyı elle düzeltmek

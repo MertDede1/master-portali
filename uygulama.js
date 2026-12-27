@@ -112,7 +112,8 @@
     } catch { /* bozuk adres: ilk ekran açılır */ }
     const [ekran, alt = ""] = parcalar;
     if (["okul", "profilim", "gelisimim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
-    return { ekran: "okullar", alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
+    if (ekran === "okullar") return { ekran, alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
+    return { ekran: "bugun", alt: "" };      // boş ya da bilinmeyen adres
   }
 
   const kaydirma = {};              // her ekran kaldığı yerden açılsın diye
@@ -123,6 +124,7 @@
     const { ekran, alt } = adresOku();
     const { anahtar: odak, yedek } = document.activeElement?.dataset || {};
     const cizilen = {
+      bugun: () => Ekranlar.bugun(u),
       okullar: () => Ekranlar.okullar(u, alt),
       okul: () => Ekranlar.ayrinti(u, alt),
       profilim: () => Ekranlar.profilim(u),
@@ -144,7 +146,7 @@
     const { ekran, alt } = adresOku();
     if (ekran === "okullar") u.sonListe = `#okullar/${alt}`;
     for (const sekme of document.querySelectorAll("[data-sekme]")) {
-      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol", gelisimim: "profilim" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
+      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol", gelisimim: "profilim", degisenler: "bugun" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
       else sekme.removeAttribute("aria-current");
     }
     const ilk = acikEkran === null;
@@ -153,6 +155,7 @@
     ciz();
     const yer = `${ekran}/${alt}`;
     window.scrollTo(0, ekran === "okul" || ekran === "ceyrek" ? 0 : kaydirma[yer] || 0);
+    if (yer === "profilim/yedek") document.querySelector(".yedek").scrollIntoView();      // Bugün'deki yedek işi buraya getirir
     acikEkran = yer;
     if (!ilk) bul("ekran").focus({ preventScroll: true });
   }

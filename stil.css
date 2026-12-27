@@ -399,6 +399,8 @@ textarea { display: block; width: 100%; margin: 6px 0; padding: 10px; border: 1p
 .iki-kutu .dugme { margin-top: 6px; }
 .belgeler li { padding: 10px 0; border-top: 1px solid var(--cizgi); }
 .belgeler li:first-child { border-top: 0; }
+.alt a { display: inline-block; padding: 8px 0; }
+.bugun-isler a { display: block; padding: 4px 0; font-weight: 600; }
 .yedek > p { margin-top: 8px; }
 .yedek h3 { margin-top: 14px; }
 .gidis { margin: 6px 0 14px; }

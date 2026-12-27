@@ -441,3 +441,19 @@ test("Gelişimim tek kayıtta çizilir ve yalnızca kapananları okur", () => {
   assert.strictEqual(yazi(gelisim(kapananlar, { ortalama: 2, tamam: { "ENGL 1013": true }, beceriler: [] })), yazi(agac));
   assert.doesNotMatch(yazi(agac), /başarı|kabul/i);
 });
+
+// ---------------------------------------------------------------- Bugün
+test("Bugün: okuldan önce sıradaki çeyrek, Değişenler ve Gelişimim bağlantısı", () => {
+  const agac = Ekranlar.bugun(uygulama(profil()));
+  assert.match(yazi(agac), /Okul henüz başlamadı/);
+  assert.match(yazi(agac), /9 Mart 2027/);
+  const adresler = bul(agac, (x) => x.tag === "a").map((x) => x.attrs.href);
+  assert.ok(adresler.includes("#degisenler") && adresler.includes("#gelisimim"));
+  assert.ok(bul(agac, (x) => x.tag === "a").every((x) => x.attrs["data-anahtar"]));
+});
+
+test("Bugün: kesin tarihi olmayan çeyrek 'yaklaşık' yazar", () => {
+  const u = uygulama(profil());
+  u.bugun = "2030-09-15";
+  assert.match(yazi(Ekranlar.bugun(u)), /yaklaşık Eylül 2030/);
+});

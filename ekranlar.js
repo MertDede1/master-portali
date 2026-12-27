@@ -1358,5 +1358,50 @@ window.Ekranlar = (function () {
       e("small", null, H.tarihYaz(b.tarih)), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
   }
 
-  return { okullar, ayrinti, profilim, gelisimim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
+  // ---------------------------------------------------------------- 9. Bugün
+
+  /** Kesin ders tarihi olmayan dönemin başlangıcı: "yaklaşık Eylül 2030". */
+  const yaklasik = (tarih) => `yaklaşık ${H.tarihYaz(tarih).replace(/^\d+ /, "")}`;
+  const dersTarihleri = (d) => (d.ilk_ders ? `İlk ders: ${H.tarihYaz(d.ilk_ders)}. Son ders: ${H.tarihYaz(d.son_ders)}.`
+    : "Ders tarihleri portalda yok, okulun takviminden bak.");
+
+  /** Takvimde neredesin: başlık ve altındaki satırlar. */
+  function neredesin({ durum, simdiki, sonraki, son }) {
+    const siradaki = sonraki && [
+      e("p", null, `Sıradaki çeyrek: ${sonraki.ad}${sonraki.istege_bagli ? " (isteğe bağlı)" : ""}. `,
+        `Başlangıç: ${sonraki.ilk_ders ? H.tarihYaz(sonraki.baslar) : yaklasik(sonraki.baslar)}.`),
+      e("p", { class: "aciklama" }, dersTarihleri(sonraki))];
+    if (durum === "takvim-bitti") {
+      return [e("h2", null, "Yol haritandaki takvim bitti"), e("p", null, `Son dönem: ${son.ad}, başlangıcı ${yaklasik(son.baslar)}.`)];
+    }
+    if (durum === "mezun") return [e("h2", null, "Mezuniyeti işaretledin"), e("p", null, "Artık ders önerisi yok.")];
+    if (durum === "okuldan-once") return [e("h2", null, "Okul henüz başlamadı"), siradaki];
+    if (durum === "ara") {
+      return [e("h2", null, "İki çeyrek arasındasın"), e("p", null, `${simdiki.ad} bitti. Son ders: ${H.tarihYaz(simdiki.son_ders)}.`), siradaki];
+    }
+    return [e("h2", null, simdiki.ilk_ders ? `Şu an ${simdiki.ad} çeyreğindesin` : `Yaklaşık takvime göre ${simdiki.ad} çeyreğindesin`),
+      !simdiki.ilk_ders && e("p", null, `Başlangıç: ${yaklasik(simdiki.baslar)}.`),
+      e("p", null, dersTarihleri(simdiki)),
+      simdiki.istege_bagli && e("p", { class: "aciklama" }, "Bu çeyrek isteğe bağlı.")];
+  }
+
+  /** Portalın açıldığı ekran: #bugun. İşleri H.bugunDurumu seçer. */
+  function bugun(u) {
+    const durum = H.bugunDurumu(u.programlar, u.profil, u.portal.yol, u.bugun);
+    // Değişenler ekranındaki "Kontrol bekleyen" sayısıyla aynı.
+    const bekleyen = u.programlar.flatMap((p) => Object.values(p.bilgiler).filter((b) => b.durum === "kontrol")).length
+      + (u.portal.okunamayan || []).length;
+    return e("div", { class: "dar" }, e("div", { class: "baslik" }, e("h1", null, "Bugün")),
+      e("section", { class: "panel" }, neredesin(durum)),
+      e("section", null, e("h2", null, "Şimdi ne yapmalısın"),
+        durum.isler.length ? e("ol", { class: "belgeler bugun-isler" }, durum.isler.map((is) => e("li", null,
+          e("a", { href: is.adres, "data-anahtar": `bugun:${is.anahtar}` }, is.baslik), e("small", null, is.neden))))
+          : e("p", { class: "aciklama" }, "Şu an için yapman gereken bir iş görünmüyor.")),
+      e("div", { class: "dugmeler" },
+        e("a", { class: "dugme", href: "#degisenler", "data-anahtar": "bugun-degisenler" },
+          bekleyen ? `Değişenler (${bekleyen} bilgi kontrol bekliyor)` : "Değişenler"),
+        e("a", { class: "dugme", href: "#gelisimim", "data-anahtar": "bugun-gelisimim" }, "Gelişimim")));
+  }
+
+  return { bugun, okullar, ayrinti, profilim, gelisimim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
 })();

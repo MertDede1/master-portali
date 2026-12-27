@@ -800,10 +800,92 @@
     return adlar.slice(kapali[0], kapali.at(-1) + 1).map((ad) => ({ ad, kayit: Object.hasOwn(kapananlar, ad) ? kapananlar[ad] : null }));
   }
 
+  // ---------------------------------------------------------------- 9. Bugün
+
+  /** Takvimde neredesin ve şimdi en çok üç iş ne? Sayfaya dokunmaz.
+      Sıra: 1) bitmiş, kapatılmamış son çeyrek  2) yedek  3) süren çeyreğin dersleri
+      4) dönemin yapılacakları (yol.json sırasıyla)  5) sıradaki çeyreğin rotası  6) seni ilerletenler. */
+  function bugunDurumu(programlar, profil, yol, bugun) {
+    const gunluYol = yol.bugun === bugun ? yol : { ...yol, bugun };
+    const ceyrekler = R.donemler(profil, gunluYol);
+    const sira = ceyrekler.findIndex((d) => d.ad === R.simdikiDonem(gunluYol, bugun));      // takvim başlamadıysa -1
+    const simdiki = ceyrekler[sira] || null;
+    const son = ceyrekler.at(-1);
+    // Son ders günü yazmayan çeyrek, sonraki dönem başlayınca ya da mezuniyeti işaretleyince bitmiş sayılır.
+    const bitti = (d, i) => (d.son_ders ? bugun > d.son_ders : i < sira || (i === sira && Boolean(profil.adimlar.mezuniyet)));
+    const kapali = (d) => Object.hasOwn(profil.kapananlar, d.ad);
+    const takvimBitti = son.baslar <= bugun;
+    const mezun = takvimBitti || Boolean(profil.adimlar.mezuniyet);
+    const durum = takvimBitti ? "takvim-bitti" : mezun ? "mezun" : !simdiki?.ders ? "okuldan-once"
+      : bitti(simdiki, sira) ? "ara" : "ceyrek";
+    const sonraki = ceyrekler.slice(sira + 1).find((d) => d.ders) || null;
+
+    const isler = [];
+    const ekle = (anahtar, baslik, neden, adres) => isler.push({ anahtar, baslik, neden, adres });
+    const kisalar = (dersler) => dersler.map((d) => d.kisa).join(", ");
+
+    // 1. Yalnızca sonuncusu: kapanışa bugünün sayıları yazılır, çok eski çeyreğe yazılırsa Gelişimim yanıltır.
+    const acikKalanlar = ceyrekler.filter((d, i) => d.ders && bitti(d, i) && !kapali(d)
+      && !sonrakiKapanis(profil.kapananlar, d.ad, yol) && !(d.istege_bagli && !d.dersler.length));
+    const acikKalan = acikKalanlar.at(-1);
+    if (acikKalan) {
+      ekle(`kapat:${acikKalan.ad}`, `${acikKalan.ad} çeyreğini kapat`, acikKalanlar.length > 1
+        ? `Bu çeyrek bitti. Kapatmadığın daha eski çeyrek de var (${acikKalanlar.slice(0, -1).map((d) => d.ad).join(", ")}); kapatmak istersen önce onu kapat, sonra kapatılamaz.`
+        : "Bu çeyrek bitti. Notlarını gir, neyin değiştiğini gör.", `#ceyrek/${encodeURIComponent(acikKalan.ad)}`);
+    }
+
+    // 2. Yedek
+    if (yedekEski(profil)) ekle("yedek", "Yeni bir yedek indir", profil.sonYedek ? "Son yedekten sonra çeyrek kapattın." : "Kapattığın çeyrek var ama hiç yedeğin yok.", "#profilim/yedek");
+
+    // 3. Süren çeyreğin dersleri
+    if (durum === "ceyrek" && simdiki.basladi && !kapali(simdiki)) {
+      const kalan = simdiki.dersler.filter((d) => !d.bitti);
+      if (kalan.length) {
+        ekle("dersler", `${simdiki.ad} derslerine bak`, `Rotanda bu çeyrek için bitmemiş ${kalan.length} ders var: ${kisalar(kalan)}.`, "#yol");
+      } else if (!simdiki.dersler.length && !simdiki.istege_bagli) {
+        ekle("dersler", "Bu çeyrekte aldığın dersleri rotana ekle", `${simdiki.ad} başladı ama rotanda bu çeyrek için ders yok.`, "#yol");
+      }
+    }
+
+    // 4. Dönemin yapılacakları. Profilinden bittiği belli olanlar çıkmaz.
+    const staj = stajSayisi(profil);
+    const yapildi = { "sinav-calis": profil.gre !== null, sinav: profil.gre !== null,
+      "staj-basvuru-2029": staj >= 1, "staj-2029": staj >= 1, "staj-basvuru-2030": staj >= 2, "staj-2030": staj >= 2 };
+    const donem = ceyrekler[Math.max(sira, 0)];
+    if (!takvimBitti) {
+      // Günü geçen iş ve "Seçenek:" diye yazılan iş (not şartı olan) çıkmaz. Günü iki haftadan yakın olan öne geçer.
+      const yakin = (x) => Boolean(x.gun) && new Date(x.gun) - new Date(bugun) <= 14 * 86400000;
+      const kalan = donem.isler.filter((x) => !x.bitti && !yapildi[x.id] && !x.en_az_ortalama && !(x.gun && x.gun < bugun));
+      for (const is of [...kalan.filter(yakin), ...kalan.filter((x) => !yakin(x))]) {
+        ekle(`is:${is.id}`, is.ad, is.ayrinti || `Yol haritanda ${donem.ad} yapılacakları arasında duruyor.`, "#yol");
+      }
+    }
+
+    // 5. Planlanacak çeyrek: ilk dersi geçmediyse bu çeyrek, yoksa sıradaki.
+    if (!mezun) {
+      const hedef = durum === "ceyrek" && !simdiki.basladi && !simdiki.istege_bagli ? simdiki
+        : ceyrekler.slice(sira + 1).find((d) => d.ders && !d.istege_bagli);
+      if (hedef && !kapali(hedef) && hedef.oneriler.length && hedef.kredi < yol.kurallar.tam_zamanli) {
+        ekle(`rota:${hedef.ad}`, `${hedef.ad} için rotana bak`, `Rotana bak, şunlar öneriliyor: ${kisalar(hedef.oneriler)}.`, "#yol");
+      }
+    }
+
+    // 6. Seni ilerletenler, yalnızca derslerin başvuruya yetiştiği döneme kadar.
+    // GRE takvimdeki yapılacaklardan gelir. Not da hedef de yoksa örnek ortalamadan iş çıkarılmaz.
+    if (!mezun && sira <= ceyrekler.findIndex((d) => d.ad === yol.kurallar.basvurudan_once)) {
+      for (const x of ilerleten(programlar, profil, yol)) {
+        if (x.id === "sinav" || (x.id === "ortalama" && !gecerliNot(profil))) continue;
+        ekle(`ilerlet:${x.id}`, x.baslik, x.neden, x.id === "ortalama" ? "#profilim" : "#yol");
+      }
+    }
+
+    return { durum, simdiki, sonraki, son, isler: isler.slice(0, 3) };
+  }
+
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
     ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku,
     HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,
     kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki,
-    YEDEK_SINIRI, yedekAdi, yedekKaydi, yedekEski, yedekOku, yedekOzeti, gelisimSatirlari };
+    YEDEK_SINIRI, yedekAdi, yedekKaydi, yedekEski, yedekOku, yedekOzeti, gelisimSatirlari, bugunDurumu };
 });

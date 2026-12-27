@@ -6,6 +6,7 @@ Rotayı kullanıcı kurar, öneriyi rota.js dağıtır; onun testleri rota.test.
 """
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -144,6 +145,11 @@ class DersListesi(unittest.TestCase):
                     self.assertTrue(i["kaynak"].startswith("https://"))
         self.assertTrue(isler["danisman-gunu"]["ad"].startswith("8 Mart 2027"))
         self.assertEqual(isler["aleks-okul"]["donem"], "Bahar 2027")
+        aylar = {"Mart": 3, "Haziran": 6}
+        for i in self.yol["isler"]:             # "gun" alanı adın başındaki tarihle aynı olmalı
+            bulunan = re.match(r"(\d+) (\w+) (\d{4}):", i["ad"])
+            yazan = f"{bulunan[3]}-{aylar[bulunan[2]]:02}-{int(bulunan[1]):02}" if bulunan else None
+            self.assertEqual(i.get("gun"), yazan, i["id"])
 
 
 if __name__ == "__main__":
