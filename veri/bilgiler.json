@@ -330,26 +330,23 @@
     "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/faqs/",
     "bakildi": "2026-12-27",
     "yil": "2026",
-    "durum": "kontrol",
-    "neden": "Sayfadaki söz değişmiş ya da kalkmış"
+    "durum": "tamam"
    },
    "son_tarih": {
     "deger": "2027-01-26",
     "yil": "2027 girişi",
     "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/how-to-apply/",
     "bakildi": "2026-12-27",
-    "durum": "kontrol",
-    "not": "uluslararası",
-    "neden": "Sayfada bulunamadı"
+    "durum": "tamam",
+    "not": "uluslararası"
    },
    "ucret": {
     "deger": "81960 USD",
     "yil": "2026-27",
     "kaynak": "https://datascience.uchicago.edu/education/tuition-fees-aid/",
     "bakildi": "2026-12-27",
-    "durum": "kontrol",
-    "not": "12 ders",
-    "neden": "Sayfada bulunamadı"
+    "durum": "tamam",
+    "not": "12 ders"
    },
    "sinif": {
     "kaynak": "https://datascience.uchicago.edu/education/masters-programs/ms-in-applied-data-science/our-students/",
@@ -691,8 +688,7 @@
     "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements",
     "bakildi": "2026-12-27",
     "yil": "2026",
-    "durum": "kontrol",
-    "neden": "Sayfadaki söz değişmiş ya da kalkmış"
+    "durum": "tamam"
    },
    "prestij": {
     "deger": "29",
@@ -715,8 +711,7 @@
     "yil": "2027 girişi",
     "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/fees-living-expenses",
     "bakildi": "2026-12-27",
-    "durum": "kontrol",
-    "neden": "Sayfada bulunamadı"
+    "durum": "tamam"
    }
   },
   "emlyon-dsai": {
@@ -1113,8 +1108,7 @@
     "kaynak": "https://economics.hawaii.edu/grad/fees.html",
     "bakildi": "2026-12-27",
     "yil": "2026",
-    "durum": "kontrol",
-    "neden": "Sayfa açılmadı"
+    "durum": "tamam"
    },
    "son_tarih": {
     "deger": "2027-01-15",
