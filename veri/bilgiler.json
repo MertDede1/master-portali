@@ -3747,6 +3747,7 @@
   "kaynak": "https://www.gov.uk/graduate-visa"
  },
  "abd_maaslari": {
+  "berkeley-stats": 133428,
   "bu-msba": 106639,
   "cmu-msba": 166093,
   "columbia-msba": 215957,
@@ -3754,11 +3755,16 @@
   "duke-mqm": 122674,
   "gatech-msa": 154014,
   "georgetown-msba": 136231,
+  "latech-mba": 74619,
   "mit-mban": 210825,
+  "mostate-mba": 75330,
+  "msstate-mba": 71214,
   "nyu-msba": 187421,
   "pennstate-msba": 116437,
   "purdue-msbaim": 92641,
+  "sdstate-stats": 85893,
   "tamu-msba": 127627,
+  "uark-mba": 115934,
   "ucdavis-msba": 129249,
   "ucla-msba": 177710,
   "ucsd-msba": 97051,
@@ -3768,13 +3774,7 @@
   "utk-msba": 95122,
   "virginia-msba": 109103,
   "washington-msba": 121357,
-  "wisconsin-msba": 91223,
-  "latech-mba": 74619,
-  "mostate-mba": 75330,
-  "msstate-mba": 71214,
-  "uark-mba": 115934,
-  "berkeley-stats": 133428,
-  "sdstate-stats": 85893
+  "wisconsin-msba": 91223
  },
  "guncellendi": "2026-12-27"
 }
