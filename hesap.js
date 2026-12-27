@@ -540,9 +540,37 @@
 
   // ---------------------------------------------------------------- 8. Kayıtlar
 
+  // Becerilerim: yalnızca senin kaydın. Zorluk, puan ve ders hesaplarına girmez.
+  const HAZIR_BECERILER = ["Excel", "Python", "SQL", "R", "Tableau", "Power BI"];
+  const BECERI_SEVIYELERI = { baslangic: "başlangıç", orta: "orta", ileri: "ileri" };
+  const BECERI_KANITLARI = { yok: "yok", ders: "ders", sertifika: "sertifika", proje: "proje" };
+  const BECERI_SINIRI = 30;
+
+  /** İki ad aynı mı diye bakmak için: büyük küçük harf ve I, İ, ı, i ayrımı kalkar. */
+  const beceriAnahtari = (ad) => ad.normalize("NFD").replace(/\u0307/g, "").replace(/ı/g, "i").toLowerCase();
+
+  /** Tek bir beceriyi temizler. Adı, seviyesi ya da kanıtı bozuksa null döner. */
+  function beceriAyikla(ham) {
+    const kisalt = (x, kac) => (typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, kac).trim() : "");
+    const uygun = (liste, x) => typeof x === "string" && Object.hasOwn(liste, x);
+    const ad = kisalt(ham.ad, 40);
+    if (!ad || !uygun(BECERI_SEVIYELERI, ham.seviye) || !uygun(BECERI_KANITLARI, ham.kanit)) return null;
+    return { ad, seviye: ham.seviye, kanit: ham.kanit, not: kisalt(ham.not, 120) };
+  }
+
+  /** Beceri ekler (sira null) ya da sıradakini değiştirir. Yeni listeyi ya da neden olmadığını döndürür. */
+  function beceriKoy(beceriler, ham, sira = null) {
+    const beceri = beceriAyikla(ham);
+    if (!beceri) return { hata: "Becerinin adını seç ya da yaz." };
+    const anahtar = beceriAnahtari(beceri.ad);
+    if (beceriler.some((b, i) => i !== sira && beceriAnahtari(b.ad) === anahtar)) return { hata: "Bu beceri zaten listende." };
+    if (sira === null && beceriler.length >= BECERI_SINIRI) return { hata: `En çok ${BECERI_SINIRI} beceri ekleyebilirsin.` };
+    return { beceriler: sira === null ? [...beceriler, beceri] : beceriler.map((b, i) => (i === sira ? beceri : b)) };
+  }
+
   function bosProfil() {
     return { ortalama: null, hedef: null, gre: null, aleks: "76", minor: true, programlama: true, staj: 2, rota: {}, dersAdi: {}, ekKredi: {},
-      tamam: {}, notlar: {}, stajlar: [], adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
+      tamam: {}, notlar: {}, stajlar: [], beceriler: [], adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
   }
 
   /** Dışarıdan gelen kaydın yalnızca beklenen alanlarını alır, bozuk olanı boş bırakır. */
@@ -569,6 +597,10 @@
       profil.stajlar = ham.stajlar.map(nesne)
         .filter((s) => typeof s.alan === "string" && Object.hasOwn(STAJ_ALANLARI, s.alan) && aralik(s.ay, 1, 24)).slice(0, 12)
         .map((s) => ({ alan: s.alan, ay: Math.round(s.ay), ad: typeof s.ad === "string" ? s.ad.slice(0, 60) : "" }));
+    }
+    if (Array.isArray(ham.beceriler)) {
+      // Bozuk, tekrar eden ya da sınırı aşan satır atılır.
+      for (const satir of ham.beceriler) profil.beceriler = beceriKoy(profil.beceriler, nesne(satir)).beceriler || profil.beceriler;
     }
     if (Array.isArray(ham.yildiz)) profil.yildiz = [...new Set(ham.yildiz.filter((k) => typeof k === "string" && k.length < 80))];
     for (const ad of Object.keys(AGIRLIK)) {
@@ -609,5 +641,6 @@
 
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
-    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku };
+    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku,
+    HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy };
 });

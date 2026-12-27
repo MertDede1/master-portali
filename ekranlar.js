@@ -564,7 +564,7 @@ window.Ekranlar = (function () {
     const doldur = () => sonuc.replaceChildren(...oneriler(u));
     doldur();
     return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Profilim")),
-      e("div", { class: "iki-sutun" }, e("div", null, notPaneli(u, doldur), stajPaneli(u), dersPaneli(u)), sonuc),
+      e("div", { class: "iki-sutun" }, e("div", null, notPaneli(u, doldur), stajPaneli(u), beceriPaneli(u), dersPaneli(u)), sonuc),
       kayitTasima(u));
   }
 
@@ -617,6 +617,66 @@ window.Ekranlar = (function () {
         e("div", { class: "yan-yana" }, e("label", { class: "alan" }, e("span", null, "Alanı"), alan), e("label", { class: "alan" }, e("span", null, "Süresi"), ay)),
         e("label", { class: "alan" }, e("span", null, "Nerede (isteğe bağlı)"), yer),
         dugme("Ekle", ekle, { "data-anahtar": "staj-ekle" }))));
+  }
+
+  /** Öğrendiğin programlar. u.gorunum.beceriDuzenle: o an düzenlenen becerinin anahtarı. */
+  function beceriPaneli(u) {
+    const { beceriler } = u.profil;
+    const satir = (b, sira) => {
+      const anahtar = H.beceriAnahtari(b.ad);
+      if (u.gorunum.beceriDuzenle === anahtar) return e("li", { class: "beceri-duzen" }, beceriFormu(u, b, sira));
+      const duzenle = () => { u.gorunum.beceriDuzenle = anahtar; u.ciz(); };
+      const sil = () => geriAlinabilir(u, { beceriler: beceriler.filter((_, i) => i !== sira) }, "Beceri silindi.");
+      return e("li", { class: "r beceri" },
+        e("span", null, b.ad, e("small", null, `${H.BECERI_SEVIYELERI[b.seviye]}, kanıt: ${H.BECERI_KANITLARI[b.kanit]}`), b.not && e("small", null, b.not)),
+        e("span", { class: "beceri-dugmeleri" },
+          dugme("Düzenle", duzenle, { "aria-label": `${b.ad} becerisini düzenle`, "data-anahtar": `beceri-duzenle:${anahtar}`, "data-yedek": `beceri-secim:${anahtar}` }),
+          dugme("Sil", sil, { "aria-label": `${b.ad} becerisini sil`, "data-anahtar": `beceri-sil:${anahtar}`, "data-yedek": "acilir:beceri-ekle" })));
+    };
+    return e("section", { class: "panel form" }, e("h2", null, "Becerilerim"),
+      e("p", { class: "aciklama" }, "Beceri, okulun istediği dersin yerine sayılmaz. Zorluğu, puanı ve eksik derslerini değiştirmez."),
+      beceriler.length === 0 && e("p", { class: "aciklama" }, "Öğrendiğin programları buraya ekle."),
+      beceriler.length > 0 && e("ul", null, beceriler.map(satir)),
+      beceriler.length < H.BECERI_SINIRI ? acilir(u, "beceri-ekle", "Beceri ekle", beceriFormu(u, null, null))
+        : e("p", { class: "aciklama" }, `${H.BECERI_SINIRI} beceriye ulaştın. Yenisini eklemek için birini sil.`));
+  }
+
+  /** Ekleme (eski null) ve düzenleme formu. */
+  function beceriFormu(u, eski, sira) {
+    const anahtar = eski ? H.beceriAnahtari(eski.ad) : "+";      // "+" ekleme formu; adı "yeni" olan beceriyle karışmaz
+    const kimlik = (alan) => `beceri-${alan}:${anahtar}`;
+    const secili = !eski ? "" : H.HAZIR_BECERILER.includes(eski.ad) ? eski.ad : "diger";
+    const kendi = e("input", { type: "text", maxlength: 40, autocomplete: "off", value: secili === "diger" ? eski.ad : "", "data-anahtar": kimlik("kendi") });
+    const kendiAlani = e("label", { class: "alan", hidden: secili !== "diger" }, e("span", null, "Adını yaz"), kendi);
+    const secim = e("select", { "data-anahtar": kimlik("secim"), onchange: () => { kendiAlani.hidden = secim.value !== "diger"; } },
+      secenekler([["", "Seç"], ...H.HAZIR_BECERILER.map((ad) => [ad, ad]), ["diger", "Kendim yazacağım"]], secili));
+    const seviye = e("select", { "data-anahtar": kimlik("seviye") }, secenekler(Object.entries(H.BECERI_SEVIYELERI), eski ? eski.seviye : "baslangic"));
+    const kanit = e("select", { "data-anahtar": kimlik("kanit") }, secenekler(Object.entries(H.BECERI_KANITLARI), eski ? eski.kanit : "yok"));
+    const not = e("input", { type: "text", maxlength: 120, autocomplete: "off", value: eski ? eski.not : "", "data-anahtar": kimlik("not") });
+    const hata = e("p", { class: "uyari", role: "alert", hidden: true });
+    const kaydet = (olay) => {
+      const yeni = { ad: secim.value === "diger" ? kendi.value : secim.value, seviye: seviye.value, kanit: kanit.value, not: not.value };
+      const sonuc = H.beceriKoy(u.profil.beceriler, yeni, sira);
+      if (sonuc.hata) {
+        hata.textContent = sonuc.hata;
+        hata.hidden = false;
+        return;
+      }
+      // Basılan düğme ekrandan kalkarsa odak bu becerinin Düzenle düğmesine geçsin.
+      const kaydedilen = sonuc.beceriler[sira ?? sonuc.beceriler.length - 1];
+      olay.currentTarget.setAttribute("data-yedek", `beceri-duzenle:${H.beceriAnahtari(kaydedilen.ad)}`);
+      if (eski) u.gorunum.beceriDuzenle = null;
+      geriAlinabilir(u, { beceriler: sonuc.beceriler }, eski ? "Beceri değişti." : "Beceri eklendi.");
+    };
+    const vazgec = () => { u.gorunum.beceriDuzenle = null; u.ciz(); };
+    return e("div", { class: "form" },
+      e("label", { class: "alan" }, e("span", null, "Beceri"), secim),
+      kendiAlani,
+      e("div", { class: "yan-yana" }, e("label", { class: "alan" }, e("span", null, "Seviye"), seviye), e("label", { class: "alan" }, e("span", null, "Kanıt"), kanit)),
+      e("label", { class: "alan" }, e("span", null, "Not (isteğe bağlı)"), not),
+      hata,
+      dugme(eski ? "Kaydet" : "Ekle", kaydet, { "data-anahtar": kimlik("kaydet") }),
+      eski && dugme("Vazgeç", vazgec, { "data-anahtar": kimlik("vazgec"), "data-yedek": `beceri-duzenle:${anahtar}` }));
   }
 
   /** Bitirdiğin dersler ve harfleri. Önce okulların istediği dersler, sonra rotandaki ve alman gereken öbürleri. */
@@ -725,7 +785,7 @@ window.Ekranlar = (function () {
       }
     };
     return e("section", { class: "panel tasima" }, e("h2", null, "Kayıtlarımı taşı"),
-      e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun ve stajların başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
+      e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun, stajların ve becerilerin başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
       e("div", { class: "iki-kutu" },
         e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
         e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),

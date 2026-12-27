@@ -24,13 +24,13 @@
   "not": "Çoğunun 1-3 yıl deneyimi var; ekonomi ve finans mezunu da alıyor"
  },
  "sartlar": {
-  "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-finance/application.php",
-  "bakildi": "2026-12-27",
+  "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
-   "en_az": null,
-   "not": null,
-   "kaynak": null
+   "en_az": 3.0,
+   "not": "Purdue'nun genel lisansüstü şartı, koşulsuz kabul için",
+   "kaynak": "https://www.purdue.edu/academics/ogsps/admissions/admission-requirements/"
   },
   "sinav": {
    "durum": "kosullu",
@@ -40,17 +40,21 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "ielts": 7.0,
+   "muaf": true
   },
   "referans": {
    "sayi": 2,
-   "not": null
+   "not": "Birinin doğrudan yöneticinden olmasını ısrarla istiyor"
   },
   "yazi": "En çok 500 sözcüklük 2 yazı",
-  "mulakat": null,
+  "mulakat": "Seçilirsen; güçlü adaylarda kaldırılabiliyor",
   "is_deneyimi": "12 ay ya da 2 staj tercih ediliyor, zorunlu değil",
-  "ozel": [],
+  "ozel": [
+   "TOEFL en az 4,5 (yeni 1-6 ölçeği), her bölümde",
+   "İngilizce muafiyeti için diploman son 36 ayda alınmış olmalı",
+   "Uluslararası başvuru ücreti 75 $"
+  ],
   "staj": 2,
   "deneyim_onerilen": false
  },
@@ -69,7 +73,7 @@
    "not": "uluslararası"
   },
   "sinav": {
-   "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-finance/application.php",
+   "sayfa": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
    "cumle": "GMAT/GRE is not required"
   },
   "sinif": {

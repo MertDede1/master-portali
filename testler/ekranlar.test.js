@@ -175,3 +175,49 @@ test("7: biten 'listede olmayan ders' de eklenebilir, boş satır yine sunulur",
   assert.strictEqual(listede(p, "EK1"), "Bitirdiklerin");
   assert.ok(listede(p, "EK2"));
 });
+
+// ---------------------------------------------------------------- beceriler
+const beceri = (ad, ek = {}) => ({ ad, seviye: "orta", kanit: "yok", not: "", ...ek });
+const beceriPaneli = (u) => bul(Ekranlar.profilim(u), (x) => x.tag === "section" && x.children.some((c) => c.tag === "h2" && yazi(c) === "Becerilerim"))[0];
+const adli = (n, ad) => bul(n, (x) => x.attrs["data-anahtar"] === ad)[0];
+const degisen = (beceriler) => {
+  const u = uygulama(profil({ beceriler }));
+  u.degistir = (yeni) => { u.profil = { ...u.profil, ...yeni }; };
+  u.bildir = (_, geriAl) => { u.geriAl = geriAl; };
+  return u;
+};
+
+test("beceri paneli Stajlarım'ın hemen altında, ders kuralı yazılı", () => {
+  const u = uygulama(profil());
+  const basliklar = bul(Ekranlar.profilim(u), (x) => x.tag === "h2").map(yazi);
+  assert.strictEqual(basliklar.indexOf("Becerilerim"), basliklar.indexOf("Stajlarım") + 1);
+  assert.match(yazi(beceriPaneli(u)), /dersin yerine sayılmaz/);
+});
+
+test("beceri silinir ve geri alınır", () => {
+  const u = degisen([beceri("Excel"), beceri("SQL")]);
+  const sil = adli(beceriPaneli(u), "beceri-sil:excel");
+  sil.olaylar.click({ currentTarget: sil });
+  assert.deepStrictEqual(u.profil.beceriler.map((b) => b.ad), ["SQL"]);
+  u.geriAl();
+  assert.deepStrictEqual(u.profil.beceriler.map((b) => b.ad), ["Excel", "SQL"]);
+});
+
+test("düzenlerken başka becerinin adı yazılırsa kaydedilmez ve nedeni söylenir", () => {
+  const u = degisen([beceri("Excel"), beceri("SQL")]);
+  u.gorunum.beceriDuzenle = "sql";
+  const panel = beceriPaneli(u);
+  for (const [alan, deger] of [["secim", "diger"], ["kendi", "EXCEL"], ["seviye", "orta"], ["kanit", "yok"], ["not", ""]]) {
+    adli(panel, `beceri-${alan}:sql`).value = deger;      // sahte sayfada değer elle konur
+  }
+  const kaydet = adli(panel, "beceri-kaydet:sql");
+  kaydet.olaylar.click({ currentTarget: kaydet });
+  assert.deepStrictEqual(u.profil.beceriler.map((b) => b.ad), ["Excel", "SQL"]);
+  assert.ok(bul(panel, (x) => x.attrs.role === "alert").some((x) => /zaten/.test(x.textContent || "")));
+});
+
+test("30 beceride ekleme formu kalkar", () => {
+  const panel = beceriPaneli(uygulama(profil({ beceriler: Array.from({ length: 30 }, (_, i) => beceri(`Beceri ${i}`)) })));
+  assert.strictEqual(adli(panel, "beceri-kaydet:+"), undefined);
+  assert.match(yazi(panel), /30 beceriye ulaştın/);
+});

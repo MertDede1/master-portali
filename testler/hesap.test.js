@@ -632,3 +632,59 @@ test("kayıtlarımı taşı: aynı kayıt geri gelir, bozuk metin hata verir", (
     assert.throws(() => H.tasiOku(bozuk, YOL), /metin/i, bozuk);
   }
 });
+
+// ------------------------------------------------------------------ beceriler
+
+const beceri = (ad, ek = {}) => ({ ad, seviye: "orta", kanit: "ders", not: "", ...ek });
+
+test("eski kayıt ve eski taşıma metni hiçbir şey kaybetmeden açılır, beceri listesi boş gelir", () => {
+  const eski = { ...H.bosProfil(), ortalama: 3.5, yildiz: ["mit-mban"], tamam: { "MATH 2413": true }, stajlar: [{ alan: "veri", ay: 3, ad: "" }] };
+  delete eski.beceriler;
+  assert.deepEqual(H.kayitOku(JSON.stringify(eski), YOL), { ...eski, beceriler: [] });
+  assert.deepEqual(H.tasiOku(H.tasiYaz(eski), YOL), { ...eski, beceriler: [] });
+});
+
+test("bozuk beceri satırı atılır, uzun yazı kısalır, en çok 30 beceri kalır", () => {
+  const oku = (beceriler) => H.kayitOku(JSON.stringify({ beceriler }), YOL).beceriler;
+  for (const bozuk of ["x", 5, {}, null]) assert.deepEqual(oku(bozuk), [], JSON.stringify(bozuk));
+  const okunan = oku([null, 5, "Excel", [], {}, beceri(""), beceri("   "), beceri(7), beceri("A", { seviye: "usta" }), beceri("B", { seviye: "constructor" }),
+    beceri("C", { kanit: "__proto__" }), beceri("Excel", { not: 9, yabanci: 1 }), beceri("EXCEL"), beceri("x".repeat(100), { not: "y".repeat(500) })]);
+  assert.deepEqual(okunan.map((b) => [b.ad.length, b.not.length]), [[5, 0], [40, 120]]);
+  assert.deepEqual(Object.keys(okunan[0]), ["ad", "seviye", "kanit", "not"]);
+  assert.equal(oku(Array.from({ length: 50 }, (_, i) => beceri(`Beceri ${i}`))).length, 30);
+});
+
+test("aynı ad iki kez eklenmez: büyük küçük harf ve Türkçe I, İ fark etmez", () => {
+  for (const [var_olan, yeni] of [["Power BI", "power bi"], ["Power BI", "POWER Bİ"], ["Power BI", "power bı"], ["SQL", "sql"],
+    ["İstatistik", "istatistik"], ["İstatistik", "ISTATISTIK"], ["İstatistik", "İstatistik".toLowerCase()], ["Excel", "  excel  "]]) {
+    assert.match(H.beceriKoy([beceri(var_olan)], beceri(yeni)).hata, /zaten/, `${var_olan} / ${yeni}`);
+  }
+  assert.equal(H.beceriKoy([beceri("R")], beceri("Rust")).beceriler.length, 2);
+});
+
+test("düzenlerken kendi adı tekrar sayılmaz, başka becerinin adı alınamaz, 30 doluyken düzenlenir", () => {
+  const liste = [beceri("Excel"), beceri("SQL")];
+  assert.equal(H.beceriKoy(liste, beceri("sql", { seviye: "ileri" }), 1).beceriler[1].seviye, "ileri");
+  assert.match(H.beceriKoy(liste, beceri("EXCEL"), 1).hata, /zaten/);
+  const dolu = Array.from({ length: 30 }, (_, i) => beceri(`Beceri ${i}`));
+  assert.match(H.beceriKoy(dolu, beceri("Python")).hata, /30/);
+  assert.equal(H.beceriKoy(dolu, beceri("Python"), 0).beceriler.length, 30);
+});
+
+test("beceriler taşıma metniyle aynen geri gelir", () => {
+  const dolu = profil({ beceriler: [beceri("Python", { kanit: "proje", not: "Küçük bir çözümleme yaptım" })] });
+  assert.deepEqual(H.tasiOku(H.tasiYaz(dolu), YOL), dolu);
+});
+
+test("beceri dersin yerine sayılmaz: zorluk, puan, konu durumu, eksik dersler ve öneri nedenleri aynı kalır", () => {
+  const p = program({ bilgiler: { prestij: "30", ucret: "50000 USD", ise_girme: "90 / 6 ay" }, ...sinifNotu(3.5) },
+    { dersler: [{ konu: "programlama", zorunlu: true }] });
+  const once = profil({ ortalama: 3.6, programlama: false });
+  const sonra = { ...once, beceriler: H.HAZIR_BECERILER.map((ad) => beceri(ad, { seviye: "ileri", kanit: "sertifika" })) };
+  assert.deepEqual(H.eksikZorunlular(p, sonra, YOL), H.eksikZorunlular(p, once, YOL));
+  assert.ok(H.eksikZorunlular(p, sonra, YOL).length > 0);
+  assert.deepEqual(H.konuDurumu("programlama", sonra, YOL), H.konuDurumu("programlama", once, YOL));
+  assert.deepEqual(H.zorluk(p, sonra, YOL), H.zorluk(p, once, YOL));
+  assert.deepEqual(H.puan(p, sonra.agirlik, KUR), H.puan(p, once.agirlik, KUR));
+  assert.deepEqual(H.nedenler(p, sonra, YOL), H.nedenler(p, once, YOL));
+});

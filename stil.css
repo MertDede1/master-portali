@@ -364,6 +364,10 @@ input.durak { cursor: pointer; }
 .form > details > summary small { font-weight: 400; }
 .form > details > :not(summary), .dar details > :not(summary) { margin-left: -16px; padding-top: 6px; }
 .staj { align-items: center; padding: 8px 0; border-top: 1px solid var(--cizgi); }
+.beceri, .beceri-duzen { padding: 8px 0; border-top: 1px solid var(--cizgi); }
+.beceri { align-items: center; }
+.beceri > span:first-child { flex: 1; }          /* uzun ad alt satıra geçsin, düğmeler sığsın */
+.beceri-dugmeleri { display: flex; flex: none; gap: 6px; }
 .ders { display: flex; align-items: flex-start; gap: 8px; }
 .ders .is { flex: 1; }
 .alan input[aria-invalid] { border-color: var(--sari); }

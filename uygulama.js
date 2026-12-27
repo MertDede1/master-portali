@@ -200,7 +200,8 @@
     }
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
     const uygulamaGibi = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
-    const kayitVar = u.profil.yildiz.length || Object.keys(u.profil.rota).length || u.profil.stajlar.length || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
+    const kayitVar = u.profil.yildiz.length || Object.keys(u.profil.rota).length || u.profil.stajlar.length || u.profil.beceriler.length
+      || Object.keys(u.profil.tamam).length || H.gecerliNot(u.profil);
     if (safari && !uygulamaGibi && kayitVar && u.depo && !u.profil.adimlar["ana-ekran-uyarisi"]) {
       uyarilar.push(["Safari, uzun süre açmadığın sitelerin kayıtlarını silebiliyor. Paylaş'a dokunup Ana Ekrana Ekle'yi seç, "
         + "sonra kayıtlarını Profilim'deki Kayıtlarımı taşı ile oraya geçir. ",
