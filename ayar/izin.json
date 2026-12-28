@@ -15,51 +15,414 @@
      "ayrinti": "25 Ağustos 2026'da önerildi. 27 Aralık 2026'da kesinleşmemişti.",
      "kaynak": "https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions"
     }
-   ]
+   ],
+   "kalma": {
+    "mezun_ay": 36,
+    "kolaylik": {
+     "calisma": null,
+     "kontenjan": false,
+     "mezuna_kolay": false,
+     "oturum": false,
+     "dil": true
+    },
+    "oecd": 86977,
+    "is_bulma": null,
+    "engel": "Kalmak kuraya bağlı ve kurallar çok hareketli. 36 ay yalnız STEM programda; öbürlerinde 12 ay.",
+    "vize": {
+     "yazi": "H-1B: işveren başvuruyor, yılda 65.000 + ABD master'ı olanlara 20.000 yer var, fazlası kurada. Kura artık ücret düzeyine göre: bakanlığın tahmini en alt düzeyde %15, ikinci düzeyde %31. İstenen ücretler 9 Şubat 2027'de yükseliyor.",
+     "kaynak": "https://www.govinfo.gov/content/pkg/FR-2025-12-29/html/2025-23853.htm"
+    },
+    "oturum": {
+     "yazi": "Green card için sabit bir süre yok: işveren başvuruyor, sonra doğduğun ülkenin sırası bekleniyor.",
+     "kaynak": "https://www.uscis.gov/green-card/green-card-eligibility/green-card-for-employment-based-immigrants"
+    },
+    "vatandaslik": {
+     "yazi": "Green card'dan sonra genelde 5 yıl.",
+     "kaynak": "https://www.uscis.gov/citizenship/learn-about-citizenship/citizenship-and-naturalization"
+    },
+    "mezun_maasi": {
+     "yazi": "Yeni mezun rakamı bulunamadı. Bütün veri bilimcilerin ortancası yılda 120.230 $ (Mayıs 2025).",
+     "kaynak": "https://www.bls.gov/ooh/math/data-scientists.htm"
+    },
+    "turkiye": null
+   }
   },
   "İngiltere": {
    "ozet": "Graduate vizesi: 1 Ocak 2027'den sonra başvuran master mezununa 18 ay. İş teklifi gerekmiyor.",
-   "kaynak": "https://www.gov.uk/graduate-visa"
+   "kaynak": "https://www.gov.uk/graduate-visa",
+   "kalma": {
+    "mezun_ay": 18,
+    "kolaylik": {
+     "calisma": true,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": true
+    },
+    "oecd": 66299,
+    "is_bulma": null,
+    "engel": "Kalmak uzun: çoğu mezun için kalıcı oturum 10 yıl.",
+    "vize": {
+     "yazi": "Skilled Worker: onaylı işveren gerekiyor. Eşik yılda 41.700 £; 26 yaşından küçüğe ve yeni mezuna en az 33.400 £, ama bu indirimle en çok 4 yıl kalınıyor ve mezun vizesi de bu süreye sayılıyor.",
+     "kaynak": "https://www.gov.uk/skilled-worker-visa/when-you-can-be-paid-less"
+    },
+    "oturum": {
+     "yazi": "27 Ocak 2027'den sonra genelde 10 yıl; yılda en az 50.271 £ kazanana 5 yıl. Öğrencilik ve mezun vizesi yılları sayılmıyor.",
+     "kaynak": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/explanatory-memorandum-to-the-statement-of-changes-in-immigration-rules-hc-791-10-december-2026-accessible"
+    },
+    "vatandaslik": {
+     "yazi": "Kalıcı oturumdan sonra genelde 12 ay daha.",
+     "kaynak": "https://www.gov.uk/british-citizenship"
+    },
+    "mezun_maasi": {
+     "yazi": "21-30 yaş lisansüstü mezunların ortancası yılda brüt 37.000 £ (2024, yalnız İngiltere bölgesi).",
+     "kaynak": "https://explore-education-statistics.service.gov.uk/find-statistics/graduate-labour-market-statistics/2024"
+    },
+    "turkiye": null
+   }
   },
   "İrlanda": {
    "ozet": "Master mezununa 12 ay, sonra 12 ay daha: toplam 24 ay.",
-   "kaynak": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/student-permission/"
+   "kaynak": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/student-permission/",
+   "kalma": {
+    "mezun_ay": 24,
+    "kolaylik": {
+     "calisma": true,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": true
+    },
+    "oecd": 70113,
+    "is_bulma": 92.7,
+    "engel": "Kolay yol, işin açık meslek listesinde olmasına bağlı; eşikler de yükseliyor.",
+    "vize": {
+     "yazi": "Son 12 ayda mezun olana indirimli eşik: açık meslek listesindeki işte yılda 36.848 €, öbür işlerde 34.009 €. Listedeki işte önce yerli aday arama şartı yok, öbürlerinde çoğunlukla var. İşveren teklifi gerekiyor.",
+     "kaynak": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+    },
+    "oturum": {
+     "yazi": "Açık meslek izninden sonra, izin gerekmeden çalıştıran 2 yıllık ve yenilenebilir Stamp 4'e geçilebiliyor. Uzun süreli oturuma başvuru 5 yıl çalışma izninden sonra.",
+     "kaynak": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/general-employment-permit/"
+    },
+    "vatandaslik": {
+     "yazi": "Yasada bugün son 9 yılın 5 yılı. 2026'da bunu 8 yıla çıkaran bir teklif açıklandı; yasalaştığını görmedik.",
+     "kaynak": "https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html"
+    },
+    "mezun_maasi": {
+     "yazi": "Ders ağırlıklı lisansüstü mezunlarından maaşını söyleyenlerin %62,4'ü yılda 40.000 €'dan çok kazanıyor (2024 mezunları, 9 ay sonra).",
+     "kaynak": "https://hea.ie/statistics/graduate-outcomes/key-findings-go-2024/"
+    },
+    "turkiye": null
+   }
   },
   "Kanada": {
    "ozet": "En az 8 aylık master mezununa 3 yıla kadar çalışma izni.",
-   "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html"
+   "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/about.html",
+   "kalma": {
+    "mezun_ay": 36,
+    "kolaylik": {
+     "calisma": true,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": true,
+     "dil": true
+    },
+    "oecd": 67901,
+    "is_bulma": null,
+    "engel": "Kalıcı oturum puan ve davetle; kurallar 2026'da değişti, yeni bir değişiklik de tartışılıyor.",
+    "vize": {
+     "yazi": "Üç yıllık mezuniyet izninde ayrı vize gerekmiyor; iş teklifi ve belli bir işveren de istenmiyor. Başvuruda dört beceride orta-üstü İngilizce ya da Fransızca (CLB 7) isteniyor.",
+     "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation/eligibility.html"
+    },
+    "oturum": {
+     "yazi": "Kanada'da 1 yıl (1.560 saat) nitelikli işten sonra Express Entry'ye başvurulabiliyor. Tam zamanlı öğrenciyken yaptığın iş sayılmıyor. Davet puana göre: şart tutsa da kesin değil.",
+     "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html"
+    },
+    "vatandaslik": {
+     "yazi": "Son 5 yılda 1.095 gün Kanada'da olmak. Kalıcı oturumdan önceki günler yarım sayılıyor, en çok 365 gün.",
+     "kaynak": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/become-canadian-citizen/eligibility.html"
+    },
+    "mezun_maasi": {
+     "yazi": "Master mezunlarının ortancası yılda 72.800-87.000 CAD (2020 mezunları, 3 yıl sonra, 2023; salgından etkilenen ve etkilenmeyen).",
+     "kaynak": "https://www150.statcan.gc.ca/n1/daily-quotidien/240322/cg-b001-eng.htm"
+    },
+    "turkiye": null
+   }
   },
   "Fransa": {
    "ozet": "İş aramak için 1 yıl, uzatılmıyor. Bulduğun iş okuduğun alanla ilgili ve belli bir maaşın üstünde olmalı.",
-   "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en"
+   "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319?lang=en",
+   "kalma": {
+    "mezun_ay": 12,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 60483,
+    "is_bulma": 82.0,
+    "engel": "Fransızca olmadan uzun kalmak zor; iş arama kartı 12 ay ve uzamıyor.",
+    "vize": {
+     "yazi": "Alanınla ilgili ve ayda brüt 2.846 € üstü ödeyen işte, önce yerli aday arama şartı olmadan çalışma kartı veriliyor. Yılda 39.582 € üstü 'talent', 59.373 € üstü AB Mavi Kartı.",
+     "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17319"
+    },
+    "oturum": {
+     "yazi": "5 yıl kesintisiz oturum, B1 Fransızca ve yurttaşlık sınavı.",
+     "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F17359"
+    },
+    "vatandaslik": {
+     "yazi": "Fransa'da 2 yıl okuyup diploma alana 2 yıl, genelde 5 yıl. İyi düzey (B2) Fransızca isteniyor. Karar idarenin.",
+     "kaynak": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2213"
+    },
+    "mezun_maasi": {
+     "yazi": "Master mezunlarının ortadaki yarısı ayda net 1.860-2.600 € kazanıyor (2023 mezunları, 12 ay sonra). Yalnızca 30 yaş altı Fransız vatandaşları; yönetim okulları yok.",
+     "kaynak": "https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-12/2026_12_NF_SIES_35_master_et_grade_master.pdf"
+    },
+    "turkiye": null
+   }
   },
   "Almanya": {
    "ozet": "İş aramak için 18 ay. Bu sürede her işte çalışabilirsin.",
-   "kaynak": "https://www.make-it-in-germany.com/en/staying-in-germany-after-studies"
+   "kaynak": "https://www.make-it-in-germany.com/en/staying-in-germany-after-studies",
+   "kalma": {
+    "mezun_ay": 18,
+    "kolaylik": {
+     "calisma": true,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": true,
+     "dil": false
+    },
+    "oecd": 76285,
+    "is_bulma": 92.6,
+    "engel": "Hızlı oturum için Almanca gerekiyor; master sırasında başlamak lazım.",
+    "vize": {
+     "yazi": "Diplomasını son 3 yılda alana AB Mavi Kartı için indirimli eşik: yılda brüt 45.934 € (2026). Bu eşikte iş ajansı koşulları onaylıyor. Tam eşik 50.700 €. Rakamlar her ocakta değişiyor.",
+     "kaynak": "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/newsletter-iss/03-2026/blaue-karte"
+    },
+    "oturum": {
+     "yazi": "Mavi Kart'la 21 ay (B1 Almanca) ya da 27 ay (A1 Almanca) sonra.",
+     "kaynak": "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/newsletter-iss/03-2026/blaue-karte"
+    },
+    "vatandaslik": {
+     "yazi": "Genelde 5 yıl ve B1 Almanca.",
+     "kaynak": "https://www.bmi.bund.de/DE/themen/verfassung/staatsangehoerigkeit/einbuergerung/einbuergerung-node.html",
+     "teyit": true
+    },
+    "mezun_maasi": {
+     "yazi": "Yeni mezun rakamı bulunamadı. Finans ve sigortada çalışan herkesin ortancası yılda brüt 76.594 € (2025, tam zamanlı).",
+     "kaynak": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_113_621.html"
+    },
+    "turkiye": null
+   }
   },
   "Hollanda": {
    "ozet": "1 yıllık arama yılı izni. Bu sürede serbestçe çalışabilirsin.",
-   "kaynak": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year"
+   "kaynak": "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
+   "kalma": {
+    "mezun_ay": 12,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 80136,
+    "is_bulma": 92.1,
+    "engel": "Arama yılı yalnız 12 ay; vatandaşlığın uzaması planlanıyor.",
+    "vize": {
+     "yazi": "Yüksek nitelikli göçmen izninde mezuna indirimli eşik: ayda brüt 3.241 € (2027), oysa 30 yaş altına genel eşik 4.523 €. İşverenin göç idaresince tanınması gerekiyor.",
+     "kaynak": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known"
+    },
+    "oturum": {
+     "yazi": "5 yıl kesintisiz oturum ve uyum sınavı. Öğrencilik yıllarının yarısı sayılıyor.",
+     "kaynak": "https://ind.nl/en/residence-permits/long-term-eu-residency/apply-for-a-residence-permit-for-long-term-eu-residents"
+    },
+    "vatandaslik": {
+     "yazi": "Bugün 5 yıl ve A2 Felemenkçe; 10 yıla çıkarma planı var.",
+     "kaynak": "https://ind.nl/en/civic-integration-for-naturalisation",
+     "teyit": true
+    },
+    "mezun_maasi": {
+     "yazi": "Ekonomi mezunlarının ortancası ayda brüt 3.500 € (2022/23'te üniversiteden ayrılanlar, 1 yıl sonra).",
+     "kaynak": "https://www.ocwincijfers.nl/sectoren/hoger-onderwijs/kwaliteit/onderwijs-en-arbeidsmarkt/kwantitatieve-aansluiting-op-de-arbeidsmarkt/uur-en-maandlonen-wo-uitstromers"
+    },
+    "turkiye": {
+     "yazi": "Tanınmış işveren şartı aranmıyor; 3 yıl çalıştıktan sonra ayrı çalışma izni gerekmiyor.",
+     "kaynak": "https://ind.nl/en/pages/turkish-citizens-and-their-family-members.aspx"
+    }
+   }
   },
   "İspanya": {
    "ozet": "İş aramak için 24 aya kadar. Ararken çalışma hakkı yok.",
-   "kaynak": "https://www.inclusion.gob.es/en/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial"
+   "kaynak": "https://www.inclusion.gob.es/en/web/migraciones/w/20.-autorizacion-de-residencia-para-busqueda-de-empleo-o-inicio-de-proyecto-empresarial",
+   "kalma": {
+    "mezun_ay": 24,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 57779,
+    "is_bulma": 86.1,
+    "engel": "İş ararken çalışma hakkı yok; bu süreyi birikimle geçirmek gerekiyor.",
+    "vize": {
+     "yazi": "AB Mavi Kartı'nda diplomasını son 3 yılda alana indirimli eşik: ülkenin ortalama ücretinin 1,4 katının %80'i, 2024 ortalamasıyla yılda yaklaşık 33.085 €.",
+     "kaynak": "https://www.boe.es/boe/dias/2026/01/30/pdfs/BOE-A-2026-2142.pdf"
+    },
+    "oturum": {
+     "yazi": "AB uzun süreli oturumu için 5 yıl; öğrencilik süresinin yarısı sayılıyor.",
+     "kaynak": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099"
+    },
+    "vatandaslik": {
+     "yazi": "Genelde 10 yıl.",
+     "kaynak": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+    },
+    "mezun_maasi": {
+     "yazi": "Yeni mezun rakamı bulunamadı. Finans ve sigortada çalışan herkesin ortalaması yılda brüt 51.863 € (2024).",
+     "kaynak": "https://ine.es/dyngs/Prensa/EAES2024.htm?print=1"
+    },
+    "turkiye": null
+   }
   },
   "İtalya": {
    "ozet": "İş aramak için 9-12 ay.",
-   "kaynak": "https://integrazionemigranti.gov.it/it-it/Ricerca-norme/Dettaglio-norma/id/14/Studio"
+   "kaynak": "https://integrazionemigranti.gov.it/it-it/Ricerca-norme/Dettaglio-norma/id/14/Studio",
+   "kalma": {
+    "mezun_ay": 12,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": null,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 53864,
+    "is_bulma": 78.7,
+    "engel": "Mezun maaşları listedeki en düşüklerden; izinde çalışma hakkını resmî sayfada bulamadık.",
+    "vize": {
+     "yazi": "Öğrenci izni bitmeden iş sözleşmesiyle çalışma iznine geçilirse yıllık kontenjana girilmiyor. Bu geçişte istenen maaşı resmî sayfada bulamadık.",
+     "kaynak": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286~art6"
+    },
+    "oturum": {
+     "yazi": "5 yıl, belli bir gelir ve İtalyanca sınavı.",
+     "kaynak": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1998-07-25;286~art9"
+    },
+    "vatandaslik": {
+     "yazi": "Genelde 10 yıl ve B1 İtalyanca.",
+     "kaynak": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;91~art9",
+     "teyit": true
+    },
+    "mezun_maasi": {
+     "yazi": "Master düzeyi mezunların ortalaması ayda net 1.495 € (2024 mezunları, 1 yıl sonra; yarı zamanlılar da içinde).",
+     "kaynak": "https://www.almalaurea.it/document-download/sintesi-rapporto-almalaurea-2026-sugli-esiti-occupazionali-della-laurea"
+    },
+    "turkiye": null
+   }
   },
   "İsviçre": {
    "ozet": "Mezuniyetten sonra 6 ay iş arama izni. Bu sürede haftada en çok 15 saat çalışabilirsin.",
-   "kaynak": "https://www.epfl.ch/education/studies/en/epfl-studies/immigration-en/law-foreigners/"
+   "kaynak": "https://www.epfl.ch/education/studies/en/epfl-studies/immigration-en/law-foreigners/",
+   "kalma": {
+    "mezun_ay": 6,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": false,
+     "mezuna_kolay": null,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 92285,
+    "is_bulma": 91.5,
+    "engel": "Maaşlar en yüksek, ama iş aramak için 6 ay var ve izin sayısı sınırlı.",
+    "vize": {
+     "yazi": "AB dışından işe alım yıllık kontenjana bağlı: 2027 için 8.500 izin (2025'te %69'u kullanıldı). İş 'yüksek bilimsel ya da ekonomik önemde' sayılırsa önce yerli aday aranmıyor.",
+     "kaynak": "https://www.admin.ch/de/newnsb/dvHGtzzJ-yR0"
+    },
+    "oturum": {
+     "yazi": "Genel kuralda 10 yıl.",
+     "kaynak": "https://www.sem.admin.ch/dam/de/sd-web/ttbe59Oe39ie/weisungen-aig-d.pdf",
+     "teyit": true
+    },
+    "vatandaslik": {
+     "yazi": "10 yıl oturum ve kalıcı oturum izni.",
+     "kaynak": "https://www.sem.admin.ch/sem/de/home/integration-einbuergerung/schweizer-werden/ordentlich.html"
+    },
+    "mezun_maasi": null,
+    "turkiye": null
+   }
   },
   "Danimarka": {
    "ozet": "1 Ekim 2026'dan sonraki başvurularda iş aramak için 1 yıl. Bazı ülkelerin vatandaşlarına daha uzun olabilir.",
-   "kaynak": "https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende"
+   "kaynak": "https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende",
+   "kalma": {
+    "mezun_ay": 12,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": false,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 78090,
+    "is_bulma": 86.4,
+    "engel": "Maaş eşiği ülkenin ortalama ücretinden yüksek.",
+    "vize": {
+     "yazi": "Maaşa bağlı izinde (Pay Limit) eşik yılda 552.000 DKK (2026). Mezuna indirim görmedik.",
+     "kaynak": "https://www.nyidanmark.dk/en-GB/Applying/Work/pay-limit-scheme",
+     "teyit": true
+    },
+    "oturum": {
+     "yazi": "Genelde 8 yıl, ek şartların hepsi tutarsa 4 yıl.",
+     "kaynak": "https://www.nyidanmark.dk/en-GB/Applying/Permanent-residence-permit/Permanent-residence/",
+     "teyit": true
+    },
+    "vatandaslik": {
+     "yazi": "9 yıl kesintisiz oturum ve Danca sınavı.",
+     "kaynak": "https://lifeindenmark.borger.dk/settle-in-denmark/danish-citizenship/conditions-for-foreign-citizens--acquisition-of-danish-citizenship"
+    },
+    "mezun_maasi": null,
+    "turkiye": {
+     "yazi": "AB-Türkiye anlaşmasının kapsamına girenler iş aramak için 3 yıla kadar izin alabiliyor. Kimin girdiğini göç idaresine sor.",
+     "kaynak": "https://studyindenmark.dk/news/new-residence-permit-rules-for-non-eu-eea-students-from-1-october-2026"
+    }
+   }
   },
   "Avusturya": {
    "ozet": "İş aramak için bir kereye özgü 12 ay.",
-   "kaynak": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/"
+   "kaynak": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/",
+   "kalma": {
+    "mezun_ay": 12,
+    "kolaylik": {
+     "calisma": false,
+     "kontenjan": true,
+     "mezuna_kolay": true,
+     "oturum": false,
+     "dil": false
+    },
+    "oecd": 78301,
+    "is_bulma": 90.8,
+    "engel": "12 ayda alanına uygun iş bulmak gerekiyor; ararken çalışma hakkını resmî sayfada bulamadık.",
+    "vize": {
+     "yazi": "Mezuna Red-White-Red Card: önce yerli aday arama şartı yok. Tek bir eşik yok; benzer işte yeni bir mezunun aldığı ücret isteniyor. İş teklifi şart.",
+     "kaynak": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/graduates/"
+    },
+    "oturum": {
+     "yazi": "5 yıl ve orta düzey uyum sınavı; öğrencilik yıllarının yarısı sayılıyor. Kartla 24 ayın 21'inde çalışınca istediğin işte çalıştıran karta geçiliyor.",
+     "kaynak": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/aufenthalt/3/2/Seite.120402"
+    },
+    "vatandaslik": {
+     "yazi": "10 yıl kesintisiz oturum, 5'i yerleşik izinle.",
+     "kaynak": "https://www.oesterreich.gv.at/de/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Verleihung-nach-zehn-Jahren"
+    },
+    "mezun_maasi": null,
+    "turkiye": null
+   }
   }
  },
  "belge_notlari": {
@@ -80,5 +443,23 @@
   "not": "Temmuz 2026'da bu kuralları sıkılaştıran bir metin yayımlandı, mahkeme 16 Kasım 2026'da iptal etti. 2031'e kadar yine değişebilir; mezuniyetten bir yıl önce uluslararası ofisle doğrula.",
   "kaynak": "https://www.ecfr.gov/on/2026-06-01/title-8/section-214.2",
   "iptal": "https://www.uscis.gov/i-539"
+ },
+ "karsilastirma": {
+  "bakildi": "2026-12-28",
+  "olcutler": {
+   "calisma": "Mezuniyetten sonra en az 18 ay çalışabilirsin",
+   "kontenjan": "Çalışma izni kuraya ya da yıllık kontenjana bağlı değil",
+   "mezuna_kolay": "Yeni mezuna iş izninde kolaylık var",
+   "oturum": "Kalıcı oturuma 3 yıl içinde başvurulabiliyor",
+   "dil": "Kalmak için İngilizceden başka dil gerekmiyor"
+  },
+  "maas": {
+   "yil": 2025,
+   "kaynak": "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_EARNINGS%40AV_AN_WAGE&df[ag]=OECD.ELS.SAE"
+  },
+  "is_bulma": {
+   "yil": 2025,
+   "kaynak": "https://ec.europa.eu/eurostat/databrowser/view/edat_lfse_24/default/table?lang=en"
+  }
  }
 }

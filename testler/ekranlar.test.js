@@ -670,3 +670,20 @@ test("Yazın bölümü: her listeden yalnızca yazın başlayanlar, üstünde F-
     assert.match(yazi(yeniAyrinti(yazlik, u)), /Başlangıç24 Haziran/);
   }
 });
+
+test("Ülkeler bölümü: tutan ölçüte göre sıralar, maaşa göre de sıralanır, emin olunmayanı söyler", () => {
+  const u = uygulama();
+  u.portal = { ...u.portal, izin: require("../ayar/izin.json") };
+  const metin = yazi(Ekranlar.okullar(u, "ulkeler"));
+  const yer = (ad, m) => m.indexOf(`${ad}5 ölçütten`);
+  assert.ok(yer("Kanada", metin) > 0);
+  assert.ok(yer("Kanada", metin) < yer("Almanya", metin));
+  assert.ok(yer("Almanya", metin) < yer("ABD", metin));
+  assert.ok(yer("Danimarka", metin) < yer("İtalya", metin));      // ölçüt sayısı eşit, maaşı yüksek olan önce
+  assert.match(metin, /kendin teyit et/);
+  assert.match(metin, /yeni mezun maaşı değildir/);
+  assert.doesNotMatch(metin, /undefined|NaN|\[object/);
+  u.gorunum.ulkeSirasi = "maas";
+  const maasli = yazi(Ekranlar.okullar(u, "ulkeler"));
+  assert.ok(yer("İsviçre", maasli) < yer("ABD", maasli) && yer("ABD", maasli) < yer("Kanada", maasli));
+});

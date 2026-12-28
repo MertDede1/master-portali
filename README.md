@@ -69,7 +69,7 @@ Bir bilgi 13 aydan eski kalınca ya da "kontrol et" durumuna düşünce haftalı
 | `elle.csv` | elle yazılan sayılar |
 | `ayar/programlar/` | her programın şartları ve sayfadan okuma tarifi |
 | `ayar/yol.json` | Louisiana Tech dersleri, öneri sırası ve çeyrekler |
-| `ayar/izin.json` | mezuniyet sonrası çalışma izni kuralları |
+| `ayar/izin.json` | mezuniyet sonrası çalışma izni kuralları; Ülkeler bölümünün iş vizesi, maaş ve oturum bilgileri (`kalma`, `karsilastirma`) |
 | `veri/` | güncellemenin yazdığı dosyalar, elle değiştirme |
 | `rota.js` | ders önerileri, uyarılar ve çeyrekler |
 | `hesap.js` | puan, zorluk, öneri ve giriş yolu hesapları |

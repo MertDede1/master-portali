@@ -198,6 +198,23 @@ class ProgramDosyalari(unittest.TestCase):
                 for teklif in ulke.get("teklifler", []):
                     self.assertTrue(teklif["kaynak"].startswith("https://"))
 
+    def test_ulke_karsilastirmasi_tam_ve_kaynakli(self):
+        olcutler = set(self.izin["karsilastirma"]["olcutler"])
+        for ad, ulke in self.izin["ulkeler"].items():
+            with self.subTest(ulke=ad):
+                kalma = ulke["kalma"]
+                self.assertEqual(set(kalma["kolaylik"]), olcutler)
+                self.assertLessEqual(set(kalma["kolaylik"].values()), {True, False, None})
+                self.assertGreater(kalma["oecd"], 0)
+                for alan in ("vize", "oturum", "vatandaslik"):
+                    self.assertTrue(kalma[alan], alan)
+                for alan in ("vize", "oturum", "vatandaslik", "mezun_maasi", "turkiye"):
+                    if kalma[alan]:
+                        self.assertTrue(kalma[alan]["yazi"])
+                        self.assertTrue(kalma[alan]["kaynak"].startswith("https://"))
+                if kalma["mezun_ay"] < 18:
+                    self.assertFalse(kalma["kolaylik"]["calisma"])
+
     @her_program
     def test_logo_dosyasi_var(self, kimlik, program):
         self.assertTrue(program["logo"], "her programın logosu olmalı")

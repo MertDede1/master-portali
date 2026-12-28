@@ -156,7 +156,7 @@ window.Ekranlar = (function () {
 
   // ---------------------------------------------------------------- 2. Okullar
 
-  const BOLUMLER = { hedef: "Hedef", garanti: "Garanti", diger: "Diğer", yaz: "Yazın", istediklerim: "İstediklerim" };
+  const BOLUMLER = { hedef: "Hedef", garanti: "Garanti", diger: "Diğer", yaz: "Yazın", ulkeler: "Ülkeler", istediklerim: "İstediklerim" };
   const ALANLAR = { is_analitigi: "İş analitiği", veri_bilimi: "Veri bilimi", finans: "Finans", istatistik: "İstatistik",
     ekonomi: "Ekonomi", isletme: "İşletme (MBA)" };
   const DESTEK = { yazili: ["yazılı garanti", "yesil"], cogu: ["çoğu alıyor", "mavi"], sinirli: ["sınırlı sayıda", "gri"] };
@@ -200,11 +200,12 @@ window.Ekranlar = (function () {
   }
 
   function okullar(u, bolum) {
-    const sayilar = { hedef: 0, garanti: 0, diger: 0, yaz: u.programlar.filter((p) => p.baslangic).length, istediklerim: u.yildizlilar().length };
+    const sayilar = { hedef: 0, garanti: 0, diger: 0, yaz: u.programlar.filter((p) => p.baslangic).length,
+      ulkeler: Object.keys(u.portal.izin.ulkeler).length, istediklerim: u.yildizlilar().length };
     for (const p of u.programlar) sayilar[p.liste] += 1;
     const liste = e("div");
     const doldur = () => liste.replaceChildren(...(bolum === "istediklerim" ? istediklerim(u) : programListesi(u, bolum)));
-    doldur();
+    if (bolum !== "ulkeler") doldur();
     return e("div", null,
       e("div", { class: "baslik" }, e("h1", null, "Okullar"),
         bolum === "hedef" && dugme("Ağırlıklar", () => { u.gorunum.agirlikAcik = !u.gorunum.agirlikAcik; u.ciz(); },
@@ -219,8 +220,71 @@ window.Ekranlar = (function () {
       bolum === "yaz" && e("p", { class: "aciklama" }, "Haziran ya da temmuzda, kampüste başlayan programlar. Öbür listelerdekiler de burada görünür. Başlangıcını okul yazmıyorsa program burada yok."),
       bolum === "hedef" && !H.gecerliNot(u.profil) && e("p", { class: "aciklama" }, "Hangisinin sana zor, hangisinin denk olduğunu görmek için ",
         e("a", { href: "#profilim" }, "Profilim"), " ekranına notunu ya da hedefini gir."),
-      bolum !== "istediklerim" && suzgec(u, bolum, doldur),
-      liste);
+      bolum === "ulkeler" ? ulkeler(u) : [bolum !== "istediklerim" && suzgec(u, bolum, doldur), liste]);
+  }
+
+  // Ülkeler bölümünün sıralamaları. Her biri bir ülke için büyük olanın üstte durduğu sayıları verir; ilki eşitse sonrakine bakılır.
+  const kacTane = (kalma, deger) => Object.values(kalma.kolaylik).filter((k) => k === deger).length;
+  const ULKE_SIRASI = {
+    kolaylik: ["Kalması kolay", (k) => [kacTane(k, true), k.oecd]],
+    maas: ["Maaşı yüksek", (k) => [k.oecd]],
+    izin: ["İzni uzun", (k) => [k.mezun_ay, kacTane(k, true)]],
+  };
+
+  function ulkeleriSirala(izin, sira) {
+    const olc = ULKE_SIRASI[sira][1];
+    return Object.entries(izin.ulkeler).filter(([, ulke]) => ulke.kalma).sort(([, a], [, b]) => {
+      const [x, y] = [olc(a.kalma), olc(b.kalma)];
+      const fark = x.findIndex((sayi, i) => sayi !== y[i]);
+      return fark < 0 ? 0 : y[fark] - x[fark];
+    });
+  }
+
+  /** Mezun olduktan sonra kalmak: iş izni, maaş, kalıcı oturum. Puan yok; tutan ölçütler sayılır. */
+  function ulkeler(u) {
+    const { izin } = u.portal;
+    const { olcutler, maas, is_bulma, bakildi } = izin.karsilastirma;
+    const sira = u.gorunum.ulkeSirasi || "kolaylik";
+    const sayi = Object.keys(olcutler).length;
+    return e("div", { class: "ulkeler" },
+      e("section", { class: "panel f1" }, e("h2", null, "Mezun olunca hangi ülkede kalmak daha kolay?"),
+        e("p", null, `Aşağıdaki ${sayi} ölçütten kaçı tutuyorsa ülke o kadar üstte. Sayı eşitse ortalama maaşı yüksek olan önce gelir.`),
+        e("ul", { class: "notlar" }, Object.values(olcutler).map((yazi) => e("li", null, yazi))),
+        e("p", { class: "aciklama" }, `Bugünkü kurallar, ${H.tarihYaz(bakildi)} günü bakıldı. Sen mezun olana kadar değişebilir; başvurudan önce yeniden bak.`)),
+      e("div", { class: "cipler", role: "group", "aria-label": "Sıralama" }, Object.entries(ULKE_SIRASI).map(([anahtar, [ad]]) => e("button", {
+        type: "button", "aria-pressed": String(sira === anahtar), "data-anahtar": `ulkeler:sira:${anahtar}`,
+        onclick: () => { u.gorunum.ulkeSirasi = anahtar; u.ciz(); } }, ad))),
+      e("div", { class: "ulke-listesi" }, ulkeleriSirala(izin, sira).map(([ad, ulke]) => ulkeKarti(u, ad, ulke, olcutler))),
+      e("p", { class: "aciklama" }, `Ortalama maaş: ülkedeki bütün çalışanların yıllık brüt ortalaması, fiyat farkları düşülüp dolara çevrilmiş (${maas.yil}, `, dis(maas.kaynak, "OECD"),
+        "). Ülkeleri aynı ölçüyle karşılaştırır; yeni mezun maaşı değildir. Mezun maaşları ülkeden ülkeye farklı ölçüldüğü için birbiriyle karşılaştırılmaz."),
+      e("p", { class: "aciklama" }, `İş bulma: 20-34 yaş üniversite mezunlarından, mezuniyetten 1-3 yıl sonra çalışanların oranı (${is_bulma.yil}, `, dis(is_bulma.kaynak, "Eurostat"),
+        "). Yabancı öğrenciye özel değildir; ABD, Kanada ve İngiltere için yok."));
+  }
+
+  const OLCUT_ISARETI = { true: ["✓", "var", "tutar"], false: ["–", "yok", "tutmaz"], null: ["?", "şarta bağlı ya da belirsiz", "belirsiz"] };
+
+  function ulkeKarti(u, ad, { ozet, kaynak, kalma, teklifler = [] }, olcutler) {
+    const program = u.programlar.filter((p) => p.izin.includes(ad)).length;
+    const tutan = kacTane(kalma, true);
+    const satir = (baslik, bilgi) => bilgi && e("div", { class: "satir" }, e("b", null, baslik), e("p", null, bilgi.yazi),
+      e("small", null, "Kaynak: ", kaynakLinki(bilgi.kaynak), bilgi.teyit && ". Sayfanın kendisini açamadık, arama sonucunda gördük; kendin teyit et."));
+    return acilir(u, `ulke:${ad}`,
+      [e("b", null, ad), e("span", { class: "haplar" }, hap(`${Object.keys(olcutler).length} ölçütten ${tutan}`, tutan >= 4 ? "yesil" : tutan >= 2 ? "mavi" : "gri"),
+        hap(`izin ${kalma.mezun_ay} ay${kalma.kolaylik.calisma === null ? "a kadar" : ""}`, "gri"), hap(`ort. maaş ${H.paraYaz(`${Math.round(kalma.oecd / 100) * 100} USD`)}`, "gri")),
+      e("small", null, kalma.engel)],
+      e("ul", { class: "olcutler" }, Object.entries(olcutler).map(([anahtar, yazi]) => {
+        const [im, anlam, sinif] = OLCUT_ISARETI[kalma.kolaylik[anahtar]];
+        return e("li", { class: sinif }, e("span", { "aria-hidden": "true" }, im), e("span", null, yazi, gizli(`: ${anlam}`), kalma.kolaylik[anahtar] === null && " (şarta bağlı ya da belirsiz)"));
+      })),
+      satir("Mezuniyet izni", { yazi: ozet, kaynak }),
+      satir("Çalışma izni ve maaş şartı", kalma.vize),
+      satir("Kalıcı oturum", kalma.oturum),
+      satir("Mezun maaşı", kalma.mezun_maasi) || e("div", { class: "satir" }, e("b", null, "Mezun maaşı"), e("p", null, "Doğrulanmış resmî bir rakam bulunamadı.")),
+      kalma.is_bulma !== null && e("div", { class: "satir" }, e("b", null, "İş bulma"), e("p", null, `Yeni üniversite mezunlarında çalışanların oranı: %${String(kalma.is_bulma).replace(".", ",")}.`)),
+      satir("Vatandaşlık", kalma.vatandaslik),
+      satir("Türkiye vatandaşıysan", kalma.turkiye),
+      teklifler.map((t) => e("p", { class: "teklif" }, hap("teklif", "sari"), " ", e("b", null, t.ad), ". ", t.ayrinti, " ", dis(t.kaynak, "Resmî belge"))),
+      e("p", { class: "aciklama" }, `Portalda bu ülkeden ${program} program var.`));
   }
 
   function agirlikPaneli(u, doldur) {
@@ -615,6 +679,7 @@ window.Ekranlar = (function () {
       const izin = u.portal.izin.ulkeler[ulke];
       return e("div", { class: "satir" }, e("b", null, ulke), e("p", null, ulke === "ABD" ? stem[p.stem] : izin.ozet),
         e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `. Son kontrol: ${H.tarihYaz(u.portal.izin.bakildi)}`),
+        izin.kalma && e("p", null, e("a", { href: "#okullar/ulkeler", onclick: () => u.gorunum.acik.add(`ulke:${ulke}`) }, `${ulke}: iş vizesi, maaş ve oturum`)),
         (izin.teklifler || []).map((t) => e("p", { class: "teklif" }, hap("teklif", "sari"), " ", e("b", null, t.ad), ". ", t.ayrinti, " ", dis(t.kaynak, "Resmî belge"))));
     }));
   }

@@ -160,11 +160,24 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 
 /* ---------------------------------------------------------------- okul listesi */
 
-.bolumler { display: grid; grid-template-columns: 1fr 1.1fr 0.9fr 1fr 1.5fr; padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
+.bolumler { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
 .bolumler a { padding: 9px 2px; border-radius: 9px; color: var(--soluk); text-decoration: none; }
 .bolumler a[aria-current] { background: var(--kart); color: var(--yazi); font-weight: 600; }
-/* beş bölüm telefona sığsın diye sayı alt satırda */
+/* altı bölüm: telefonda iki sıra, geniş ekranda tek sıra; sayı alt satırda */
 .bolumler span { display: block; font-size: 12px; font-weight: 400; color: var(--soluk); font-variant-numeric: tabular-nums; }
+
+.ulke-listesi { margin: 12px 0; }
+.ulke-listesi > details { border-top: 1px solid var(--cizgi); }
+.ulke-listesi > details:last-child { border-bottom: 1px solid var(--cizgi); }
+.ulke-listesi summary { position: relative; display: grid; gap: 5px; padding: 12px 28px 12px 0; list-style: none; cursor: pointer; }
+.ulke-listesi summary::-webkit-details-marker { display: none; }
+.ulke-listesi summary::after { content: ""; position: absolute; right: 6px; top: 18px; width: 8px; height: 8px; border: solid var(--soluk); border-width: 0 2px 2px 0; rotate: 45deg; }
+.ulke-listesi [open] > summary::after { top: 22px; rotate: 225deg; }
+.ulke-listesi summary b { font-size: 16.5px; }
+.olcutler { margin: 0 0 10px; padding: 0; list-style: none; font-size: 14.5px; }
+.olcutler li { display: grid; grid-template-columns: 20px minmax(0, 1fr); padding: 2px 0; }
+.olcutler .tutar > :first-child { color: var(--yesil); font-weight: 700; }
+.olcutler .tutmaz, .olcutler .belirsiz { color: var(--soluk); }
 
 .suzgec { display: grid; gap: 8px; margin: 12px 0 4px; }
 .cipler { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -448,6 +461,7 @@ details > summary { list-style-position: outside; }
 /* ---------------------------------------------------------------- geniş ekran */
 
 @media (min-width: 900px) {
+  .bolumler { grid-template-columns: repeat(6, auto); }
   body { background: var(--zemin); }
   .ust, main, #uyarilar, .alt { width: min(1180px, 100% - 48px); margin-inline: auto; }
   .ust { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; }
