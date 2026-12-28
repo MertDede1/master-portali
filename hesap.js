@@ -206,7 +206,7 @@
   function zorluk(p, profil, yol) {
     if (p.engel) return { etiket: "uygun değil", neden: p.engel };
     const sira = p.bilgiler.prestij ? Number(p.bilgiler.prestij.deger) : null;
-    if (sira !== null && sira <= 10) return { etiket: "zor", neden: `QS'te ${sira}. sırada; ilk 10 herkes için zor` };
+    if (sira !== null && sira <= 10) return { etiket: "zor", neden: `${p.siralama || "QS"} listesinde ${sira}. sırada; ilk 10 herkes için zor` };
     const tutmayan = tutmayanSart(p, profil, yol);
     if (tutmayan) return { etiket: "zor", neden: tutmayan };
 
@@ -281,8 +281,8 @@
       const baslik = en_az === null ? `Sınıfın not ${TUR_ADI[sinif.tur]}: ${notYaz(sinif.ortalama)} (şart değil)`
         : gereken > en_az ? `Not ortalaman: en az ${notYaz(en_az)}, sınıfınki ${notYaz(gereken)}` : `Not ortalaman: ${notYaz(en_az)} ve üstü`;
       ekle("ortalama", "ortalama", baslik, [
-        en_az !== null && `En az ${notYaz(en_az)} istiyor.`, en_az === null && "Okul en az not yazmıyor; bu sayı şart değil.",
-        sart.ortalama.not && `${sart.ortalama.not}.`,
+        en_az !== null && `En az ${notYaz(en_az)} istiyor.`, en_az === null && !sart.ortalama.not && "Okul en az not yazmıyor; bu sayı şart değil.",
+        en_az !== null && sart.ortalama.not && `${sart.ortalama.not}.`,
         seninki ? (alinan ? `${seninki}, a${alinan}` : `${seninki}.`) : alinan && `A${alinan}`,
       ].filter(Boolean).join(" "), "Başvuruya kadar", sirasi("Güz 2030") - 0.1, en_az !== null || null,
       !not || not.sayi < gereken ? "yapilacak" : profil.ortalama === null ? "planinda" : "tamam",
@@ -341,7 +341,7 @@
     // Destek başvurusu, başvuru, mülakat
     const sonTarih = p.bilgiler.son_tarih && seninTarihin(p.bilgiler.son_tarih.deger);
     const basvuruSirasi = sonTarih ? tarihSirasi(sonTarih) : sirasi("Kış 2030-31") + 0.5;
-    if (p.destek && p.destek.son_tarih && p.bilgiler.son_tarih && p.destek.son_tarih !== p.bilgiler.son_tarih.deger) {
+    if (p.destek?.son_tarih && p.destek.son_tarih !== p.bilgiler.son_tarih?.deger) {
       const gun = seninTarihin(p.destek.son_tarih);
       ekle(`destek:${p.kimlik}`, "destek", "Destek için son tarih", "Asistanlık ya da burs için bu tarihe kadar başvur.",
         `${tarihYaz(gun)} (tahmin)`, tarihSirasi(gun), true);
@@ -533,7 +533,7 @@
       `${gerekli[kod] === "secmeli" ? yol.secmeliler[grup].ad : DERS_GEREKCESI[gerekli[kod]]}.`,
       istekler.length > 0 && `${istekler.length} program istiyor${zorunlu ? `, ${ekli(zorunlu)} zorunlu tutuyor` : ""}.`,
       acilan.length > 0 && `${acilan.slice(0, 3).join(", ")} için ön koşul.`,
-      aleks && `ALEKS'ten ${aleks.slice(6)} ve üstü almana bağlı.`,
+      aleks && (R.aleksGirildi(profil) ? "ALEKS sonucun bunun ön koşulunu karşılıyor." : `ALEKS'ten ${aleks.slice(6)} ve üstü almana bağlı.`),
       not && `${not}.`,
     ].filter(Boolean).join(" ");
   }
@@ -726,6 +726,19 @@
     }
   }
 
+  /** Saklanan bir metin var ama profile çevrilemiyor mu? Hiç kayıt yoksa false. */
+  function kayitBozuk(metin, yol) {
+    if (!metin) return false;
+    try {
+      const ham = JSON.parse(metin);
+      if (!ham || typeof ham !== "object" || Array.isArray(ham)) return true;
+      profilAyikla(ham, yol);
+      return false;
+    } catch {
+      return true;
+    }
+  }
+
   /** Kaydı öbür cihaza yapıştırılacak metne çevirir. */
   function tasiYaz(profil) {
     const baytlar = new TextEncoder().encode(JSON.stringify(profil));
@@ -884,7 +897,7 @@
 
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
-    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, tasiYaz, tasiOku,
+    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, kayitBozuk, tasiYaz, tasiOku,
     HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,
     kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki,
     YEDEK_SINIRI, yedekAdi, yedekKaydi, yedekEski, yedekOku, yedekOzeti, gelisimSatirlari, bugunDurumu };

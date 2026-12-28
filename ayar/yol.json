@@ -158,7 +158,7 @@
   "analiz": {"ad": "Matematiksel analiz", "dersler": ["MATH 4823"]}
  },
  "isler": [
-  {"id": "aleks-ilk", "donem": "Okuldan önce", "ad": "ALEKS'e kaydol, ilk denemeni evde yap", "ayrinti": "25 dolar artı vergi. Evdeki deneme yerleştirmede sayılmıyor, ama nerede olduğunu gösteriyor.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
+  {"id": "aleks-ilk", "donem": "Okuldan önce", "ad": "ALEKS'e kaydol, ilk denemeni evde yap", "ayrinti": "25 dolar artı işlem ücreti ve vergi. Evdeki deneme yerleştirmede sayılmıyor, ama nerede olduğunu gösteriyor.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
   {"id": "aleks-calis", "donem": "Okuldan önce", "ad": "ALEKS'in kendi derslerinde çalış, hedefin 76", "ayrinti": "İkinci denemeden önce en az 8 saat, üçüncü ve dördüncüden önce 5'er saat çalışman şart. İki deneme arasında 48 saat bekleniyor. Toplam dört hakkın var, birini okuldaki sınava sakla.", "kaynak": "https://www.latech.edu/admissions/testing-and-advanced-placement.php"},
   {"id": "uluslararasi-ofis", "donem": "Okuldan önce", "ad": "Uluslararası ofise yaz çeyreğini sor", "ayrinti": "F-1 öğrencisi baharda başlarsa ilk yazında da tam zamanlı okumak zorunda olabiliyor. Öyleyse Yaz 2027'de en az 8 kredi gerekir.", "kaynak": "https://studyinthestates.dhs.gov/2015/08/questions-designated-school-officials-can-f-student-take-classes-summer"},
   {"id": "danisman-gunu", "donem": "Okuldan önce", "gun": "2027-03-08", "ad": "8 Mart 2027: danışman günü", "ayrinti": "Şunları sor: Calculus I'e ALEKS sonucundan sonra nasıl kaydolacaksın, ALEKS'ten gelen MATH 1013 kredisi MATH 1023'ün yerine geçiyor mu, Calculus alınca MATH 1253 yine gerekiyor mu, yazın hangi dersler açılıyor."},

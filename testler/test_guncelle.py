@@ -472,5 +472,25 @@ class YeniRapor(unittest.TestCase):
         self.assertIsNone(guncelle.rapor_yili("Class of 2027 profile: average GPA 3.6", tarif))
 
 
+class OkunduGunu(unittest.TestCase):
+    def test_siteye_okundugu_gun_ve_kur_kaynagi_gider(self):
+        bilgiler = {"guncellendi": "2026-12-27", "programlar": {}, "okundu": {"abd_maaslari": "2026-12-20"}}
+        site = guncelle.portal_hazirla({}, bilgiler, [])
+        self.assertEqual(site["okundu"]["abd_maaslari"], "2026-12-20")
+        self.assertEqual(site["kur_kaynagi"], guncelle.RESMI["kurlar"][1])
+
+
+class CeptenDegisimi(unittest.TestCase):
+    def test_cok_degisen_cepten_eskisini_korur(self):
+        self.assertEqual(guncelle.kabul_et("cepten", "20000 USD", "21000 USD"), ("21000 USD", "tamam"))
+        self.assertEqual(guncelle.kabul_et("cepten", "20000 USD", "40000 USD"), ("20000 USD", "kontrol"))
+        self.assertEqual(guncelle.kabul_et("cepten", "20000 USD", "5000 USD"), ("20000 USD", "kontrol"))
+        self.assertEqual(guncelle.kabul_et("cepten", "20000 USD", "20000 EUR"), ("20000 USD", "kontrol"))
+
+    def test_sifirdan_degisim_bolme_hatasi_vermez(self):
+        self.assertEqual(guncelle.kabul_et("cepten", "0 USD", "5000 USD"), ("0 USD", "kontrol"))
+        self.assertEqual(guncelle.kabul_et("cepten", "0 USD", "0 USD"), ("0 USD", "tamam"))
+
+
 if __name__ == "__main__":
     unittest.main()

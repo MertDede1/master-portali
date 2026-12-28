@@ -299,11 +299,11 @@ def kabul_et(bilgi, eski, yeni):
         return eski, "kontrol"
     if eski is None or eski == yeni:
         return yeni, "tamam"
-    if bilgi == "ucret":
+    if bilgi in ("ucret", "cepten"):
         eski_sayi, eski_para = eski.split()
         yeni_sayi, yeni_para = yeni.split()
-        fark = abs(int(yeni_sayi) - int(eski_sayi)) / int(eski_sayi)
-        if eski_para != yeni_para or fark > EN_COK_UCRET_DEGISIMI:
+        fark = abs(int(yeni_sayi) - int(eski_sayi))
+        if eski_para != yeni_para or fark > EN_COK_UCRET_DEGISIMI * int(eski_sayi):
             return eski, "kontrol"
     if bilgi == "son_tarih" and yeni < eski:
         return eski, "kontrol"
@@ -602,7 +602,8 @@ def portal_hazirla(programlar, bilgiler, degisenler):
         liste.append(site)
     return {"guncellendi": bilgiler["guncellendi"], "kurlar": bilgiler.get("kurlar"), "programlar": liste,
             "yol": json_oku(YOL), "izin": json_oku(IZIN), "abd_kurallari": bilgiler.get("abd_kurallari", [])[:6],
-            "degisenler": degisenler, "okunamayan": uzun_suredir_okunamayan(bilgiler)}
+            "degisenler": degisenler, "okunamayan": uzun_suredir_okunamayan(bilgiler),
+            "okundu": bilgiler.get("okundu", {}), "kur_kaynagi": RESMI["kurlar"][1]}
 
 
 def main():

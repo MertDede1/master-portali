@@ -11,7 +11,9 @@
   const bul = (kimlik) => document.getElementById(kimlik);
 
   if (!PORTAL) {
-    bul("ekran").textContent = "Veri dosyası açılamadı: veri/portal.js. guncelle.py'yi yeniden çalıştır.";
+    bul("ekran").textContent = location.protocol.startsWith("http")
+      ? "Portalın bilgileri yüklenemedi. Kayıtların silinmedi. İnternet bağlantını kontrol edip sayfayı yenile; yine olmazsa biraz sonra yeniden dene."
+      : "Portalın bilgileri yüklenemedi. Kayıtların silinmedi. \"Portalı güncelle\" dosyasına çift tıklayıp bu sayfayı yeniden aç.";
     return;
   }
 
@@ -28,7 +30,71 @@
     }
   }
 
+  const BOZUK = "master-portali-bozuk";   // okunamayan kayıt burada saklanır
+  let ayrilamayan = null;                 // kopyası alınamayan okunamayan metin
+  let silinecek = false;                  // "Eski metni sil" bir kez basıldı mı
+
+  function bozuguAyir(metin) {
+    if (!H.kayitBozuk(metin, PORTAL.yol)) return;
+    try {
+      const eski = localStorage.getItem(BOZUK);
+      if (!eski?.includes(metin)) localStorage.setItem(BOZUK, eski ? `${eski}\n\n${metin}` : metin);
+      ayrilamayan = null;
+    } catch {
+      ayrilamayan = metin;
+    }
+  }
+
+  function bozukOku() {
+    if (ayrilamayan !== null) return ayrilamayan;
+    try {
+      return localStorage.getItem(BOZUK);
+    } catch {
+      return null;
+    }
+  }
+
+  /** Uyarının içi: açıklama, kopyalanacak metin ve iki adımlı silme. */
+  function bozukParcalari(metin) {
+    const alan = document.createElement("textarea");
+    alan.rows = 3;
+    alan.readOnly = true;
+    alan.setAttribute("aria-label", "Okunamayan kayıt metni");
+    alan.textContent = metin;
+    alan.addEventListener("focus", () => alan.select());
+    const yenile = () => {
+      uyarilariCiz();
+      bul("uyarilar").querySelector('[data-anahtar="bozuk-sil"]')?.focus();
+    };
+    const sil = () => {
+      if (silinecek) {
+        try {
+          localStorage.removeItem(BOZUK);
+          ayrilamayan = null;
+          kayitSakla();
+          u.bildir("Eski metin silindi.");
+        } catch {
+          u.bildir("Silinemedi.");
+        }
+      }
+      silinecek = !silinecek;
+      yenile();
+    };
+    const kopyala = async () => u.bildir(await Ekranlar.panoyaKopyala(alan) ? "Metin kopyalandı." : "Metin seçildi. Kopyala deyip bir yere yapıştır.");
+    return [ayrilamayan === null
+      ? "Bu cihazdaki kaydın okunamadı. Eski metin ayrıca saklanıyor. Kopyalayıp güvenli bir yere yapıştır; içinde notun da olabilir."
+      : "Bu cihazdaki kaydın okunamadı ve kopyasını saklayamadım. Üstüne yazmamak için değişikliklerin kaydedilmiyor. Metni kopyala.",
+    alan, Ekranlar.dugme("Metni kopyala", kopyala), " ",
+    Ekranlar.dugme(silinecek ? "Evet, kalıcı olarak sil" : "Eski metni sil", sil, { "data-anahtar": "bozuk-sil" }), " ",
+    ...(silinecek ? [Ekranlar.dugme("Vazgeç", () => { silinecek = false; yenile(); })] : [])];
+  }
+
   function kayitSakla() {
+    if (ayrilamayan !== null) bozuguAyir(ayrilamayan);
+    if (ayrilamayan !== null) {           // kopyası yokken eski metnin üstüne yazma
+      kayitTutuluyor = false;
+      return;
+    }
     try {
       localStorage.setItem(KAYIT, JSON.stringify(u.profil));
       kayitTutuluyor = true;
@@ -51,13 +117,16 @@
 
   PORTAL.yol.bugun = bugun();       // rota.js başlamış çeyreğe ders önermesin
 
+  const ilkKayit = kayitGetir();
+  bozuguAyir(ilkKayit);             // ilk değişiklikten önce
+
   // ---------------------------------------------------------------- uygulama
 
   /* Ekranlara verilen tek nesne. Her şey buradan okunur, buradan değiştirilir. */
   const u = {
     portal: PORTAL,
     programlar: PORTAL.programlar,
-    profil: H.kayitOku(kayitGetir(), PORTAL.yol),
+    profil: H.kayitOku(ilkKayit, PORTAL.yol),
     bugun: PORTAL.yol.bugun,
     depo: depoAdresi(),
     genis: window.matchMedia("(min-width: 900px)"),
@@ -65,7 +134,7 @@
     gorunum: {                      // sayfa kapanınca unutulan seçimler
       hedef: { ulke: "", alan: "", ara: "", sira: "puan", ters: false },
       garanti: { ulke: "", alan: "", ara: "" },
-      agirlikAcik: false, acikDonemler: null, acik: new Set(), oneriAlani: "", deneme: {},
+      agirlikAcik: false, acikDonemler: null, acik: new Set(), oneriAlani: "", deneme: {}, donus: {},
     },
 
     /** Yıldızlı programlar. Listeden çıkmış bir program kayıtta kalsa da burada görünmez. */
@@ -150,10 +219,13 @@
       else sekme.removeAttribute("aria-current");
     }
     const ilk = acikEkran === null;
-    acikEkran = null;               // çizerken oluşan kaydırma kaydedilmesin
-    u.gorunum.yedekAdayi = null;    // onaylamadığın yedek dosyası ekran değişince unutulur
-    ciz();
+    const onceki = acikEkran?.split("/")[0];
     const yer = `${ekran}/${alt}`;
+    // Bugün'den açılan ekranın geri bağlantısı Bugün'e döner. Okul ayrıntısından geri gelince bu unutulmaz.
+    if (onceki !== "okul") u.gorunum.donus[yer] = onceki === "bugun";
+    acikEkran = null;               // çizerken oluşan kaydırma kaydedilmesin
+    u.gorunum.yedekAdayi = u.gorunum.tasimaAdayi = null;    // onaylamadığın yedek ya da metin ekran değişince unutulur
+    ciz();
     window.scrollTo(0, ekran === "okul" || ekran === "ceyrek" ? 0 : kaydirma[yer] || 0);
     if (yer === "profilim/yedek") document.querySelector(".yedek").scrollIntoView();      // Bugün'deki yedek işi buraya getirir
     acikEkran = yer;
@@ -198,11 +270,15 @@
     if (!kayitTutuluyor) {
       uyarilar.push(["Tarayıcın bu sayfanın kayıt tutmasına izin vermiyor. İşaretlediklerin sayfa kapanınca silinir."]);
     }
+    const bozuk = bozukOku();
+    if (bozuk) uyarilar.push(bozukParcalari(bozuk));
     if (gecen > 14) {
       const son = `Son güncelleme ${H.tarihYaz(PORTAL.guncellendi)}.`;
       uyarilar.push(u.depo
         ? [`Otomatik güncelleme durmuş. ${son} `, Ekranlar.dis(`${u.depo}/actions`, "GitHub'da yeniden aç")]
-        : [`Bu kopya ${gecen} gündür yenilenmedi. ${son} "Portalı güncelle" dosyasına çift tıkla.`]);
+        : location.protocol.startsWith("http")
+          ? [`Buradaki bilgiler ${gecen} gündür yenilenmedi. ${son} Başvurmadan önce ücret ve tarihleri okulun sayfasından doğrula.`]
+          : [`Bu kopya ${gecen} gündür yenilenmedi. ${son} "Portalı güncelle" dosyasına çift tıkla.`]);
     }
     const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
     const uygulamaGibi = navigator.standalone || window.matchMedia("(display-mode: standalone)").matches;
@@ -235,6 +311,7 @@
   window.addEventListener("scroll", () => { if (acikEkran) kaydirma[acikEkran] = window.scrollY; }, { passive: true });
   window.addEventListener("storage", (olay) => {   // başka sekmede değişen kayıt burada da görünsün
     if (olay.key !== KAYIT) return;
+    bozuguAyir(olay.newValue);
     u.profil = H.kayitOku(olay.newValue, PORTAL.yol);
     bul("bildirim").hidden = true;
     ciz();

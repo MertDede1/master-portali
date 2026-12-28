@@ -227,7 +227,9 @@ test("ön koşulu eksik ya da geç kalan derste uyarı çıkar, tamam olunca kal
   assert.match(uyarilar(ters, "Yaz 2027", "MATH 2423"), /Önce MATH 2413 gerekiyor.*Güz 2027/);
   assert.equal(uyarilar(profil({ rota: { "Bahar 2027": ["MATH 2413"], "Yaz 2027": ["MATH 2423"] } }), "Yaz 2027", "MATH 2423"), "");
   assert.equal(uyarilar(profil({ rota: { "Yaz 2027": ["MATH 2423"] }, tamam: isaretli(["MATH 2413"]) }), "Yaz 2027", "MATH 2423"), "");
-  assert.equal(uyarilar({ ...ters, tamam: isaretli(["MATH 2423"]) }, "Yaz 2027", "MATH 2423"), "");       // bitmiş derse uyarı olmaz
+  const bitmis = { ...ters, tamam: isaretli(["MATH 2423"]) };
+  assert.match(uyarilar(bitmis, "Yaz 2027", "MATH 2423"), /^Bu dersi bitirdin/);                  // çeyrek daha başlamadı
+  assert.equal(uyarilar(bitmis, "Yaz 2027", "MATH 2423", { ...YOL, bugun: "2027-06-20" }), "");     // başlamış çeyrekte uyarı yok
 });
 
 test("Calculus I için ALEKS sonucu ya da Precalculus aranır", () => {
@@ -349,4 +351,18 @@ test("bitirdiğin seçmeli rotadan çıkınca adı ve notu durur", () => {
   const sonra = R.rotayaKoy(pr, "EK1", null, YOL);
   assert.deepEqual(sonra.rota, {});
   assert.deepEqual([sonra.dersAdi, sonra.tamam, sonra.notlar], [{ EK1: "HIST 1013" }, { EK1: true }, { EK1: "A" }]);
+});
+
+// ------------------------------------------------------------------ sınav işleri
+
+test("GRE notu girilince sınav işleri kendiliğinden tamam, silinince açılır; kayda yazılmaz", () => {
+  const sinavIsi = (pr, id) => R.donemler(pr, YOL).flatMap((d) => d.isler).find((i) => i.id === id);
+  const notlu = profil({ gre: 160 });
+  for (const id of ["sinav-calis", "sinav"]) {
+    assert.equal(sinavIsi(notlu, id).bitti, true, id);
+    assert.match(sinavIsi(notlu, id).kendiliginden, /160/, id);
+    assert.equal(sinavIsi(profil(), id).bitti, false, id);
+  }
+  assert.deepEqual(notlu.adimlar, {});
+  assert.equal(sinavIsi(profil({ adimlar: { sinav: true } }), "sinav").bitti, true);      // eski işaret durur
 });

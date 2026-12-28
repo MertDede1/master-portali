@@ -338,7 +338,9 @@ input.durak { cursor: pointer; }
 .baska .secim { flex: 1; height: 40px; }
 .rota-gerek .r { align-items: center; padding: 8px 0; border-top: 1px solid var(--cizgi); font-size: 14.5px; }
 .rota-gerek li:first-child { border-top: 0; }
-.rota-gerek .r .secim { width: 138px; }
+.rota-gerek .r { flex-wrap: wrap; }              /* uzun çeyrek adı sığmazsa kutu alt satıra geçer */
+.rota-gerek .r > span { flex: 1 1 8rem; }
+.rota-gerek .r .secim { width: auto; max-width: 100%; margin-left: auto; }
 .rota-hedef summary small { font-weight: 400; }
 .rota-hedef > details { margin-left: 16px; }          /* ok işareti kutunun kenarına binmesin */
 .rota-hedef > details > :not(summary) { margin-left: -16px; padding-top: 6px; }
@@ -400,6 +402,9 @@ textarea { display: block; width: 100%; margin: 6px 0; padding: 10px; border: 1p
 .belgeler li { padding: 10px 0; border-top: 1px solid var(--cizgi); }
 .belgeler li:first-child { border-top: 0; }
 .alt a { display: inline-block; padding: 8px 0; }
+.alt summary { padding: 8px 0; }
+.alt li { padding: 3px 0; max-width: 68ch; }
+.isaret { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 6px; font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; }
 .bugun-isler a { display: block; padding: 4px 0; font-weight: 600; }
 .yedek > p { margin-top: 8px; }
 .yedek h3 { margin-top: 14px; }
@@ -486,6 +491,20 @@ details > summary { list-style-position: outside; }
   .tablo .sehir { display: none; }
   .tablo th, .tablo td { padding-inline: 7px; }
 }
+
+/* Telefon: arama kendi satırında; seçim kutuları yazısı kadar yer alır, sığmazsa alt alta geçer. */
+@media (max-width: 899px) {
+  .secimler { flex-wrap: wrap; }
+  .secimler input { flex: 1 1 100%; }
+  .secimler select { flex: 1 1 auto; max-width: 100%; }
+  .baska { flex-wrap: wrap; }
+  .baska .secim { flex: 1 1 100%; }
+}
+/* 16 pikselin altında iPhone ekranı büyütüyor; telefon yan tutulunca da geçerli. */
+@media (max-width: 899px), (pointer: coarse) {
+  .secimler select, .secim, .ders select { font-size: 16px; }
+}
+.is input:disabled { opacity: 0.6; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -45,9 +45,9 @@
    },
    "son_tarih": {
     "deger": "2027-01-27",
-    "yil": "Mart 2028 girişi, 2. tur",
+    "yil": "Ocak 2028 girişi, 2. tur",
     "kaynak": "https://mfe.haas.berkeley.edu/admissions",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -131,9 +131,9 @@
   "bocconi-finance": {
    "ise_girme": {
     "deger": "95.3 / 12 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.unibocconi.it/en/programs/master-science/finance",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -195,9 +195,9 @@
   "bu-msba": {
    "ise_girme": {
     "deger": "96 / 6 ay",
-    "yil": "üç yılın ortalaması",
+    "yil": "üç yılın ortalaması; yılı yazmıyor",
     "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -442,9 +442,9 @@
   "cmu-mscf": {
    "ise_girme": {
     "deger": "100 / 3 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.cmu.edu/mscf/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -717,17 +717,17 @@
   "emlyon-dsai": {
    "ise_girme": {
     "deger": "96.4 / 6 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
    "maas": {
     "deger": "57000 EUR ortalama",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -1170,9 +1170,9 @@
   "hec-mif": {
    "maas": {
     "deger": "103000 EUR ortalama",
-    "yil": "2024 sıralamasındaki sınıf",
+    "yil": "2025 mezuniyet anketi",
     "kaynak": "https://www.hec.edu/en/master-s-programs/master-international-finance",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -1215,9 +1215,9 @@
    },
    "ise_girme": {
     "deger": "92.06 / 6 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/career-path/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2076,9 +2076,9 @@
    },
    "maas": {
     "deger": "108113 USD ortalama",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.mccormick.northwestern.edu/machine-learning-data-science/overview/career-internship-report.html",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2152,17 +2152,17 @@
   "pennstate-msba": {
    "ise_girme": {
     "deger": "76 / 6 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "2025 mezunları",
     "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/mban-business-analytics/program-details/tuition-aid",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
    "maas": {
     "deger": "83000 USD ortalama",
-    "yil": "son açıklanan sınıf",
+    "yil": "2025 mezunları",
     "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/mban-business-analytics/program-details/tuition-aid",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2223,9 +2223,9 @@
   "princeton-mfin": {
    "ise_girme": {
     "deger": "100 / mezuniyette",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/recruiting-career-development-and-job-placements/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2297,7 +2297,7 @@
   "purdue-msbaim": {
    "ise_girme": {
     "deger": "92 / 6 ay",
-    "yil": "üç yılın ortalaması",
+    "yil": "üç yılın ortalaması; yılı yazmıyor",
     "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/outcomes.php",
     "bakildi": "2026-12-28",
     "durum": "tamam",
@@ -2305,7 +2305,7 @@
    },
    "maas": {
     "deger": "113000 USD ortalama",
-    "yil": "üç yılın ortalaması",
+    "yil": "üç yılın ortalaması; yılı yazmıyor",
     "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/outcomes.php",
     "bakildi": "2026-12-28",
     "durum": "tamam",
@@ -2351,9 +2351,9 @@
   "rsm-bam": {
    "ise_girme": {
     "deger": "96 / 6 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.rsm.nl/education/master/msc-programmes/mscba-business-analytics-management/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2462,9 +2462,9 @@
   "stgallen-mbf": {
    "ise_girme": {
     "deger": "100 / 3 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.unisg.ch/en/studying/programmes/master/banking-and-finance-mbf/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2556,9 +2556,9 @@
   "trinity-msba": {
    "ise_girme": {
     "deger": "79 / 9 ay",
-    "yil": "son açıklanan sınıf",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/careers-and-development/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2659,9 +2659,9 @@
    },
    "ise_girme": {
     "deger": "94 / 3 ay",
-    "yil": "Son mezunlar",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -2744,9 +2744,9 @@
   "ubc-mds": {
    "ise_girme": {
     "deger": "87 / 6 ay",
-    "yil": "Tarihi yazmıyor, okulun tanıtım sayfası",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://masterdatascience.ubc.ca/programs",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -3300,17 +3300,17 @@
    },
    "ise_girme": {
     "deger": "90 / 6 ay",
-    "yil": "Yaklaşık, okulun sayfası",
+    "yil": "yaklaşık; yılı yazmıyor",
     "kaynak": "https://haslam.utk.edu/haslam-msbai/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
    "maas": {
     "deger": "87563 USD ortanca",
-    "yil": "Okulun sayfası",
+    "yil": "yılı yazmıyor",
     "kaynak": "https://haslam.utk.edu/haslam-msbai/",
-    "bakildi": "2026-12-27",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -3427,17 +3427,17 @@
    },
    "ise_girme": {
     "deger": "92 / 6 ay",
-    "yil": "son açıklanan sınıf",
-    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
-    "bakildi": "2026-12-27",
+    "yil": "yılı yazmıyor",
+    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/career-services-msba/",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
    "maas": {
     "deger": "106000 USD ortalama",
-    "yil": "son açıklanan sınıf",
-    "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
-    "bakildi": "2026-12-27",
+    "yil": "2023 mezunları",
+    "kaynak": "https://foster.uw.edu/graduate-programs/specialized-masters-programs/",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },

@@ -98,7 +98,8 @@ const destekKutusu = (p) => sinifli(Ekranlar.ayrinti(uygulama(profil(), [p]), p.
 test("3: destek kutusunda bilinmeyen ücret 'bilinmiyor', kaynak ve tarih uydurulmaz", () => {
   const metin = yazi(destekKutusu(destekli()));
   assert.match(metin, /Destekle okul ücretibilinmiyor/);
-  assert.doesNotMatch(metin, /Ücretin kaynağı|Son kontrol/);
+  assert.doesNotMatch(metin, /Ücretin kaynağı/);
+  assert.strictEqual(metin.match(/Son kontrol/g).length, 1);      // yalnızca desteğin kendi kaynağı
 });
 
 // ---------------------------------------------------------------- 4
@@ -456,4 +457,177 @@ test("Bugün: kesin tarihi olmayan çeyrek 'yaklaşık' yazar", () => {
   const u = uygulama(profil());
   u.bugun = "2030-09-15";
   assert.match(yazi(Ekranlar.bugun(u)), /yaklaşık Eylül 2030/);
+});
+
+// ---------------------------------------------------------------- bilgi yazıları
+const yeniBilgi = (deger, durum = "tamam") => ({ deger, yil: "2027", kaynak: "https://ornek.edu", bakildi: "2026-12-27", durum, neden: "Sayfa açılmadı" });
+const yeniAyrinti = (p, u = uygulama(profil(), [p])) => Ekranlar.ayrinti(u, p.kimlik);
+
+test("Sayılar: bilinmeyen ücret, işe girme ve maaşın adı doğru", () => {
+  const metin = yazi(yeniAyrinti(program()));
+  assert.match(metin, /Okul ücretibilinmiyor/);
+  assert.match(metin, /İşe girmeaçıklanmamış/);
+  assert.match(metin, /Maaşaçıklanmamış/);
+});
+
+test("ALEKS: sınav işaretlenince hedef, sonuç olarak yazılır", () => {
+  const once = yazi(Ekranlar.yolHaritam(uygulama(profil())));
+  assert.match(once, /ALEKS hedefin/);
+  assert.match(once, /o sonucu alırsan/);
+  const sonra = yazi(Ekranlar.yolHaritam(uygulama(profil({ adimlar: { "aleks-okul": true } }))));
+  assert.match(sonra, /ALEKS sonucundan \(76 ve üstü\) 3 kredi daha geliyor/);
+  assert.doesNotMatch(sonra, /o sonucu alırsan|ALEKS hedefi/);
+});
+
+test("en az not şartı olmadığı cümlesi okul ayrıntısında bir kez", () => {
+  const p = program({
+    sinif: { kaynaklar: ["https://ornek.edu"], yil: "2026", bakildi: "2026-12-27", ortalama: 3.7, tur: "ortalama" },
+    sartlar: { ortalama: { en_az: null, not: "Okul en az ortalama şartı koymuyor", kaynak: null } },
+  });
+  assert.strictEqual(yazi(yeniAyrinti(p)).match(/en az (not yazmıyor|ortalama şartı koymuyor)/g).length, 1);
+});
+
+test("kontrol ve eski değer kartta, tabloda ve öneride işaretli; geçmiş tarih senin yılınla", () => {
+  const p = program({ siralama: "QS finans", bilgiler: { prestij: yeniBilgi("30"), ucret: yeniBilgi("50000 USD", "kontrol"),
+    ise_girme: yeniBilgi("92 / 6 ay", "eski"), son_tarih: yeniBilgi("2026-12-01") } });
+  for (const genis of [false, true]) {
+    const agac = Ekranlar.okullar(uygulama(profil(), [p], genis), "hedef");
+    assert.strictEqual(sinifli(agac, "isaret").length, 2);
+    assert.match(yazi(agac), /finans/);
+    assert.match(yazi(agac), /6 ay içinde/);
+    assert.match(yazi(agac), /1 Aralık 2030/);
+    assert.match(yazi(agac), /tahmin/);
+    assert.match(yazi(agac), /Yıl ve kaynak için programa dokun/);
+    assert.doesNotMatch(yazi(agac), /geçti/);
+  }
+  assert.strictEqual(sinifli(Ekranlar.profilim(uygulama(profil(), [p])), "isaret").length, 1);      // öneri kartında ücret
+});
+
+test("telefonda sıralama kutusu seçili sıralamayı doğru gösterir", () => {
+  for (const sira of ["son_tarih", "okul"]) {
+    const u = uygulama(profil(), [program()]);
+    u.gorunum.hedef.sira = sira;
+    const kutu = dugmeBul(Ekranlar.okullar(u, "hedef"), "hedef:sira");
+    assert.deepStrictEqual(kutu.children.filter((o) => "selected" in o.attrs).map((o) => o.attrs.value), [sira]);
+  }
+});
+
+test("ülke ve çalışma izni ağırlığı dört sabit puanı yazar", () => {
+  const u = uygulama(profil(), [program()]);
+  u.gorunum.agirlikAcik = true;
+  const metin = yazi(Ekranlar.okullar(u, "hedef"));
+  assert.match(metin, /Ülke ve çalışma izni/);
+  assert.match(metin, /100.*70.*60.*30/);
+});
+
+test("kur tarihi, kur kaynağı ve maaş verisinin okunduğu gün görünür", () => {
+  const p = program({ bilgiler: { ucret: yeniBilgi("20000 EUR") }, abd_maasi: { deger: 80000, alan: "5213", okul: 1 } });
+  const u = uygulama(profil(), [p]);
+  Object.assign(u.portal, { kurlar: { tarih: "2026-12-24", EUR: 1, USD: 1.07 }, kur_kaynagi: "https://www.ecb.europa.eu/kur",
+    okundu: { abd_maaslari: "2026-12-20" } });
+  const metin = yazi(yeniAyrinti(p, u));
+  assert.match(metin, /24 Aralık 2026 tarihli kurla/);
+  assert.match(metin, /ecb\.europa\.eu/);
+  assert.match(metin, /Verinin okunduğu gün: 20 Aralık 2026/);
+});
+
+test("Değişenler: eski değer ve boş kontrol listesi doğru anlatılır", () => {
+  const u = uygulama(profil(), [program({ bilgiler: { ucret: yeniBilgi("50000 USD", "eski") } })]);
+  Object.assign(u.portal, { degisenler: [], abd_kurallari: [] });
+  const metin = yazi(Ekranlar.degisenler(u));
+  assert.match(metin, /13 aydır yenilenmemiş/);
+  assert.match(metin, /Kontrol bekleyen bilgi yok/);
+  assert.doesNotMatch(metin, /bütün bilgiler yerindeydi|Elle girilmiş/);
+});
+
+// ---------------------------------------------------------------- form ve sağlamlık
+const canliUygulama = (ek = {}) => {
+  const u = uygulama(profil(ek));
+  u.degistir = (yeni) => { u.profil = { ...u.profil, ...yeni }; };
+  u.bildir = (_, geriAl) => { u.geriAl = geriAl; };
+  return u;
+};
+const metinGetir = (u, metin) => {
+  const agac = Ekranlar.profilim(u);
+  dugmeBul(agac, "tasi-metin").value = metin;
+  dugmeBul(agac, "tasi-getir").olaylar.click({});
+  return Ekranlar.profilim(u);
+};
+
+test("Getir onay ister; onaydan sonra geri alma sayfada durur", () => {
+  const u = canliUygulama({ ortalama: 2.5 });
+  const once = u.profil;
+  const gelen = profil({ tamam: { "ENGL 1013": true } });
+  const agac = metinGetir(u, H.tasiYaz(gelen));
+  assert.strictEqual(u.profil, once);
+  assert.match(yazi(agac), /Metinde ne var/);
+  assert.match(yazi(agac), /0 kapanan çeyrek, 1 biten ders/);
+  dugmeBul(agac, "tasi-yukle").olaylar.click({});
+  assert.deepStrictEqual(u.profil, gelen);
+  dugmeBul(Ekranlar.profilim(u), "tasi-geri").olaylar.click({});
+  assert.deepStrictEqual(u.profil, once);
+});
+
+test("Getir: Vazgeç ve bozuk metin kayda dokunmaz", () => {
+  const u = canliUygulama({ ortalama: 2.5 });
+  const once = u.profil;
+  dugmeBul(metinGetir(u, H.tasiYaz(profil())), "tasi-vazgec").olaylar.click({});
+  assert.strictEqual(dugmeBul(Ekranlar.profilim(u), "tasi-yukle"), undefined);
+  assert.strictEqual(dugmeBul(metinGetir(u, "merhaba"), "tasi-yukle"), undefined);
+  assert.strictEqual(u.profil, once);
+});
+
+test("hedef ortalama Temizle ile girilmemişe döner", () => {
+  const u = canliUygulama({ hedef: 3.6 });
+  dugmeBul(Ekranlar.profilim(u), "hedef-temizle").olaylar.click({});
+  assert.strictEqual(u.profil.hedef, null);
+  assert.strictEqual(dugmeBul(Ekranlar.profilim(u), "hedef-temizle"), undefined);
+});
+
+test("Şöyle olursa: sınırın altındaki not ve GRE için kaydırıcı aşağı iner", () => {
+  const agac = Ekranlar.soyleOlursa(uygulama(profil({ ortalama: 2.1, gre: 138 })));
+  assert.strictEqual(dugmeBul(agac, "dene:gre").attrs.min, "138");
+  assert.ok(Number(dugmeBul(agac, "dene:ortalama").attrs.min) <= 2.1);
+  assert.strictEqual(dugmeBul(Ekranlar.soyleOlursa(uygulama(profil())), "dene:gre").attrs.min, "145");
+});
+
+test("Yol haritam: GRE'den tamam olan iş işaretlenemez ve nedeni yazar", () => {
+  const u = uygulama(profil({ gre: 160 }));
+  u.gorunum.acikDonemler = new Set(["Bahar 2030", "Yaz 2030"]);
+  const agac = Ekranlar.yolHaritam(u);
+  for (const id of ["sinav-calis", "sinav"]) {
+    const kutu = dugmeBul(agac, `is:${id}`);
+    assert.ok("checked" in kutu.attrs && "disabled" in kutu.attrs, id);
+  }
+  assert.match(yazi(agac), /GRE notundan \(160\)/);
+});
+
+test("bütün ağırlıklar 0 ise 'puan yok' yerine nedeni yazar", () => {
+  const sayi = (deger) => ({ deger, yil: "2027", kaynak: "https://ornek.edu", bakildi: "2026-12-27", durum: "tamam" });
+  const p = program({ bilgiler: { prestij: sayi("30"), ucret: sayi("50000 USD") } });
+  const agac = Ekranlar.okullar(uygulama(profil({ agirlik: { ise_girme: 0, prestij: 0, uygunluk: 0, ucret: 0 } }), [p]), "hedef");
+  assert.match(yazi(agac), /ağırlıklar 0/);
+  assert.match(yazi(agac), /Bütün ağırlıklar 0 olduğu için/);
+  assert.doesNotMatch(yazi(agac), /puan yok/);
+});
+
+test("Bugün'den gelindiyse geri bağlantısı Bugün'e döner", () => {
+  const adres = (agac, anahtar) => dugmeBul(agac, anahtar).attrs.href;
+  const u = kapatan();
+  assert.strictEqual(adres(Ekranlar.gelisimim(u), "gelisim-geri"), "#profilim");
+  assert.strictEqual(adres(ekran(u), "kapanis-geri"), "#yol");
+  u.gorunum.donus = { "gelisimim/": true, "ceyrek/Bahar 2027": true };
+  assert.strictEqual(adres(Ekranlar.gelisimim(u), "gelisim-geri"), "#bugun");
+  assert.strictEqual(adres(ekran(u), "kapanis-geri"), "#bugun");
+});
+
+test("başvuru turu tahminin yanında, bilinmeyen tarih 'bilinmiyor'; ALEKS'te sayılan sonuç işin altında yazar", () => {
+  const p = program({ bilgiler: { son_tarih: { ...yeniBilgi("2027-01-13"), yil: "2027 girişi, 2. tur" } } });
+  for (const genis of [false, true]) {
+    assert.match(yazi(Ekranlar.okullar(uygulama(profil(), [p], genis), "hedef")), /13 Ocak 2031.*tahmin, 2\. tur/);
+    assert.match(yazi(Ekranlar.okullar(uygulama(profil(), [program()], genis), "hedef")), /bilinmiyor/);
+  }
+  const u = uygulama(profil({ adimlar: { "aleks-okul": true } }));
+  u.gorunum.acikDonemler = new Set(["Bahar 2027"]);
+  assert.match(yazi(Ekranlar.yolHaritam(u)), /Sayılan sonuç: 76 ve üstü/);
 });

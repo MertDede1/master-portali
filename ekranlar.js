@@ -79,6 +79,12 @@ window.Ekranlar = (function () {
   const YILDIZ = "M12 3.4l2.65 5.4 5.95.85-4.3 4.2 1 5.9L12 16.95 6.7 19.75l1-5.9-4.3-4.2 5.95-.85z";
   const GERI = "M15 5l-7 7 7 7";
 
+  /** Bugün'den gelindiyse geri bağlantısı Bugün'e döner. u.gorunum.donus uygulama.js'te tutulur. */
+  function geriBaglantisi(u, yer, adres, ad, anahtar) {
+    const bugune = u.gorunum.donus?.[yer];
+    return e("a", { class: "geri", href: bugune ? "#bugun" : adres, "data-anahtar": anahtar }, simge(GERI, 20), bugune ? "Bugün" : ad);
+  }
+
   /** Okulun logosu. Logo yoksa ya da açılmazsa baş harfleri görünür. */
   function logo(p, buyuk) {
     const kutu = e("span", { class: buyuk ? "logo buyuk" : "logo", "aria-hidden": "true" });
@@ -99,6 +105,10 @@ window.Ekranlar = (function () {
   const zorlukHapi = (zorluk) => hap(zorluk.etiket, ZORLUK_RENGI[zorluk.etiket] || "gri");
   const zorluguBelli = (zorluk) => zorluk.etiket in ZORLUK_RENGI;      // "bilgi yok" gibi etiketler telefonda yer tutmasın
 
+  /** Bütün ağırlıklar 0 ise hiçbir programa puan verilemez; "yok" yerine bunu söyleriz. */
+  const agirliksiz = (u) => Object.values(u.profil.agirlik).every((a) => a === 0);
+  const puanYok = (u, yoksa) => (agirliksiz(u) ? "ağırlıklar 0" : yoksa);
+
   /** Bir programın listede gereken hesapları. */
   function hazirla(u, p) {
     return { p, puan: H.puan(p, u.profil.agirlik, u.portal.kurlar), zorluk: H.zorluk(p, u.profil, u.portal.yol) };
@@ -116,6 +126,34 @@ window.Ekranlar = (function () {
   const gecti = (u, tarih) => tarih < u.bugun;
   const sonTarihYaz = (u, bilgi) => (bilgi ? H.tarihYaz(bilgi.deger) + (gecti(u, bilgi.deger) ? " (geçti)" : "") : "yok");
 
+  // Listelerde senin başvuru yılına taşınmış tarih yazar. Okulun yazdığı tarih değil, tahmindir.
+  const seninSonTarih = (bilgi) => H.tarihYaz(H.seninTarihin(bilgi.deger));
+
+  /** Kontrol bekleyen ya da eskimiş olabilecek değerin yanındaki küçük işaret. */
+  const ISARET_YAZISI = { kontrol: "kontrol bekliyor", eski: "eski olabilir" };
+  const isaret = (bilgi) => ISARET_YAZISI[bilgi?.durum] && e("span", { class: "isaret sari", title: `Bu değer ${ISARET_YAZISI[bilgi.durum]}` },
+    e("span", { "aria-hidden": "true" }, "!"), gizli(` (${ISARET_YAZISI[bilgi.durum]})`));
+
+  /** Tarihin hangi başvuru turu ya da burs için olduğu: "2027 girişi, 2. tur" -> "2. tur". Yazmıyorsa boş. */
+  const turu = (bilgi) => bilgi.yil?.match(/girişi[,;] (.+)$/)?.[1] || "";
+  const tahminYaz = (bilgi) => `${seninSonTarih(bilgi)} (${["tahmin", turu(bilgi)].filter(Boolean).join(", ")})`;
+
+  const sonTarihHucresi = ({ p }) => {
+    const tarih = p.bilgiler.son_tarih;
+    return tarih ? [seninSonTarih(tarih), isaret(tarih), e("small", null, ["tahmin", turu(tarih)].filter(Boolean).join(", "))] : e("span", { class: "s" }, "bilinmiyor");
+  };
+
+  /** QS sırasının hangi listeden olduğu: "QS iş analitiği" -> "iş analitiği". Veride yoksa boş. */
+  const qsListesi = (p) => p.siralama?.replace(/^QS /, "") || "";
+  const qsAlani = (p) => (qsListesi(p) ? ` (${qsListesi(p)})` : "");
+
+  /** Dolara çevrilen ücretlerin hangi günün kuruyla çevrildiği. Kur yoksa bir şey yazmaz. */
+  function kurNotu(u) {
+    const { kurlar, kur_kaynagi } = u.portal;
+    return kurlar?.tarih && e("p", { class: "aciklama" }, `≈ işaretli ücretler ${H.tarihYaz(kurlar.tarih)} tarihli kurla dolara çevrildi.`,
+      kur_kaynagi && [" Kur kaynağı: ", kaynakLinki(kur_kaynagi), "."]);
+  }
+
   // ---------------------------------------------------------------- 2. Okullar
 
   const BOLUMLER = { hedef: "Hedef", garanti: "Garanti", istediklerim: "İstediklerim" };
@@ -123,7 +161,7 @@ window.Ekranlar = (function () {
     ekonomi: "Ekonomi", isletme: "İşletme (MBA)" };
   const DESTEK = { yazili: ["yazılı garanti", "yesil"], cogu: ["çoğu alıyor", "mavi"], sinirli: ["sınırlı sayıda", "gri"] };
   const AGIRLIKLAR = { ise_girme: ["İşe girme oranı"], prestij: ["Prestij"], ucret: ["Ücret", "Ucuz olan daha çok puan alır."],
-    uygunluk: ["Hedefine uygunluk", "En çok ABD'deki STEM programları, sonra İngiltere, İrlanda ve Kanada."] };
+    uygunluk: ["Ülke ve çalışma izni", "Sabit puan: ABD'de STEM program 100; ABD'de STEM olmayan ya da STEM olduğu yazmayan 70; İngiltere, İrlanda ve Kanada 60; diğer Avrupa ülkeleri 30."] };
 
   // Listenin sıralanabildiği bilgiler. azalan: büyük olan üstte.
   const SIRALAMA = {
@@ -131,7 +169,7 @@ window.Ekranlar = (function () {
     ucret: { ad: "Ücret", deger: (s, u) => H.dolar(s.p.bilgiler.ucret, u.portal.kurlar) },
     prestij: { ad: "Prestij", deger: (s) => (s.p.bilgiler.prestij ? Number(s.p.bilgiler.prestij.deger) : null) },
     ise_girme: { ad: "İşe girme", azalan: true, deger: (s) => (s.p.bilgiler.ise_girme ? parseFloat(s.p.bilgiler.ise_girme.deger) : null) },
-    son_tarih: { ad: "Son tarih", deger: (s) => s.p.bilgiler.son_tarih?.deger ?? null },
+    son_tarih: { ad: "Son tarih", deger: (s) => (s.p.bilgiler.son_tarih ? H.seninTarihin(s.p.bilgiler.son_tarih.deger) : null) },
     okul: { ad: "Okul", deger: (s) => s.p.okul },
   };
 
@@ -163,6 +201,7 @@ window.Ekranlar = (function () {
       e("nav", { class: "bolumler", "aria-label": "Listeler" }, Object.entries(BOLUMLER).map(([anahtar, ad]) => e("a",
         { href: `#okullar/${anahtar}`, "aria-current": anahtar === bolum && "page" }, ad, " ", e("span", null, sayilar[anahtar])))),
       bolum === "hedef" && u.gorunum.agirlikAcik && agirlikPaneli(u, doldur),
+      bolum === "hedef" && agirliksiz(u) && e("p", { class: "uyari" }, "Bütün ağırlıklar 0 olduğu için puan hesaplanmıyor. Puan görmek için Ağırlıklar'dan en az birini artır."),
       bolum === "garanti" && e("p", { class: "aciklama" }, "Garanti olan destek, kabul değil. Önce desteği kesin olan, sonra cebinden az çıkan."),
       bolum === "hedef" && !H.gecerliNot(u.profil) && e("p", { class: "aciklama" }, "Hangisinin sana zor, hangisinin denk olduğunu görmek için ",
         e("a", { href: "#profilim" }, "Profilim"), " ekranına notunu ya da hedefini gir."),
@@ -210,7 +249,7 @@ window.Ekranlar = (function () {
           oninput: (olay) => { secim.ara = olay.target.value; doldur(); } }),
         secici("alan", "Alan", [["", "Tüm alanlar"], ...Object.entries(ALANLAR).filter(([a]) => programlar.some((p) => p.alan === a))]),
         bolum === "hedef" && !u.genis.matches && secici("sira", "Sıralama",
-          ["puan", "ucret", "prestij", "ise_girme"].map((a) => [a, `${SIRALAMA[a].ad}${{ puan: "a", ucret: "e", prestij: "e", ise_girme: "ye" }[a]} göre`]))));
+          Object.keys(SIRALAMA).map((a) => [a, `${SIRALAMA[a].ad}${{ puan: "a", ucret: "e", prestij: "e", ise_girme: "ye", son_tarih: "e", okul: "a" }[a]} göre`]))));
   }
 
   /** Hedef ya da garanti listesi. Sana kapalı programlar en altta, nedeniyle durur. */
@@ -229,6 +268,8 @@ window.Ekranlar = (function () {
     const cizilen = u.genis.matches ? (bolum === "hedef" ? hedefTablo : garantiTablo)(u, sirali)
       : e("ul", { class: "kartlar" }, sirali.map((s) => (bolum === "hedef" ? hedefKart : garantiKart)(u, s)));
     return [sirali.length > 0 && cizilen,
+      sirali.length > 0 && e("p", { class: "aciklama" }, "Yıl ve kaynak için programa dokun. ! işareti: değer kontrol bekliyor ya da eski olabilir."),
+      sirali.length > 0 && kurNotu(u),
       kapali.length > 0 && e("section", { class: "kapali" }, e("h2", null, "Sana uygun olmayanlar"),
         e("ul", { class: "kartlar" }, kapali.map((p) => kart(u, p, [e("p", null, p.engel)]))))].filter(Boolean);
   }
@@ -242,12 +283,15 @@ window.Ekranlar = (function () {
   }
 
   function hedefKart(u, { p, puan, zorluk }) {
-    const { prestij, ucret, ise_girme } = p.bilgiler;
+    const { prestij, ucret, ise_girme, son_tarih } = p.bilgiler;
+    const girme = ise_girme && H.oranYaz(ise_girme.deger);
     return kart(u, p, [
-      e("p", null, `${prestij ? `QS ${prestij.deger}` : "QS sırası yok"}, ${ucret ? dolarla(ucret, u.portal.kurlar) : "ücret bilinmiyor"}`),
-      e("p", { class: ise_girme ? null : "s" }, ise_girme ? `İşe girme ${H.oranYaz(ise_girme.deger).oran}` : "İşe girme oranı yok"),
+      e("p", null, prestij ? [`QS ${prestij.deger}${qsAlani(p)}`, isaret(prestij)] : "QS sırası yok", ", ",
+        ucret ? [dolarla(ucret, u.portal.kurlar), isaret(ucret)] : "ücret bilinmiyor"),
+      e("p", { class: ise_girme ? null : "s" }, girme ? [`İşe girme ${girme.oran}, ${girme.sure}`, isaret(ise_girme)] : "İşe girme oranı yok"),
+      e("p", { class: son_tarih ? null : "s" }, son_tarih ? [`Başvuru: ${tahminYaz(son_tarih)}`, isaret(son_tarih)] : "Başvuru tarihi bilinmiyor"),
     ], e("span", { class: "kart-sag" },
-      puan.puan === null ? e("small", null, "puan yok") : e("strong", null, gizli("Puan "), puan.puan),
+      puan.puan === null ? e("small", null, puanYok(u, "puan yok")) : e("strong", null, gizli("Puan "), puan.puan),
       zorluguBelli(zorluk) && zorlukHapi(zorluk),
       puan.eksik.length > 0 && e("small", null, "eksik veri")));
   }
@@ -256,9 +300,10 @@ window.Ekranlar = (function () {
     const eksik = H.eksikZorunlular(p, u.profil, u.portal.yol);
     return kart(u, p, [
       e("small", null, p.sehir),
-      e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket]), zorluguBelli(zorluk) && zorlukHapi(zorluk)),
+      e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket]), isaret(p.bilgiler.destek), zorluguBelli(zorluk) && zorlukHapi(zorluk)),
       e("p", null, p.destek.kapsam),
-      e("p", { class: "s" }, `Destekle okul ücreti: ${dolarla(p.bilgiler.cepten, u.portal.kurlar)}`),
+      e("p", { class: "s" }, `Destekle okul ücreti: ${dolarla(p.bilgiler.cepten, u.portal.kurlar)}`, isaret(p.bilgiler.cepten)),
+      p.bilgiler.son_tarih && e("p", null, `Başvuru: ${tahminYaz(p.bilgiler.son_tarih)}`, isaret(p.bilgiler.son_tarih)),
       p.destek.uluslararasi === "sor" && e("p", { class: "s" }, "Uluslararası öğrenciye açık mı, okula sor"),
       eksik.length > 0 && e("p", { class: "s" }, `Zorunlu ders eksik: ${eksik.join(", ")}`),
     ]);
@@ -287,30 +332,31 @@ window.Ekranlar = (function () {
   function hedefTablo(u, satirlar) {
     return tablo(u, satirlar, [
       ["Okul", okulHucresi, "okul"],
-      ["Puan", ({ puan }) => [puan.puan === null ? e("span", { class: "s" }, "yok") : e("strong", null, puan.puan),
+      ["Puan", ({ puan }) => [puan.puan === null ? e("span", { class: "s" }, puanYok(u, "yok")) : e("strong", null, puan.puan),
         puan.eksik.length > 0 && e("small", null, "eksik veri")], "puan"],
       ["Zorluk", ({ zorluk }) => zorlukHapi(zorluk)],
-      ["QS sırası", ({ p }) => p.bilgiler.prestij?.deger || "yok", "prestij"],
-      ["Ücret", ({ p }) => dolarla(p.bilgiler.ucret, u.portal.kurlar), "ucret"],
+      ["QS sırası", ({ p }) => (p.bilgiler.prestij ? [p.bilgiler.prestij.deger, isaret(p.bilgiler.prestij),
+        qsListesi(p) && e("small", null, qsListesi(p))] : "yok"), "prestij"],
+      ["Ücret", ({ p }) => [dolarla(p.bilgiler.ucret, u.portal.kurlar), isaret(p.bilgiler.ucret)], "ucret"],
       ["İşe girme", ({ p }) => {
         if (!p.bilgiler.ise_girme) return e("span", { class: "s" }, "yok");
         const { oran, sure } = H.oranYaz(p.bilgiler.ise_girme.deger);
-        return [oran, e("small", null, sure)];
+        return [oran, isaret(p.bilgiler.ise_girme), e("small", null, sure)];
       }, "ise_girme"],
       ["Şehir", ({ p }) => p.sehir, null, "sehir"],      // dar pencerede gizlenir
-      ["Son tarih", ({ p }) => sonTarihYaz(u, p.bilgiler.son_tarih), "son_tarih"],
+      ["Son tarih", sonTarihHucresi, "son_tarih"],
     ], u.gorunum.hedef);
   }
 
   function garantiTablo(u, satirlar) {
     return tablo(u, satirlar, [
       ["Okul", okulHucresi],
-      ["Destek", ({ p }) => [hap(...DESTEK[p.destek.etiket]), e("p", null, p.destek.kapsam),
+      ["Destek", ({ p }) => [hap(...DESTEK[p.destek.etiket]), isaret(p.bilgiler.destek), e("p", null, p.destek.kapsam),
         p.destek.uluslararasi === "sor" && e("p", { class: "s" }, "Uluslararası öğrenciye açık mı, okula sor")]],
-      ["Destekle okul ücreti", ({ p }) => dolarla(p.bilgiler.cepten, u.portal.kurlar)],
-      ["Zorluk", ({ zorluk }) => [zorlukHapi(zorluk), zorluk.etiket === "zor" && e("small", null, zorluk.neden)]],
+      ["Destekle okul ücreti", ({ p }) => [dolarla(p.bilgiler.cepten, u.portal.kurlar), isaret(p.bilgiler.cepten)]],
+      ["Zorluk", ({ p, zorluk }) => [zorlukHapi(zorluk), isaret(p.bilgiler.sinif), zorluk.etiket === "zor" && e("small", null, zorluk.neden)]],
       ["Şehir", ({ p }) => p.sehir],
-      ["Son tarih", ({ p }) => sonTarihYaz(u, p.bilgiler.son_tarih)],
+      ["Son tarih", sonTarihHucresi],
     ], u.gorunum.garanti);
   }
 
@@ -337,9 +383,10 @@ window.Ekranlar = (function () {
           e("p", null, ilerleme(biten, toplam)),
           e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${(biten / toplam) * 100}%` })),
           siradaki && e("p", null, `Sırada: ${siradaki.simdi}`),
-          e("p", { class: "s" }, tarih ? `Başvuru: ${H.tarihYaz(tarih)} (tahmin)` : "Başvuru tarihini okul yazmıyor"),
+          e("p", { class: "s" }, tarih ? [`Başvuru: ${H.tarihYaz(tarih)} (tahmin)`, isaret(p.bilgiler.son_tarih)] : "Başvuru tarihini okul yazmıyor"),
         ]);
       })),
+      e("p", { class: "aciklama" }, "Yıl ve kaynak için programa dokun."),
     ].filter(Boolean);
   }
 
@@ -367,7 +414,7 @@ window.Ekranlar = (function () {
         yildiz(u, p)),
       p.engel ? e("p", { class: "uyari" }, e("b", null, "Sana uygun değil. "), `${p.engel}.`.replace("..", "."))
         : e("div", { class: "ozet" },
-          p.liste === "hedef" && e("div", { class: "ozet-puan" }, e("strong", null, puan.puan ?? "yok"), e("small", null, "puan")),
+          p.liste === "hedef" && e("div", { class: "ozet-puan" }, e("strong", null, puan.puan ?? "yok"), e("small", null, puanYok(u, "puan"))),
           e("div", null, zorlukHapi(zorluk), e("p", null, `${zorluk.neden}.`), p.liste === "hedef" && puanDokumu(u, p, puan))),
       minorUyarisi(u, p),
       e("div", { class: "ayrinti-govde" },
@@ -390,7 +437,8 @@ window.Ekranlar = (function () {
       e("table", null, e("thead", null, e("tr", null, ["Ölçü", "100 üzerinden", "Ağırlık"].map((ad) => e("th", { scope: "col" }, ad)))),
         e("tbody", null, Object.entries(AGIRLIKLAR).map(([anahtar, [ad]]) => e("tr", null, e("th", { scope: "row" }, ad),
           e("td", null, olcu[anahtar] === null ? "veri yok" : Math.round(olcu[anahtar])), e("td", null, u.profil.agirlik[anahtar]))))),
-      puan.eksik.length > 0 && e("p", null, puan.puan === null ? "İki ölçü birden eksik olunca puan verilmez." : "Eksik ölçü hesaba katılmadı."));
+      agirliksiz(u) && e("p", null, "Bütün ağırlıklar 0 olduğu için puan hesaplanmıyor."),
+      puan.eksik.length > 0 && e("p", null, puan.eksik.length >= 2 ? "İki ölçü birden eksik olunca puan verilmez." : "Eksik ölçü hesaba katılmadı."));
   }
 
   /** Solda adı, sağda değeri, altında açıklaması olan satır. */
@@ -416,18 +464,19 @@ window.Ekranlar = (function () {
         cepten.bakildi && `Son kontrol: ${H.tarihYaz(cepten.bakildi)}${cepten.elle ? ", elle girildi" : ""}.`]),
       satir("Karşılığında", d.saat ? `haftada ${d.saat} saat` : "okul yazmıyor"),
       satir("Uluslararası öğrenci", d.uluslararasi === "acik" ? "alabiliyor" : "okula sor"),
-      satir("Destek için son tarih", d.son_tarih ? H.tarihYaz(d.son_tarih) + (gecti(u, d.son_tarih) ? " (geçti)" : "") : "okul yazmıyor"),
-      e("small", null, "Kaynak: ", kaynakLinki(d.kaynak), `, ${H.tarihYaz(p.sartlar.bakildi)}`));
+      satir("Bu yılki destek son tarihi", d.son_tarih ? H.tarihYaz(d.son_tarih) + (gecti(u, d.son_tarih) ? " (geçti)" : "") : "okul yazmıyor",
+        d.son_tarih && `Senin için tahmin: ${H.tarihYaz(H.seninTarihin(d.son_tarih))}.`),
+      e("small", null, "Kaynak: ", kaynakLinki(d.kaynak), `. Son kontrol: ${H.tarihYaz(p.sartlar.bakildi)}`));
   }
 
   /** Kaynağı, yılı ve son kontrol tarihiyle bir sayı. Yoksa "yok" der. */
-  function bilgiSatiri(ad, bilgi, yaz, ek) {
-    if (!bilgi) return satir(ad, e("span", { class: "s" }, "yok"), "Okulun sayfasında bulunamadı.");
+  function bilgiSatiri(ad, bilgi, yaz, ek, yoksa = "yok") {
+    if (!bilgi) return satir(ad, e("span", { class: "s" }, yoksa), "Okulun sayfasında bulunamadı.");
     const durum = { kontrol: hap("kontrol et", "sari"), eski: hap("yenisi çıkmış olabilir", "sari") }[bilgi.durum];
     return satir(ad, [yaz(bilgi.deger), durum && [" ", durum]], [
       bilgi.durum === "kontrol" && `${bilgi.neden}; eski değer duruyor. `,
       `${buyukHarfle([ek, bilgi.yil, bilgi.not].filter(Boolean).join(", "))}. `,
-      kaynakLinki(bilgi.kaynak), `, ${H.tarihYaz(bilgi.bakildi)}${bilgi.elle ? ", elle girildi" : ""}`]);
+      kaynakLinki(bilgi.kaynak), `. Son kontrol: ${H.tarihYaz(bilgi.bakildi)}${bilgi.elle ? ", elle girildi" : ""}`]);
   }
 
   function sayilar(u, p) {
@@ -436,18 +485,20 @@ window.Ekranlar = (function () {
     const parayla = (deger) => (deger.endsWith("USD") || H.dolar({ deger }, kurlar) === null ? H.paraYaz(deger)
       : `${H.paraYaz(deger)} (${dolarla({ deger }, kurlar)})`);
     return e("section", null, e("h2", null, "Sayılar"),
-      bilgiSatiri("Okul ücreti", b.ucret, parayla, p.destek ? "Destek öncesi" : "Programın tamamı"),
+      bilgiSatiri("Okul ücreti", b.ucret, parayla, p.destek ? "Destek öncesi" : "Programın tamamı", "bilinmiyor"),
       p.liste === "hedef" && bilgiSatiri("Prestij", b.prestij, (deger) => `QS ${deger}`, p.siralama),
-      bilgiSatiri("İşe girme", b.ise_girme, (deger) => `${H.oranYaz(deger).oran}, ${H.oranYaz(deger).sure}`),
-      b.maas && bilgiSatiri("Maaş", b.maas, (deger) => {
+      bilgiSatiri("İşe girme", b.ise_girme, (deger) => `${H.oranYaz(deger).oran}, ${H.oranYaz(deger).sure}`, null, "açıklanmamış"),
+      bilgiSatiri("Maaş", b.maas, (deger) => {
         const [sayi, para, tur] = deger.split(" ");
         return `${H.paraYaz(`${sayi} ${para}`)}, ${tur}`;
-      }),
+      }, null, "açıklanmamış"),
       p.abd_maasi && satir("ABD'nin resmî verisi", H.paraYaz(`${p.abd_maasi.deger} USD`), [
         `Bu okulda ${SCORECARD_ALANI[p.abd_maasi.alan]} alan kodundan mezun olanların 1 yıl sonraki ortanca maaşı. Uluslararası öğrencileri kapsamıyor. `,
-        kaynakLinki(`https://collegescorecard.ed.gov/school/?${p.abd_maasi.okul}`), `, ${H.tarihYaz(u.portal.guncellendi)}`]),
+        kaynakLinki(`https://collegescorecard.ed.gov/school/?${p.abd_maasi.okul}`),
+        u.portal.okundu?.abd_maaslari ? `. Verinin okunduğu gün: ${H.tarihYaz(u.portal.okundu.abd_maaslari)}` : ". Verinin okunduğu gün bu kopyada yazmıyor"]),
       bilgiSatiri("Bu yılki son tarih", b.son_tarih, () => sonTarihYaz(u, b.son_tarih)),
-      b.son_tarih && satir("Senin son tarihin", `${H.tarihYaz(H.seninTarihin(b.son_tarih.deger))}`, "Bu yılki tarihten tahmin. Okul 2030 güzünde kesinleştirir."));
+      b.son_tarih && satir("Senin son tarihin", `${H.tarihYaz(H.seninTarihin(b.son_tarih.deger))} (tahmin)`, "Bu yılki tarihten tahmin. Okul 2030 güzünde kesinleştirir."),
+      [b.ucret, b.cepten].some((x) => x && !x.deger.endsWith("USD")) && kurNotu(u));
   }
 
   /** Okulun kendi yayımladığı sınıf bilgisi: aldığı öğrencilerin notu, sınavı, deneyimi ve bölümü. */
@@ -471,8 +522,8 @@ window.Ekranlar = (function () {
       bolumler && e("div", { class: "satir" }, e("div", { class: "r" }, e("span", { class: "s" }, "Hangi bölümlerden"),
         yakin > 0 && e("b", null, `%${H.ekli(yakin)} sana yakın`)), dagilim(bolumler)),
       s?.not && e("p", { class: "aciklama" }, `${s.not}.`),
-      s ? e("small", null, "Kaynak: ", s.kaynaklar.map((adres, sira) => [sira > 0 && ", ", kaynakLinki(adres)]), `, ${s.yil}, ${H.tarihYaz(eskimis ? s.bakildi : kontrol?.bakildi || s.bakildi)}`)
-        : e("small", null, "Kaynak: ", kaynakLinki(p.sartlar.kaynak), `, ${H.tarihYaz(p.sartlar.bakildi)}`));
+      s ? e("small", null, "Kaynak: ", s.kaynaklar.map((adres, sira) => [sira > 0 && ", ", kaynakLinki(adres)]), `, ${s.yil}. Son kontrol: ${H.tarihYaz(eskimis ? s.bakildi : kontrol?.bakildi || s.bakildi)}`)
+        : e("small", null, "Kaynak: ", kaynakLinki(p.sartlar.kaynak), `. Son kontrol: ${H.tarihYaz(p.sartlar.bakildi)}`));
   }
 
   /** Bölümlerin payı. Mavi çubuk ve kalın yazı: ekonomi ya da işletme alanından. */
@@ -515,7 +566,7 @@ window.Ekranlar = (function () {
     const sinav = { zorunlu: `${sinavAdi} zorunlu`, istege_bagli: `${sinavAdi} isteğe bağlı`, kosullu: `${sinavAdi}, bazı adaylar muaf`, yok: "istemiyor" };
     const dil = [s.ingilizce.toefl !== null && `TOEFL ${s.ingilizce.toefl}`, s.ingilizce.ielts !== null && `IELTS ${H.sayiYaz(s.ingilizce.ielts)}`].filter(Boolean).join(" ya da ");
     return e("section", null, e("h2", null, "Okulun yazdığı şartlar"),
-      satir("Not ortalaması", en_az === null ? yok() : `en az ${H.notYaz(en_az)}`, [s.ortalama.not && `${s.ortalama.not}. `, s.ortalama.kaynak && kaynakLinki(s.ortalama.kaynak)]),
+      satir("Not ortalaması", en_az === null ? s.ortalama.not || yok() : `en az ${H.notYaz(en_az)}`, [en_az !== null && s.ortalama.not && `${s.ortalama.not}. `, s.ortalama.kaynak && kaynakLinki(s.ortalama.kaynak)]),
       satir("Sınav", sinav[s.sinav.durum] || yok(), [s.sinav.en_az !== null && `${H.enAzSinav(s.sinav)}. `, s.sinav.not && `${s.sinav.not}.`]),
       satir("İngilizce sınavı", s.ingilizce.muaf ? "ABD'de okuduğun için muafsın" : dil || yok(),
         s.ingilizce.muaf === null && dil && "ABD'de okuyan muaf mı, okul yazmıyor."),
@@ -524,7 +575,7 @@ window.Ekranlar = (function () {
       satir("Mülakat", s.mulakat || yok()),
       satir("İş deneyimi", s.is_deneyimi || yok()),
       s.ozel.length > 0 && e("ul", { class: "notlar" }, s.ozel.map((not) => e("li", null, `${not}.`))),
-      e("small", null, "Kaynak: ", kaynakLinki(s.kaynak), `, ${H.tarihYaz(s.bakildi)}`),
+      e("small", null, "Kaynak: ", kaynakLinki(s.kaynak), `. Son kontrol: ${H.tarihYaz(s.bakildi)}`),
       e("p", null, dis(p.sayfa, "Programın sayfasını aç")));
   }
 
@@ -535,7 +586,7 @@ window.Ekranlar = (function () {
     return e("section", null, e("h2", null, "Mezun olunca"), p.izin.map((ulke) => {
       const izin = u.portal.izin.ulkeler[ulke];
       return e("div", { class: "satir" }, e("b", null, ulke), e("p", null, ulke === "ABD" ? stem[p.stem] : izin.ozet),
-        e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `, ${H.tarihYaz(u.portal.izin.bakildi)}`),
+        e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `. Son kontrol: ${H.tarihYaz(u.portal.izin.bakildi)}`),
         (izin.teklifler || []).map((t) => e("p", { class: "teklif" }, hap("teklif", "sari"), " ", e("b", null, t.ad), ". ", t.ayrinti, " ", dis(t.kaynak, "Resmî belge"))));
     }));
   }
@@ -578,7 +629,9 @@ window.Ekranlar = (function () {
         sayiAlani(u, "gre", "GRE sayısal", "130-170; girmediysen boş bırak", "numeric", 130, 170, Math.round)),
       profil.ortalama === null && kaydirici({ ad: "Hedeflediğin ortalama", alt: "Notun çıkana kadar öneriler buna göre.", en_az: 2.5, en_cok: 4, adim: 0.05,
         bos: H.ORNEK_HEDEF, deger: profil.hedef, yaz: H.notYaz, anahtar: "hedef", birakinca: () => u.degistir({}),
-        surerken: (sayi) => { u.profil = { ...u.profil, hedef: sayi }; doldur(); } }));
+        surerken: (sayi) => { u.profil = { ...u.profil, hedef: sayi }; doldur(); } }),
+      profil.ortalama === null && profil.hedef !== null && dugme("Temizle", () => geriAlinabilir(u, { hedef: null }, "Hedeflediğin ortalama silindi."),
+        { "aria-label": "Hedeflediğin ortalamayı temizle", "data-anahtar": "hedef-temizle", "data-yedek": "hedef" }));
   }
 
   function sayiAlani(u, anahtar, ad, ipucu, klavye, en_az, en_cok, yuvarla) {
@@ -731,7 +784,9 @@ window.Ekranlar = (function () {
         e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez."),
         dolu.map(([ad, [baslik, alt]]) => e("section", { class: "oneri-grubu" }, e("h3", null, baslik), e("p", { class: "aciklama" }, alt),
           e("ul", { class: "kartlar" }, gruplar[ad].map((oneri) => oneriKarti(u, oneri))))),
-        bos.length > 0 && e("p", { class: "aciklama" }, `${gorunum.oneriAlani ? "Bu alanda" : "Şu an"} boş olan gruplar: ${bos.join("; ")}.`)),
+        bos.length > 0 && e("p", { class: "aciklama" }, `${gorunum.oneriAlani ? "Bu alanda" : "Şu an"} boş olan gruplar: ${bos.join("; ")}.`),
+        dolu.length > 0 && e("p", { class: "aciklama" }, "Yıl ve kaynak için programa dokun."),
+        kurNotu(u)),
       ogrenciSiteleri(),
     ].filter(Boolean);
   }
@@ -739,12 +794,17 @@ window.Ekranlar = (function () {
   function oneriKarti(u, { p, artilar, eksiler }) {
     const { prestij, ucret, cepten } = p.bilgiler;
     const { en_az } = p.sartlar.ortalama;
-    const alinan = p.sinif?.ortalama ? `sınıf ${H.TUR_ADI[p.sinif.tur]} ${H.notYaz(p.sinif.ortalama)}` : en_az !== null && `en az ${H.notYaz(en_az)} istiyor`;
+    const alinan = p.sinif?.ortalama ? [`sınıf ${H.TUR_ADI[p.sinif.tur]} ${H.notYaz(p.sinif.ortalama)}`]
+      : en_az !== null && `en az ${H.notYaz(en_az)} istiyor`;
     const gerekce = (sinif, okunus, yazilar) => yazilar.map((yazi) => e("p", { class: sinif }, gizli(`${okunus}: `), yazi));
+    const parcalar = [prestij && [`QS ${prestij.deger}${qsAlani(p)}`, isaret(prestij)],
+      ucret && [dolarla(ucret, u.portal.kurlar), isaret(ucret)], alinan].filter(Boolean);
     return kart(u, p, [
-      p.liste === "hedef" ? e("p", null, [prestij && `QS ${prestij.deger}`, ucret && dolarla(ucret, u.portal.kurlar), alinan].filter(Boolean).join(", "))
-        : [e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket])), e("p", null, `Destekle okul ücreti ${dolarla(cepten, u.portal.kurlar)}${alinan ? `, ${alinan}` : ""}`)],
+      p.liste === "hedef" ? e("p", null, parcalar.map((parca, i) => [i > 0 && ", ", parca]))
+        : [e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket]), isaret(p.bilgiler.destek)),
+          e("p", null, `Destekle okul ücreti ${dolarla(cepten, u.portal.kurlar)}`, isaret(cepten), alinan && [", ", alinan])],
       gerekce("arti", "Artı", artilar), gerekce("eksi", "Eksi", eksiler),
+      ISARET_YAZISI[p.bilgiler.sinif?.durum] && e("p", { class: "s" }, `Sınıf bilgisi ${ISARET_YAZISI[p.bilgiler.sinif.durum]}.`),
     ]);
   }
 
@@ -760,37 +820,87 @@ window.Ekranlar = (function () {
     e("p", { class: "aciklama" }, "Bu sitelerde öğrenciler \"şu ortalamayla şuraya kabul aldım\" diye yazıyor. Yazılanları kimse doğrulamıyor, o yüzden önerilerde kullanılmıyor; fikir almak için bak."),
     e("ul", { class: "belgeler" }, OGRENCI_SITELERI.map(([adres, ad, alt]) => e("li", null, dis(adres, ad), e("small", null, alt)))));
 
+  /** Kutudaki yazıyı seçip panoya kopyalar. Olmazsa yazı seçili kalır ve false döner. */
+  async function panoyaKopyala(kutu) {
+    kutu.select();
+    try {
+      await navigator.clipboard.writeText(kutu.value);
+      return true;
+    } catch {
+      return document.execCommand("copy");      // eski tarayıcılar için
+    }
+  }
+
+  /** Yedek'te ve "Getir"de ortak onay kutusu: ne geleceğini gösterir, "evet" demeden kayda dokunmaz. */
+  function gelenOnayi(u, gelen, { nerede, uyari, evet, evetAdi, vazgecAdi, donus, yukle, vazgec }) {
+    const adet = ({ ceyrek, ders }) => `${ceyrek} kapanan çeyrek, ${ders} biten ders`;
+    const gelecek = H.yedekOzeti(gelen);
+    return e("div", null, e("h3", null, `${nerede} ne var`),
+      e("p", null, `${adet(gelecek)}.`),
+      e("p", null, gelecek.gun ? `${nerede}ki son yedek tarihi: ${H.tarihYaz(gelecek.gun)}.` : `${nerede} yedek tarihi yazmıyor.`),
+      e("p", { class: "s" }, `Bu cihazda şu an: ${adet(H.yedekOzeti(u.profil))}.`),
+      e("p", { class: "uyari" }, uyari),
+      e("div", { class: "dugmeler" },
+        dugme(evet, yukle, { "data-anahtar": evetAdi, "data-yedek": donus }),
+        dugme("Vazgeç", vazgec, { "data-anahtar": vazgecAdi, "data-yedek": donus })));
+  }
+
+  /** Gelen kaydı yazar ve geri dönebilmek için eskisini u.gorunum[geriAdi] içinde tutar. */
+  function uzerineYaz(u, gelen, yazi, geriAdi) {
+    const once = u.profil;
+    geriAlinabilir(u, gelen, yazi);
+    u.gorunum[geriAdi] = { once, sonra: u.profil };
+    u.ciz();
+  }
+
+  /** Geri alma düğmesi: üzerine yazdıktan sonra başka bir şey değiştirmediysen sayfada durur. */
+  function geriDugmesi(u, geriAdi, { yazi, sonuc, anahtar, donus }) {
+    const geri = u.gorunum[geriAdi];
+    if (geri?.sonra !== u.profil) return false;
+    return dugme(yazi, () => { u.gorunum[geriAdi] = null; geriAlinabilir(u, geri.once, sonuc); },
+      { "data-anahtar": anahtar, "data-yedek": donus });
+  }
+
   function kayitTasima(u) {
     const cikan = e("textarea", { rows: 3, readonly: true, hidden: true, "aria-label": "Kayıt metnin", onfocus: () => cikan.select() });
-    const gelen = e("textarea", { rows: 3, placeholder: "MP1: ile başlayan metni buraya yapıştır", "aria-label": "Öbür cihazın metni", spellcheck: "false" });
+    const aday = u.gorunum.tasimaAdayi;        // onay bekleyen metin
+    const gelen = e("textarea", { rows: 3, placeholder: "MP1: ile başlayan metni buraya yapıştır", "aria-label": "Öbür cihazın metni", spellcheck: "false",
+      "data-anahtar": "tasi-metin", oninput: () => { u.gorunum.tasimaAdayi = null; onayYeri.hidden = true; } }, aday?.metin);
     const hata = e("p", { class: "uyari", role: "alert", hidden: true });
     const kopyala = async () => {
       cikan.value = H.tasiYaz(u.profil);
       cikan.hidden = false;
-      cikan.select();
-      let oldu = false;
-      try {
-        await navigator.clipboard.writeText(cikan.value);
-        oldu = true;
-      } catch {
-        oldu = document.execCommand("copy");      // eski tarayıcılar için
-      }
+      const oldu = await panoyaKopyala(cikan);
       u.bildir(oldu ? "Metin kopyalandı. Öbür cihazda Getir kutusuna yapıştır." : "Metin seçildi. Kopyala deyip öbür cihaza yapıştır.");
     };
-    const yukle = () => {
+    const getir = () => {
+      hata.hidden = true;
       try {
-        geriAlinabilir(u, H.tasiOku(gelen.value, u.portal.yol), "Kayıtların geldi.");
+        u.gorunum.tasimaAdayi = { metin: gelen.value, profil: H.tasiOku(gelen.value, u.portal.yol) };
       } catch (sorun) {
-        hata.textContent = sorun.message;
+        u.gorunum.tasimaAdayi = null;
+        onayYeri.hidden = true;
+        hata.textContent = `${sorun.message} Kayıtların olduğu gibi duruyor.`;
         hata.hidden = false;
+        return;
       }
+      u.ciz();
+      document.querySelector?.('[data-anahtar="tasi-vazgec"]')?.focus();      // Enter'a basınca kayıtların üzerine yazılmasın
     };
+    const onayYeri = e("div", null, aday && gelenOnayi(u, aday.profil, {
+      nerede: "Metinde", uyari: "Getirirsen bu cihazdaki bütün kayıtlarının üzerine metindekiler yazılır.",
+      evet: "Evet, getir", evetAdi: "tasi-yukle", vazgecAdi: "tasi-vazgec", donus: "tasi-getir",
+      yukle: () => { u.gorunum.tasimaAdayi = null; uzerineYaz(u, aday.profil, "Kayıtların geldi.", "tasimaGeri"); },
+      vazgec: () => { u.gorunum.tasimaAdayi = null; u.ciz(); },
+    }));
     return e("section", { class: "panel tasima" }, e("h2", null, "Kayıtlarımı taşı"),
       e("p", { class: "aciklama" }, "Yıldızların, ders rotan, işaretlerin, notun, stajların, becerilerin ve kapattığın çeyrekler başka cihaza kendiliğinden geçmez. Metni kopyala, öbür cihazda buraya yapıştır. Aynı metin yedeğin olur; içinde notun da var, herkese açık bir yere koyma."),
       e("div", { class: "iki-kutu" },
         e("div", null, e("h3", null, "Bu cihazdan al"), cikan, dugme("Metni kopyala", kopyala, { "data-anahtar": "tasi-al" })),
-        e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", yukle, { "data-anahtar": "tasi-getir" }),
-          e("small", null, "Bu cihazdaki kayıtların yerine geçer."))));
+        e("div", null, e("h3", null, "Öbür cihazdan getir"), gelen, hata, dugme("Getir", getir, { "data-anahtar": "tasi-getir" }),
+          e("small", null, "Önce ne geleceğini gösterir; onaylamadan bir şey değişmez."),
+          geriDugmesi(u, "tasimaGeri", { yazi: "Getirmeyi geri al", sonuc: "Getirmeyi geri aldın.", anahtar: "tasi-geri", donus: "tasi-getir" }),
+          onayYeri)));
   }
 
   // ---------------------------------------------------------------- 5b. Yedek
@@ -804,11 +914,10 @@ window.Ekranlar = (function () {
     bag.click();
     bag.remove();
     setTimeout(() => URL.revokeObjectURL(adres), 60000);      // hemen silinirse Safari dosyayı alamayabilir
-    const geri = u.gorunum.yedekGeri;
-    const geriAlinabilirdi = geri?.sonra === u.profil;
+    const geriler = [u.gorunum.yedekGeri, u.gorunum.tasimaGeri].filter((g) => g?.sonra === u.profil);
     u.degistir({ sonYedek: kayit.sonYedek });
-    if (geriAlinabilirdi) {                   // indirmek, geri yüklemeyi geri alma hakkını bitirmesin
-      geri.sonra = u.profil;
+    if (geriler.length) {                     // indirmek, geri alma hakkını bitirmesin
+      for (const geri of geriler) geri.sonra = u.profil;
       u.ciz();
     }
     u.bildir("Yedek dosyasını indirdin.");
@@ -842,43 +951,24 @@ window.Ekranlar = (function () {
 
   function yedekPaneli(u) {
     const aday = u.gorunum.yedekAdayi;
-    // Geri alma düğmesi, yüklemeden sonra başka bir şey değiştirmediysen durur.
-    const geri = u.gorunum.yedekGeri?.sonra === u.profil ? u.gorunum.yedekGeri : null;
+
     const girdi = e("input", { type: "file", accept: ".txt,text/plain", hidden: true, "data-anahtar": "yedek-dosya", onchange: () => {
       const [dosya] = girdi.files;
       girdi.value = "";                     // aynı dosya yeniden seçilebilsin
       return dosya && yedekSec(u, dosya);
     } });
-    const sayilar = ({ ceyrek, ders }) => `${ceyrek} kapanan çeyrek, ${ders} biten ders`;
-    const yukle = () => {
-      const once = u.profil;
-      u.gorunum.yedekAdayi = null;
-      geriAlinabilir(u, aday.profil, "Yedeği geri yükledin.");
-      u.gorunum.yedekGeri = { once, sonra: u.profil };
-      u.ciz();
-    };
+    const yukle = () => { u.gorunum.yedekAdayi = null; uzerineYaz(u, aday.profil, "Yedeği geri yükledin.", "yedekGeri"); };
     const vazgec = () => { u.gorunum.yedekAdayi = null; u.ciz(); };
-    const geriAl = () => {
-      u.gorunum.yedekGeri = null;
-      geriAlinabilir(u, geri.once, "Geri yüklemeyi geri aldın.");
-    };
-    const onay = () => {
-      const dosyada = H.yedekOzeti(aday.profil);
-      return e("div", null, e("h3", null, "Dosyada ne var"),
-        e("p", null, `${sayilar(dosyada)}.`),
-        e("p", null, dosyada.gun ? `Dosyadaki son yedek tarihi: ${H.tarihYaz(dosyada.gun)}.` : "Dosyada yedek tarihi yazmıyor."),
-        e("p", { class: "s" }, `Bu cihazda şu an: ${sayilar(H.yedekOzeti(u.profil))}.`),
-        e("p", { class: "uyari" }, "Geri yüklersen bu cihazdaki bütün kayıtlarının üzerine dosyadakiler yazılır."),
-        e("div", { class: "dugmeler" },
-          dugme("Evet, geri yükle", yukle, { "data-anahtar": "yedek-yukle", "data-yedek": "yedek-sec" }),
-          dugme("Vazgeç", vazgec, { "data-anahtar": "yedek-vazgec", "data-yedek": "yedek-sec" })));
-    };
+    const onay = () => gelenOnayi(u, aday.profil, {
+      nerede: "Dosyada", uyari: "Geri yüklersen bu cihazdaki bütün kayıtlarının üzerine dosyadakiler yazılır.",
+      evet: "Evet, geri yükle", evetAdi: "yedek-yukle", vazgecAdi: "yedek-vazgec", donus: "yedek-sec", yukle, vazgec,
+    });
     return e("section", { class: "panel tasima yedek" }, e("h2", null, "Yedek"),
       e("p", { class: "aciklama" }, "Kayıtlarını dosya olarak cihazına indir. Dosya hiçbir yere gönderilmez; içinde notun da var, herkese açık bir yere koyma."),
       yedekDurumu(u),
       e("p", { class: "aciklama" }, "Dosyanın kaydedildiğini buradan göremiyorum. İndirilenler klasöründe olduğuna bak."),
       e("div", { class: "dugmeler" }, yedekDugmesi(u), dugme("Yedekten geri yükle", () => girdi.click(), { "data-anahtar": "yedek-sec" }),
-        geri && dugme("Geri yüklemeyi geri al", geriAl, { "data-anahtar": "yedek-geri", "data-yedek": "yedek-sec" })),
+        geriDugmesi(u, "yedekGeri", { yazi: "Geri yüklemeyi geri al", sonuc: "Geri yüklemeyi geri aldın.", anahtar: "yedek-geri", donus: "yedek-sec" })),
       girdi,
       aday?.hata && e("p", { class: "uyari", role: "alert" }, aday.hata),
       aday?.profil && onay());
@@ -920,7 +1010,7 @@ window.Ekranlar = (function () {
   function gelisimim(u) {
     const { yol } = u.portal;
     const satirlar = H.gelisimSatirlari(u.profil.kapananlar, yol);
-    const ust = [e("a", { class: "geri", href: "#profilim", "data-anahtar": "gelisim-geri" }, simge(GERI, 20), "Profilim"),
+    const ust = [geriBaglantisi(u, "gelisimim/", "#profilim", "Profilim", "gelisim-geri"),
       e("div", { class: "baslik" }, e("h1", null, "Gelişimim"))];
     if (!satirlar.length) {
       const ilk = yol.donemler.find((d) => d.ders);
@@ -966,7 +1056,7 @@ window.Ekranlar = (function () {
             + "Rotan bu cihazda durur, öbür cihaza Profilim'deki Kayıtlarımı taşı ile geçer."),
           e("small", null, `Louisiana Tech ${yol.katalog.yil} kataloğu: `, dis(yol.katalog.bolum, "Business Economics"), ", ", dis(yol.katalog.minor, "math minor"), ", ",
             dis(yol.katalog.dersler, "ders açıklamaları"), ", ", dis(yol.katalog.kurallar, "kredi kuralları"), ", ", dis(yol.katalog.takvim, "takvim"),
-            `, ${H.tarihYaz(yol.katalog.bakildi)}`)),
+            `. Son kontrol: ${H.tarihYaz(yol.katalog.bakildi)}`)),
         gerekenlerPaneli(u)));
   }
 
@@ -1012,8 +1102,10 @@ window.Ekranlar = (function () {
       d.ders && bolum("Önerilenler", d.oneriler.length ? e("ul", null, d.oneriler.map((ders, sira) => onerilenDers(u, d, ders, sira))) : e("p", { class: "aciklama" }, bosNotu),
         baskaDers(u, d)),
       d.isler.length > 0 && bolum("Yapılacaklar", e("ul", null, d.isler.map((is) => e("li", null, e("label", { class: is.bitti ? "is bitti" : "is" },
-        e("input", { type: "checkbox", checked: is.bitti, "data-anahtar": `is:${is.id}`, onchange: () => u.isaretle(is.id) }),
-        e("span", null, is.ad, (is.ayrinti || is.kaynak) && e("small", null, is.ayrinti, is.kaynak && [" ", dis(is.kaynak, "Kaynak")]))))))),
+        e("input", { type: "checkbox", checked: is.bitti, disabled: Boolean(is.kendiliginden), "data-anahtar": `is:${is.id}`, onchange: () => u.isaretle(is.id) }),
+        e("span", null, is.ad, (is.ayrinti || is.kaynak || is.kendiliginden) && e("small", null, is.ayrinti, is.kaynak && [" ", dis(is.kaynak, "Kaynak")],
+          is.kendiliginden && ` ${is.kendiliginden}`,
+          is.id === "aleks-okul" && is.bitti && ` Sayılan sonuç: ${R.yerlestirme(u.profil, u.portal.yol).ad}. Farklıysa yukarıdaki Hedeflerim'de değiştir.`))))))),
     ].filter(Boolean);
   }
 
@@ -1097,7 +1189,8 @@ window.Ekranlar = (function () {
     return e("section", { class: "panel form rota-gerek" }, e("h2", null, "Alman gerekenler"),
       // Biten ve rotaya konan krediler ayrı yazılır. ALEKS kredisi ikisine de katılmaz: seçtiğin hedefe bağlı.
       e("p", { class: "aciklama" }, `Bitirdiğin derslerden ${kredi.biten - kredi.aleks} kredin var. Rotana koyup henüz bitirmediğin derslerden ${kredi.rotada - kredi.biten} kredi var.`,
-        kredi.aleks > 0 && ` ALEKS kredisi, Hedeflerim'de seçtiğin sonuca (${R.yerlestirme(profil, yol).ad}) bağlı: o sonucu alırsan ${kredi.aleks} kredi daha gelir.`,
+        kredi.aleks > 0 && (R.aleksGirildi(profil) ? ` ALEKS sonucundan (${R.yerlestirme(profil, yol).ad}) ${kredi.aleks} kredi daha geliyor.`
+          : ` ALEKS kredisi, Hedeflerim'de seçtiğin sonuca (${R.yerlestirme(profil, yol).ad}) bağlı: o sonucu alırsan ${kredi.aleks} kredi daha gelir.`),
         ` ${kredi.aleks ? "Listedekilerin hepsi ve ALEKS kredisiyle" : "Listedekilerin hepsiyle"} ${kredi.toplam} kredi oluyor, mezuniyet için en az ${yol.kurallar.mezuniyet_kredisi} gerekiyor.`),
       e("span", { class: "cubuk", "aria-hidden": "true" }, e("span", { style: `width:${(kredi.rotada / kredi.toplam) * 100}%` })),
       sigmayan.length > 0 && e("p", { class: "uyari" }, `Kalan çeyreklere sığmayan ${sigmayan.length} ders var: ${sigmayan.slice(0, 5).map((kod) => R.dersBilgisi(kod, profil, yol).kisa).join(", ")}${sigmayan.length > 5 ? "…" : "."} `,
@@ -1111,14 +1204,16 @@ window.Ekranlar = (function () {
     const { yol } = u.portal;
     const icerik = [
       e("p", { class: "aciklama" }, "Öneriler buna göre değişir. Notun, harflerin ve stajların ", e("a", { href: "#profilim" }, "Profilim"), " ekranında."),
-      e("fieldset", null, e("legend", null, "ALEKS sonucun, girene kadar hedefin"),
+      e("fieldset", null, e("legend", null, R.aleksGirildi(profil) ? "ALEKS sonucun" : "ALEKS hedefin"),
+        e("small", null, R.aleksGirildi(profil) ? "Seçili olan, sınav sonucun sayılıyor. Farklıysa doğrusunu seç."
+          : "Sınava girince Bahar 2027 yapılacaklarında «9 Mart 2027: ALEKS'e okulda gir» kutusunu işaretle ve sonucunu burada seç."),
         yol.yerlestirme.map(({ id, ad, alt }) => e("label", { class: "secenek" },
           e("input", { type: "radio", name: "aleks", checked: profil.aleks === id, "data-anahtar": `aleks:${id}`, onchange: () => u.degistir({ aleks: id }) }),
           e("span", null, ad, e("small", null, `${alt}.`)))),
         e("small", null, dis(yol.katalog.yerlestirme, "Yerleştirme kuralı"))),
       hedefAnahtarlari(profil, (yeni) => u.degistir(yeni))];
     if (u.genis.matches) return e("section", { class: "panel form rota-hedef" }, e("h2", null, "Hedeflerim"), icerik);
-    const ozet = [`ALEKS ${R.yerlestirme(profil, yol).ad}`, profil.minor && "math minor", profil.programlama && "programlama", `${profil.staj || "hiç"} staj`].filter(Boolean).join(", ");
+    const ozet = [`ALEKS ${R.aleksGirildi(profil) ? "" : "hedefi "}${R.yerlestirme(profil, yol).ad}`, profil.minor && "math minor", profil.programlama && "programlama", `${profil.staj || "hiç"} staj`].filter(Boolean).join(", ");
     return e("section", { class: "panel rota-hedef" }, acilir(u, "hedefler", [e("b", null, "Hedeflerim"), e("small", null, ozet)], e("div", { class: "form" }, icerik)));
   }
 
@@ -1145,7 +1240,7 @@ window.Ekranlar = (function () {
   /** Kendi adresi olan ekran: #ceyrek/<çeyrek adı> */
   function ceyrekKapat(u, ad) {
     const { yol } = u.portal;
-    const geri = e("a", { class: "geri", href: "#yol", "data-anahtar": "kapanis-geri" }, simge(GERI, 20), "Yol haritam");
+    const geri = geriBaglantisi(u, `ceyrek/${ad}`, "#yol", "Yol haritam", "kapanis-geri");
     const acilamaz = (baslik, yazi) => e("div", { class: "dar" }, geri, e("div", { class: "bos" }, e("h1", null, baslik), e("p", null, yazi)));
     const d = yol.donemler.find((x) => x.ad === ad && x.ders);
     if (!d) return acilamaz("Böyle bir çeyrek yok", "Adres yanlış ya da değişmiş. Yol haritam'dan bir çeyrek seç.");
@@ -1270,9 +1365,9 @@ window.Ekranlar = (function () {
     return e("div", null, e("div", { class: "baslik" }, e("h1", null, "Şöyle olursa")),
       e("div", { class: "iki-sutun" },
         e("section", { class: "panel form" }, e("p", { class: "aciklama" }, "Bir şeyi değiştir, sonucu hemen gör. Deneme kaydedilmez."),
-          kaydirici({ ad: notAdi, en_az: 2.5, en_cok: 4, adim: 0.05, bos: H.ORNEK_HEDEF, deger: simdi[notAlani], yaz: H.notYaz,
+          kaydirici({ ad: notAdi, en_az: Math.min(2.5, Math.floor((u.profil[notAlani] ?? 2.5) * 20) / 20), en_cok: 4, adim: 0.05, bos: H.ORNEK_HEDEF, deger: simdi[notAlani], yaz: H.notYaz,
             anahtar: "dene:ortalama", surerken: (sayi) => { dene({ [notAlani]: sayi }); doldur(); } }),
-          kaydirici({ ad: "GRE sayısal", en_az: 145, en_cok: 170, adim: 1, bos: 160, deger: simdi.gre, yaz: String,
+          kaydirici({ ad: "GRE sayısal", en_az: Math.min(145, u.profil.gre ?? 145), en_cok: 170, adim: 1, bos: 160, deger: simdi.gre, yaz: String,
             anahtar: "dene:gre", surerken: (sayi) => { dene({ gre: sayi }); doldur(); } }),
           hedefAnahtarlari(simdi, (yeni) => { dene(yeni); u.ciz(); })),
         sonuc));
@@ -1333,29 +1428,29 @@ window.Ekranlar = (function () {
     };
     return e("div", { class: "dar" }, e("div", { class: "baslik" }, e("h1", null, "Değişenler")),
       e("section", null, e("h2", null, sayi ? `Kontrol bekleyen ${sayi} bilgi` : "Kontrol bekleyen bilgi yok"),
-        sayi === 0 && e("p", { class: "aciklama" }, `${H.tarihYaz(portal.guncellendi)} kontrolünde okunan bütün bilgiler yerindeydi.`),
+        sayi === 0 && e("p", { class: "aciklama" }, `Son güncelleme ${H.tarihYaz(portal.guncellendi)}. Kontrol bekleyen bilgi yok.`),
         okunamayan.length > 0 && e("ul", { class: "belgeler" }, okunamayan.map((k) => e("li", null, e("p", null, dis(k.kaynak, k.ad)),
           e("small", null, `Son okunduğu gün ${H.tarihYaz(k.tarih)}. O günden beri okunamıyor, eski bilgi duruyor.`)))),
         e("ul", { class: "kartlar" }, kontrol.map((k) => haber(k, [`${k.b.neden}. `, dis(k.b.kaynak, "Okulun sayfası"), ", ", duzelt(k)])))),
       eski.length > 0 && e("section", null, e("details", null, e("summary", null, `Yenisi çıkmış olabilecek ${eski.length} bilgi`),
-        e("p", { class: "aciklama" }, "Elle girilmiş ve 13 aydan eski değerler."),
+        e("p", { class: "aciklama" }, "13 aydır yenilenmemiş değerler."),
         e("ul", { class: "kartlar" }, eski.map((k) => haber(k, [`${[k.b.deger && degerYaz(k.ad, k.b.deger), k.b.yil].filter(Boolean).join(", ")}. `, dis(k.b.kaynak, "Okulun sayfası")]))))),
       e("section", null, e("h2", null, "Son değişiklikler"),
         portal.degisenler.length === 0 && e("p", { class: "aciklama" }, "Henüz yok. Haftalık kontrol bir ücreti, son tarihi ya da kuralı değişmiş bulunca buraya yazar."),
         e("ul", { class: "kartlar" }, portal.degisenler.map((d) => {
           const p = u.programlar.find((x) => x.kimlik === d.program);
-          if (p) return haber({ p, ad: d.bilgi }, [`${degerYaz(d.bilgi, d.eski)} → ${degerYaz(d.bilgi, d.yeni)}`, e("small", null, `${H.tarihYaz(d.tarih)}, `, kaynakLinki(d.kaynak))]);
-          return d.ulke ? belge({ ...d, baslik: `${d.ulke}: ${d.baslik}` }, portal) : null;
+          if (p) return haber({ p, ad: d.bilgi }, [`${degerYaz(d.bilgi, d.eski)} → ${degerYaz(d.bilgi, d.yeni)}`, e("small", null, `Görüldüğü gün: ${H.tarihYaz(d.tarih)}. Kaynak: `, kaynakLinki(d.kaynak))]);
+          return d.ulke ? belge({ ...d, baslik: `${d.ulke}: ${d.baslik}` }, portal, "Görüldüğü gün") : null;
         }))),
       e("section", null, e("h2", null, "ABD'de çalışma izni belgeleri"),
         e("p", { class: "aciklama" }, "Resmî Gazete'deki son belgeler, İngilizce adlarıyla. \"Teklif\" henüz kesinleşmemiş demek."),
         e("ul", { class: "belgeler" }, portal.abd_kurallari.map((b) => belge(b, portal)))));
   }
 
-  function belge(b, portal) {
+  function belge(b, portal, tarihAdi = "Yayım tarihi") {
     const not = portal.izin.belge_notlari[b.kaynak];
     return e("li", null, e("p", null, dis(b.kaynak, b.baslik), " ", hap(b.tur, b.tur === "teklif" ? "sari" : "gri")),
-      e("small", null, H.tarihYaz(b.tarih)), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
+      e("small", null, `${tarihAdi}: ${H.tarihYaz(b.tarih)}`), not && e("p", null, not.not, " ", dis(not.kaynak, "Kaynak")));
   }
 
   // ---------------------------------------------------------------- 9. Bugün
@@ -1403,5 +1498,5 @@ window.Ekranlar = (function () {
         e("a", { class: "dugme", href: "#gelisimim", "data-anahtar": "bugun-gelisimim" }, "Gelişimim")));
   }
 
-  return { bugun, okullar, ayrinti, profilim, gelisimim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme };
+  return { bugun, okullar, ayrinti, profilim, gelisimim, yolHaritam, ceyrekKapat, soyleOlursa, degisenler, dis, dugme, panoyaKopyala };
 })();

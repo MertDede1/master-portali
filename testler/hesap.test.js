@@ -912,3 +912,35 @@ test("Bugün: mezuniyet işaretlenince son çeyreği kapatmak ilk iş", () => {
   assert.equal(isAdlari("2031-05-28", profil({ adimlar: { mezuniyet: true } }))[0], "kapat:Bahar 2031");
   assert.notEqual(isAdlari("2031-05-28")[0], "kapat:Bahar 2031");
 });
+
+// ------------------------------------------------------------------ bilgi yazıları
+
+test("okulun notu varsa giriş yolu aynı cümleyi yeniden yazmaz", () => {
+  const p = program(sinifNotu(3.7), { ortalama: { en_az: null, not: "Okul en az ortalama şartı koymuyor", kaynak: null } });
+  const sonuc = adim(p, profil(), "ortalama");
+  assert.doesNotMatch(sonuc.ayrinti, /koymuyor|yazmıyor/);
+  assert.match(sonuc.baslik, /şart değil/);
+});
+
+test("ALEKS işaretliyse ders gerekçesi ve uyarısı sonuca göre yazar", () => {
+  const girildi = profil({ adimlar: { "aleks-okul": true } });
+  assert.match(H.dersNedeni("MATH 2413", [], girildi, YOL), /ALEKS sonucun/);
+  assert.match(H.dersNedeni("MATH 2413", [], profil(), YOL), /ALEKS'ten 76 ve üstü almana bağlı/);
+  assert.match(R.dersUyarilari("MATH 1013", "Bahar 2027", profil(), YOL).join(" "), /Hedefin tutarsa/);
+  assert.doesNotMatch(R.dersUyarilari("MATH 1013", "Bahar 2027", girildi, YOL).join(" "), /Hedefin tutarsa/);
+});
+
+// ------------------------------------------------------------------ sağlamlık
+
+test("başvuru tarihi bilinmese de destek son tarihi adım olur", () => {
+  const p = program({ liste: "garanti", destek: { etiket: "yazili", son_tarih: "2027-01-15" } });
+  assert.match(adim(p, profil(), "destek:ornek-ms").zaman, /15 Ocak 2031/);
+  assert.equal(adim(program({ destek: { etiket: "yazili", son_tarih: null } }), profil(), "destek:ornek-ms"), undefined);
+});
+
+test("okunamayan kayıt ayırt edilir; sağlam ve boş kayıt sayılmaz", () => {
+  for (const bozuk of ["{", "[]", "7", "null", '{"a":']) assert.equal(H.kayitBozuk(bozuk, YOL), true, bozuk);
+  for (const saglam of [null, undefined, "", "{}", JSON.stringify(H.bosProfil())]) {
+    assert.equal(H.kayitBozuk(saglam, YOL), false, String(saglam));
+  }
+});

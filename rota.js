@@ -52,6 +52,8 @@
 
   /** ALEKS sonucun: hangi dersi atlatıyor, kaç kredi veriyor. */
   const yerlestirme = (profil, yol) => yol.yerlestirme.find((b) => b.id === profil.aleks) || yol.yerlestirme[0];
+  /** Okuldaki ALEKS sınavını işaretlediysen seçili sonuç gerçek sonuçtur; işaretlemediysen hedefin. */
+  const aleksGirildi = (profil) => Boolean(profil.adimlar["aleks-okul"]);
 
   // ---------------------------------------------------------------- 2. Gerekenler
 
@@ -219,8 +221,11 @@
 
   /** Koyduğun derste kurala uymayan bir şey varsa söyler. Yasaklamaz: danışmanın istisna yapabilir. */
   function dersUyarilari(kod, donemAdi, profil, yol) {
-    if (dersBitti(profil, kod)) return [];
     const i = yol.donemler.findIndex((d) => d.ad === donemAdi);
+    if (dersBitti(profil, kod)) {
+      return basladi(yol.donemler[i], yol) ? []
+        : ["Bu dersi bitirdin diye işaretli. Yeniden almayacaksan rotadan çıkar; şu an bu çeyreğin kredisine sayılıyor."];
+    }
     if (basladi(yol.donemler[i], yol)) return profil.notlar[kod] === "F" ? ["F aldın. Yeniden alacağın çeyreğe taşı."] : [];
 
     const { onkosul = [], birlikte = [], en_az_kredi = 0 } = yol.dersler[kod];
@@ -229,7 +234,8 @@
     const tamamMi = (k, sinir) => hazir.includes(k) || (k in yol.dersler && dersBitti(profil, k))
       || (k in rotada && yol.donemler.findIndex((d) => d.ad === rotada[k]) < sinir);
     const uyarilar = [];
-    if (hazir.includes(kod)) uyarilar.push("ALEKS'ten bunun kredisi geliyor, almana gerek kalmıyor.");
+    if (hazir.includes(kod)) uyarilar.push(aleksGirildi(profil) ? "ALEKS'ten bunun kredisi geliyor, almana gerek kalmıyor."
+      : "Hedefin tutarsa ALEKS'ten bunun kredisi geliyor, almana gerek kalmaz.");
 
     const eksik = onkosul.filter((secenekler) => !secenekler.some((k) => tamamMi(k, i)));
     const yok = eksik.filter((secenekler) => !secenekler.some((k) => k in rotada));
@@ -273,7 +279,11 @@
         && !(["staj-2030", "staj-basvuru-2030"].includes(is.id) && profil.staj < 2));
       return { ...donem, dersler, kredi, notlar: ceyrekNotlari(donem, sira, kredi, profil, yol), basladi: basladi(donem, yol),
         oneriler: Object.keys(zaman).filter((kod) => zaman[kod] === donem.ad).map((kod) => dersBilgisi(kod, profil, yol)),
-        isler: isler.map((is) => ({ ...is, bitti: Boolean(profil.adimlar[is.id]) })) };
+        isler: isler.map((is) => {
+          const kendiliginden = profil.gre !== null && ["sinav", "sinav-calis"].includes(is.id)
+            ? `Profilim'deki GRE notundan (${profil.gre}) kendiliğinden tamam.` : null;
+          return { ...is, bitti: Boolean(kendiliginden || profil.adimlar[is.id]), kendiliginden };
+        }) };
     });
   }
 
@@ -339,6 +349,6 @@
     };
   }
 
-  return { dersBitti, dersBilgisi, krediOku, rotaZamanlari, yerlestirme, gerekenler, toplamKredi, oneriler, dersUyarilari, donemler, simdikiDonem,
+  return { aleksGirildi, dersBitti, dersBilgisi, krediOku, rotaZamanlari, yerlestirme, gerekenler, toplamKredi, oneriler, dersUyarilari, donemler, simdikiDonem,
     secilebilirler, rotayaKoy, rotaAyikla };
 });
