@@ -109,10 +109,10 @@
   }
  },
  "baslangic": {
-  "ay": null,
-  "yazi": "yaz dönemi",
-  "not": "İlk dönem yaz; okul ayını yazmıyor",
-  "kaynak": "https://mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/",
+  "ay": 6,
+  "yazi": "3 Haziran ya da 12 Temmuz",
+  "not": "Üniversitenin 2027 yaz dönemleri bu günlerde başlıyor. Programın ilk dönemi yaz, ama hangisi olduğunu yazmıyor; okula sor",
+  "kaynak": "https://registrar.utexas.edu/calendars/26-27",
   "bakildi": "2026-12-28"
  }
 }
