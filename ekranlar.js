@@ -192,9 +192,9 @@ window.Ekranlar = (function () {
   /** "Yazın" ayrı bir liste değil: üç listeden, yazın başladığını okulun yazdığı programlar. */
   const bolumde = (p, bolum) => (bolum === "yaz" ? Boolean(p.baslangic) : p.liste === bolum);
 
-  /** Yazın bölümünün üstünde: güzde başlamak F-1 statüsünü düşürür mü? */
+  /** Yazın bölümünün üstünde: F-1 ile mezuniyetten master'a geçiş süresi. */
   function f1Kutusu({ f1_gecis: f1 }) {
-    return e("section", { class: "panel f1" }, e("h2", null, "Güzde başlarsan F-1 statün düşer mi?"), e("p", null, f1.ozet),
+    return e("section", { class: "panel f1" }, e("h2", null, "Master'a ne zaman başlamalısın?"), e("p", null, f1.ozet),
       e("details", null, e("summary", null, "Ne yapman gerekiyor?"), e("ul", { class: "notlar" }, f1.maddeler.map((m) => e("li", null, m))),
         e("p", { class: "aciklama" }, f1.not, " Kaynak: ", dis(f1.kaynak, "F-1 yönetmeliği"), ", ", dis(f1.iptal, "iptal duyurusu"), `. Son kontrol: ${H.tarihYaz(f1.bakildi)}.`)));
   }

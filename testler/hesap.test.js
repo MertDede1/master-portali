@@ -909,8 +909,8 @@ test("Bugün: bir çeyreğin dersleri için iki ayrı iş çıkmaz", () => {
 });
 
 test("Bugün: mezuniyet işaretlenince son çeyreği kapatmak ilk iş", () => {
-  assert.equal(isAdlari("2031-05-28", profil({ adimlar: { mezuniyet: true } }))[0], "kapat:Bahar 2031");
-  assert.notEqual(isAdlari("2031-05-28")[0], "kapat:Bahar 2031");
+  assert.equal(isAdlari("2031-02-25", profil({ adimlar: { mezuniyet: true } }))[0], "kapat:Kış 2030-31");
+  assert.notEqual(isAdlari("2031-02-25")[0], "kapat:Kış 2030-31");
 });
 
 // ------------------------------------------------------------------ bilgi yazıları

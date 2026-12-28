@@ -41,8 +41,8 @@
   {"ad": "Yaz 2030", "baslar": "2030-06-05", "ders": true, "istege_bagli": true, "ilk_ders": "2030-06-06", "son_ders": "2030-08-16"},
   {"ad": "Güz 2030", "baslar": "2030-09-01", "ders": true},
   {"ad": "Kış 2030-31", "baslar": "2030-12-01", "ders": true},
-  {"ad": "Bahar 2031", "baslar": "2031-03-01", "ders": true},
-  {"ad": "Güz 2031", "baslar": "2031-09-01", "ders": false}
+  {"ad": "Bahar 2031", "baslar": "2031-03-01", "ders": true, "istege_bagli": true},
+  {"ad": "Yaz 2031", "baslar": "2031-06-01", "ders": false}
  ],
  "secmeliler": {
   "ECON": {"ad": "Ekonomi seçmelisi", "kac": 2, "isletme": true},
@@ -180,9 +180,9 @@
   {"id": "basvuru-listesi", "donem": "Güz 2030", "ad": "Başvuracağın programları kesinleştir", "ayrinti": "İstediklerim listenden seç. Son tarihlerin çoğu Aralık ile Mart arasında."},
   {"id": "yazilar", "donem": "Güz 2030", "ad": "Mektupları iste, yazıları ve özgeçmişi bitir"},
   {"id": "basvurular", "donem": "Kış 2030-31", "ad": "Başvuruları gönder", "ayrinti": "Her programın kendi son tarihi giriş yolunda yazıyor."},
+  {"id": "mezuniyet", "donem": "Kış 2030-31", "ad": "Mezuniyet", "ayrinti": "Daha erken bitirme: 5 aylık F-1 süresi de öne gelir ve yazın başlayan programlar yetişmeyebilir."},
   {"id": "karar", "donem": "Bahar 2031", "ad": "Kabulleri ve destek tekliflerini karşılaştır, yerini ayır"},
-  {"id": "mezuniyet", "donem": "Bahar 2031", "ad": "Mezuniyet"},
   {"id": "vize", "donem": "Bahar 2031", "ad": "Vize ya da okul değiştirme işlemlerine başla", "ayrinti": "F-1'deysen kaydını mezuniyetten sonraki 60 gün içinde yeni okula aktar; yeni dersler de 5 ay içinde başlamalı. İki okulun uluslararası ofisi yol gösterir.", "kaynak": "https://www.ecfr.gov/on/2026-06-01/title-8/section-214.2"},
-  {"id": "master", "donem": "Güz 2031", "ad": "Master başlıyor", "ayrinti": "Yazın başlayan bir program seçtiysen haziran ya da temmuz."}
+  {"id": "master", "donem": "Yaz 2031", "ad": "Master başlıyor", "ayrinti": "Haziran ya da temmuzda başlayan programlar Okullar ekranındaki Yazın bölümünde."}
  ]
 }

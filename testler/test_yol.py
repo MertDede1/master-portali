@@ -41,14 +41,14 @@ class DersListesi(unittest.TestCase):
     def test_ceyrekler_sirali_ve_eksiksiz(self):
         adlar = [d["ad"] for d in self.yol["donemler"]]
         self.assertEqual(adlar[:4], ["Okuldan önce", "Bahar 2027", "Yaz 2027", "Güz 2027"])
-        self.assertEqual(adlar[-2:], ["Bahar 2031", "Güz 2031"])
+        self.assertEqual(adlar[-2:], ["Bahar 2031", "Yaz 2031"])
         self.assertEqual(len(adlar), len(set(adlar)))
         baslangiclar = [d["baslar"] for d in self.yol["donemler"]]
         self.assertEqual(baslangiclar, sorted(baslangiclar))
-        self.assertEqual([d["ad"] for d in self.yol["donemler"] if not d["ders"]], ["Okuldan önce", "Güz 2031"])
+        self.assertEqual([d["ad"] for d in self.yol["donemler"] if not d["ders"]], ["Okuldan önce", "Yaz 2031"])
 
     def test_yaz_2027_zorunlu_obur_yazlar_istege_bagli(self):
-        self.assertEqual([d["ad"] for d in self.yol["donemler"] if d.get("istege_bagli")], ["Yaz 2028", "Yaz 2029", "Yaz 2030"])
+        self.assertEqual([d["ad"] for d in self.yol["donemler"] if d.get("istege_bagli")], ["Yaz 2028", "Yaz 2029", "Yaz 2030", "Bahar 2031"])
 
     def test_ders_gunleri_ceyregin_icinde(self):
         ceyrekler = [d for d in self.yol["donemler"] if "ilk_ders" in d]

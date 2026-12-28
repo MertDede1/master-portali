@@ -202,10 +202,10 @@ test("başlamış çeyreğe ve isteğe bağlı yaza ders önerilmez, kalanlar il
 });
 
 test("çeyreklere sığmayan ders gizlenmez", () => {
-  const gec = { ...YOL, bugun: "2030-12-05" };       // geriye yalnızca son çeyrek kalmış
+  const gec = { ...YOL, bugun: "2030-09-05" };       // geriye yalnızca son çeyrek kalmış
   const { zaman, sigmayan } = R.oneriler(profil(), gec);
   assert.ok(Object.keys(zaman).length > 0 && sigmayan.length > 20);
-  assert.ok(Object.values(zaman).every((donem) => donem === "Bahar 2031"));
+  assert.ok(Object.values(zaman).every((donem) => donem === "Kış 2030-31"));
 });
 
 test("F alınan ders, çeyreği geçince yeniden önerilir", () => {
@@ -365,4 +365,16 @@ test("GRE notu girilince sınav işleri kendiliğinden tamam, silinince açılı
   }
   assert.deepEqual(notlu.adimlar, {});
   assert.equal(sinavIsi(profil({ adimlar: { sinav: true } }), "sinav").bitti, true);      // eski işaret durur
+});
+
+test("önerilen rota kış 2030-31'de bitiyor, isteğe bağlı çeyreklere ders konmuyor", () => {
+  const { zaman, sigmayan } = R.oneriler(profil(), YOL);
+  assert.deepEqual(sigmayan, []);
+  const kullanilan = new Set(Object.values(zaman));
+  assert.ok(kullanilan.has("Kış 2030-31"));
+  for (const d of YOL.donemler.filter((x) => x.istege_bagli)) assert.ok(!kullanilan.has(d.ad), d.ad);
+  for (const ad of kullanilan) {
+    const kredi = Object.keys(zaman).filter((k) => zaman[k] === ad).reduce((t, k) => t + YOL.dersler[k].kredi, 0);
+    assert.ok(kredi >= YOL.kurallar.tam_zamanli && kredi <= YOL.kurallar.en_cok_kredi, `${ad}: ${kredi}`);
+  }
 });
