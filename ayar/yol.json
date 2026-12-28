@@ -182,7 +182,7 @@
   {"id": "basvurular", "donem": "Kış 2030-31", "ad": "Başvuruları gönder", "ayrinti": "Her programın kendi son tarihi giriş yolunda yazıyor."},
   {"id": "karar", "donem": "Bahar 2031", "ad": "Kabulleri ve destek tekliflerini karşılaştır, yerini ayır"},
   {"id": "mezuniyet", "donem": "Bahar 2031", "ad": "Mezuniyet"},
-  {"id": "vize", "donem": "Bahar 2031", "ad": "Vize ya da okul değiştirme işlemlerine başla", "ayrinti": "Kabul aldığın okulun uluslararası ofisi yol gösterir."},
-  {"id": "master", "donem": "Güz 2031", "ad": "Master başlıyor"}
+  {"id": "vize", "donem": "Bahar 2031", "ad": "Vize ya da okul değiştirme işlemlerine başla", "ayrinti": "F-1'deysen kaydını mezuniyetten sonraki 60 gün içinde yeni okula aktar; yeni dersler de 5 ay içinde başlamalı. İki okulun uluslararası ofisi yol gösterir.", "kaynak": "https://www.ecfr.gov/on/2026-06-01/title-8/section-214.2"},
+  {"id": "master", "donem": "Güz 2031", "ad": "Master başlıyor", "ayrinti": "Yazın başlayan bir program seçtiysen haziran ya da temmuz."}
  ]
 }

@@ -792,6 +792,32 @@
     "not": "2 yıl"
    }
   },
+  "emory-msba": {
+   "maas": {
+    "deger": "77834 USD ortalama",
+    "yil": "2025 mezunları, 3 yıldan az deneyimi olanlar",
+    "kaynak": "https://goizueta.emory.edu/msba/career",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-01-13",
+    "yil": "2027 girişi, 2. tur",
+    "kaynak": "https://goizueta.emory.edu/msba/admissions/application",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "82794 USD",
+    "yil": "yılı yazmıyor, 10 aylık seçenek, harçlarla",
+    "kaynak": "https://goizueta.emory.edu/msba/admissions/tuition",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "epfl-ds": {
    "prestij": {
     "deger": "13",
@@ -1438,6 +1464,38 @@
     "deger": "44800 GBP",
     "yil": "2027 girişi",
     "kaynak": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
+  "indiana-msf": {
+   "maas": {
+    "deger": "92500 USD ortalama",
+    "yil": "2025 mezunları",
+    "kaynak": "https://kelley.iu.edu/programs/ms-finance/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "okul yalnızca gün ve ay yazıyor; 4. tur",
+    "kaynak": "https://kelley.iu.edu/programs/ms-finance/admissions/deadlines/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "55126 USD",
+    "yil": "2025-26, haziran başlangıcı, uluslararası ek harç hariç; temmuzda başlarsan 45.889 $",
+    "kaynak": "https://kelley.iu.edu/programs/ms-finance/admissions/tuition-financial-aid/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://kelley.iu.edu/programs/ms-finance/admissions/class-profile/index.html",
+    "yil": "yılı yazmıyor",
     "bakildi": "2026-12-28",
     "durum": "tamam"
    }
@@ -2124,6 +2182,126 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
+   }
+  },
+  "ncsu-msa": {
+   "ise_girme": {
+    "deger": "70.5 / mezuniyette",
+    "yil": "2026 mezunları",
+    "kaynak": "https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "106820 USD ortalama",
+    "yil": "2026 mezunları",
+    "kaynak": "https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://analytics.ncsu.edu/admissions/deadlines-and-dates/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "59679 USD",
+    "yil": "2026-27, eyalet dışı, harçlarla",
+    "kaynak": "https://analytics.ncsu.edu/admissions/tuition-and-fees/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf",
+    "yil": "2026 mezunları",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
+  "nd-msba": {
+   "ise_girme": {
+    "deger": "92 / mezuniyette",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "81000 USD ortalama",
+    "yil": "2025 mezunları, yuvarlak",
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-17",
+    "yil": "2027 girişi, 3. tur",
+    "kaynak": "https://mendoza.nd.edu/graduate/business-analytics-msba/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "72230 USD",
+    "yil": "2026-27, haziran başlangıcı, harçlarla (toplamı biz aldık)",
+    "kaynak": "https://mendoza.nd.edu/graduate/business-analytics-msba/tuition-aid",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
+  "nd-msf": {
+   "ise_girme": {
+    "deger": "100 / 6 ay",
+    "yil": "2025 mezunları",
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/finance-msf/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "89000 USD ortalama",
+    "yil": "2025 mezunları, yuvarlak",
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/finance-msf/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-17",
+    "yil": "2027 girişi, 3. tur",
+    "kaynak": "https://mendoza.nd.edu/graduate/finance-msf/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "74618 USD",
+    "yil": "2026-27, harçlar hariç",
+    "kaynak": "https://mendoza.nd.edu/graduate/finance-msf/tuition-aid",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://mendoza.nd.edu/graduate-programs/finance-msf/",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
    }
   },
   "neoma-msba": {
@@ -3045,6 +3223,46 @@
     "elle": true
    }
   },
+  "uci-msba": {
+   "ise_girme": {
+    "deger": "85.9 / 6 ay",
+    "yil": "yılı yazmıyor; okulun başka sayfasında %90",
+    "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "85000 USD ortalama",
+    "yil": "yılı yazmıyor, yuvarlak",
+    "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "78511 USD",
+    "yil": "2026-27, harçlarla, sağlık sigortası hariç",
+    "kaynak": "https://www.reg.uci.edu/fees/2026-2027/businessanalytics.pdf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
   "ucla-mfe": {
    "son_tarih": {
     "deger": "2027-04-01",
@@ -3426,6 +3644,46 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "not": "okul harçlarıyla, 3 dönem"
+   }
+  },
+  "usfca-msds": {
+   "ise_girme": {
+    "deger": "96 / 6 ay",
+    "yil": "2012'den beri bütün mezunlar",
+    "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "150000 USD ortanca",
+    "yil": "2025 mezunları, yalnızca Kaliforniya'da işe girenler",
+    "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "2027 girişi",
+    "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "60725 USD",
+    "yil": "2026-27, harçlar hariç",
+    "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+    "yil": "2026-27 sınıfı",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
    }
   },
   "usu-econ": {

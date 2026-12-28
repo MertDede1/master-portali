@@ -653,3 +653,20 @@ test("bakılmamış bilgi 'bulunamadı' diye yazılmaz", () => {
   assert.match(metin, /Sınıf bilgisi henüz araştırılmadı/);
   assert.doesNotMatch(metin, /açıklanmamış|sınıf bilgisi bulunamadı/);
 });
+
+test("Yazın bölümü: her listeden yalnızca yazın başlayanlar, üstünde F-1 kuralı", () => {
+  const baslangic = { ay: 6, yazi: "24 Haziran", not: "2027 girişi", kaynak: "https://ornek.edu", bakildi: "2026-12-28" };
+  const yazlik = program({ kimlik: "yazlik", okul: "Yazlık", baslangic });
+  const guzluk = program({ kimlik: "guzluk", okul: "Güzlük" });
+  for (const genis of [false, true]) {
+    const u = uygulama(profil(), [yazlik, guzluk], genis);
+    u.portal = { ...u.portal, izin: { ...u.portal.izin, f1_gecis: require("../ayar/izin.json").f1_gecis } };
+    u.gorunum.yaz = { ulke: "", alan: "", ara: "", sira: "baslangic", ters: false };
+    const metin = yazi(Ekranlar.okullar(u, "yaz"));
+    assert.match(metin, /5 ay içinde/);
+    assert.match(metin, /60 gün/);
+    assert.match(metin, /24 Haziran/);
+    assert.doesNotMatch(metin, /Güzlük/);
+    assert.match(yazi(yeniAyrinti(yazlik, u)), /Başlangıç24 Haziran/);
+  }
+});

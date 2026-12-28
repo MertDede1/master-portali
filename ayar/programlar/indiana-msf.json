@@ -1,0 +1,71 @@
+{
+ "kimlik": "indiana-msf",
+ "okul": "Indiana (Kelley)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Bloomington, Indiana",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": null,
+ "sayfa": "https://kelley.iu.edu/programs/ms-finance/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran ya da temmuz",
+  "not": "İşletme dışından gelenler haziranda hazırlık dersiyle başlıyor; güz seçeneği de var",
+  "kaynak": "https://kelley.iu.edu/programs/ms-finance/admissions/tuition-financial-aid/index.html",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://kelley.iu.edu/programs/ms-finance/index.html",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": "Başvurunun ikinci aşamasında",
+  "is_deneyimi": null,
+  "ozel": [
+   "Her kabul edilen burs için kendiliğinden değerlendiriliyor",
+   "GRE ya da GMAT gerekip gerekmediğini okula sor",
+   "İngilizce muafiyetini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://kelley.iu.edu/programs/ms-finance/admissions/class-profile/index.html"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "kisi": 55,
+  "ortalama": 3.6,
+  "tur": "ortalama"
+ }
+}

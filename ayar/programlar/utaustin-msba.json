@@ -107,5 +107,12 @@
    "sayfa": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/admissions/class-stats/",
    "cumle": "3.55 Average Undergrad GPA"
   }
+ },
+ "baslangic": {
+  "ay": null,
+  "yazi": "yaz dönemi",
+  "not": "İlk dönem yaz; okul ayını yazmıyor",
+  "kaynak": "https://mccombs.utexas.edu/graduate/specialized-masters/ms-business-analytics-and-artificial-intelligence/on-campus/",
+  "bakildi": "2026-12-28"
  }
 }

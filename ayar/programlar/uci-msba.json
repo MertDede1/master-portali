@@ -1,0 +1,72 @@
+{
+ "kimlik": "uci-msba",
+ "okul": "UC Irvine (Merage)",
+ "program": "MS in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Irvine, Kaliforniya",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": null,
+ "sayfa": "https://merage.uci.edu/programs/masters/master-science-business-analytics/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz sonu",
+  "not": "2027 girişi",
+  "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/faqs.html",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az şart yazmıyor; 3,3'ün altındaysan GRE ya da GMAT öneriliyor",
+   "kaynak": "https://merage.uci.edu/programs/masters/master-science-business-analytics/faqs.html"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Biri video, biri yazılı iki yazı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul, gelenlerin %90'ının burs aldığını yazıyor; tutarını yazmıyor",
+   "Zorunlu ders yok, güçlü sayısal altyapı öneriliyor",
+   "Uluslararası adaylara 1 Şubat turu öneriliyor",
+   "Sınıf 100-120 kişi, %60'ı uluslararası"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "ortalama": 3.45,
+  "tur": "ortalama",
+  "deneyim_ay": 36
+ }
+}

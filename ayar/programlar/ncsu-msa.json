@@ -1,0 +1,79 @@
+{
+ "kimlik": "ncsu-msa",
+ "okul": "NC State",
+ "program": "MS in Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Raleigh, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": null,
+ "sayfa": "https://analytics.ncsu.edu/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "24 Haziran",
+  "not": "2027 girişi; yılda tek giriş",
+  "kaynak": "https://analytics.ncsu.edu/admissions/deadlines-and-dates/",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://analytics.ncsu.edu/admissions/prerequisites/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://analytics.ncsu.edu/admissions/prerequisites/"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "Okul sınav puanına bakmıyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "Üçüncüsü isteğe bağlı"
+  },
+  "yazi": "1-2 sayfa kişisel yazı",
+  "mulakat": "30 dakikalık görüşme ve 30 dakikalık teknik eleme",
+  "is_deneyimi": null,
+  "ozel": [
+   "Python, R ya da SQL'i orta düzeyde bilmen gerekiyor",
+   "İstatistik dersi regresyonu da kapsamalı",
+   "Asistanlık yok; ihtiyaca göre kısmi yardım olabiliyor",
+   "İngilizce muafiyetini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "2026 mezunları",
+  "kisi": 61
+ }
+}

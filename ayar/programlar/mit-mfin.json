@@ -133,5 +133,12 @@
    "sayfa": "https://mitsloan.mit.edu/mfin/admissions/common-questions",
    "cumle": "or GRE, is optional"
   }
+ },
+ "baslangic": {
+  "ay": 7,
+  "yazi": "1 Temmuz",
+  "not": "Her yıl yaklaşık bu gün; yaz dönemi zorunlu",
+  "kaynak": "https://mitsloan.mit.edu/mfin/admissions/common-questions",
+  "bakildi": "2026-12-28"
  }
 }

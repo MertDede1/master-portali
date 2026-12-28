@@ -1,0 +1,77 @@
+{
+ "kimlik": "nd-msba",
+ "okul": "Notre Dame (Mendoza)",
+ "program": "MS in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "South Bend, Indiana",
+ "stem": true,
+ "sure_ay": 11,
+ "logo": null,
+ "sayfa": "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran",
+  "not": "Ağustosta başlayan seçeneği de var",
+  "kaynak": "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://mendoza.nd.edu/graduate/business-analytics-msba/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "ABD'de lisans bitirene gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "En çok 500 kelimelik yazı, tanıtım slaytları ve video",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Muhasebe, finans, yönetim ya da pazarlamadan iki ders de zorunlu",
+   "Burs herkese açık, kabulle birlikte bildiriliyor",
+   "Uluslararası adaylara 7 Ocak 2027'deki 2. tur öneriliyor",
+   "ABD'de İngilizce eğitim veren okulda en az 6 dönem okuduysan İngilizce sınavı kaldırılabiliyor, okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://mendoza.nd.edu/graduate-programs/business-analytics-msba/"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "kisi": 84,
+  "ortalama": 3.62,
+  "tur": "ortalama"
+ }
+}

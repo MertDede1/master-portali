@@ -1,0 +1,72 @@
+{
+ "kimlik": "nd-msf",
+ "okul": "Notre Dame (Mendoza)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "South Bend, Indiana",
+ "stem": true,
+ "sure_ay": 11,
+ "logo": null,
+ "sayfa": "https://mendoza.nd.edu/graduate-programs/finance-msf/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran",
+  "not": "Tek giriş",
+  "kaynak": "https://mendoza.nd.edu/graduate-programs/finance-msf/",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://mendoza.nd.edu/graduate/finance-msf/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "ABD'de lisans bitirene gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "En çok 500 kelimelik yazı, tanıtım slaytları ve video",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Finans lisansı şart değil",
+   "Her aday burs için kendiliğinden değerlendiriliyor",
+   "Uluslararası adaylara 7 Ocak 2027'deki 2. tur öneriliyor",
+   "ABD'de İngilizce eğitim veren okulda en az 6 dönem okuduysan İngilizce sınavı kaldırılabiliyor, okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://mendoza.nd.edu/graduate-programs/finance-msf/"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "kisi": 48,
+  "ortalama": 3.6,
+  "tur": "ortalama"
+ }
+}

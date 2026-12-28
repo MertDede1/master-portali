@@ -87,5 +87,12 @@
    "sayfa": "https://rady.ucsd.edu/programs/ms-business-analytics/career.html",
    "yil": 2025
   }
+ },
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz sonu",
+  "not": "Okul bir yerde temmuz sonu, bir yerde ağustos diyor",
+  "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/program-faqs.html",
+  "bakildi": "2026-12-28"
  }
 }

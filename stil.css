@@ -124,6 +124,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 
 .panel { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--gri); }
+.f1 h2 { margin-top: 0; font-size: 16px; }
+.f1 { margin-bottom: 12px; }
+.f1 details { margin-left: 16px; }             /* ok işareti kutunun kenarına binmesin */
+.f1 summary { padding: 8px 0; color: var(--mavi); cursor: pointer; }
 .panel .hap.gri { background: var(--kart); }
 .bos { padding: 34px 4px; text-align: center; }
 .bos p { margin: 6px auto 16px; max-width: 42ch; color: var(--soluk); }
@@ -156,10 +160,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 
 /* ---------------------------------------------------------------- okul listesi */
 
-.bolumler { display: grid; grid-template-columns: 1fr 1.1fr 0.9fr 1.45fr; padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
+.bolumler { display: grid; grid-template-columns: 1fr 1.1fr 0.9fr 1fr 1.5fr; padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
 .bolumler a { padding: 9px 2px; border-radius: 9px; color: var(--soluk); text-decoration: none; }
 .bolumler a[aria-current] { background: var(--kart); color: var(--yazi); font-weight: 600; }
-.bolumler span { font-weight: 400; color: var(--soluk); font-variant-numeric: tabular-nums; }
+/* beş bölüm telefona sığsın diye sayı alt satırda */
+.bolumler span { display: block; font-size: 12px; font-weight: 400; color: var(--soluk); font-variant-numeric: tabular-nums; }
 
 .suzgec { display: grid; gap: 8px; margin: 12px 0 4px; }
 .cipler { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -456,7 +461,8 @@ details > summary { list-style-position: outside; }
   #uyarilar .uyari { margin: 0 0 12px; }
   #bildirim { bottom: 28px; }
 
-  .bolumler { width: 430px; }
+  .bolumler { width: 520px; }
+  .bolumler span { display: inline; font-size: inherit; }
   .suzgec { grid-template-columns: auto 380px; justify-content: space-between; }
   .kaydiricilar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 26px; }
   .kapali .kartlar, .istenen { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }

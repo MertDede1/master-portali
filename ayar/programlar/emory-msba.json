@@ -1,0 +1,66 @@
+{
+ "kimlik": "emory-msba",
+ "okul": "Emory (Goizueta)",
+ "program": "MS in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Atlanta, Georgia",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": null,
+ "sayfa": "https://goizueta.emory.edu/msba",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz",
+  "not": "Her yıl temmuz",
+  "kaynak": "https://goizueta.emory.edu/msba/faq",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://goizueta.emory.edu/msba/admissions/application",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Üç kısa yazı ve video yazılar",
+  "mulakat": "Çağrılırsan, yaklaşık 30 dakika, internetten",
+  "is_deneyimi": null,
+  "ozel": [
+   "Başarı bursu verilirse genelde ücret ve harçların %10-60'ı",
+   "16 aylık seçenekte yaz stajı da var",
+   "IELTS 7,0 zorunlu sınır değil, okulun önerisi",
+   "2. turdan sonra yer kalırsa hazirana kadar başvuru alınıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "sinif"
+ ]
+}

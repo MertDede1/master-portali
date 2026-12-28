@@ -75,5 +75,12 @@
   "ise_girme",
   "maas",
   "sinif"
- ]
+ ],
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran sonu",
+  "not": "Yılda tek giriş",
+  "kaynak": "https://wertheim.fsu.edu/msf",
+  "bakildi": "2026-12-28"
+ }
 }

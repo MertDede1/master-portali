@@ -50,6 +50,9 @@ edinburgh-msba,son_tarih,2027-02-10,"2027 girişi, 3. tur",https://www.business-
 emlyon-dsai,prestij,33,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
 emlyon-dsai,ise_girme,96.4 / 6 ay,yılı yazmıyor,https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy
 emlyon-dsai,maas,57000 EUR ortalama,yılı yazmıyor,https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy
+emory-msba,ucret,82794 USD,"yılı yazmıyor, 10 aylık seçenek, harçlarla",https://goizueta.emory.edu/msba/admissions/tuition
+emory-msba,maas,77834 USD ortalama,"2025 mezunları, 3 yıldan az deneyimi olanlar",https://goizueta.emory.edu/msba/career
+emory-msba,son_tarih,2027-01-13,"2027 girişi, 2. tur",https://goizueta.emory.edu/msba/admissions/application
 epfl-ds,ucret,8960 CHF,"2026-27, 4 dönem x 2.240 CHF",https://www.epfl.ch/education/studies/tuition-fee-other-fees/
 epfl-ds,prestij,13,2026,https://www.topuniversities.com/university-subject-rankings/statistics-operational-research
 epfl-ds,son_tarih,2027-03-31,"2027 girişi, son tarih",https://www.epfl.ch/education/master/programs/data-science/
@@ -64,7 +67,7 @@ essec-dsba,prestij,4,2027,https://www.topuniversities.com/business-masters-ranki
 eth-ds,ucret,8760 CHF,"2026-27, 4 dönem x 2.190 CHF",https://ethz.ch/students/en/studies/financial/tuition-fees.html
 eth-ds,prestij,9,2026,https://www.topuniversities.com/university-subject-rankings/statistics-operational-research
 fsu-msf,ucret,40897 USD,"2026-27, eyalet dışı, 32 kredi, tahmini",https://wertheim.fsu.edu/msf
-fsu-msf,son_tarih,2027-03-01,"okul yalnızca gün ve ay yazıyor; yaz girişi",https://wertheim.fsu.edu/msf
+fsu-msf,son_tarih,2027-03-01,okul yalnızca gün ve ay yazıyor; yaz girişi,https://wertheim.fsu.edu/msf
 gatech-msa,prestij,7,"2026, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research
 gatech-msa,ise_girme,100 / 6 ay,2025 mezunları,https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair
 gatech-msa,maas,108000 USD ortalama,2025 mezunları,https://www.analytics.gatech.edu/employers/engagement-opportunities/analytics-career-fair
@@ -90,6 +93,9 @@ imperial-finance,ise_girme,94 / 6 ay,2025 mezunları,https://www.imperial.ac.uk/
 imperial-msba,prestij,9,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 imperial-msba,ise_girme,97 / 6 ay,2025 mezunları,https://www.imperial.ac.uk/business-school/study/masters/business-analytics/
 imperial-stats,prestij,10,"2026, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research
+indiana-msf,ucret,55126 USD,"2025-26, haziran başlangıcı, uluslararası ek harç hariç; temmuzda başlarsan 45.889 $",https://kelley.iu.edu/programs/ms-finance/admissions/tuition-financial-aid/index.html
+indiana-msf,maas,92500 USD ortalama,2025 mezunları,https://kelley.iu.edu/programs/ms-finance/index.html
+indiana-msf,son_tarih,2027-04-01,okul yalnızca gün ve ay yazıyor; 4. tur,https://kelley.iu.edu/programs/ms-finance/admissions/deadlines/index.html
 iowa-msba,ucret,40401 USD,"yılı yazmıyor, eyalet dışı, 2 dönem",https://tippie.uiowa.edu/masters-business-analytics/full-time/tuition-aid
 iowa-msba,son_tarih,2027-03-15,"okul yalnızca gün ve ay yazıyor, uluslararası",https://tippie.uiowa.edu/masters-business-analytics/full-time/admissions
 kstate-agecon,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://www.ageconomics.k-state.edu/academics/graduate/ms.html
@@ -131,7 +137,19 @@ msstate-agecon,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar h
 msstate-mba,ucret,46742 USD,"2025-26, eyalet dışı, destek öncesi",https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration
 msstate-mba,cepten,8400 USD,24 kredi x 350 $ program harcı,https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration
 msstate-stats,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://www.math.msstate.edu/graduate/grad-financial
-ncsu-econ,son_tarih,2027-06-15,"okul yalnızca gün ve ay yazıyor",https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/
+ncsu-econ,son_tarih,2027-06-15,okul yalnızca gün ve ay yazıyor,https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/
+ncsu-msa,ucret,59679 USD,"2026-27, eyalet dışı, harçlarla",https://analytics.ncsu.edu/admissions/tuition-and-fees/
+ncsu-msa,ise_girme,70.5 / mezuniyette,2026 mezunları,https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf
+ncsu-msa,maas,106820 USD ortalama,2026 mezunları,https://analytics.ncsu.edu/wp-content/uploads/sites/501/2026/07/Employment-Report-2026.pdf
+ncsu-msa,son_tarih,2027-02-15,"2027 girişi, uluslararası",https://analytics.ncsu.edu/admissions/deadlines-and-dates/
+nd-msba,ucret,72230 USD,"2026-27, haziran başlangıcı, harçlarla (toplamı biz aldık)",https://mendoza.nd.edu/graduate/business-analytics-msba/tuition-aid
+nd-msba,ise_girme,92 / mezuniyette,2025 mezunları,https://mendoza.nd.edu/graduate-programs/business-analytics-msba/
+nd-msba,maas,81000 USD ortalama,"2025 mezunları, yuvarlak",https://mendoza.nd.edu/graduate-programs/business-analytics-msba/
+nd-msba,son_tarih,2027-03-17,"2027 girişi, 3. tur",https://mendoza.nd.edu/graduate/business-analytics-msba/admissions
+nd-msf,ucret,74618 USD,"2026-27, harçlar hariç",https://mendoza.nd.edu/graduate/finance-msf/tuition-aid
+nd-msf,ise_girme,100 / 6 ay,2025 mezunları,https://mendoza.nd.edu/graduate-programs/finance-msf/
+nd-msf,maas,89000 USD ortalama,"2025 mezunları, yuvarlak",https://mendoza.nd.edu/graduate-programs/finance-msf/
+nd-msf,son_tarih,2027-03-17,"2027 girişi, 3. tur",https://mendoza.nd.edu/graduate/finance-msf/admissions
 neoma-msba,prestij,49,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
 neoma-msba,ise_girme,98 / 6 ay,2024 mezunları,https://neoma-bs.com/programmes/msc-business-analytics
 northwestern-mlds,prestij,46,"2026, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/subject/statistics-operational-research
@@ -170,7 +188,7 @@ stgallen-mbf,ucret,10673 CHF,"2026-27, 3 dönem x 3.557,50 CHF",https://www.unis
 stgallen-mbf,prestij,21,2027,https://www.topmba.com/business-masters-rankings/finance
 stgallen-mbf,ise_girme,100 / 3 ay,yılı yazmıyor,https://www.unisg.ch/en/studying/programmes/master/banking-and-finance-mbf/
 tamu-msba,prestij,40,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
-tamu-msecon,son_tarih,2027-04-01,"okul yalnızca gün ve ay yazıyor",https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html
+tamu-msecon,son_tarih,2027-04-01,okul yalnızca gün ve ay yazıyor,https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html
 toronto-mma,prestij,17,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 toronto-mma,ise_girme,92 / 6 ay,2025 mezunları,https://www.rotman.utoronto.ca/media/rotman/content-assets/documents/Rotman-MMA-Employment-and-Salary-Report-2026.pdf
 toronto-mma,maas,82141 CAD ortalama,2025 mezunları,https://www.rotman.utoronto.ca/media/rotman/content-assets/documents/Rotman-MMA-Employment-and-Salary-Report-2026.pdf
@@ -198,6 +216,10 @@ ubc-mds,ise_girme,87 / 6 ay,yılı yazmıyor,https://masterdatascience.ubc.ca/pr
 ucdavis-msba,ucret,68640 USD,"2026 yaz girişi, 44 ünite",https://gsm.ucdavis.edu/master-science-business-analytics/tuition-financial-aid
 ucdavis-msba,prestij,48,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
 ucdavis-msba,son_tarih,2027-03-15,"2027 girişi, uluslararası için öncelikli",https://gsm.ucdavis.edu/master-science-business-analytics/admissions
+uci-msba,ucret,78511 USD,"2026-27, harçlarla, sağlık sigortası hariç",https://www.reg.uci.edu/fees/2026-2027/businessanalytics.pdf
+uci-msba,ise_girme,85.9 / 6 ay,yılı yazmıyor; okulun başka sayfasında %90,https://merage.uci.edu/programs/masters/master-science-business-analytics/index.html
+uci-msba,maas,85000 USD ortalama,"yılı yazmıyor, yuvarlak",https://merage.uci.edu/programs/masters/master-science-business-analytics/index.html
+uci-msba,son_tarih,2027-04-01,"2027 girişi, uluslararası",https://merage.uci.edu/programs/masters/master-science-business-analytics/admissions.html
 ucla-mfe,ucret,103764 USD,"2025 sınıfı, program ücretleri",https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq
 ucla-mfe,son_tarih,2027-04-01,"2027 girişi, listedeki son tur; sayfada çelişen ikinci tablo var",https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq
 ucla-msba,prestij,3,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
@@ -208,7 +230,7 @@ ucsd-msba,prestij,44,"2027, QS listesini kopyalayan siteden",https://xuanxiao.or
 ucsd-msba,ise_girme,81.4 / 6 ay,2025 mezunları,https://rady.ucsd.edu/programs/ms-business-analytics/career.html
 ucsd-msba,maas,103073 USD ortalama,2025 mezunları,https://rady.ucsd.edu/programs/ms-business-analytics/career.html
 udel-msecon,ucret,34470 USD,"2026-27, 30 kredi, harçlar hariç",https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/
-udel-msecon,son_tarih,2027-08-01,"okul yalnızca gün ve ay yazıyor",https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/admissions/
+udel-msecon,son_tarih,2027-08-01,okul yalnızca gün ve ay yazıyor,https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/admissions/
 uiuc-msba,prestij,13,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 uiuc-msba,ise_girme,89.8 / 6 ay,"2025 mezunları, uluslararası öğrenciler",https://giesbusiness.illinois.edu/academics/graduate/business-analytics/msba-career-outcomes
 uiuc-msfe,ucret,70650 USD,"2026-27, uluslararası, 3 x 23.550 (hesap), yalnız okul ücreti",https://msfe.illinois.edu/admissions/tuition
@@ -220,6 +242,10 @@ upenn-ds,prestij,26,2026,https://www.topuniversities.com/university-subject-rank
 usask-stats,cepten,0 CAD,Destek okul ücretinden fazla,https://grad.usask.ca/programs/statistics.php
 usc-msba,prestij,19,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 usc-msba,ise_girme,94 / yazmıyor,2024 güz mezunları,https://www.marshall.usc.edu/programs/graduate-programs/specialized-masters/ms-business-analytics/class-profile
+usfca-msds,ucret,60725 USD,"2026-27, harçlar hariç",https://www.usfca.edu/arts-sciences/programs/graduate/data-science
+usfca-msds,ise_girme,96 / 6 ay,2012'den beri bütün mezunlar,https://www.usfca.edu/arts-sciences/programs/graduate/data-science
+usfca-msds,maas,150000 USD ortanca,"2025 mezunları, yalnızca Kaliforniya'da işe girenler",https://www.usfca.edu/arts-sciences/programs/graduate/data-science
+usfca-msds,son_tarih,2027-03-01,2027 girişi,https://www.usfca.edu/arts-sciences/programs/graduate/data-science
 usu-econ,son_tarih,2027-06-30,"2027 girişi, desteksiz",https://www.usu.edu/degrees-majors/economics-and-statistics_ms
 usu-stats,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://artsci.usu.edu/math-stats/graduates/financial-aid
 usu-stats,son_tarih,2027-01-15,2027 girişi,https://artsci.usu.edu/math-stats/graduates/apply

@@ -1,0 +1,88 @@
+{
+ "kimlik": "usfca-msds",
+ "okul": "San Francisco Üniversitesi",
+ "program": "MS in Data Science & AI",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "ABD",
+ "sehir": "San Francisco, Kaliforniya",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": null,
+ "sayfa": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz başı",
+  "not": "Yılda tek giriş",
+  "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az şart yok; genelde 3,0 ve üstü aranıyor",
+   "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/data-science"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "1-2 sayfa amaç yazısı ve özgeçmiş",
+  "mulakat": "Zorunlu teknik görüşme: lineer cebir, istatistik, programlama",
+  "is_deneyimi": null,
+  "ozel": [
+   "Kısmi burs sınırlı: ortancası 6.300 $ (2024-25)",
+   "Zorunlu dersler program başlamadan bitmeli"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://www.usfca.edu/arts-sciences/programs/graduate/data-science"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "2026-27 sınıfı",
+  "kisi": 74,
+  "ortalama": 3.3,
+  "tur": "ortalama",
+  "deneyim_ay": 38
+ }
+}

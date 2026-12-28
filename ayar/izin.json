@@ -67,5 +67,18 @@
    "not": "Mahkeme bu kuralı 16 Kasım 2026'da iptal etti.",
    "kaynak": "https://www.nafsa.org/legal-defense-DS"
   }
+ },
+ "f1_gecis": {
+  "bakildi": "2026-12-28",
+  "ozet": "Hayır, 2031 baharında bitirip güzde başlarsan düşmez. Kural, yeni okulda derslerin I‑20'ndeki bitiş tarihinden sonra 5 ay içinde başlamasını istiyor. Mayıs sonunda bitirirsen sınır ekim sonu; ağustos ve eylül başlangıçları bunun içinde.",
+  "maddeler": [
+   "Bitişten sonraki 60 gün içinde F-1 kaydını yeni okula aktarman gerekiyor. Kabul gelir gelmez Louisiana Tech'in uluslararası ofisine git, yazı bekleme.",
+   "Kayıt aktarılınca yazı ABD'de geçirebilirsin. Çalışmak ise ayrı izin ister, önce ofise sor.",
+   "Kış çeyreğinde bitirirsen 5 ay temmuz sonunda doluyor ve çoğu güz programı sınırı aşıyor. O zaman aşağıdaki programlar asıl çözüm.",
+   "Yazın başlayanlarda ters risk var: mayıs sonundaki mezuniyetle başlangıç arasında bazen yalnızca birkaç hafta kalıyor. Başvururken tarihi okula sor."
+  ],
+  "not": "Temmuz 2026'da bu kuralları sıkılaştıran bir metin yayımlandı, mahkeme 16 Kasım 2026'da iptal etti. 2031'e kadar yine değişebilir; mezuniyetten bir yıl önce uluslararası ofisle doğrula.",
+  "kaynak": "https://www.ecfr.gov/on/2026-06-01/title-8/section-214.2",
+  "iptal": "https://www.uscis.gov/i-539"
  }
 }
