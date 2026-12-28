@@ -1,0 +1,75 @@
+{
+ "kimlik": "ncsu-econ",
+ "okul": "NC State (Poole)",
+ "program": "Master of Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Raleigh, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://poole.ncsu.edu/gradecon/academics/master-degree-programs/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "Master için GRE gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "Akademik"
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "1-2 yıl",
+   "CIP 45.0603",
+   "TOEFL'da her bölüm 18, IELTS'te her bölüm 6,5, Duolingo 110",
+   "Son 5 yılda ABD'de 1 yıl tam zamanlı okuyan muaf",
+   "Master öğrencisine finansman yok",
+   "Eyalet dışı dönemlik 17.500,75 $ (2026-27, ücret ve harç); sağlık sigortası ayrıca"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

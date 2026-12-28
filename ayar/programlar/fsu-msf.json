@@ -1,0 +1,79 @@
+{
+ "kimlik": "fsu-msf",
+ "okul": "Florida State",
+ "program": "MS in Finance",
+ "liste": "garanti",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Tallahassee, Florida",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://wertheim.fsu.edu/msf",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://wertheim.fsu.edu/msf",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "muhasebe",
+    "zorunlu": true
+   },
+   {
+    "konu": "finans",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Üniversitenin genel şartı, lisansın son iki yılı",
+   "kaynak": "https://bulletin.fsu.edu/matriculation/g-admissions"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Aday yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Güz girişi yok: yaz girişi, haziran sonunda başlıyor",
+   "Zorunlu dersler: finansal muhasebe, işletme finansı (en az B-), yatırımlar, kurumsal finans",
+   "32 kredi, 3 dönem",
+   "CIP 27.0305",
+   "TOEFL 5,0 (yeni ölçek), PTE 66 ya da Duolingo 125",
+   "ABD'de lisans bitiren İngilizce sınavından muaf",
+   "Öncelik tarihi 15 Ocak; son tarih uluslararası adaylar için daha erken olabilir"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Sınırlı sayıda asistanlık: ücret muafiyeti ve maaş",
+  "saat": "10",
+  "uluslararasi": "sor",
+  "kaynak": "https://wertheim.fsu.edu/msf"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

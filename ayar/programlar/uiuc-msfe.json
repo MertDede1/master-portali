@@ -1,0 +1,81 @@
+{
+ "kimlik": "uiuc-msfe",
+ "okul": "Illinois",
+ "program": "MS in Financial Engineering",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Urbana-Champaign, Illinois",
+ "stem": true,
+ "sure_ay": 15,
+ "logo": null,
+ "sayfa": "https://msfe.illinois.edu/academics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://msfe.illinois.edu/admissions/requirements",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.25,
+   "not": "Son 60 kredi",
+   "kaynak": "https://msfe.illinois.edu/admissions/requirements"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "GRE ya da GMAT gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": 103,
+   "ielts": 7.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "48 kredi, 3 dönem",
+   "Tam statü: TOEFL 103 (yeni 5,0), IELTS 7,5, Duolingo 135",
+   "Sınırlı statü: TOEFL 79 (yeni 4,0), IELTS 6,5, Duolingo 115",
+   "Asistanlık yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

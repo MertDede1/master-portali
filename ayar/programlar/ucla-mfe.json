@@ -1,0 +1,89 @@
+{
+ "kimlik": "ucla-mfe",
+ "okul": "UCLA (Anderson)",
+ "program": "Master of Financial Engineering",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Los Angeles, Kaliforniya",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": null,
+ "sayfa": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son 60 dönemlik kredi",
+   "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Beklenen puan: GRE sayısal 168, sözel 158; GMAT 710 (Focus 655). En az mı olduğu yazmıyor"
+  },
+  "ingilizce": {
+   "toefl": 87,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "Üçüncüsü isteğe bağlı"
+  },
+  "yazi": null,
+  "mulakat": "Davetle",
+  "is_deneyimi": "Zorunlu değil, öneriliyor",
+  "ozel": [
+   "Sayısal yöntemler de ön koşul",
+   "Sayfadaki iki son tarih tablosu birbirini tutmuyor",
+   "ABD ya da İngilizce eğitimli diploma ile muafiyet",
+   "Başarı bursu, ayrı başvuru yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

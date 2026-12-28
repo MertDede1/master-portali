@@ -156,7 +156,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 
 /* ---------------------------------------------------------------- okul listesi */
 
-.bolumler { display: grid; grid-template-columns: 1fr 1fr 1.35fr; padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
+.bolumler { display: grid; grid-template-columns: 1fr 1.1fr 0.9fr 1.45fr; padding: 3px; margin: 12px 0; border-radius: 11px; background: var(--gri); font-size: 14px; text-align: center; }
 .bolumler a { padding: 9px 2px; border-radius: 9px; color: var(--soluk); text-decoration: none; }
 .bolumler a[aria-current] { background: var(--kart); color: var(--yazi); font-weight: 600; }
 .bolumler span { font-weight: 400; color: var(--soluk); font-variant-numeric: tabular-nums; }

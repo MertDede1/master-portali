@@ -1,0 +1,65 @@
+{
+ "kimlik": "lsu-msfe",
+ "okul": "LSU",
+ "program": "MS in Financial Economics",
+ "liste": "garanti",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Baton Rouge, Louisiana",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": null,
+ "sayfa": "https://www.lsu.edu/business/finance/master-financial-economics.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.lsu.edu/business/finance/master-financial-economics.php",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://www.lsu.edu/business/finance/master-financial-economics.php"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Sayfa hedef puan veriyor: GMAT 600 ya da GRE 290 (sayısal 155+); zorunlu olup olmadığını okula sor"
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "En az biri bir hocadan"
+  },
+  "yazi": "2 sayfalık amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "36 kredi",
+   "PTE 59"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "1.000-5.000 $ burs; yarışmalı asistanlıkta tam okul ücreti muafiyeti ve maaş, harçlar öğrenciden",
+  "saat": "20",
+  "uluslararasi": "sor",
+  "kaynak": "https://www.lsu.edu/business/finance/master-financial-economics.php"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

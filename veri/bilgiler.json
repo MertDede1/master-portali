@@ -1,5 +1,24 @@
 {
  "programlar": {
+  "asu-msba": {
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://wpcarey.asu.edu/masters-programs/business-analytics",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "98000 USD",
+    "yil": "yılı yazmıyor, uluslararası, big data dışı kollar",
+    "kaynak": "https://wpcarey.asu.edu/masters-programs/business-analytics",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "baylor-msba": {},
   "berkeley-mfe": {
    "ingilizce": {
     "kaynak": "https://mfe.haas.berkeley.edu/admissions/international",
@@ -234,6 +253,24 @@
     "yil": "2026-27, okul harçlarıyla",
     "kaynak": "https://www.bu.edu/questrom/graduate-programs/admissions/graduate-financial-aid/",
     "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "bu-msmft": {
+   "son_tarih": {
+    "deger": "2027-03-16",
+    "yil": "2027 girişi, listedeki son tur",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-mathematical-finance-and-financial-technology/admissions/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "91512 USD",
+    "yil": "2027 güz girişi, tahmini, harçlar dahil",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-mathematical-finance-and-financial-technology/admissions/",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    }
@@ -935,6 +972,24 @@
     "elle": true
    }
   },
+  "fsu-msf": {
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "okul yalnızca gün ve ay yazıyor; yaz girişi",
+    "kaynak": "https://wertheim.fsu.edu/msf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "40897 USD",
+    "yil": "2026-27, eyalet dışı, 32 kredi, tahmini",
+    "kaynak": "https://wertheim.fsu.edu/msf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "gatech-msa": {
    "ingilizce": {
     "kaynak": "https://www.analytics.gatech.edu/admissions",
@@ -1387,6 +1442,24 @@
     "durum": "tamam"
    }
   },
+  "iowa-msba": {
+   "son_tarih": {
+    "deger": "2027-03-15",
+    "yil": "okul yalnızca gün ve ay yazıyor, uluslararası",
+    "kaynak": "https://tippie.uiowa.edu/masters-business-analytics/full-time/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "40401 USD",
+    "yil": "yılı yazmıyor, eyalet dışı, 2 dönem",
+    "kaynak": "https://tippie.uiowa.edu/masters-business-analytics/full-time/tuition-aid",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "kstate-agecon": {
    "cepten": {
     "deger": "0 USD",
@@ -1523,6 +1596,16 @@
     "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/fees-financing-and-scholarships",
     "bakildi": "2026-12-28",
     "durum": "tamam"
+   }
+  },
+  "lsu-msfe": {
+   "son_tarih": {
+    "deger": "2027-03-01",
+    "yil": "okul yalnızca gün ve ay yazıyor, uluslararası",
+    "kaynak": "https://www.lsu.edu/business/finance/master-financial-economics.php",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "manchester-msba": {
@@ -2033,6 +2116,16 @@
     "not": "uluslararası"
    }
   },
+  "ncsu-econ": {
+   "son_tarih": {
+    "deger": "2027-06-15",
+    "yil": "okul yalnızca gün ve ay yazıyor",
+    "kaynak": "https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "neoma-msba": {
    "ise_girme": {
     "deger": "98 / 6 ay",
@@ -2147,6 +2240,24 @@
     "kaynak": "https://www.stern.nyu.edu/programs-admissions/ms-business-analytics-ai/admissions/program-cost-and-financial-aid",
     "bakildi": "2026-12-28",
     "durum": "tamam"
+   }
+  },
+  "osu-smf": {
+   "son_tarih": {
+    "deger": "2027-05-28",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://fisher.osu.edu/graduate/smf/admissions/applying-fisher",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "68093 USD",
+    "yil": "2026-27, uluslararası, tahmini",
+    "kaynak": "https://fisher.osu.edu/graduate/smf/admissions/tuition-funding",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "pennstate-msba": {
@@ -2348,6 +2459,24 @@
     "elle": true
    }
   },
+  "rochester-msba": {
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi, son tur",
+    "kaynak": "https://simon.rochester.edu/programs/full-time-ms/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "68000 USD",
+    "yil": "2026-27, bir yıllık okul ücreti",
+    "kaynak": "https://simon.rochester.edu/programs/full-time-ms/tuition-financial-aid",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "rsm-bam": {
    "ise_girme": {
     "deger": "96 / 6 ay",
@@ -2378,6 +2507,42 @@
     "kaynak": "https://www.rsm.nl/education/master/msc-programmes/mscba-business-analytics-management/",
     "bakildi": "2026-12-28",
     "durum": "tamam"
+   }
+  },
+  "rutgers-mqf": {
+   "son_tarih": {
+    "deger": "2027-05-15",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://www.business.rutgers.edu/masters-quantitative-finance",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "75420 USD",
+    "yil": "2026-27, eyalet dışı, 3 x 25.140 (hesap), harçlar hariç",
+    "kaynak": "https://www.business.rutgers.edu/masters-quantitative-finance/tuition",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "sc-msba": {
+   "son_tarih": {
+    "deger": "2026-03-01",
+    "yil": "2026 girişi, normal tarih",
+    "kaynak": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/admission_requirements/index.php",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "33000 USD",
+    "yil": "yılı yazmıyor, 30 kredi, harçlar hariç",
+    "kaynak": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/tuition_fees.php",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "sdstate-stats": {
@@ -2423,6 +2588,16 @@
     "yil": "2026-27, 6 dönem x 2.192,57 CAD",
     "kaynak": "https://www.sfu.ca/students/calendar/fees-and-regulations/tuition-fees/graduate.html",
     "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "slu-msae": {
+   "ucret": {
+    "deger": "42000 USD",
+    "yil": "yılı yazmıyor, program toplamı",
+    "kaynak": "https://www.slu.edu/business/graduate/applied-financial-economics/index.php",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    }
@@ -2519,6 +2694,22 @@
     "not": "program toplamı"
    }
   },
+  "tamu-msecon": {
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "okul yalnızca gün ve ay yazıyor",
+    "kaynak": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html",
+    "yil": "okul yılını yazmıyor",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
   "toronto-mma": {
    "ise_girme": {
     "deger": "92 / 6 ay",
@@ -2584,6 +2775,24 @@
     "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/fees/",
     "bakildi": "2026-12-28",
     "durum": "tamam"
+   }
+  },
+  "tulane-msba": {
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://freeman.tulane.edu/graduate/master-business-analytics/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "66184 USD",
+    "yil": "yılı yazmıyor, okul ücreti ve zorunlu harçlar",
+    "kaynak": "https://freeman.tulane.edu/graduate/master-business-analytics/admissions/tuition-and-aid",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "ualberta-stats": {
@@ -2684,6 +2893,24 @@
     "yil": "2026-27, destek öncesi",
     "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
     "bakildi": "2026-12-27",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "uark-msecan": {
+   "son_tarih": {
+    "deger": "2027-02-15",
+    "yil": "okul yalnızca gün ve ay yazıyor, uluslararası",
+    "kaynak": "https://walton.uark.edu/graduate-programs/economic-analytics-masters-degree/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "62583 USD",
+    "yil": "2026-27, uluslararası, harçlar ve sigorta dahil, tahmini",
+    "kaynak": "https://walton.uark.edu/graduate-programs/admissions/tuition-cost.php",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    }
@@ -2818,6 +3045,24 @@
     "elle": true
    }
   },
+  "ucla-mfe": {
+   "son_tarih": {
+    "deger": "2027-04-01",
+    "yil": "2027 girişi, listedeki son tur; sayfada çelişen ikinci tablo var",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "103764 USD",
+    "yil": "2025 sınıfı, program ücretleri",
+    "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "ucla-msba": {
    "ingilizce": {
     "kaynak": "https://www.anderson.ucla.edu/degrees/master-of-science-in-business-analytics/admissions/prerequisites",
@@ -2931,6 +3176,24 @@
     "elle": true
    }
   },
+  "udel-msecon": {
+   "son_tarih": {
+    "deger": "2027-08-01",
+    "yil": "okul yalnızca gün ve ay yazıyor",
+    "kaynak": "https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/admissions/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "34470 USD",
+    "yil": "2026-27, 30 kredi, harçlar hariç",
+    "kaynak": "https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "uiuc-msba": {
    "ise_girme": {
     "deger": "89.8 / 6 ay",
@@ -2977,6 +3240,24 @@
     "not": "okul harçlarıyla"
    }
   },
+  "uiuc-msfe": {
+   "son_tarih": {
+    "deger": "2027-04-15",
+    "yil": "2027 girişi, son tarih",
+    "kaynak": "https://msfe.illinois.edu/admissions/application-review-dates",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "70650 USD",
+    "yil": "2026-27, uluslararası, 3 x 23.550 (hesap), yalnız okul ücreti",
+    "kaynak": "https://msfe.illinois.edu/admissions/tuition",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "unl-agecon": {
    "cepten": {
     "deger": "2400 USD",
@@ -3021,6 +3302,16 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "not": "uluslararası"
+   }
+  },
+  "uoregon-msecon": {
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi, son tarih",
+    "kaynak": "https://socialsciences.uoregon.edu/economics/graduate-programs/masters",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "upenn-ds": {
@@ -3341,6 +3632,24 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "not": "destek öncesi"
+   }
+  },
+  "vanderbilt-msf": {
+   "son_tarih": {
+    "deger": "2027-04-05",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://business.vanderbilt.edu/masters-in-finance/admissions/application-instructions/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "76700 USD",
+    "yil": "2026-27, yalnız okul ücreti, 9 aylık program",
+    "kaynak": "https://business.vanderbilt.edu/masters-in-finance/admissions/tuition-financial-aid/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    }
   },
   "virginia-msba": {

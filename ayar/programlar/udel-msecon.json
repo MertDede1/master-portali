@@ -1,0 +1,79 @@
+{
+ "kimlik": "udel-msecon",
+ "okul": "Delaware (Lerner)",
+ "program": "MS in Economics and Applied Econometrics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Newark, Delaware",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/admissions/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://lerner.udel.edu/programs/graduate-programs/masters-programs/economics-and-applied-econometrics-ms/admissions/"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Kabul sayfası sayısal en az 156 yazıyor; program sayfası bunu yalnızca doktora finansmanına bağlıyor. Okula sor"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Kişisel yazı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, 1-2 yıl",
+   "CIP 45.0603",
+   "TOEFL yeni ölçekte 4,5",
+   "İngilizce konuşulan ülke diplomasıyla muafiyet yazıyor, ama sayfalar çelişebiliyor; okula sor",
+   "15 Mayıs'a kadar başvurmak öneriliyor",
+   "Burs: Sınırlı okul ücreti indirimi (%25'e kadar); TA ya da RA asistanlığı yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "kimlik": "osu-smf",
+ "okul": "Ohio State (Fisher)",
+ "program": "Specialized Master in Finance",
+ "liste": "garanti",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Columbus, Ohio",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": null,
+ "sayfa": "https://fisher.osu.edu/graduate/smf",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://fisher.osu.edu/graduate/smf/admissions/applying-fisher",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "Referans kişisi gerekli; mektup isteğe bağlı"
+  },
+  "yazi": "750 sözcüklük yazı",
+  "mulakat": "Video mülakat zorunlu",
+  "is_deneyimi": null,
+  "ozel": [
+   "36 kredi, 3 dönem",
+   "Ön koşul dersi yok",
+   "TOEFL yeni ölçekte 5,0, Duolingo 130",
+   "ABD'de lisans bitiren İngilizce sınavından muaf",
+   "Burs için öncelik tarihleri 11 Aralık 2026 ve 19 Şubat 2027"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "6.000-18.000 $ başarı ödülü; yılda en çok bir asistanlık (%50 ücret muafiyeti ve maaş)",
+  "saat": "10",
+  "uluslararasi": "sor",
+  "son_tarih": "2027-02-19",
+  "kaynak": "https://fisher.osu.edu/graduate/smf/admissions/tuition-funding"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

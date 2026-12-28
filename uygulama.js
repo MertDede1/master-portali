@@ -134,6 +134,7 @@
     gorunum: {                      // sayfa kapanınca unutulan seçimler
       hedef: { ulke: "", alan: "", ara: "", sira: "puan", ters: false },
       garanti: { ulke: "", alan: "", ara: "" },
+      diger: { ulke: "", alan: "", ara: "", sira: "okul", ters: false },
       agirlikAcik: false, acikDonemler: null, acik: new Set(), oneriAlani: "", deneme: {}, donus: {},
     },
 
@@ -181,7 +182,7 @@
     } catch { /* bozuk adres: ilk ekran açılır */ }
     const [ekran, alt = ""] = parcalar;
     if (["okul", "profilim", "gelisimim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
-    if (ekran === "okullar") return { ekran, alt: ["garanti", "istediklerim"].includes(alt) ? alt : "hedef" };
+    if (ekran === "okullar") return { ekran, alt: ["garanti", "diger", "istediklerim"].includes(alt) ? alt : "hedef" };
     return { ekran: "bugun", alt: "" };      // boş ya da bilinmeyen adres
   }
 

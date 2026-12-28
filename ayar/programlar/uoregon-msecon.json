@@ -1,0 +1,79 @@
+{
+ "kimlik": "uoregon-msecon",
+ "okul": "Oregon",
+ "program": "MS in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Eugene, Oregon",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://socialsciences.uoregon.edu/economics/graduate-programs/masters",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://socialsciences.uoregon.edu/economics/graduate-programs/masters",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://socialsciences.uoregon.edu/economics/graduate-programs/masters"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 88,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "1 akademik yıl, en az 48 çeyrek dönem kredisi",
+   "CIP 45.0603",
+   "Duolingo kabul edilmiyor",
+   "ABD ve bazı ülke diplomalarıyla muafiyet",
+   "Bölüm master öğrencisine destek vermiyor",
+   "Erken karar tarihi 15 Ocak 2027"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

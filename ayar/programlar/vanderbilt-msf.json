@@ -1,0 +1,61 @@
+{
+ "kimlik": "vanderbilt-msf",
+ "okul": "Vanderbilt (Owen)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Nashville, Tennessee",
+ "stem": true,
+ "sure_ay": 9,
+ "logo": null,
+ "sayfa": "https://business.vanderbilt.edu/masters-in-finance/curriculum/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://business.vanderbilt.edu/masters-in-finance/admissions/application-instructions/",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": "Zorunlu",
+  "is_deneyimi": null,
+  "ozel": [
+   "TOEFL, IELTS ya da Duolingo kabul; program en az puan yazmıyor",
+   "Üniversitenin lisansüstü sayfası TOEFL 89 (yeni 4,5), Duolingo 130 diyor; bu program için geçerli mi sor",
+   "İngilizce resmi dilli ülkede lisans, 2 yıl yaşayıp çalışmak ya da sözelde 90. yüzdelik ile muafiyet",
+   "Muhasebesi zayıf olana ek ders verilebilir",
+   "Burs: Kısmi başarı bursu; ihtiyaca dayalı burs yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

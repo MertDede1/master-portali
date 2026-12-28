@@ -328,7 +328,9 @@
     }
 
     // Belgeler
-    if (referans.sayi !== null) {
+    if (referans.sayi === 0) {
+      // Okul referans istemiyor: adım da "okula sor" da yok.
+    } else if (referans.sayi !== null) {
       ekle(`referans:${p.kimlik}`, "referans", `${referans.sayi} referans mektubu`, referans.not ? `${referans.not}.` : "",
         "Güz 2030", sirasi("Güz 2030") + 0.4, true);
     } else yazmiyor.push(referans.not ? "kaç referans mektubu istiyor" : "referans mektubu istiyor mu");

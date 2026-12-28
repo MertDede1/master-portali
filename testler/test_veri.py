@@ -52,8 +52,8 @@ class ProgramDosyalari(unittest.TestCase):
         satir = self.elle.get((kimlik, bilgi)) or self.bilgiler["programlar"].get(kimlik, {}).get(bilgi)
         return satir["deger"] if satir else None
 
-    def test_iki_liste_de_dolu(self):
-        self.assertEqual({p["liste"] for p in self.programlar.values()}, {"hedef", "garanti"})
+    def test_uc_liste_de_dolu(self):
+        self.assertEqual({p["liste"] for p in self.programlar.values()}, {"hedef", "garanti", "diger"})
 
     @her_program
     def test_kimlik_dosya_adiyla_ayni(self, kimlik, program):

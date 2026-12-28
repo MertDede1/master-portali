@@ -1,0 +1,62 @@
+{
+ "kimlik": "iowa-msba",
+ "okul": "Iowa (Tippie)",
+ "program": "Master of Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Iowa City, Iowa",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://tippie.uiowa.edu/masters-business-analytics/full-time",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://tippie.uiowa.edu/masters-business-analytics/full-time/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://tippie.uiowa.edu/masters-business-analytics/full-time/admissions"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "250-500 sözcüklük yazı ya da video",
+  "mulakat": "İstenebilir",
+  "is_deneyimi": null,
+  "ozel": [
+   "Yaklaşık 2 dönem",
+   "Her bölümden mezun alınıyor",
+   "TOEFL yeni ölçekte 5,0, Duolingo 120; IELTS'te her bölüm en az 6,0",
+   "ABD, İngiltere, Kanada gibi ülkelerden diploması olan muaf",
+   "Burs: Sınırlı sayıda burs; tam burs yok; 15 Aralık'a kadar başvuranlar değerlendiriliyor",
+   "IELTS ya da Duolingo ile giren okulda ayrıca İngilizce sınavına giriyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

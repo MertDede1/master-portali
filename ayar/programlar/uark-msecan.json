@@ -1,0 +1,75 @@
+{
+ "kimlik": "uark-msecan",
+ "okul": "Arkansas (Walton)",
+ "program": "MS in Economic Analytics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Fayetteville, Arkansas",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": null,
+ "sayfa": "https://walton.uark.edu/graduate-programs/economic-analytics-masters-degree/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://walton.uark.edu/graduate-programs/economic-analytics-masters-degree/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Üniversitenin genel lisansüstü şartı, son 60 kredi",
+   "kaynak": "https://catalog.uark.edu/graduatecatalog/admissions/"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "ABD'deki akredite okulda 3,2 ortalama ya da 3 yıl ilgili deneyimle muafiyet"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi",
+   "Üniversite kataloğu TOEFL iBT 4,0, Duolingo 110 ve PTE 58 yazıyor",
+   "ABD'de lisans bitiren İngilizce sınavından muaf (üniversite kataloğu)"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Yarışmalı asistanlık ve burs; garanti değil",
+  "saat": null,
+  "uluslararasi": "sor",
+  "kaynak": "https://walton.uark.edu/graduate-programs/economic-analytics-masters-degree/"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

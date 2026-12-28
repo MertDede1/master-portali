@@ -1,0 +1,63 @@
+{
+ "kimlik": "asu-msba",
+ "okul": "Arizona State (W. P. Carey)",
+ "program": "MS in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Tempe, Arizona",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://wpcarey.asu.edu/masters-programs/business-analytics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://wpcarey.asu.edu/masters-programs/business-analytics",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": "En az 1 kişi"
+  },
+  "yazi": "Kısa deneme soruları ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "9-16 ay",
+   "CIP 52.1301",
+   "Güçlü nicel geçmiş bekleniyor",
+   "Duolingo 105, PTE 60; bunlar üniversite genel şartı, W. P. Carey daha yüksek isteyebilir",
+   "Sınırlı burs, kabulden sonra başvuruluyor",
+   "Big data kolunun ücreti 71.000 $",
+   "Güz 2027 turları: 1 Aralık, 1 Şubat, uluslararası son 1 Nisan"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

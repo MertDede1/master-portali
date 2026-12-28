@@ -944,3 +944,9 @@ test("okunamayan kayıt ayırt edilir; sağlam ve boş kayıt sayılmaz", () => 
     assert.equal(H.kayitBozuk(saglam, YOL), false, String(saglam));
   }
 });
+
+test("referans istemeyen okulda referans adımı ve sorusu yok", () => {
+  const p = program({}, { referans: { sayi: 0, not: "Referans mektubu istenmiyor" } });
+  assert.equal(adim(p, profil(), "referans:ornek-ms"), undefined);
+  assert.doesNotMatch(JSON.stringify(H.girisYolu(p, profil(), YOL)), /referans mektubu/);
+});

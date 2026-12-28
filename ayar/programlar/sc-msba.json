@@ -1,0 +1,73 @@
+{
+ "kimlik": "sc-msba",
+ "okul": "South Carolina (Moore)",
+ "program": "MS in Business Analytics",
+ "liste": "garanti",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Columbia, Güney Karolina",
+ "stem": true,
+ "sure_ay": null,
+ "logo": null,
+ "sayfa": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/admission_requirements/index.php",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/admission_requirements/index.php"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Güçlü başarı ya da deneyimle muafiyet istenebiliyor"
+  },
+  "ingilizce": {
+   "toefl": 95,
+   "ielts": 7.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "500 sözcüklük yazı ve özgeçmiş",
+  "mulakat": "Kurul isterse",
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, yaklaşık 2 dönem",
+   "Yalnızca güz girişi",
+   "TOEFL yeni ölçekte 5,0",
+   "İngilizce eğitimli programdan mezun olan muaf olabilir",
+   "Güz 2026 son tarihleri: öncelik 1 Aralık, normal 1 Mart, geç 15 Mayıs"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Başarıya bağlı fellowship ve sınırlı asistanlık",
+  "saat": null,
+  "uluslararasi": "acik",
+  "kaynak": "https://sc.edu/study/colleges_schools/moore/study/management_science/degree_programs/masters_business_analytics/admission_requirements/msba_faqs.php"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

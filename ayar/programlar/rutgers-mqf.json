@@ -1,0 +1,85 @@
+{
+ "kimlik": "rutgers-mqf",
+ "okul": "Rutgers",
+ "program": "Master of Quantitative Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Newark, New Jersey",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": null,
+ "sayfa": "https://www.business.rutgers.edu/masters-quantitative-finance",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.business.rutgers.edu/masters-quantitative-finance/frequently-asked-questions",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az şart yok; tipik kabul 3,5 ve üstü",
+   "kaynak": "https://www.business.rutgers.edu/masters-quantitative-finance/frequently-asked-questions"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Puan gönderen burs için değerlendiriliyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 0,
+   "not": "Referans mektubu istenmiyor"
+  },
+  "yazi": "Kişisel yazı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "45 kredi, 3 dönem",
+   "Tipik TOEFL yaklaşık 100, IELTS 7; PTE en az 68",
+   "ABD ya da İngilizce konuşulan ülke diplomasıyla muafiyet",
+   "Sınırlı başarı ödülü"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

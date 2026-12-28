@@ -631,3 +631,25 @@ test("başvuru turu tahminin yanında, bilinmeyen tarih 'bilinmiyor'; ALEKS'te s
   u.gorunum.acikDonemler = new Set(["Bahar 2027"]);
   assert.match(yazi(Ekranlar.yolHaritam(u)), /Sayılan sonuç: 76 ve üstü/);
 });
+
+test("Diğer listesi: puan ve sıra yazmadan çizilir, ücrete göre sıralanır", () => {
+  const p = program({ liste: "diger", sehir: "Raleigh, Kuzey Karolina", bilgiler: { ucret: yeniBilgi("50000 USD") } });
+  delete p.destek;
+  for (const genis of [false, true]) {
+    const u = uygulama(profil(), [p], genis);
+    u.gorunum.diger = { ulke: "", alan: "", ara: "", sira: "okul", ters: false };
+    const metin = yazi(Ekranlar.okullar(u, "diger"));
+    assert.match(metin, /50\.000\s\$/);
+    assert.match(metin, /Raleigh/);
+    assert.doesNotMatch(metin, /puan yok|QS sırası yok|İşe girme/);
+    assert.ok(yazi(yeniAyrinti(p, u)).length > 0);
+  }
+});
+
+test("bakılmamış bilgi 'bulunamadı' diye yazılmaz", () => {
+  const metin = yazi(yeniAyrinti(program({ bakilmadi: ["ise_girme", "maas", "sinif"] })));
+  assert.match(metin, /İşe girmehenüz araştırılmadı/);
+  assert.match(metin, /Maaşhenüz araştırılmadı/);
+  assert.match(metin, /Sınıf bilgisi henüz araştırılmadı/);
+  assert.doesNotMatch(metin, /açıklanmamış|sınıf bilgisi bulunamadı/);
+});

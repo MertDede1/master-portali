@@ -1,0 +1,95 @@
+{
+ "kimlik": "tamu-msecon",
+ "okul": "Texas A&M",
+ "program": "MS in Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "College Station, Teksas",
+ "stem": true,
+ "sure_ay": 18,
+ "logo": null,
+ "sayfa": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sinif": {
+  "kaynaklar": [
+   "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "okul yılını yazmıyor",
+  "ortalama": 3.5,
+  "tur": "ortalama"
+ },
+ "sartlar": {
+  "kaynak": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az ortalama şartı yok",
+   "kaynak": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "GRE istenmiyor"
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "500-750 sözcüklük amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "36 kredi (tezsiz); 18 ya da 24 ay",
+   "CIP 45.0603",
+   "Eksik ön koşulu olan şartlı kabul alabilir",
+   "TOEFL Essentials 8,5",
+   "İngilizce için: bütün lisansını ABD'de okuyan, bölümün onayıyla sınavsız doğrulama isteyebiliyor; GRE sözel 146 ya da GMAT sözel 22 de sayılıyor",
+   "Burs için son tarih 1 Şubat"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "sinirli",
+  "kapsam": "Her aday burs için değerlendiriliyor; kaynak sınırlı",
+  "saat": null,
+  "uluslararasi": "sor",
+  "kaynak": "https://artsci.tamu.edu/economics/academics/graduate/ms-program/application-and-admissions.html",
+  "son_tarih": "2027-02-01"
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas"
+ ]
+}
