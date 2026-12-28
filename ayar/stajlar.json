@@ -1,0 +1,426 @@
+{
+ "cpt": {
+  "bakildi": "2026-12-28",
+  "kurallar": [
+   "Kampüs dışında çalışmadan önce izin şart. İki yolu var: CPT (derse bağlı staj izni) ve OPT (mezuniyetten önce de kullanılabilen çalışma izni).",
+   "CPT için önce bir tam akademik yıl okumuş olman gerekiyor. İzni uluslararası öğrenci ofisi veriyor.",
+   "Louisiana Tech'te işletme staj dersi 60 kredi ve 2,0 ortalama istiyor. 150 saat çalışma 3 kredi ediyor ve ayrıca harç ödeniyor. 60 kredin dolmadan yaz stajına CPT alıp alamayacağını sor.",
+   "Kural tartışmalı: hükümet Ağustos 2026'da seçmeli derse bağlı CPT'nin olmayacağını yazdı, mahkeme bu yazıyı durdurdu. Louisiana Tech'in staj dersi seçmeli sayılıyor. Başvurmadan önce güncel durumu ofise sor.",
+   "Bir yıl ya da daha uzun tam zamanlı CPT kullanırsan mezuniyet sonrası OPT hakkın gider.",
+   "OPT her derece için 12 ay. Lisansta staj için kullandığın kısım lisans sonrasından düşer, master için ayrıca 12 ay alırsın."
+  ],
+  "kaynaklar": [
+   "https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states",
+   "https://www.ice.gov/doclib/sevis/pdf/bcm_260802.pdf",
+   "https://www.latech.edu/business/current-students/internships.php",
+   "https://web2025.latech.edu/student-life/international-affairs/opt.php"
+  ]
+ },
+ "liste": [
+  {
+   "kimlik": "latech-kampus-isi",
+   "kurum": "Louisiana Tech",
+   "ad": "Kampüste öğrenci işi",
+   "alan": "diger",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Kayıtlı öğrenciler",
+   "yer": "Ruston, Louisiana",
+   "ucret": "Ücretli, tutar yazmıyor",
+   "basvuru": "İlan çıktıkça",
+   "aylar": [],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "F-1 kampüste çalışabilir, dersler sürerken haftada en çok 20 saat. Bu iş CPT harcamaz. Başlamadan uluslararası öğrenci ofisine haber ver.",
+   "beklenen": "Aynı anda tek iş. Bölümlerin veri ya da araştırma işlerini sor.",
+   "kaynak": "https://web2025.latech.edu/student-life/financial-aid/types-of-assistance/student-employment.php",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "latech-real",
+   "kurum": "Louisiana Tech",
+   "ad": "REAL Report, ekonomi araştırma merkezi",
+   "alan": "arastirma",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Ekonomi ve finans öğrencileri; sınıf yazmıyor",
+   "yer": "Ruston, Louisiana",
+   "ucret": null,
+   "basvuru": "Tarih yazmıyor, merkezin hocalarına sor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada yazmıyor. Kampüs içi bir çalışma; ücretliyse uluslararası öğrenci ofisine sor.",
+   "beklenen": "Louisiana ekonomisi üzerine her çeyrek çıkan rapora katkı",
+   "kaynak": "https://www.latech.edu/business/research-innovation/student-research.php",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "mit-msrp",
+   "kurum": "MIT",
+   "ad": "Yaz araştırma programı (MSRP)",
+   "alan": "arastirma",
+   "siniflar": [
+    2,
+    3,
+    4
+   ],
+   "kimler": "2, 3 ve 4. sınıf, mezun olmamış",
+   "yer": "Cambridge, Massachusetts",
+   "ucret": null,
+   "basvuru": "29 Eylül 2026 ile 19 Ocak 2027 arası (2027 yazı)",
+   "aylar": [
+    10,
+    11,
+    12,
+    1
+   ],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "F-1 başvurabiliyor. Okulundan 15 Mayıs'a kadar CPT ya da OPT onayı alman gerekiyor.",
+   "beklenen": "En az 3,5 ortalama. Sayfa ekonomiyi adıyla saymıyor, uygun hoca var mı bak.",
+   "kaynak": "https://oge.mit.edu/msrp/application/",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "aea-yaz",
+   "kurum": "American Economic Association",
+   "ad": "Yaz eğitim programı",
+   "alan": "arastirma",
+   "siniflar": [
+    2,
+    3,
+    4
+   ],
+   "kimler": "Lisansta en az 2 yılı bitirmiş olanlar",
+   "yer": "Washington, DC",
+   "ucret": "Uluslararası öğrenciye burs ve ödeme yok, masrafı kendin karşılarsın",
+   "basvuru": "Son gün 31 Ocak 2027 (2027 yazı)",
+   "aylar": [
+    12,
+    1
+   ],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "Uluslararası öğrenci başvurabiliyor ama burs almıyor.",
+   "beklenen": "3,0 ortalama, iki referans, doktora ilgisi",
+   "kaynak": "https://www.aeaweb.org/about-aea/committees/aeasp/faq",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "uchicago-ede",
+   "kurum": "Chicago Booth",
+   "ad": "EDE+ yaz enstitüsü",
+   "alan": "arastirma",
+   "siniflar": [
+    1,
+    2
+   ],
+   "kimler": "Lisansın ilk yılları",
+   "yer": "Büyük kısmı kendi yerinden; Washington ve Chicago gezileri",
+   "ucret": "Program bitince ödeme var, tutar yazmıyor",
+   "basvuru": "Son gün 1 Şubat 2027 (2027 yazı)",
+   "aylar": [
+    12,
+    1
+   ],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "9 hafta, grupla ekonomi ve veri araştırması",
+   "kaynak": "https://www.chicagobooth.edu/expanding-diversity-in-economics",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "citi-erken",
+   "kurum": "Citi",
+   "ad": "Early Identification (ön staj)",
+   "alan": "finans",
+   "siniflar": [
+    2
+   ],
+   "kimler": "ABD'de 4 yıllık lisansın 2. sınıfı",
+   "yer": "3 hafta, günde 2-3 saat",
+   "ucret": null,
+   "basvuru": "Kasım ve şubatta açılıyor",
+   "aylar": [
+    11,
+    2
+   ],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor. Citi'nin baktığım bir yaz stajı ilanı sponsorluk gerekenleri almıyordu.",
+   "beklenen": "Citi'nin bölümlerini tanıtıyor, mülakata hazırlıyor",
+   "kaynak": "https://jobs.citi.com/early-career-programs-pre-internships",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "microsoft-explore",
+   "kurum": "Microsoft",
+   "ad": "Explore",
+   "alan": "yazilim",
+   "siniflar": [
+    1,
+    2
+   ],
+   "kimler": "1 ve 2. sınıf, teknik alanlara ilgi duyanlar",
+   "yer": "ABD, 12 hafta",
+   "ucret": null,
+   "basvuru": "Tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "Bilgisayar ve veri bilimi gibi teknik alanlar için; programlama dersin yoksa zor",
+   "kaynak": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "atlanta-fed",
+   "kurum": "Atlanta Fed (merkez bankası)",
+   "ad": "Yaz stajı",
+   "alan": "arastirma",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Lisans ve yüksek lisans öğrencileri",
+   "yer": "Atlanta ya da şubeleri",
+   "ucret": "Lisans için saati 18,75 $",
+   "basvuru": "Sonbahar başında açılıyor",
+   "aylar": [
+    9,
+    10
+   ],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "Yalnızca bazı roller CPT'li öğrenciye açık, çoğu vatandaş ya da yeşil kart istiyor. Vize sponsorluğu yok. İlanı tek tek oku.",
+   "beklenen": "Özgeçmiş ve transkript",
+   "kaynak": "https://www.atlantafed.org/who-we-are/careers/internships",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "lumen",
+   "kurum": "Lumen",
+   "ad": "Yaz stajı",
+   "alan": "diger",
+   "siniflar": [
+    3,
+    4
+   ],
+   "kimler": "Staj başlamadan 3 ya da 4. sınıf olanlar",
+   "yer": "Role göre değişiyor",
+   "ucret": "Ücretli; konut ve yol desteği olabiliyor",
+   "basvuru": "Sonbaharda açılıyor, seçim yıl sonunda bitiyor",
+   "aylar": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "Sponsorluk veriyor ama bazı pozisyonlarla sınırlı.",
+   "beklenen": "En az 3,0 ortalama, haftada 40 saat",
+   "kaynak": "https://jobs.lumen.com/global/en/intern-faq",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "usaa",
+   "kurum": "USAA",
+   "ad": "Yaz stajı",
+   "alan": "finans",
+   "siniflar": [
+    3
+   ],
+   "kimler": "Çoğu 3 ile 4. sınıf arasında, role göre değişiyor",
+   "yer": "Role göre değişiyor",
+   "ucret": null,
+   "basvuru": "Ağustos-kasım ve ocak-mart",
+   "aylar": [
+    8,
+    9,
+    10,
+    11,
+    1,
+    2,
+    3
+   ],
+   "uluslararasi": "acik",
+   "uluslararasi_not": "Bazı roller için sponsorluk verebiliyor. İlanda yazana bak.",
+   "beklenen": "10 hafta; beklenen role göre",
+   "kaynak": "https://www.usaajobs.com/Intern-Hub",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "att-finans",
+   "kurum": "AT&T",
+   "ad": "Finance Development Program stajı",
+   "alan": "finans",
+   "siniflar": [
+    3,
+    4
+   ],
+   "kimler": "Finans, muhasebe ya da yakın bir lisans; sınıf yazmıyor",
+   "yer": "Dallas, Teksas",
+   "ucret": "Tutar yazmıyor",
+   "basvuru": "Staj haziranda başlıyor, başvuru tarihi yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "10-12 hafta finans işi",
+   "kaynak": "https://www.att.jobs/finance-programs-and-internships",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "exxonmobil",
+   "kurum": "ExxonMobil",
+   "ad": "Business & Commercial stajı",
+   "alan": "finans",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Lisans ve yüksek lisans; ekonomi ve iş analitiği de sayılıyor. Sınıf yazmıyor",
+   "yer": "Spring, Teksas; bazıları Baton Rouge, Louisiana",
+   "ucret": "Ücretli, lisans için ayrı tutar yazmıyor",
+   "basvuru": "Tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "Analiz, iletişim, problem çözme",
+   "kaynak": "https://jobs.exxonmobil.com/ExxonMobil/job/Spring-Business-&-Commercial-Students-Seeking-Internship-Opportunities-TX-77389/1415260100/",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "phillips66",
+   "kurum": "Phillips 66",
+   "ad": "Yaz stajı",
+   "alan": "finans",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Lisans ve yüksek lisans; sınıf yazmıyor",
+   "yer": "Houston, Teksas; Lake Charles, Louisiana; başka yerler",
+   "ucret": null,
+   "basvuru": "Tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "11 hafta",
+   "kaynak": "https://careers.phillips66.com/content/Interns/?locale=en_US",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "chevron",
+   "kurum": "Chevron",
+   "ad": "Finance Development Program stajı",
+   "alan": "finans",
+   "siniflar": [
+    3,
+    4
+   ],
+   "kimler": "Sınıf yazmıyor",
+   "yer": "San Ramon, Kaliforniya",
+   "ucret": null,
+   "basvuru": "Tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "10-12 hafta, tek görev",
+   "kaynak": "https://careers.chevron.com/internship",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "jpmorgan",
+   "kurum": "JPMorgan",
+   "ad": "Global Finance & Business Management yaz stajı",
+   "alan": "finans",
+   "siniflar": [
+    3,
+    4
+   ],
+   "kimler": "Sınıf yazmıyor",
+   "yer": "İlana göre",
+   "ucret": null,
+   "basvuru": "Tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "Finansal tablo, muhasebe temeli, veriye ilgi",
+   "kaynak": "https://www.jpmorganchase.com/careers/explore-opportunities/programs/finance-summer-analyst",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "dallas-fed",
+   "kurum": "Dallas Fed (merkez bankası)",
+   "ad": "Yaz stajı",
+   "alan": "arastirma",
+   "siniflar": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kimler": "Lisans ve yüksek lisans öğrencileri",
+   "yer": "Teksas, role göre",
+   "ucret": "Ücretli, tutar yazmıyor",
+   "basvuru": "Sonbaharda açılıyor, dolana kadar",
+   "aylar": [
+    9,
+    10,
+    11
+   ],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "Sayfada uluslararası öğrenci için bir şey yazmıyor. Başvurmadan önce CPT ya da OPT kabul edip etmediklerini sor.",
+   "beklenen": "En az 3,0 ortalama, haftada 40 saat",
+   "kaynak": "https://www.dallasfed.org/internships",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "kimlik": "amazon-analist",
+   "kurum": "Amazon",
+   "ad": "Business Analyst stajı",
+   "alan": "veri",
+   "siniflar": [
+    3
+   ],
+   "kimler": "2027 ilanı, mezuniyetine yaklaşık bir yıl kalanlar",
+   "yer": "Austin, Nashville, Arlington, Bellevue",
+   "ucret": null,
+   "basvuru": "Baktığım ilan 2027 yazı içindi, tarih yazmıyor",
+   "aylar": [],
+   "uluslararasi": "sor",
+   "uluslararasi_not": "İlan vize sponsorluğu vermediğini yazıyor. CPT için bir şey demiyor, başvurmadan sor.",
+   "beklenen": "SQL",
+   "kaynak": "https://atoz.amazon/en-us/jobs/job/10575250",
+   "bakildi": "2026-12-28"
+  }
+ ],
+ "kapali": [
+  {
+   "ad": "Federal Reserve Board (Washington) yaz stajı",
+   "neden": "Yalnızca ABD vatandaşı alıyor",
+   "kaynak": "https://www.federalreserve.gov/careers-internships.htm",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "ad": "SMU veri bilimi araştırma programı (REU)",
+   "neden": "Vatandaş ya da yeşil kart istiyor",
+   "kaynak": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates/data-science-reu",
+   "bakildi": "2026-12-28"
+  },
+  {
+   "ad": "Citi, Consumer Cards yaz stajı 2027",
+   "neden": "Şimdi ya da ileride sponsorluk gerekenleri almıyor",
+   "kaynak": "https://jobs.citi.com/job/new-york/u-s-consumer-cards-summer-analyst-new-york-usa-2027/287/103579436672",
+   "bakildi": "2026-12-28"
+  }
+ ]
+}

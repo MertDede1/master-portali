@@ -414,6 +414,15 @@
     diger: { ad: "Başka", yakin: [] },
   };
 
+  /** Bir staj başvurusunun durumları. Hepsi yalnızca senin tarayıcında durur. */
+  const STAJ_DURUMLARI = { ilgi: "başvuracağım", basvurdum: "başvurdum", mulakat: "mülakat", teklif: "teklif geldi", olmadi: "olmadı" };
+
+  /** Takip ettiğin stajlardan, başvurusu geçen yıl bu ay açık olanlar. bugun: "2028-10-05" */
+  function acikStajlar(stajlar, profil, bugun) {
+    const ay = Number(bugun.slice(5, 7));
+    return stajlar.filter((s) => profil.basvurular[s.kimlik] === "ilgi" && s.aylar.includes(ay));
+  }
+
   /** Program sana neden uyuyor, neden uymuyor? Önemli olan önce. Okulun yazmadığı bir şey söylenmez. */
   function nedenler(p, profil, yol) {
     const artilar = [];
@@ -677,7 +686,7 @@
 
   function bosProfil() {
     return { ortalama: null, hedef: null, gre: null, aleks: "76", minor: true, programlama: true, staj: 2, rota: {}, dersAdi: {}, ekKredi: {},
-      tamam: {}, notlar: {}, stajlar: [], beceriler: [], kapananlar: {}, sonYedek: null, adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
+      tamam: {}, notlar: {}, stajlar: [], basvurular: {}, beceriler: [], kapananlar: {}, sonYedek: null, adimlar: {}, yildiz: [], agirlik: { ...AGIRLIK } };
   }
 
   /** Dışarıdan gelen kaydın yalnızca beklenen alanlarını alır, bozuk olanı boş bırakır. */
@@ -705,6 +714,8 @@
         .filter((s) => typeof s.alan === "string" && Object.hasOwn(STAJ_ALANLARI, s.alan) && aralik(s.ay, 1, 24)).slice(0, 12)
         .map((s) => ({ alan: s.alan, ay: Math.round(s.ay), ad: typeof s.ad === "string" ? s.ad.slice(0, 60) : "" }));
     }
+    profil.basvurular = Object.fromEntries(Object.entries(nesne(ham.basvurular))
+      .filter(([k, durum]) => /^[a-z0-9-]{1,60}$/.test(k) && typeof durum === "string" && Object.hasOwn(STAJ_DURUMLARI, durum)).slice(0, 80));
     if (Array.isArray(ham.beceriler)) {
       // Bozuk, tekrar eden ya da sınırı aşan satır atılır.
       for (const satir of ham.beceriler) profil.beceriler = beceriKoy(profil.beceriler, nesne(satir)).beceriler || profil.beceriler;
@@ -897,7 +908,7 @@
     return { durum, simdiki, sonraki, son, isler: isler.slice(0, 3) };
   }
 
-  return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
+  return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, STAJ_DURUMLARI, acikStajlar, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
     ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, kayitBozuk, tasiYaz, tasiOku,
     HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,

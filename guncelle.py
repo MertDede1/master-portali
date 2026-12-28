@@ -31,6 +31,7 @@ KLASOR = Path(__file__).resolve().parent
 PROGRAMLAR = KLASOR / "ayar" / "programlar"
 YOL = KLASOR / "ayar" / "yol.json"
 IZIN = KLASOR / "ayar" / "izin.json"
+STAJLAR = KLASOR / "ayar" / "stajlar.json"
 ELLE = KLASOR / "elle.csv"
 BILGILER = KLASOR / "veri" / "bilgiler.json"
 DEGISENLER = KLASOR / "veri" / "degisenler.json"
@@ -601,7 +602,7 @@ def portal_hazirla(programlar, bilgiler, degisenler):
             site["abd_maasi"] = {"deger": bilgiler["abd_maaslari"][kimlik], "alan": kod["cip"], "okul": kod["okul"]}
         liste.append(site)
     return {"guncellendi": bilgiler["guncellendi"], "kurlar": bilgiler.get("kurlar"), "programlar": liste,
-            "yol": json_oku(YOL), "izin": json_oku(IZIN), "abd_kurallari": bilgiler.get("abd_kurallari", [])[:6],
+            "yol": json_oku(YOL), "izin": json_oku(IZIN), "stajlar": json_oku(STAJLAR), "abd_kurallari": bilgiler.get("abd_kurallari", [])[:6],
             "degisenler": degisenler, "okunamayan": uzun_suredir_okunamayan(bilgiler),
             "okundu": bilgiler.get("okundu", {}), "kur_kaynagi": RESMI["kurlar"][1]}
 

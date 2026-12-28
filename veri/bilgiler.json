@@ -361,6 +361,14 @@
     "durum": "tamam",
     "elle": true
    },
+   "maas": {
+    "deger": "98000 USD ortalama",
+    "yil": "3 yılın ortalaması, ABD'de çalışanlar, prim dahil",
+    "kaynak": "https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
    "prestij": {
     "deger": "34",
     "yil": "2027, QS listesini kopyalayan siteden",
@@ -588,6 +596,14 @@
   "cincinnati-msba": {
    "ise_girme": {
     "deger": "92 / 3 ay",
+    "yil": "yılı yazmıyor",
+    "kaynak": "https://www.business.uc.edu/programs-degrees/graduate/specialized-masters/business-analytics.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "92498 USD ortalama",
     "yil": "yılı yazmıyor",
     "kaynak": "https://www.business.uc.edu/programs-degrees/graduate/specialized-masters/business-analytics.html",
     "bakildi": "2026-12-28",
@@ -1309,6 +1325,22 @@
    }
   },
   "gatech-mqcf": {
+   "ise_girme": {
+    "deger": "91 / 3 ay",
+    "yil": "2025 güz mezunları",
+    "kaynak": "https://qcf.gatech.edu/careers/employment-stats",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "maas": {
+    "deger": "114121 USD ortalama",
+    "yil": "2025 güz mezunları, prim hariç",
+    "kaynak": "https://qcf.gatech.edu/careers/employment-stats",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
    "son_tarih": {
     "deger": "2027-05-01",
     "yil": "2027 girişi, ABD'deki uluslararası",
@@ -1813,6 +1845,14 @@
    }
   },
   "indiana-msf": {
+   "ise_girme": {
+    "deger": "91.7 / yazmıyor",
+    "yil": "2025 mezunları, teklif alanlar",
+    "kaynak": "https://kelley.iu.edu/programs/ms-finance/career/recruiting/index.html",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
    "maas": {
     "deger": "92500 USD ortalama",
     "yil": "2025 mezunları",
@@ -1936,6 +1976,14 @@
     "bakildi": "2026-12-28",
     "yil": "2026",
     "durum": "tamam"
+   },
+   "ise_girme": {
+    "deger": "99 / yazmıyor",
+    "yil": "2024-25 mezunları",
+    "kaynak": "https://www.latech.edu/business/about/student-success.php",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
    },
    "ucret": {
     "deger": "21493 USD",
@@ -4350,6 +4398,14 @@
    }
   },
   "uiuc-msfe": {
+   "maas": {
+    "deger": "137444 USD ortalama",
+    "yil": "2025 mezunları, prim dahil",
+    "kaynak": "https://msfe.illinois.edu/academics/placement-information",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
    "son_tarih": {
     "deger": "2027-04-15",
     "yil": "2027 girişi, son tarih",
@@ -4714,7 +4770,16 @@
     "elle": true
    }
   },
-  "uta-msqf": {},
+  "uta-msqf": {
+   "maas": {
+    "deger": "80229 USD ortalama",
+    "yil": "ilk yıl maaşı, yılı yazmıyor",
+    "kaynak": "https://www.uta.edu/academics/programs/quantitative-finance-ms",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "utah-msecon": {
    "son_tarih": {
     "deger": "2027-03-15",

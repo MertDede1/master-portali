@@ -45,7 +45,7 @@ const program = ({ sartlar, ...ek } = {}) => ({
 const uygulama = (p, programlar = [], genis = false) => ({
   profil: p, programlar, bugun: "2026-12-28", sonListe: "#okullar", genis: { matches: genis },
   portal: {
-    yol, kurlar: null, guncellendi: "2026-12-27",
+    yol, kurlar: null, guncellendi: "2026-12-27", stajlar: { liste: [], kapali: [], cpt: { kurallar: [], kaynaklar: [], bakildi: "2026-12-28" } },
     izin: { bakildi: "2026-12-27", belge_notlari: {}, ulkeler: { ABD: { ozet: "", kaynak: "https://ornek.edu", teklifler: [] } } },
   },
   gorunum: { acik: new Set(), acikDonemler: null, agirlikAcik: false, oneriAlani: "", deneme: {},
@@ -698,4 +698,53 @@ test("Program sayfası neye yeniden bakmak gerektiğini ve neyin eksik olduğunu
   const eski = program({ bilgiler: tam, sartlar: { bakildi: "2025-01-01" } });
   assert.match(yazi(yeniAyrinti(eski)), /13 aydan uzun süre önce/);
   assert.match(yazi(Ekranlar.okullar(uygulama(profil(), [eski]), "hedef")), /şartlar eski, yeniden bak/);
+});
+
+test("Karşılaştırma: iki programdan azsa yol gösterir, en çok dördünü yan yana koyar", () => {
+  const adlar = ["Bir", "İki", "Üç", "Dört", "Beş"];
+  const liste = adlar.map((okul, i) => program({ kimlik: `p${i}`, okul, bilgiler: i ? {} : {
+    ucret: { deger: "50000 USD", durum: "tamam" }, maas: { deger: "90000 USD ortalama", yil: "2025 mezunları", durum: "tamam" } } }));
+  const u = uygulama(profil(), liste);
+  assert.match(yazi(Ekranlar.karsilastir(u)), /En az iki program yıldızla/);
+  u.yildizlilar = () => liste;
+  const ilk = Ekranlar.karsilastir(u);
+  assert.match(yazi(ilk), /50\.000/);
+  assert.match(yazi(ilk), /ortalama, 2025 mezunları/);
+  assert.doesNotMatch(yazi(ilk), /≈/);      // dolar maaş çevrilmiş gibi görünmesin
+  assert.match(yazi(ilk), /bilinmiyor/);
+  assert.doesNotMatch(yazi(ilk), /undefined|NaN|\[object/);
+  const cipleri = () => bul(Ekranlar.karsilastir(u), (x) => (x.attrs["data-anahtar"] || "").startsWith("karsi:"));
+  assert.equal(cipleri().filter((c) => c.attrs["aria-pressed"] === "true").length, 3);
+  u.gorunum.karsi = ["p0", "p1", "p2", "p3"];
+  assert.ok("disabled" in cipleri()[4].attrs);
+  u.gorunum.karsi = ["p0", "silinmis"];
+  assert.match(yazi(Ekranlar.karsilastir(u)), /en az iki program seç/);
+});
+
+test("Stajlar: sınıfa göre süzer, takip edileni üste alır, kapalıları ayrı yazar", () => {
+  const staj = (ek) => ({ kimlik: "a", kurum: "Kurum A", ad: "Yaz stajı", alan: "veri", siniflar: [3], kimler: "3. sınıf", yer: "Teksas", ucret: null,
+    basvuru: "Eylül 2026'da açıldı", aylar: [9, 10], uluslararasi: "acik", uluslararasi_not: "CPT ile olur", beklenen: null,
+    kaynak: "https://ornek.com", bakildi: "2026-12-28", ...ek });
+  const u = uygulama(profil({ basvurular: { b: "ilgi" } }));
+  u.portal.stajlar = { cpt: { kurallar: ["Kural"], kaynaklar: ["https://ornek.edu"], bakildi: "2026-12-28" },
+    liste: [staj(), staj({ kimlik: "b", kurum: "Kurum B", siniflar: [1, 2] })],
+    kapali: [{ ad: "Kapalı Kurum", neden: "Vatandaşlık istiyor", kaynak: "https://ornek.gov", bakildi: "2026-12-28" }] };
+  const metin = yazi(Ekranlar.stajlar(u));
+  assert.ok(metin.indexOf("Kurum B") < metin.indexOf("Kurum A"));
+  assert.match(metin, /Sana kapalı olanlar \(1\)/);
+  assert.doesNotMatch(metin, /undefined|NaN|\[object/);
+  u.gorunum.stajSinifi = 3;
+  assert.doesNotMatch(yazi(Ekranlar.stajlar(u)), /Kurum B/);
+  // Başvuru ayı gelince Bugün'de çıkar; başvurduktan sonra çıkmaz.
+  u.bugun = "2027-10-05";
+  assert.match(yazi(Ekranlar.bugun(u)), /Staj başvurusu zamanı.*Kurum B/s);
+  u.profil = profil({ basvurular: { b: "basvurdum" } });
+  assert.doesNotMatch(yazi(Ekranlar.bugun(u)), /Staj başvurusu zamanı/);
+});
+
+test("Staj takibi kayıttan okunur, bozuk olan atılır", () => {
+  const oku = (basvurular) => H.kayitOku(JSON.stringify({ basvurular }), yol).basvurular;
+  assert.deepEqual(oku({ a: "mulakat", b: "uydurma", "Kötü Ad": "ilgi" }), { a: "mulakat" });
+  assert.deepEqual(oku("bozuk"), {});
+  assert.deepEqual(H.tasiOku(H.tasiYaz(profil({ basvurular: { a: "teklif" } })), yol).basvurular, { a: "teklif" });
 });

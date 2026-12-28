@@ -182,7 +182,7 @@
       parcalar = decodeURIComponent(location.hash.slice(1)).split("/");
     } catch { /* bozuk adres: ilk ekran açılır */ }
     const [ekran, alt = ""] = parcalar;
-    if (["okul", "profilim", "gelisimim", "yol", "ceyrek", "deneme", "degisenler"].includes(ekran)) return { ekran, alt };
+    if (["okul", "profilim", "gelisimim", "yol", "ceyrek", "deneme", "degisenler", "karsilastir", "stajlar"].includes(ekran)) return { ekran, alt };
     if (ekran === "okullar") return { ekran, alt: ["garanti", "diger", "yaz", "ulkeler", "istediklerim"].includes(alt) ? alt : "hedef" };
     return { ekran: "bugun", alt: "" };      // boş ya da bilinmeyen adres
   }
@@ -198,6 +198,8 @@
       bugun: () => Ekranlar.bugun(u),
       okullar: () => Ekranlar.okullar(u, alt),
       okul: () => Ekranlar.ayrinti(u, alt),
+      karsilastir: () => Ekranlar.karsilastir(u),
+      stajlar: () => Ekranlar.stajlar(u),
       profilim: () => Ekranlar.profilim(u),
       gelisimim: () => Ekranlar.gelisimim(u),
       yol: () => Ekranlar.yolHaritam(u),
@@ -216,8 +218,9 @@
   function ekraniAc() {
     const { ekran, alt } = adresOku();
     if (ekran === "okullar") u.sonListe = `#okullar/${alt}`;
+    if (ekran === "karsilastir") u.sonListe = "#karsilastir";
     for (const sekme of document.querySelectorAll("[data-sekme]")) {
-      if (sekme.dataset.sekme === ({ okul: "okullar", ceyrek: "yol", gelisimim: "profilim", degisenler: "bugun" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
+      if (sekme.dataset.sekme === ({ okul: "okullar", karsilastir: "okullar", stajlar: "profilim", ceyrek: "yol", gelisimim: "profilim", degisenler: "bugun" }[ekran] || ekran)) sekme.setAttribute("aria-current", "page");
       else sekme.removeAttribute("aria-current");
     }
     const ilk = acikEkran === null;

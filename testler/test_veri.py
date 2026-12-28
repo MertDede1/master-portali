@@ -198,6 +198,26 @@ class ProgramDosyalari(unittest.TestCase):
                 for teklif in ulke.get("teklifler", []):
                     self.assertTrue(teklif["kaynak"].startswith("https://"))
 
+    def test_stajlar_tam_ve_kaynakli(self):
+        stajlar = json.loads((PORTAL / "ayar" / "stajlar.json").read_text(encoding="utf-8"))
+        kimlikler = [s["kimlik"] for s in stajlar["liste"]]
+        self.assertEqual(len(kimlikler), len(set(kimlikler)))
+        self.assertTrue(stajlar["cpt"]["kurallar"])
+        self.assertTrue(stajlar["cpt"]["kaynaklar"])
+        for staj in stajlar["liste"]:
+            with self.subTest(staj=staj["kimlik"]):
+                self.assertRegex(staj["kimlik"], r"^[a-z0-9-]{1,60}$")
+                self.assertIn(staj["alan"], ("veri", "finans", "danismanlik", "yazilim", "arastirma", "diger"))
+                self.assertIn(staj["uluslararasi"], ("acik", "sor"))
+                self.assertTrue(staj["siniflar"])
+                self.assertLessEqual(set(staj["siniflar"]), {1, 2, 3, 4})
+                self.assertLessEqual(set(staj["aylar"]), set(range(1, 13)))
+                for alan in ("kurum", "ad", "kimler", "yer", "basvuru", "uluslararasi_not"):
+                    self.assertTrue(staj[alan], alan)
+        for staj in stajlar["liste"] + stajlar["kapali"]:
+            self.assertTrue(staj["kaynak"].startswith("https://"))
+            self.assertRegex(staj["bakildi"], r"^\d{4}-\d{2}-\d{2}$")
+
     def test_ulke_karsilastirmasi_tam_ve_kaynakli(self):
         olcutler = set(self.izin["karsilastirma"]["olcutler"])
         for ad, ulke in self.izin["ulkeler"].items():

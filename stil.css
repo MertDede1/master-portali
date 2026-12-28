@@ -167,6 +167,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .bolumler span { display: block; font-size: 12px; font-weight: 400; color: var(--soluk); font-variant-numeric: tabular-nums; }
 
 .ulke-listesi { margin: 12px 0; }
+section .ulke-listesi summary { margin-left: 0; padding-left: 0; }
 .ulke-listesi > details { border-top: 1px solid var(--cizgi); }
 .ulke-listesi > details:last-child { border-bottom: 1px solid var(--cizgi); }
 .ulke-listesi summary { position: relative; display: grid; gap: 5px; padding: 12px 28px 12px 0; list-style: none; cursor: pointer; }
@@ -216,6 +217,17 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .istenen { margin-top: 10px; }
 .cubuk { display: block; height: 4px; margin: 6px 0; border-radius: 99px; background: var(--cizgi); overflow: hidden; }
 .cubuk span { display: block; height: 100%; background: var(--yesil); }
+
+/* karşılaştırma: dar ekranda tablo kendi içinde yana kayar, ilk sütun yerinde kalır */
+.karsi { margin-top: 12px; overflow-x: auto; }
+.baslik ~ .cipler { margin: 10px 0; }
+.karsi .tablo { margin-top: 0; }
+.karsi .tablo th, .karsi .tablo td { min-width: 128px; vertical-align: top; }
+.karsi .tablo tr > :first-child { position: sticky; left: 0; z-index: 2; min-width: 92px; background: var(--kart); color: var(--soluk); }
+.karsi .tablo thead th { position: static; white-space: normal; }
+.karsi thead a { display: grid; gap: 4px; color: var(--yazi); text-decoration: none; }
+.karsi thead b { font-size: 15px; }
+.karsi .tablo small { display: block; }
 
 /* ---------------------------------------------------------------- tablo (yalnızca geniş ekranda çizilir) */
 
