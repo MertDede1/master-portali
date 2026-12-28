@@ -687,3 +687,15 @@ test("Ülkeler bölümü: tutan ölçüte göre sıralar, maaşa göre de sıral
   const maasli = yazi(Ekranlar.okullar(u, "ulkeler"));
   assert.ok(yer("İsviçre", maasli) < yer("ABD", maasli) && yer("ABD", maasli) < yer("Kanada", maasli));
 });
+
+test("Program sayfası neye yeniden bakmak gerektiğini ve neyin eksik olduğunu söyler", () => {
+  const bilgi = (deger, durum = "tamam") => ({ deger, yil: "2027 girişi", kaynak: "https://ornek.edu", bakildi: "2026-12-27", durum });
+  const tam = { ucret: bilgi("50000 USD"), son_tarih: bilgi("2027-03-01") };
+  assert.doesNotMatch(yazi(yeniAyrinti(program({ bilgiler: tam }))), /Yeniden kontrol et|Eksik bilgi/);
+  assert.match(yazi(yeniAyrinti(program({ bilgiler: {} }))), /Eksik bilgi: ücret ve son başvuru günü/);
+  assert.match(yazi(yeniAyrinti(program({ bilgiler: { ...tam, son_tarih: bilgi("2026-03-01") } }))), /Yeniden kontrol et: yazan son başvuru günü geçti/);
+  assert.match(yazi(yeniAyrinti(program({ bilgiler: { ...tam, ucret: bilgi("50000 USD", "eski") } }))), /bazı sayılar eski/);
+  const eski = program({ bilgiler: tam, sartlar: { bakildi: "2025-01-01" } });
+  assert.match(yazi(yeniAyrinti(eski)), /13 aydan uzun süre önce/);
+  assert.match(yazi(Ekranlar.okullar(uygulama(profil(), [eski]), "hedef")), /şartlar eski, yeniden bak/);
+});

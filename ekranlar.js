@@ -154,6 +154,28 @@ window.Ekranlar = (function () {
       kur_kaynagi && [" Kur kaynağı: ", kaynakLinki(kur_kaynagi), "."]);
   }
 
+  // Bilginin yaşı. Python tarafında da sınır aynı: 13 ay.
+  const ESKI_GUN = 395;
+  const sartlarEski = (u, p) => (new Date(u.bugun) - new Date(p.sartlar.bakildi)) / 86400000 > ESKI_GUN;
+
+  const eskiHapi = (u, p) => sartlarEski(u, p) && e("p", null, hap("şartlar eski, yeniden bak", "sari"));
+
+  /** Program sayfasının başında: neye yeniden bakmak gerekiyor, ne eksik. Her şey tamsa bir şey yazmaz. */
+  function kontrolNotu(u, p) {
+    const { ucret, son_tarih } = p.bilgiler;
+    const eski = [
+      sartlarEski(u, p) && "başvuru şartlarına 13 aydan uzun süre önce bakıldı",
+      Object.values(p.bilgiler).some((b) => b.durum !== "tamam") && "bazı sayılar eski ya da kontrol bekliyor",
+      son_tarih && gecti(u, son_tarih.deger) && "yazan son başvuru günü geçti, yenisine bak",
+      p.destek?.son_tarih && gecti(u, p.destek.son_tarih) && "yazan destek günü geçti, yenisine bak",
+    ].filter(Boolean);
+    const eksik = [!ucret && "ücret", !son_tarih && "son başvuru günü"].filter(Boolean);
+    return [
+      eski.length > 0 && e("p", { class: "uyari" }, e("b", null, "Yeniden kontrol et: "), `${eski.join("; ")}.`),
+      eksik.length > 0 && e("p", { class: "aciklama" }, `Eksik bilgi: ${eksik.join(" ve ")}. Başvurmadan önce okula sor.`),
+    ];
+  }
+
   // ---------------------------------------------------------------- 2. Okullar
 
   const BOLUMLER = { hedef: "Hedef", garanti: "Garanti", diger: "Diğer", yaz: "Yazın", ulkeler: "Ülkeler", istediklerim: "İstediklerim" };
@@ -357,7 +379,7 @@ window.Ekranlar = (function () {
   function kart(u, p, altindakiler, sagda) {
     return e("li", null,
       e("a", { class: "kart", href: `#okul/${p.kimlik}` }, logo(p),
-        e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program), altindakiler), sagda),
+        e("span", { class: "kart-orta" }, e("b", null, p.okul), e("small", null, p.program), altindakiler, eskiHapi(u, p)), sagda),
       yildiz(u, p));
   }
 
@@ -504,6 +526,7 @@ window.Ekranlar = (function () {
         : e("div", { class: "ozet" },
           p.liste === "hedef" && e("div", { class: "ozet-puan" }, e("strong", null, puan.puan ?? "yok"), e("small", null, puanYok(u, "puan"))),
           e("div", null, zorlukHapi(zorluk), e("p", null, `${zorluk.neden}.`), p.liste === "hedef" && puanDokumu(u, p, puan))),
+      !p.engel && kontrolNotu(u, p),
       minorUyarisi(u, p),
       e("div", { class: "ayrinti-govde" },
         e("div", { class: "alan-bilgi" }, p.destek && destekKutusu(u, p), sayilar(u, p), kimlerAliniyor(u, p)),

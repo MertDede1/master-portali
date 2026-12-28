@@ -235,7 +235,7 @@ uiuc-msba,prestij,13,2027,https://www.topuniversities.com/business-masters-ranki
 uiuc-msba,ise_girme,89.8 / 6 ay,"2025 mezunları, uluslararası öğrenciler",https://giesbusiness.illinois.edu/academics/graduate/business-analytics/msba-career-outcomes
 uiuc-msfe,ucret,70650 USD,"2026-27, uluslararası, 3 x 23.550 (hesap), yalnız okul ücreti",https://msfe.illinois.edu/admissions/tuition
 uiuc-msfe,son_tarih,2027-04-15,"2027 girişi, son tarih",https://msfe.illinois.edu/admissions/application-review-dates
-unl-agecon,cepten,2400 USD,"Yılda yaklaşık 1.200 $ harç, 2 yıl",https://agecon.unl.edu/master-science-agricultural-economics-0
+unl-agecon,cepten,2400 USD,"Yılda yaklaşık 1.200 $ harç, 2 yıl",https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/
 uoregon-msecon,son_tarih,2027-05-01,"2027 girişi, son tarih",https://socialsciences.uoregon.edu/economics/graduate-programs/masters
 upenn-ds,ucret,88250 USD,"2026-27, 10 ders x 8.825 $",https://srfs.upenn.edu/costs-budgeting/seas
 upenn-ds,prestij,26,2026,https://www.topuniversities.com/university-subject-rankings/statistics-operational-research
@@ -397,3 +397,17 @@ bgsu-stats,ucret,29385 USD,"4 dönem × 9 kredi × 816,25 $, eyalet dışı, gen
 unl-agecon,ucret,35010 USD,"2026-27, en az 30 kredi × 1.167 $, eyalet dışı, harçlar hariç",https://studentaccounts.unl.edu/tuition-and-fees/graduate-tuition-and-fees-2026-2027/
 sdstate-stats,ucret,20675 USD,"2026-27, 30 kredi × 689,15 $, eyalet dışı, harçlar hariç",https://www.sdstate.edu/admissions/tuition-fees
 unlv-econ,ucret,44081 USD,"2026-27, 36 kredi × 383,25 $ + 3 dönem eyalet dışı ücreti, harçlar hariç",https://www.unlv.edu/admissions/paying-for-college/costs/nshe-predictable-pricing
+duke-maecon,ucret,104820 USD,"2026-27, 3 dönem × 34.940 $, harçlar hariç",https://gradschool.duke.edu/financial-support/tuition-fees-and-phd-stipend-schedule/
+duke-maecon,son_tarih,2027-01-14,"2027 girişi, okul yılını yazmıyor",https://gradschool.duke.edu/academics/programs-degrees/economics-masters/
+umd-msae,ucret,46280 USD,"2026-27, 10 ders × 4.628 $, harçlar hariç",https://exst.umd.edu/professionals-and-postbaccalaureates/professional-graduate-programs/applied-economics/tuition-and-fees
+umd-msae,son_tarih,2027-03-12,"2027 girişi, F-1",https://masters.econ.umd.edu/
+rice-meecon,ucret,60000 USD,"2026-27, 12 ay, harçlar hariç",https://economics.rice.edu/graduate-program/meecon/admissions/program-tuition
+rice-meecon,son_tarih,2027-04-30,"2027 girişi, uluslararası",https://economics.rice.edu/graduate-program/meecon/admissions
+gatech-mqcf,ucret,65805 USD,"güz 2026, 3 dönem × 21.935 $, ülke dışı, harçlar hariç",https://bursar.gatech.edu/student/tuition/fa26/fa26_qcf.pdf
+gatech-mqcf,son_tarih,2027-05-01,"2027 girişi, ABD'deki uluslararası",https://qcf.gatech.edu/prospective-students/application-requirements
+wfu-msba,ucret,55007 USD,"2026-27, harçlar hariç",https://business.wfu.edu/tuition-financial-aid/
+wfu-msba,son_tarih,2027-05-15,"2027 girişi, ABD'deki uluslararası",https://business.wfu.edu/masters-in-business-analytics/application-process/
+wfu-msba,ise_girme,92 / yazmıyor,2025 mezunları,https://business.wfu.edu/masters-in-business-analytics/
+wisconsin-msaae,ucret,60000 USD,"yılı yazmıyor, 30 kredi × 2.000 $, harçlar hariç",https://pdc.wisc.edu/degrees/agriculture-applied-economics-ms/
+wisconsin-msaae,son_tarih,2027-04-15,"2027 girişi, uluslararası",https://pdc.wisc.edu/degrees/agriculture-applied-economics-ms/
+scu-msba,son_tarih,2027-06-01,"2027 girişi, son gün; okul yılını yazmıyor",https://www.scu.edu/business/ms/ms-business-analytics/

@@ -2,7 +2,7 @@
 
 Site: <https://mertdede1.github.io/master-portali/>
 
-Louisiana Tech Business Economics sonrası için 184 yüksek lisans programı: ücret, sıralama, işe girme oranı, başvuru şartları, profile göre öneri ve her programa özel giriş yolu.
+Louisiana Tech Business Economics sonrası için 190 yüksek lisans programı: ücret, sıralama, işe girme oranı, başvuru şartları, profile göre öneri ve her programa özel giriş yolu.
 
 Kişisel bir sitedir, okullarla bağlantısı yoktur. Logolar okullarındır.
 

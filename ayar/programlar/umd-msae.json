@@ -1,0 +1,67 @@
+{
+ "kimlik": "umd-msae",
+ "okul": "Maryland (College Park)",
+ "program": "MS in Applied Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "College Park, Maryland",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "umd.png",
+ "sayfa": "https://masters.econ.umd.edu/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://masters.econ.umd.edu/admissions/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Altındakiler için esnek davranabiliyor",
+   "kaynak": "https://masters.econ.umd.edu/admissions/"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 96,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 0,
+   "not": null
+  },
+  "yazi": "Amaç yazısı, kişisel deneyim yazısı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Mikroya giriş, makroya giriş ve calculus derslerinin her birinden en az B istiyor",
+   "F-1 öğrencisi yalnızca College Park kampüsündeki programa başvurabiliyor",
+   "Harçlar 2026-27'de dönemde 738 $ (9 kredi ve üstü)",
+   "Maaşları düzenli toplamıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "sinif"
+ ]
+}

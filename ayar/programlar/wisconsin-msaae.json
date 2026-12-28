@@ -1,0 +1,74 @@
+{
+ "kimlik": "wisconsin-msaae",
+ "okul": "Wisconsin-Madison",
+ "program": "MS in Agricultural and Applied Economics (Professional Option)",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Madison, Wisconsin",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "wisconsin.png",
+ "sayfa": "https://aae.wisc.edu/grad/mspo/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://aae.wisc.edu/grad/apply-mspo/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://aae.wisc.edu/grad/apply-mspo/"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "ABD'de lisansını 3,0 ve üstü ortalamayla bitirene isteğe bağlı; GMAT kabul edilmiyor"
+  },
+  "ingilizce": {
+   "toefl": 92,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Amaç yazısı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "İktisattan yalnızca orta düzey mikro istiyor",
+   "30 kredi, 12-21 ay; yalnızca güz girişi",
+   "Okul iki sayfada kredi başı 2.000 $, soru bölümünde 1.500 $ yazıyor: okula sor",
+   "Güçlü adaylara sınırlı sayıda başarı bursu var; tutarını okula sor",
+   "2027 girişinde öncelik günü 15 Mart, son gün 1 Haziran"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

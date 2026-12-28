@@ -16,7 +16,20 @@
  "sartlar": {
   "kaynak": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/economics/",
   "bakildi": "2026-12-28",
-  "dersler": [],
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
   "ortalama": {
    "en_az": 3.5,
    "not": null,
@@ -42,7 +55,7 @@
   "is_deneyimi": null,
   "ozel": [
    "30 kredi, yalnızca kampüste",
-   "Eyalet dışı okul ücreti dönemlik 17.962 $ (9-15 kredi); yılı ve program toplamını okul yazmıyor"
+   "Eyalet dışı okul ücreti 2026-27'de dönemlik 17.962 $ (9-15 kredi); program toplamını okul yazmıyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

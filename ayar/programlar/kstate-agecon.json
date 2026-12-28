@@ -54,7 +54,8 @@
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [
-   "GRE'de en az puan şartı yok"
+   "GRE'de en az puan şartı yok",
+   "Destek için öncelik günü 5 Ocak; okul yılını yazmıyor"
   ],
   "staj": null,
   "deneyim_onerilen": false
@@ -64,8 +65,8 @@
   "kapsam": "Öğrencilerin çoğuna okul ücreti, maaş ve indirimli sigorta",
   "saat": null,
   "uluslararasi": "acik",
-  "son_tarih": "2027-01-08",
-  "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/ms.html"
+  "son_tarih": "2027-01-05",
+  "kaynak": "https://www.ageconomics.k-state.edu/academics/graduate/grad_admissions.html"
  },
  "izin": [
   "ABD"

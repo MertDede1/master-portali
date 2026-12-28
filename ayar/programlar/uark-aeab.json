@@ -36,10 +36,10 @@
    "kaynak": "https://agribusiness.uark.edu/students/2025-2026-GPC-handbook-Final.pdf"
   },
   "sinav": {
-   "durum": null,
-   "tur": null,
+   "durum": "zorunlu",
+   "tur": "GRE",
    "en_az": null,
-   "not": null
+   "not": "En az puan yazmıyor"
   },
   "ingilizce": {
    "toefl": null,
@@ -47,14 +47,16 @@
    "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı, yalnızca asistanlık isteyenden",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [
-   "TOEFL en az 4,0 (yeni 1-6 ölçeği)"
+   "TOEFL en az 4,0 (yeni 1-6 ölçeği)",
+   "Üst düzey işletme ve pazarlama dersi de istiyor",
+   "Asistanlık istemeyenin son günleri: güz 1 Ağustos, bahar 1 Aralık, yaz 15 Nisan"
   ],
   "staj": null,
   "deneyim_onerilen": false

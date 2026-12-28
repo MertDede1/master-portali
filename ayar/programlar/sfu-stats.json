@@ -29,19 +29,20 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
+   "toefl": 90,
    "ielts": 6.5,
    "muaf": true
   },
   "referans": {
-   "sayi": null,
-   "not": "Hocalardan mektup; sayısını yazmıyor"
+   "sayi": 3,
+   "not": "En az ikisi hocalarından"
   },
   "yazi": "Amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [
-   "Uluslararası öğrenci Kanadalıyla aynı ücreti ödüyor"
+   "Uluslararası öğrenci Kanadalıyla aynı ücreti ödüyor",
+   "Destek alan M.Sc. öğrencisi altı dönemden sonra yarım ücret ödüyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

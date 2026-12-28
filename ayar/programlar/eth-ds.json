@@ -14,13 +14,34 @@
  "kisi": null,
  "engel": "Lisansının bilgisayar, elektrik, makine, matematik ya da fizik olmasını istiyor",
  "sartlar": {
-  "kaynak": "https://ethz.ch/en/studies/master/degree-programmes/engineering-sciences/data-science.html",
+  "kaynak": "https://ethz.ch/content/dam/ethz/common/docs/master-profile/englisch/ingenieurwissenschaften/MSc-DataScience-Appendix.pdf",
   "bakildi": "2026-12-28",
-  "dersler": [],
+  "dersler": [
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "veritabani",
+    "zorunlu": true
+   }
+  ],
   "ortalama": {
    "en_az": null,
-   "not": null,
-   "kaynak": null
+   "not": "Çok iyi başarı istiyor, sayı yazmıyor",
+   "kaynak": "https://ethz.ch/content/dam/ethz/common/docs/master-profile/englisch/ingenieurwissenschaften/MSc-DataScience-Appendix.pdf"
   },
   "sinav": {
    "durum": null,
@@ -34,13 +55,18 @@
    "muaf": true
   },
   "referans": {
-   "sayi": null,
-   "not": null
+   "sayi": 2,
+   "not": "İngilizce, tercihen hocalardan"
   },
   "yazi": "Motivasyon mektubu",
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "76 AKTS'lik matematik ve bilgisayar bilgisi istiyor (2023 yönetmeliği; AKTS, Avrupa ders kredisi). 30'dan fazla eksiği olan alınmıyor",
+   "İçinde analiz, lineer cebir, sayısal yöntemler, olasılık, algoritmalar ve veritabanı var",
+   "Excellence bursu: dönemde 13.500 CHF (güz 2027'den itibaren) ve ücret muafiyeti; ETH genelinde yaklaşık 60 kişiye",
+   "2027 girişinin burs başvurusu 1-30 Kasım 2026'daydı"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

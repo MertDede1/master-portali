@@ -1,0 +1,90 @@
+{
+ "kimlik": "wfu-msba",
+ "okul": "Wake Forest",
+ "program": "MS in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Winston-Salem, North Carolina",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "wfu.png",
+ "sayfa": "https://business.wfu.edu/masters-in-business-analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz başı",
+  "not": "2027 dersleri",
+  "kaynak": "https://business.wfu.edu/masters-in-business-analytics/",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://business.wfu.edu/masters-in-business-analytics/application-process/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "ABD'de 3,2 ve üstü ortalaman ve en az iki sayısal derste B ya da üstün varsa muafiyet isteyebilirsin"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 0,
+   "not": null
+  },
+  "yazi": "Kısa yazılı sorular",
+  "mulakat": "Davetle",
+  "is_deneyimi": null,
+  "ozel": [
+   "İstatistik dersine ek olarak bir sayısal ders daha istiyor",
+   "Mektup istemiyor; iki referansın iletişim bilgisi yeterli",
+   "Temmuzdan mayısa üç dönem",
+   "Burs için ayrı başvuru yok; erken başvurana öncelik veriliyor",
+   "Yeni F-1 vizesi gereken adayın son günü 15 Mart 2027",
+   "Etkinlik ve sağlık harcı 2026-27'de 1.224 $"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "maas"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://business.wfu.edu/masters-in-business-analytics/"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "son üç dönemin ortalaması",
+  "kisi": 104,
+  "ortalama": 3.5,
+  "tur": "ortalama"
+ }
+}

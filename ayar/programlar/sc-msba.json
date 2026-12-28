@@ -19,7 +19,7 @@
   "dersler": [
    {
     "konu": "calculus",
-    "zorunlu": false
+    "zorunlu": true
    }
   ],
   "ortalama": {
@@ -50,7 +50,9 @@
    "Yalnızca güz girişi",
    "TOEFL yeni ölçekte 5,0",
    "İngilizce eğitimli programdan mezun olan muaf olabilir",
-   "Güz 2026 son tarihleri: öncelik 1 Aralık, normal 1 Mart, geç 15 Mayıs"
+   "Güz 2026 son tarihleri: öncelik 1 Aralık, normal 1 Mart, geç 15 Mayıs",
+   "Yer onayı 1.000 $, iade edilmiyor (güz 2026)",
+   "Uluslararası öğrenciye dönemde 200 $, bir kez de 112 $ ek harç; yılı yazmıyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

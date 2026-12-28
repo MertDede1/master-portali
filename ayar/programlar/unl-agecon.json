@@ -9,12 +9,12 @@
  "stem": true,
  "sure_ay": 21,
  "logo": "unl.png",
- "sayfa": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+ "sayfa": "https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/",
  "siralama": null,
  "kisi": null,
  "engel": null,
  "sartlar": {
-  "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+  "kaynak": "https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/",
   "bakildi": "2026-12-28",
   "dersler": [
    {
@@ -44,11 +44,11 @@
   "ingilizce": {
    "toefl": 79,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 3,
-   "not": null
+   "not": "En az ikisinin hoca olması öneriliyor"
   },
   "yazi": "Amaç yazısı, 1-3 sayfa",
   "mulakat": null,
@@ -79,11 +79,11 @@
    "not": "destek için"
   },
   "sinav": {
-   "sayfa": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+   "sayfa": "https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/",
    "cumle": "GRE is not required"
   },
   "destek": {
-   "sayfa": "https://agecon.unl.edu/master-science-agricultural-economics-0",
+   "sayfa": "https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/",
    "cumle": "Graduate research assistantships are the most common form"
   }
  }

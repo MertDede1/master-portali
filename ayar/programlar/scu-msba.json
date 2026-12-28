@@ -40,7 +40,7 @@
   "ingilizce": {
    "toefl": 90,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 2,
@@ -50,7 +50,8 @@
   "mulakat": "İstenirse",
   "is_deneyimi": null,
   "ozel": [
-   "Çevrim içi seçeneği F-1 için uygun değil, kampüstekini seç"
+   "Çevrim içi seçeneği F-1 için uygun değil, kampüstekini seç",
+   "Güz için öncelik günü 1 Nisan; I-20 için okul o güne yetişmeni öneriyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

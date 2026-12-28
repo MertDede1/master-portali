@@ -1,0 +1,91 @@
+{
+ "kimlik": "duke-maecon",
+ "okul": "Duke",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Durham, North Carolina",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "duke.png",
+ "sayfa": "https://econ.duke.edu/masters-programs/degree-programs/ma-econ",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://gradschool.duke.edu/academics/programs-degrees/economics-masters/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "diferansiyel",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az ortalama şartı yok",
+   "kaynak": "https://sites.duke.edu/econmastersadmissions/admissions-faqs/"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "En az puan yok; GMAT kabul edilmiyor"
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı ve özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, üç ya da dört dönem; yalnızca güz girişi",
+   "Ön koşul olarak mikro ve makro iktisat da istiyor; hangi düzeyde olduğunu yazmıyor",
+   "İki yıl tam zamanlı, yalnızca İngilizce eğitim veren okulda okuyan TOEFL ve IELTS muafiyeti isteyebiliyor; istek kabulden önce sonuçlanmıyor",
+   "Sınırlı sayıda kısmi ücret indirimi var, başarıya göre veriliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://sites.duke.edu/econmastersadmissions/admissions-faqs/"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "ortalama": 3.7,
+  "tur": "ortalama",
+  "gre": 164,
+  "gre_tur": "ortalama"
+ }
+}

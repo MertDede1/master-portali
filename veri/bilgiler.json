@@ -817,6 +817,30 @@
     "durum": "tamam"
    }
   },
+  "duke-maecon": {
+   "son_tarih": {
+    "deger": "2027-01-14",
+    "yil": "2027 girişi, okul yılını yazmıyor",
+    "kaynak": "https://gradschool.duke.edu/academics/programs-degrees/economics-masters/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "104820 USD",
+    "yil": "2026-27, 3 dönem × 34.940 $, harçlar hariç",
+    "kaynak": "https://gradschool.duke.edu/financial-support/tuition-fees-and-phd-stipend-schedule/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://sites.duke.edu/econmastersadmissions/admissions-faqs/",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
   "duke-mids": {
    "prestij": {
     "deger": "23",
@@ -1279,6 +1303,24 @@
     "deger": "40897 USD",
     "yil": "2026-27, eyalet dışı, 32 kredi, tahmini",
     "kaynak": "https://wertheim.fsu.edu/msf",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
+  "gatech-mqcf": {
+   "son_tarih": {
+    "deger": "2027-05-01",
+    "yil": "2027 girişi, ABD'deki uluslararası",
+    "kaynak": "https://qcf.gatech.edu/prospective-students/application-requirements",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "65805 USD",
+    "yil": "güz 2026, 3 dönem × 21.935 $, ülke dışı, harçlar hariç",
+    "kaynak": "https://bursar.gatech.edu/student/tuition/fa26/fa26_qcf.pdf",
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
@@ -3168,6 +3210,24 @@
     "elle": true
    }
   },
+  "rice-meecon": {
+   "son_tarih": {
+    "deger": "2027-04-30",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://economics.rice.edu/graduate-program/meecon/admissions",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "60000 USD",
+    "yil": "2026-27, 12 ay, harçlar hariç",
+    "kaynak": "https://economics.rice.edu/graduate-program/meecon/admissions/program-tuition",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "rochester-msba": {
    "maas": {
     "deger": "75801 USD ortalama",
@@ -3284,6 +3344,14 @@
    "ise_girme": {
     "deger": "78 / 6 ay",
     "yil": "2021 mezunları, eski",
+    "kaynak": "https://www.scu.edu/business/ms/ms-business-analytics/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-06-01",
+    "yil": "2027 girişi, son gün; okul yılını yazmıyor",
     "kaynak": "https://www.scu.edu/business/ms/ms-business-analytics/",
     "bakildi": "2026-12-28",
     "durum": "tamam",
@@ -4309,12 +4377,30 @@
     "elle": true
    }
   },
+  "umd-msae": {
+   "son_tarih": {
+    "deger": "2027-03-12",
+    "yil": "2027 girişi, F-1",
+    "kaynak": "https://masters.econ.umd.edu/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "46280 USD",
+    "yil": "2026-27, 10 ders × 4.628 $, harçlar hariç",
+    "kaynak": "https://exst.umd.edu/professionals-and-postbaccalaureates/professional-graduate-programs/applied-economics/tuition-and-fees",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "unl-agecon": {
    "cepten": {
     "deger": "2400 USD",
     "yil": "Yılda yaklaşık 1.200 $ harç, 2 yıl",
-    "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
-    "bakildi": "2026-12-27",
+    "kaynak": "https://sassa.unl.edu/academic-programs/graduate/ms-agricultural-economics/",
+    "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
    },
@@ -5124,6 +5210,38 @@
     "elle": true
    }
   },
+  "wfu-msba": {
+   "ise_girme": {
+    "deger": "92 / yazmıyor",
+    "yil": "2025 mezunları",
+    "kaynak": "https://business.wfu.edu/masters-in-business-analytics/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "son_tarih": {
+    "deger": "2027-05-15",
+    "yil": "2027 girişi, ABD'deki uluslararası",
+    "kaynak": "https://business.wfu.edu/masters-in-business-analytics/application-process/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "55007 USD",
+    "yil": "2026-27, harçlar hariç",
+    "kaynak": "https://business.wfu.edu/tuition-financial-aid/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://business.wfu.edu/masters-in-business-analytics/",
+    "yil": "son üç dönemin ortalaması",
+    "bakildi": "2026-12-28",
+    "durum": "tamam"
+   }
+  },
   "wfu-stats": {
    "cepten": {
     "deger": "23190 USD",
@@ -5168,6 +5286,24 @@
    }
   },
   "wichita-maecon": {},
+  "wisconsin-msaae": {
+   "son_tarih": {
+    "deger": "2027-04-15",
+    "yil": "2027 girişi, uluslararası",
+    "kaynak": "https://pdc.wisc.edu/degrees/agriculture-applied-economics-ms/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   },
+   "ucret": {
+    "deger": "60000 USD",
+    "yil": "yılı yazmıyor, 30 kredi × 2.000 $, harçlar hariç",
+    "kaynak": "https://pdc.wisc.edu/degrees/agriculture-applied-economics-ms/",
+    "bakildi": "2026-12-28",
+    "durum": "tamam",
+    "elle": true
+   }
+  },
   "wisconsin-msba": {
    "maas": {
     "deger": "75629 USD ortalama",
