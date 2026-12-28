@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.usu.edu/degrees-majors/economics-and-statistics_ms",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 3.0,
@@ -29,9 +29,9 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": true
   },
   "referans": {
    "sayi": 3,

@@ -24,7 +24,7 @@
  },
  "sartlar": {
   "kaynak": "https://statistics.berkeley.edu/academics/masters/faqs",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "cok_degiskenli",
@@ -67,7 +67,7 @@
    "sayi": null,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı ve kişisel geçmiş yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [],

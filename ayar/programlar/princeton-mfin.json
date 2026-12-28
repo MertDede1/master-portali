@@ -28,7 +28,7 @@
  },
  "sartlar": {
   "kaynak": "https://bcf.princeton.edu/academic-programs/master-in-finance/common-questions/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "lineer_cebir",
@@ -73,7 +73,7 @@
   },
   "yazi": "Kişisel yazı ve akademik amaç yazısı",
   "mulakat": "Çağrılırsan",
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil; en az bir staj bekleniyor",
   "ozel": [],
   "staj": null,
   "deneyim_onerilen": false

@@ -15,7 +15,7 @@
  "engel": "Öğrenci vizesi vermiyor; akşam ve internetten okunuyor",
  "sartlar": {
   "kaynak": "https://mays.tamu.edu/graduate/masters/ms-programs/analytics/apply/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -23,7 +23,7 @@
    "kaynak": null
   },
   "sinav": {
-   "durum": null,
+   "durum": "kosullu",
    "tur": null,
    "en_az": null,
    "not": null
@@ -37,8 +37,8 @@
    "sayi": null,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
+  "yazi": "Kısa yazı ve özgeçmiş",
+  "mulakat": "Zorunlu",
   "is_deneyimi": "1 yıl iş ya da en az 2 staj",
   "ozel": [],
   "staj": 2,

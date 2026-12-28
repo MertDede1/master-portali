@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.unlv.edu/economics/ms-applied-economics",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "ara_iktisat",
@@ -42,9 +42,9 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": true
   },
   "referans": {
    "sayi": 2,

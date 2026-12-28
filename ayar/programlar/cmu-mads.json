@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.cmu.edu/dietrich/statistics-datascience/graduate/mads/index.html",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "olasilik",
@@ -48,7 +48,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": false
   },
   "referans": {
    "sayi": 3,
@@ -57,7 +57,9 @@
   "yazi": null,
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "TOEFL en az 5, konuşma en az 5,5 (yeni 1-6 ölçeği)"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

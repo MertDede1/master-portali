@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.latech.edu/academics/degrees-programs/business/business-administration-mba.php",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -29,8 +29,8 @@
    "not": "Ortalaman 3,2 ve üstüyse GMAT gerekmiyor"
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 80,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {

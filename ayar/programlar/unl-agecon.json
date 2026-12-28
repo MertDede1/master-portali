@@ -6,7 +6,7 @@
  "alan": "ekonomi",
  "ulke": "ABD",
  "sehir": "Lincoln, Nebraska",
- "stem": null,
+ "stem": true,
  "sure_ay": 21,
  "logo": "unl.png",
  "sayfa": "https://agecon.unl.edu/master-science-agricultural-economics-0",
@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://agecon.unl.edu/master-science-agricultural-economics-0",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -42,15 +42,15 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 79,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {
    "sayi": 3,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı, 1-3 sayfa",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

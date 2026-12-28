@@ -24,7 +24,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.washington.edu/datasciencemasters/admission-requirements/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "cok_degiskenli",
@@ -55,9 +55,9 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "toefl": 106,
+   "ielts": 7.5,
+   "muaf": true
   },
   "referans": {
    "sayi": 2,

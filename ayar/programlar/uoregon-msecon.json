@@ -7,7 +7,7 @@
  "ulke": "ABD",
  "sehir": "Eugene, Oregon",
  "stem": true,
- "sure_ay": null,
+ "sure_ay": 12,
  "logo": "uoregon.png",
  "sayfa": "https://socialsciences.uoregon.edu/economics/graduate-programs/masters",
  "siralama": null,
@@ -51,10 +51,10 @@
    "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 2,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Kısa amaç yazısı ya da kişisel yazı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

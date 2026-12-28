@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://business.cornell.edu/admissions/graduate/msba/application-guide/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -47,7 +47,7 @@
    "not": null
   },
   "yazi": "Akademik amaç yazısı ve 300-500 sözcüklük kişisel yazı",
-  "mulakat": null,
+  "mulakat": "Video mülakat zorunlu",
   "is_deneyimi": null,
   "ozel": [
    "Calculus ya da istatistikten biri yetiyor"

@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://catalog.montana.edu/graduate/letters-science/mathematical-sciences/ms-statistics/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "cok_degiskenli",
@@ -48,10 +48,10 @@
   "ingilizce": {
    "toefl": 80,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
   "yazi": null,

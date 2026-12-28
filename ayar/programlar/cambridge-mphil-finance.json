@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpfin/requirements",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -51,7 +51,8 @@
   "is_deneyimi": "En çok 1 yıl",
   "ozel": [
    "Lisansta ağırlıklı finans, ekonomi ya da sayısal ders istiyor",
-   "Finansman istersen ekim ya da aralıkta başvur"
+   "Finansman istersen ekim ya da aralıkta başvur",
+   "İlk dereceden sonra en çok 1 yıl iş deneyimi isteniyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

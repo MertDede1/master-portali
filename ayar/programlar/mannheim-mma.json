@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.mannheim-business-school.com/en/mba-master-and-courses/masters-programs/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -31,7 +31,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": null,

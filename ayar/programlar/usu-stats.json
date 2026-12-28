@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://artsci.usu.edu/math-stats/graduates/apply",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "lineer_cebir",
@@ -46,15 +46,15 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
+   "toefl": 79,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı ve özgeçmiş",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

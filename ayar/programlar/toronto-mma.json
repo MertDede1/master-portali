@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.sgs.utoronto.ca/programs/management-analytics/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -47,16 +47,16 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
+   "ielts": 7.0,
    "muaf": null
   },
   "referans": {
-   "sayi": null,
+   "sayi": 2,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
-  "is_deneyimi": null,
+  "yazi": "Yazı ve video soruları",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "Zorunlu değil",
   "ozel": [
    "Sayısal derslerin her birinde en az B istiyor",
    "Okul otomatik okumaya kapalı, bilgiler elle girildi"

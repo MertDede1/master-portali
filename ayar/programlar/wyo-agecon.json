@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.uwyo.edu/agecon/what-we-do/students/agec-graduate-applications.html",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "ara_iktisat",
@@ -43,18 +43,19 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı ve özgeçmiş",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [
-   "Bu üç dersten en az B istiyor"
+   "Bu üç dersten en az B istiyor",
+   "ABD diplomasıyla İngilizce sınavından muaf olabiliyorsun; okula sor"
   ],
   "staj": null,
   "deneyim_onerilen": false

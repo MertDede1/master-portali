@@ -41,7 +41,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/apply",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -60,11 +60,11 @@
    "muaf": null
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
+  "yazi": "Kira üzerinden yazılı soru",
+  "mulakat": "Video mülakat",
   "is_deneyimi": null,
   "ozel": [],
   "staj": null,

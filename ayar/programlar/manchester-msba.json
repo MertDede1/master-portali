@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.alliancembs.manchester.ac.uk/study/masters/masters-entry-requirements/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -42,15 +42,15 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 100,
+   "ielts": 7.0,
    "muaf": null
   },
   "referans": {
    "sayi": null,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

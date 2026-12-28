@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.sfu.ca/stat-actsci/graduate/prospective-students/admissions.html",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 3.0,
@@ -30,14 +30,14 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "ielts": 6.5,
+   "muaf": true
   },
   "referans": {
    "sayi": null,
    "not": "Hocalardan mektup; sayısını yazmıyor"
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

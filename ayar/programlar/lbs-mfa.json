@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.london.edu/masters-degrees/masters-in-financial-analysis/apply",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 3.3,
@@ -31,7 +31,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 1,

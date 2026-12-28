@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.economics.hawaii.edu/grad/prospective.html",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -42,15 +42,15 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "toefl": 61,
+   "ielts": 6.0,
+   "muaf": true
   },
   "referans": {
    "sayi": null,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

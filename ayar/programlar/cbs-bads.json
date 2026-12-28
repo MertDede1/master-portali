@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.cbs.dk/en/study-programmes/master-programmes/msc-business-administration-and-data-science",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -32,23 +32,23 @@
    "kaynak": null
   },
   "sinav": {
-   "durum": null,
+   "durum": "yok",
    "tur": null,
    "en_az": null,
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 94,
+   "ielts": 7.0,
    "muaf": null
   },
   "referans": {
    "sayi": null,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": null,
-  "is_deneyimi": null,
+  "is_deneyimi": "Özgeçmiş seçimde sayılmıyor",
   "ozel": [
    "İşletme, sayısal yöntem ve bilgi teknolojisi alanlarında belli sayıda ders istiyor"
   ],

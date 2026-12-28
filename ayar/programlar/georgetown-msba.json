@@ -67,7 +67,7 @@
  },
  "sartlar": {
   "kaynak": "https://msb.georgetown.edu/msba/admissions-financing/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -82,7 +82,7 @@
   },
   "ingilizce": {
    "toefl": 100,
-   "ielts": null,
+   "ielts": 7.5,
    "muaf": true
   },
   "referans": {
@@ -90,7 +90,7 @@
    "not": null
   },
   "yazi": "Kişisel yazı ve video",
-  "mulakat": null,
+  "mulakat": "Video yazısı",
   "is_deneyimi": null,
   "ozel": [],
   "staj": null,

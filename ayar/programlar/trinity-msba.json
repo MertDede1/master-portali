@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.tcd.ie/business/programmes/masters-programmes/msc-in-business-analytics-and-ai-for-management/programme-overview/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 3.2,
@@ -29,15 +29,15 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
+   "toefl": 90,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 2,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Kişisel yazı",
   "mulakat": null,
   "is_deneyimi": "Zorunlu değil",
   "ozel": [

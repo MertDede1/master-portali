@@ -27,7 +27,7 @@
  },
  "sartlar": {
   "kaynak": "https://stats.wfu.edu/m-s-statistical-sciences/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -70,7 +70,7 @@
    "sayi": null,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Kişisel yazı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

@@ -89,7 +89,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.bu.edu/questrom/graduate-programs/admissions/graduate-financial-aid/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "programlama",
@@ -110,7 +110,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": null,

@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://walton.uark.edu/graduate-programs/mba-masters-degree-program/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 3.0,
@@ -30,8 +30,8 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "ielts": 6.5,
+   "muaf": true
   },
   "referans": {
    "sayi": null,
@@ -42,7 +42,8 @@
   "is_deneyimi": "Şart değil, olanlara öncelik var",
   "ozel": [
    "İki yıldan fazla iş deneyimi olandan sınav istemiyor",
-   "Okulun sayfası bir yerde herkese, bir yerde yarışmalı diyor: yazılı sor"
+   "Okulun sayfası bir yerde herkese, bir yerde yarışmalı diyor: yazılı sor",
+   "TOEFL en az 4,0 (yeni 1-6 ölçeği)"
   ],
   "staj": null,
   "deneyim_onerilen": true

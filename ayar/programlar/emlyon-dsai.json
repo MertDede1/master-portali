@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -31,7 +31,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": null,

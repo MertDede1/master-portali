@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.gsom.polimi.it/en/course/master-data-science-and-ai-for-business",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -40,7 +40,9 @@
   "yazi": "Niyet mektubu",
   "mulakat": "İnternetten",
   "is_deneyimi": "En çok 3 yıl tercih ediliyor",
-  "ozel": [],
+  "ozel": [
+   "2024 grubunun %80'inden fazlası program bitmeden iş teklifi almış"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

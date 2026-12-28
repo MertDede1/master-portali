@@ -31,7 +31,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 1,
@@ -54,8 +54,6 @@
   "ABD"
  ],
  "bakilmadi": [
-  "ise_girme",
-  "maas",
   "sinif"
  ]
 }

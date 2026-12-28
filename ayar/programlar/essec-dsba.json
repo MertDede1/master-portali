@@ -37,7 +37,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.essec.edu/en/program/master-data-sciences-business-analytics/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -51,7 +51,7 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
+   "toefl": 95,
    "ielts": 6.5,
    "muaf": true
   },
@@ -63,7 +63,8 @@
   "mulakat": "Gerekirse",
   "is_deneyimi": null,
   "ozel": [
-   "4 yıllık lisansla 1 yıllık yol da var: 34.180 €"
+   "4 yıllık lisansla 1 yıllık yol da var: 34.180 €",
+   "1 yıllık yolun toplamı 34.180 €, 2 yıllığın 50.345 €"
   ],
   "staj": null,
   "deneyim_onerilen": false

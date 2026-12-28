@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://illinoisstate.edu/academics/applied-economics-masters/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -42,18 +42,20 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 81,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {
    "sayi": 2,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı, 300 kelime",
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "2026-27 eyalet dışı ücret ve harç kredi başına 1.041 $"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

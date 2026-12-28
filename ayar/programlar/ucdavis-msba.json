@@ -60,7 +60,7 @@
  },
  "sartlar": {
   "kaynak": "https://gsm.ucdavis.edu/master-science-business-analytics/admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "programlama",
@@ -77,22 +77,22 @@
    "kaynak": null
   },
   "sinav": {
-   "durum": null,
+   "durum": "yok",
    "tur": null,
    "en_az": null,
    "not": null
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "ielts": 7.5,
+   "muaf": true
   },
   "referans": {
    "sayi": null,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
+  "yazi": "Bir zorunlu, bir isteğe bağlı yazı",
+  "mulakat": "Çağrılırsan, Zoom'da",
   "is_deneyimi": null,
   "ozel": [
    "Okul otomatik okumaya kapalı, bilgiler elle girildi"

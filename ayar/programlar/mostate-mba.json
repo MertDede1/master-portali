@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://mba.missouristate.edu/AdmissionRequirements.htm",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": 2.75,
@@ -44,7 +44,8 @@
    "Sınav şartı geçici olarak kaldırılmış",
    "Asistanlığa ocak-mart arasında başvurmak öneriliyor",
    "STEM sayılan ayrı bir MBA seçeneği var",
-   "Yaz girişi F-1 öğrencisine açık değil"
+   "Yaz girişi F-1 öğrencisine açık değil",
+   "ABD'de en az bir yıl okuyan, okul uygun görürse İngilizce sınavından muaf"
   ],
   "staj": null,
   "deneyim_onerilen": false

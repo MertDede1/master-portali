@@ -50,7 +50,7 @@
  },
  "sartlar": {
   "kaynak": "https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -75,13 +75,13 @@
   "ingilizce": {
    "toefl": null,
    "ielts": 7.0,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 2,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı; kişisel yazı isteğe bağlı",
   "mulakat": "Video mülakat zorunlu",
   "is_deneyimi": "Ortalama 3 yıl",
   "ozel": [],

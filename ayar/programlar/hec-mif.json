@@ -23,7 +23,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.hec.edu/en/masters-programs/msc-international-finance/admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -54,7 +54,7 @@
    "sayi": 2,
    "not": "en az biri akademik"
   },
-  "yazi": null,
+  "yazi": "Programa özel yazılar",
   "mulakat": "30 dakika, internetten",
   "is_deneyimi": "En çok 3 yıl",
   "ozel": [],

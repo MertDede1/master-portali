@@ -48,13 +48,14 @@
   },
   "yazi": null,
   "mulakat": null,
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil",
   "ozel": [
    "36 kredi (staj ya da proje dahil)",
    "En az 3 kredi istatistik ve biraz Python gerekiyor",
    "TOEFL 4,0 (yeni 1-6 ölçeği), Duolingo 125",
    "ABD ya da tamamen İngilizce eğitimli diploma ile İngilizce muafiyeti",
-   "Güz ve bahar dönem başı okul ücreti 33.878 $ (2026-27), burs öncesi; yaz kredisi 1.650 $"
+   "Güz ve bahar dönem başı okul ücreti 33.878 $ (2026-27), burs öncesi; yaz kredisi 1.650 $",
+   "Kabul edilen herkese okul ücretinin %65'i kadar burs veriliyor"
   ],
   "staj": null,
   "deneyim_onerilen": false

@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://rady.ucsd.edu/programs/ms-business-analytics/admissions/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -58,10 +58,12 @@
    "sayi": 2,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": "Video mülakat zorunlu, çağrılırsan",
   "is_deneyimi": "Zorunlu değil, 2 yıl tercih ediliyor",
-  "ozel": [],
+  "ozel": [
+   "ABD diploman en az 3,0 ortalamayla bittiyse İngilizce sınavından muaf olabiliyorsun; okula sor"
+  ],
   "staj": null,
   "deneyim_onerilen": true
  },

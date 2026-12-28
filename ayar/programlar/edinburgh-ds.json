@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://study.ed.ac.uk/programmes/postgraduate-taught/902-data-science",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -48,7 +48,7 @@
   "ingilizce": {
    "toefl": 100,
    "ielts": 7.0,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": null,

@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.miamioh.edu/fsb/academics/economics/academics/graduate-program/faq/index.html",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "ara_iktisat",
@@ -44,17 +44,18 @@
   "ingilizce": {
    "toefl": 90,
    "ielts": 6.5,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 3,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
+  "yazi": "Kişisel yazı; bölüm müdürüyle görüşme bunun yerine geçiyor",
+  "mulakat": "İsteğe bağlı görüşme; kişisel yazının yerine geçiyor",
   "is_deneyimi": null,
   "ozel": [
-   "GRE'de en az puan şartı yok"
+   "GRE'de en az puan şartı yok",
+   "2026-27 eyalet dışı ücret ve harç iki dönem için 40.474 $; yaz dönemi buna dahil değil"
   ],
   "staj": null,
   "deneyim_onerilen": false

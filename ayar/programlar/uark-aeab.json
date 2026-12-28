@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://agribusiness.uark.edu/academics/graduates/pre-requisites.php",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "ara_iktisat",
@@ -43,8 +43,8 @@
   },
   "ingilizce": {
    "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "ielts": 6.5,
+   "muaf": true
   },
   "referans": {
    "sayi": null,
@@ -53,7 +53,9 @@
   "yazi": null,
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "TOEFL en az 4,0 (yeni 1-6 ölçeği)"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

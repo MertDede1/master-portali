@@ -25,7 +25,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.analytics.gatech.edu/admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -67,7 +67,9 @@
   "yazi": "En çok 500 sözcüklük amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "TOEFL en az 5 (yeni 1-6 ölçeği)"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

@@ -53,7 +53,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.cmu.edu/mscf/admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -86,7 +86,7 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 3,
@@ -94,7 +94,7 @@
   },
   "yazi": "2 kısa yazı ve 90 saniyelik video",
   "mulakat": "Çağrılırsan",
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil; sınıfın %80'i tam zamanlı deneyimsiz",
   "ozel": [],
   "staj": null,
   "deneyim_onerilen": false

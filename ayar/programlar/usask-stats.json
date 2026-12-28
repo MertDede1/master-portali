@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://grad.usask.ca/programs/statistics.php",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [],
   "ortalama": {
    "en_az": null,
@@ -29,8 +29,8 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 86,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {

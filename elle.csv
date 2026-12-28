@@ -114,7 +114,7 @@ mannheim-mma,son_tarih,2027-04-30,"2027 girişi, vize gerekenler",https://www.ma
 mcgill-mma,prestij,20,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 mcgill-mma,ise_girme,89 / 6 ay,2025 mezunları,https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics
 mcgill-mma,maas,83536 CAD ortalama,2025 mezunları,https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics
-miami-msds,ucret,82890 USD,"30 kredi x 2.763 $, destek öncesi",https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
+miami-msds,ucret,82890 USD,"30 kredi x 2.763 $",https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
 miami-msds,cepten,66312 USD,%20 indirimle,https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
 miami-msds,son_tarih,2027-03-01,"2027 girişi, öncelikli",https://msdatascience.as.miami.edu/requirements/index.html
 miamioh-stats,cepten,0 USD,"Tam asistanlıkla, harçlar hariç",https://miamioh.edu/cas/graduate-programs/statistics/index.html
@@ -134,7 +134,7 @@ montana-stats,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar ha
 montana-stats,son_tarih,2027-01-15,2027 girişi,https://math.montana.edu/grad_students/graduateprogramapplication.html
 mostate-mba,cepten,5460 USD,Asistanlığın karşıladığı okul ücreti dışındaki harçlar,https://mba.missouristate.edu/estimated-costs.htm
 msstate-agecon,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://www.agecon.msstate.edu/students/mscience.php
-msstate-mba,ucret,46742 USD,"2025-26, eyalet dışı, destek öncesi",https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration
+msstate-mba,ucret,46742 USD,"2025-26, eyalet dışı",https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration
 msstate-mba,cepten,8400 USD,24 kredi x 350 $ program harcı,https://www.business.msstate.edu/academics/graduate/masters-programs/master-business-administration
 msstate-stats,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://www.math.msstate.edu/graduate/grad-financial
 ncsu-econ,son_tarih,2027-06-15,okul yalnızca gün ve ay yazıyor,https://poole.ncsu.edu/gradecon/admissions-financial-aid/requirements/
@@ -202,7 +202,7 @@ ualberta-stats,ucret,21037 CAD,"2026-27, yılda 10.519 CAD, 2 yıl",https://www.
 ualberta-stats,cepten,0 CAD,Destek okul ücretinden fazla,https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/funding.html
 ualberta-stats,son_tarih,2027-01-15,2027 girişi,https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/admissions/deadlines-and-faqs.html
 uark-aeab,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://agribusiness.uark.edu/academics/graduates/fin-assistance-grads.php
-uark-mba,ucret,30094 USD,"2026-27, destek öncesi",https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
+uark-mba,ucret,30094 USD,"2026-27",https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-mba,cepten,15166 USD,"2026-27, harçlar ve zorunlu yurt dışı dersi",https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-mba,ise_girme,94 / 3 ay,yılı yazmıyor,https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-msecan,ucret,62583 USD,"2026-27, uluslararası, harçlar ve sigorta dahil, tahmini",https://walton.uark.edu/graduate-programs/admissions/tuition-cost.php
@@ -267,7 +267,7 @@ washington-msba,prestij,24,2027,https://www.topuniversities.com/business-masters
 washington-msba,ise_girme,92 / 6 ay,yılı yazmıyor,https://foster.uw.edu/academics/degree-programs/master-science-business-analytics/career-services-msba/
 washington-msba,maas,106000 USD ortalama,2023 mezunları,https://foster.uw.edu/graduate-programs/specialized-masters-programs/
 washington-msds,prestij,19,2026,https://www.topuniversities.com/university-subject-rankings/data-science-artificial-intelligence
-wfu-stats,ucret,77300 USD,"2026-27, 2 yıl, destek öncesi",https://finance.wfu.edu/students-parents/sfs/tuition-fees/
+wfu-stats,ucret,77300 USD,"2026-27, 2 yıl",https://finance.wfu.edu/students-parents/sfs/tuition-fees/
 wfu-stats,cepten,23190 USD,En çok bu kadar; asistan olan okul ücreti ödemiyor,https://stats.wfu.edu/m-s-statistical-sciences/
 wisconsin-msba,ucret,46597 USD,"2026-27, okul harçlarıyla",https://business.wisc.edu/graduate/masters/business-analytics/admissions/
 wisconsin-msba,prestij,42,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
@@ -367,3 +367,33 @@ lse-ds,ucret,41900 GBP,"2027-28, yurt dışı",https://www.lse.ac.uk/study-at-ls
 lse-econ,ucret,43100 GBP,"2027-28, yurt dışı",https://www.lse.ac.uk/study-at-lse/graduate/msc-economics
 lse-finrisk,ucret,48500 GBP,"2027-28, yurt dışı",https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-and-risk
 bonn-msecon,son_tarih,2027-03-31,okul yalnızca gün ve ay yazıyor,https://www.econ.uni-bonn.de/en/study-programs/study-programs/master/application-admission
+asu-msba,ise_girme,95 / 6 ay,yılı yazmıyor,https://wpcarey.asu.edu/masters-programs/business-analytics
+bu-msmft,ise_girme,93 / 6 ay,"2026 sınıfı, iş arayanların",https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-mathematical-finance-and-financial-technology/
+bu-msmft,maas,93957 USD ortalama,2026 sınıfı,https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-mathematical-finance-and-financial-technology/
+vanderbilt-msf,ise_girme,97 / 6 ay,"2025 sınıfı, teklif alan",https://business.vanderbilt.edu/masters-in-finance/
+vanderbilt-msf,maas,94000 USD ortalama,"2025 sınıfı; okul ""94 bin $ üstü"" diyor",https://business.vanderbilt.edu/masters-in-finance/
+tulane-msba,ise_girme,100 / 3 ay,"2025 sınıfı, teklifi kabul eden",https://freeman.tulane.edu/graduate/master-business-analytics/admissions
+rochester-msba,maas,75801 USD ortalama,"2025, ABD'de çalışanlar, imza primi dahil",https://simon.rochester.edu/programs/full-time-ms-in-business-analytics
+ucla-mfe,maas,133980 USD ortalama,"2025 mezunları, prim hariç",https://www.anderson.ucla.edu/degrees/master-of-financial-engineering/admissions/faq
+iowa-msba,ise_girme,78 / 6 ay,2023-24 mezunları,https://tippie.uiowa.edu/masters-business-analytics/full-time
+iowa-msba,maas,71273 USD ortalama,2023-24 mezunları,https://tippie.uiowa.edu/masters-business-analytics/full-time
+osu-smf,ise_girme,87 / 6 ay,"2025, iş arayanlardan teklif alan",https://fisher.osu.edu/graduate/smf/smf-career-outcomes
+osu-smf,maas,80055 USD ortalama,2025,https://fisher.osu.edu/graduate/smf/smf-career-outcomes
+uark-mba,maas,82185 USD ortalama,güz 2023 - bahar 2024 mezunları,https://walton.uark.edu/why-walton/career-connections.php
+eth-ds,son_tarih,2026-11-30,"2027 girişi, lisansı İsviçre dışından olanlar",https://ethz.ch/en/studies/master/application/dates.html
+boise-econ,ucret,62798 USD,"2 yıl × 31.399 $, eyalet dışı, harçlarla; yılı yazmıyor",https://www.boisestate.edu/sfs/boise-state-university-fees/graduate-tuition-fees/
+miamioh-stats,ucret,80948 USD,"2026-27, 2 yıl × 40.473,80 $, eyalet dışı, harçlarla",https://miamioh.edu/onestop/costs/graduate-students/
+kstate-agecon,ucret,43736 USD,"2026-27, 2 yıl × 21.868 $, eyalet dışı, harçlarla",https://www.k-state.edu/sfa/cost/manhattan-campus-costs/graduate.html
+uark-aeab,ucret,65928 USD,"2026-27, 2 yıl × 32.964 $, eyalet dışı, harçlarla, yılda 24 kredi",https://catalog.uark.edu/graduatecatalog/feeandgeneralinformation/
+hawaii-econ,ucret,69164 USD,"2026-27, 4 dönem × 17.291 $, eyalet dışı, harçlarla",https://manoa.hawaii.edu/registrar/tuition-fees/graduate/
+uoregon-msecon,ucret,36615 USD,"2026-27, 3 dönem, harçlarla, tahmini",https://isss.uoregon.edu/financial-verification-graduate-students
+usu-econ,ucret,67308 USD,"2026-27, 4 dönem × 16.827 $, eyalet dışı",https://www.usu.edu/financial-support/coa.php
+usu-stats,ucret,67308 USD,"2026-27, 4 dönem × 16.827 $, eyalet dışı",https://www.usu.edu/financial-support/coa.php
+wyo-agecon,ucret,42680 USD,"2026-27, 4 dönem × 10.670 $, eyalet dışı, harçlar hariç",https://www.uwyo.edu/fsbo/student-financial-services/tuition-and-fees.html
+msstate-stats,ucret,60172 USD,"2026-27, 4 dönem × 15.043 $, eyalet dışı, harçlarla",https://www.controller.msstate.edu/accountservices/tuition/starkville-campus
+msstate-agecon,ucret,60172 USD,"2026-27, 4 dönem × 15.043 $, eyalet dışı, harçlarla",https://www.controller.msstate.edu/accountservices/tuition/starkville-campus
+purdue-agecon,ucret,57588 USD,"2026-27, 2 yıl × 28.794 $, eyalet dışı, harçlarla",https://www.purdue.edu/treasurer/finance/bursar-office/tuition/fee-rates-2026-2027/graduate-tuition-and-fees-2026-2027/
+bgsu-stats,ucret,29385 USD,"4 dönem × 9 kredi × 816,25 $, eyalet dışı, genel harç hariç",https://www.bgsu.edu/arts-and-sciences/mathematics-and-statistics/graduate-programs/frequently-asked-questions.html
+unl-agecon,ucret,35010 USD,"2026-27, en az 30 kredi × 1.167 $, eyalet dışı, harçlar hariç",https://studentaccounts.unl.edu/tuition-and-fees/graduate-tuition-and-fees-2026-2027/
+sdstate-stats,ucret,20675 USD,"2026-27, 30 kredi × 689,15 $, eyalet dışı, harçlar hariç",https://www.sdstate.edu/admissions/tuition-fees
+unlv-econ,ucret,44081 USD,"2026-27, 36 kredi × 383,25 $ + 3 dönem eyalet dışı ücreti, harçlar hariç",https://www.unlv.edu/admissions/paying-for-college/costs/nshe-predictable-pricing

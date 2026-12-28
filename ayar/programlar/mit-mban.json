@@ -64,7 +64,7 @@
  },
  "sartlar": {
   "kaynak": "https://mitsloan.mit.edu/master-of-business-analytics/admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -85,7 +85,7 @@
   ],
   "ortalama": {
    "en_az": null,
-   "not": null,
+   "not": "Okul en az ortalama şartı koymuyor",
    "kaynak": null
   },
   "sinav": {
@@ -105,7 +105,7 @@
   },
   "yazi": null,
   "mulakat": "İnternetten 20-30 dakika, çağrılırsan",
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil; staj deneyim sayılıyor",
   "ozel": [
    "Bütün kabul edilenler burs için değerlendiriliyor"
   ],

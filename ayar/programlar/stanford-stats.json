@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://statistics.stanford.edu/msadmissions/ms-admissions-faq",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "cok_degiskenli",
@@ -32,7 +32,7 @@
   ],
   "ortalama": {
    "en_az": null,
-   "not": null,
+   "not": "Okul en az ortalama şartı koymuyor",
    "kaynak": null
   },
   "sinav": {
@@ -44,14 +44,14 @@
   "ingilizce": {
    "toefl": 90,
    "ielts": 7.0,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
-  "mulakat": null,
+  "yazi": "Amaç yazısı",
+  "mulakat": "Yok",
   "is_deneyimi": null,
   "ozel": [
    "GRE'de ve ortalamada en az puan şartı yok"

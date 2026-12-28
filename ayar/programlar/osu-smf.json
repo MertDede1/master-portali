@@ -39,7 +39,7 @@
   },
   "yazi": "750 sözcüklük yazı",
   "mulakat": "Video mülakat zorunlu",
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil",
   "ozel": [
    "36 kredi, 3 dönem",
    "Ön koşul dersi yok",
@@ -62,8 +62,6 @@
   "ABD"
  ],
  "bakilmadi": [
-  "ise_girme",
-  "maas",
   "sinif"
  ]
 }

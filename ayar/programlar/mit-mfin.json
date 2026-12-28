@@ -61,7 +61,7 @@
  },
  "sartlar": {
   "kaynak": "https://mitsloan.mit.edu/mfin/admissions/suggested-background",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "cok_degiskenli",
@@ -86,7 +86,7 @@
   ],
   "ortalama": {
    "en_az": null,
-   "not": null,
+   "not": "Okul en az ortalama şartı koymuyor",
    "kaynak": null
   },
   "sinav": {

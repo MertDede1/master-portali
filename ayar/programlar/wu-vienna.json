@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.wu.ac.at/studium/master/digital-economy/application-admissions",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "programlama",
@@ -46,7 +46,7 @@
    "sayi": 2,
    "not": "sınav yoksa"
   },
-  "yazi": null,
+  "yazi": "Motivasyon mektubu, 400-500 kelime",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

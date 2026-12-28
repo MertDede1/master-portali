@@ -58,7 +58,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.sauder.ubc.ca/master-business-analytics/application-process/mban-admission-requirements",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "istatistik",
@@ -89,9 +89,9 @@
    "not": "Sözelde de en az 155 istiyor"
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
-   "muaf": null
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
   },
   "referans": {
    "sayi": 2,
@@ -99,7 +99,7 @@
   },
   "yazi": "Video yazısı",
   "mulakat": "Çağrılırsan",
-  "is_deneyimi": null,
+  "is_deneyimi": "Zorunlu değil",
   "ozel": [],
   "staj": null,
   "deneyim_onerilen": false

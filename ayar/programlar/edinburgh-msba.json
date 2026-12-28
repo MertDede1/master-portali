@@ -15,7 +15,7 @@
  "engel": null,
  "sartlar": {
   "kaynak": "https://www.business-school.ed.ac.uk/msc/business-analytics/entry-requirements",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "lineer_cebir",
@@ -50,9 +50,9 @@
    "not": null
   },
   "ingilizce": {
-   "toefl": null,
+   "toefl": 100,
    "ielts": 7.0,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": null,

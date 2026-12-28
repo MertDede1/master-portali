@@ -60,7 +60,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.ie.edu/school-science-technology/programs/master-business-analytics-data-science/admissions-fees/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "olasilik",
@@ -88,11 +88,11 @@
   },
   "ingilizce": {
    "toefl": 100,
-   "ielts": null,
+   "ielts": 7.0,
    "muaf": true
   },
   "referans": {
-   "sayi": null,
+   "sayi": 2,
    "not": null
   },
   "yazi": "Biri yazılı, ikisi video 3 kısa soru",

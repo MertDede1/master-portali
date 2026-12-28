@@ -15,7 +15,7 @@
  "engel": "Bilgisayar, yapay zekâ ya da iletişim sistemleri mezunu istiyor. EPFL'nin finans mühendisliği master'ı ekonomi mezununa açık.",
  "sartlar": {
   "kaynak": "https://www.epfl.ch/education/admission/admission-2/master-admission-criteria-application/",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -55,10 +55,10 @@
    "muaf": null
   },
   "referans": {
-   "sayi": null,
+   "sayi": 3,
    "not": null
   },
-  "yazi": null,
+  "yazi": "Amaç yazısı",
   "mulakat": null,
   "is_deneyimi": null,
   "ozel": [

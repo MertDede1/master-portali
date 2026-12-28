@@ -31,7 +31,7 @@
  },
  "sartlar": {
   "kaynak": "https://www.cmu.edu/tepper/programs/master-business-analytics/admissions/apply",
-  "bakildi": "2026-12-27",
+  "bakildi": "2026-12-28",
   "dersler": [
    {
     "konu": "calculus",
@@ -56,15 +56,15 @@
   "ingilizce": {
    "toefl": null,
    "ielts": null,
-   "muaf": null
+   "muaf": true
   },
   "referans": {
    "sayi": 1,
    "not": "işyerinden"
   },
   "yazi": "1 yazı ve 1 video",
-  "mulakat": null,
-  "is_deneyimi": null,
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": "Zorunlu değil",
   "ozel": [
    "3. tur uluslararası öğrenci için son tur"
   ],
