@@ -1,0 +1,71 @@
+{
+ "kimlik": "usfca-msae",
+ "okul": "San Francisco Üniversitesi",
+ "program": "MS in Applied Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "San Francisco, Kaliforniya",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "usfca.png",
+ "sayfa": "https://www.usfca.edu/arts-sciences/programs/graduate/applied-economics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/applied-economics/how-to-apply",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Sınır yok; 3,0 ve üstü başvuruyu güçlendiriyor",
+   "kaynak": "https://www.usfca.edu/arts-sciences/programs/graduate/applied-economics/how-to-apply"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "36 kredi",
+   "Sınırlı sayıda asistanlık var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

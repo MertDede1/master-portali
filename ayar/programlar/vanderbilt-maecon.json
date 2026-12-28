@@ -1,0 +1,79 @@
+{
+ "kimlik": "vanderbilt-maecon",
+ "okul": "Vanderbilt",
+ "program": "MA in Economics (Economic Development)",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Nashville, Tennessee",
+ "stem": true,
+ "sure_ay": 24,
+ "logo": "vanderbilt.png",
+ "sayfa": "https://as.vanderbilt.edu/economics/ma-admissions/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://as.vanderbilt.edu/economics/ma-admissions/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://as.vanderbilt.edu/economics/ma-admissions/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Maddi destek istersen zorunlu"
+  },
+  "ingilizce": {
+   "toefl": 88,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Başvuru ücretsiz",
+   "İş deneyimi gerekmiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

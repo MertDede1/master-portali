@@ -1,0 +1,68 @@
+{
+ "kimlik": "bc-msf",
+ "okul": "Boston College (Carroll)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Chestnut Hill, Massachusetts",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "bc.png",
+ "sayfa": "https://www.bc.edu/bc-web/schools/carroll-school/graduate/ms-programs/ms-in-finance.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.bc.edu/bc-web/schools/carroll-school/graduate/ms-programs/ms-in-finance.html",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Yalnızca Quantitative Finance kolu STEM; başvururken onu seç",
+   "Başarı bursu ve asistanlık tam zamanlı uluslararası adaya da açık",
+   "Sınıfın %43'ü uluslararası"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://www.bc.edu/bc-web/schools/carroll-school/graduate/ms-programs/ms-in-finance.html"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "2026 girişi",
+  "ortalama": 3.58,
+  "tur": "ortalama",
+  "deneyim_ay": 0
+ },
+ "bakilmadi": [
+  "ise_girme",
+  "maas"
+ ]
+}

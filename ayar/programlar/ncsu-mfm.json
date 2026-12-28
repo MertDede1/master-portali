@@ -1,0 +1,70 @@
+{
+ "kimlik": "ncsu-mfm",
+ "okul": "NC State",
+ "program": "Master of Financial Mathematics",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Raleigh, Kuzey Karolina",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "ncsu.png",
+ "sayfa": "https://financialmath.sciences.ncsu.edu/faq/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://financialmath.sciences.ncsu.edu/faq/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Diploması ABD'den olanlar için",
+   "kaynak": "https://financialmath.sciences.ncsu.edu/faq/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Genelde üç dönem sürüyor",
+   "Yaz stajı zorunlu",
+   "Ek burs için son gün 31 Aralık"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "sinif"
+ ]
+}

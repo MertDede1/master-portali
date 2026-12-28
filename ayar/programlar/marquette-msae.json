@@ -1,0 +1,68 @@
+{
+ "kimlik": "marquette-msae",
+ "okul": "Marquette",
+ "program": "MS in Applied Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Milwaukee, Wisconsin",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "marquette.png",
+ "sayfa": "https://www.marquette.edu/business/graduate/ms-applied-economics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.marquette.edu/business/graduate/ms-applied-economics/application-details.php",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Altındaysa sınav puanı yardımcı olabiliyor",
+   "kaynak": "https://www.marquette.edu/business/graduate/ms-applied-economics/application-details.php"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Uluslararası adayın lisans okulu AACSB onaylı değilse zorunlu"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Başvuru formundaki yazı soruları",
+  "mulakat": "İstenebiliyor",
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "kimlik": "uta-msqf",
+ "okul": "UT Arlington",
+ "program": "MS in Quantitative Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Arlington, Teksas",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "uta.png",
+ "sayfa": "https://www.uta.edu/academics/programs/quantitative-finance-ms",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://catalog.uta.edu/business/finance/graduate/quantitative-finance-ms/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   },
+   {
+    "konu": "mikro_makro",
+    "zorunlu": false
+   },
+   {
+    "konu": "finans",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Son 60 kredide 3,2 varsa ek inceleme yok; 3,0 ise iş deneyimi ya da ders de aranıyor. Altı kurulda inceleniyor",
+   "kaynak": "https://catalog.uta.edu/business/finance/graduate/quantitative-finance-ms/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Altı kredi calculus; lineer cebir, istatistik ve programlamadan üçer kredi öneriyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

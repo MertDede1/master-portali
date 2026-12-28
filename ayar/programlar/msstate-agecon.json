@@ -6,7 +6,7 @@
  "alan": "ekonomi",
  "ulke": "ABD",
  "sehir": "Starkville, Mississippi",
- "stem": null,
+ "stem": true,
  "sure_ay": 21,
  "logo": "msstate.png",
  "sayfa": "https://www.agecon.msstate.edu/students/mscience.php",

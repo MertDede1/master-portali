@@ -1,0 +1,88 @@
+{
+ "kimlik": "utaustin-maecon",
+ "okul": "UT Austin",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Austin, Teksas",
+ "stem": true,
+ "sure_ay": 10,
+ "logo": "utaustin.png",
+ "sayfa": "https://ma.eco.utexas.edu/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 7,
+  "yazi": "temmuz",
+  "not": "Yalnızca yazın öğrenci alıyor; 2027 dersleri temmuzda",
+  "kaynak": "https://ma.eco.utexas.edu/admission/",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://ma.eco.utexas.edu/admission/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Üç bölümü de gerekli; GMAT kabul edilmiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "10, 18 ya da 24 aylık üç kol; hepsi temmuzda başlıyor",
+   "18 ay toplam 58.000 $, 24 ay 72.800 $ (eyalet dışı)",
+   "Sayfadaki dönemlik ücretler bu toplamlardan düşük kalıyor; kesin tutarı okula sor",
+   "Sınıfın %54'ü uluslararası"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

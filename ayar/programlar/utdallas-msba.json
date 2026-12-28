@@ -1,0 +1,72 @@
+{
+ "kimlik": "utdallas-msba",
+ "okul": "UT Dallas (Jindal)",
+ "program": "MS in Business Analytics and AI",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Richardson, Teksas",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "utdallas.png",
+ "sayfa": "https://catalog.utdallas.edu/2026/graduate/programs/jsom/business-analytics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": null,
+  "yazi": "yaz dönemi",
+  "not": "Güz ve bahar girişi de var. Yaz döneminin gününü bu sayfa yazmıyor",
+  "kaynak": "https://catalog.utdallas.edu/2026/graduate/programs/jsom/business-analytics",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://catalog.utdallas.edu/2026/graduate/programs/jsom/business-analytics",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "En az 36 kredi",
+   "Yaz girişi için son gün 1 Mart, güz 1 Mayıs",
+   "Calculus almadıysan okulda bir hazırlık dersiyle kapatılıyor",
+   "İngilizce şartı: https://jindal.utdallas.edu/ms-business-analytics-faq/"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "kimlik": "charlotte-msfef",
+ "okul": "UNC Charlotte",
+ "program": "MS in Financial Engineering and Fintech",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Charlotte, Kuzey Karolina",
+ "stem": null,
+ "sure_ay": 18,
+ "logo": "charlotte.png",
+ "sayfa": "https://academics.charlotte.edu/program/financial-engineering-and-fintech-m-s-dubois-center/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://academics.charlotte.edu/program/financial-engineering-and-fintech-m-s-dubois-center/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://academics.charlotte.edu/program/financial-engineering-and-fintech-m-s-dubois-center/"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Şartı tutana muafiyet var"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, akşam dersleri",
+   "Güz için öncelikli tarih 1 Mart"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

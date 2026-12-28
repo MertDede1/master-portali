@@ -1,0 +1,83 @@
+{
+ "kimlik": "lse-econ",
+ "okul": "LSE",
+ "program": "MSc Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 10,
+ "logo": "lse.png",
+ "sayfa": "https://www.lse.ac.uk/study-at-lse/graduate/msc-economics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.lse.ac.uk/study-at-lse/graduate/msc-economics",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "İngiliz sistemine göre: birinci sınıf derece; ABD karşılığını okulun ülke listesinden seç",
+   "kaynak": "https://www.lse.ac.uk/study-at-lse/graduate/msc-economics"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "GMAT değil, GRE. İngiltere lisansı olmayan herkes için"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "Akademik referans"
+  },
+  "yazi": "Akademik amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "LSE'nin en çok matematik ve ekonomi isteyen programlarından",
+   "Sürekli kabul; yer dolunca kapanıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

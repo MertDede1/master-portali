@@ -1,0 +1,73 @@
+{
+ "kimlik": "baylor-msecon",
+ "okul": "Baylor (Hankamer)",
+ "program": "MS in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Waco, Teksas",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "baylor.png",
+ "sayfa": "https://hankamer.baylor.edu/mseco/degree",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://hankamer.baylor.edu/graduate/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Okul yalnızca \"standart sınav puanı\" diyor; hangisi olduğunu okula sor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": "Üçe kadar gönderilebiliyor"
+  },
+  "yazi": "Neden ekonomi ve neden Baylor",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul ücretinin %40-100'ü kadar burs verilebiliyor; bir kısmı haftada 10 saat asistanlık ve maaşla",
+   "Bursa ayrı başvuru yok, başvuruda \"evet\" demen yetiyor",
+   "Orta düzey mikro ve makro yerine 15 kredi ekonomi de oluyor",
+   "Tezli 30, tezsiz 36 kredi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

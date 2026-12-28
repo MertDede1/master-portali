@@ -1,0 +1,58 @@
+{
+ "kimlik": "lse-ds",
+ "okul": "LSE",
+ "program": "MSc Data Science",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "lse.png",
+ "sayfa": "https://www.lse.ac.uk/study-at-lse/graduate/msc-data-science",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.lse.ac.uk/study-at-lse/graduate/msc-data-science",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "İngiliz sistemine göre: 2:1 derece; ABD karşılığını okulun ülke listesinden seç",
+   "kaynak": "https://www.lse.ac.uk/study-at-lse/graduate/msc-data-science"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "Akademik referans"
+  },
+  "yazi": "Akademik amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Lisansta ciddi miktarda matematik istiyor",
+   "Sürekli kabul; yer dolunca kapanıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

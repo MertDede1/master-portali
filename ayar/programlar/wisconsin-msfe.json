@@ -1,0 +1,73 @@
+{
+ "kimlik": "wisconsin-msfe",
+ "okul": "Wisconsin-Madison",
+ "program": "MS in Financial Economics",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Madison, Wisconsin",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "wisconsin.png",
+ "sayfa": "https://pdc.wisc.edu/degrees/financial-economics-ms/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://pdc.wisc.edu/degrees/financial-economics-ms/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://pdc.wisc.edu/degrees/financial-economics-ms/"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Üç dönem calculus ve lineer cebir istiyor",
+   "1,5-2 yıl, 30 kredi, kampüste",
+   "Kredisi 2.600 $; yılını okul yazmıyor",
+   "F-1 vizesine uygun olduğunu okul yazıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

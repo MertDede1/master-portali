@@ -1,0 +1,74 @@
+{
+ "kimlik": "scu-msba",
+ "okul": "Santa Clara (Leavey)",
+ "program": "MS in Business Analytics (kampüste)",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Santa Clara, Kaliforniya",
+ "stem": true,
+ "sure_ay": 16,
+ "logo": "scu.png",
+ "sayfa": "https://www.scu.edu/business/ms/ms-business-analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.scu.edu/business/ms/ms-business-analytics/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Muafiyet var; en az puan yok. Bursların çoğu sınav puanı gönderenlere"
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": "İstenirse",
+  "is_deneyimi": null,
+  "ozel": [
+   "Çevrim içi seçeneği F-1 için uygun değil, kampüstekini seç"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "sinif": {
+  "kaynaklar": [
+   "https://www.scu.edu/business/ms/ms-business-analytics/"
+  ],
+  "bakildi": "2026-12-28",
+  "yil": "yılı yazmıyor",
+  "ortalama": 3.48,
+  "tur": "ortalama",
+  "deneyim_ay": 31
+ },
+ "bakilmadi": [
+  "maas"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "kimlik": "bonn-msecon",
+ "okul": "Bonn",
+ "program": "MSc Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Avrupa",
+ "sehir": "Bonn, Almanya",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "bonn.png",
+ "sayfa": "https://www.econ.uni-bonn.de/en/study-programs/study-programs/master/application-admission",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.econ.uni-bonn.de/en/study-programs/study-programs/master/application-admission",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Lisansı AB dışından olana"
+  },
+  "ingilizce": {
+   "toefl": 95,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekim girişi; erken başvuru 1-31 Ocak, normal 1 Şubat - 31 Mart",
+   "Almanca şart değil"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Almanya"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

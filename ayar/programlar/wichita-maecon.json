@@ -1,0 +1,58 @@
+{
+ "kimlik": "wichita-maecon",
+ "okul": "Wichita State",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Wichita, Kansas",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "wichita.png",
+ "sayfa": "https://www.wichita.edu/academics/business/economics/MaEcon/MasterEcon.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.wichita.edu/academics/business/economics/MaEcon/MasterEcon.php",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 2.75,
+   "not": "Son 60 kredi ile ekonomi ve matematik dersleri",
+   "kaynak": "https://www.wichita.edu/academics/business/economics/MaEcon/MasterEcon.php"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi",
+   "Tam asistanlık yılda 6.000 $ maaş veriyor; güz için son gün 30 Mart"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

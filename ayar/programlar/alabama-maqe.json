@@ -1,0 +1,57 @@
+{
+ "kimlik": "alabama-maqe",
+ "okul": "Alabama (Culverhouse)",
+ "program": "MA in Quantitative Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Tuscaloosa, Alabama",
+ "stem": true,
+ "sure_ay": 12,
+ "logo": "alabama.png",
+ "sayfa": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/economics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/economics/",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.5,
+   "not": null,
+   "kaynak": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/economics/"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": 160,
+   "not": "Toplam en az 310, sözel en az 150; muafiyet yok"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, yalnızca kampüste",
+   "Eyalet dışı okul ücreti dönemlik 17.962 $ (9-15 kredi); yılı ve program toplamını okul yazmıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "sinif"
+ ]
+}

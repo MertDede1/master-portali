@@ -1,0 +1,59 @@
+{
+ "kimlik": "uky-msf",
+ "okul": "Kentucky (Gatton)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Lexington, Kentucky",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "kentucky.png",
+ "sayfa": "https://academics.uky.edu/programs/masters/finance",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://academics.uky.edu/programs/masters/finance",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 2.75,
+   "not": null,
+   "kaynak": "https://academics.uky.edu/programs/masters/finance"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": "İki mektup, isteğe bağlı"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Uluslararası öğrenci 2, 3 ya da 4 dönemde bitirebiliyor",
+   "Eyalet dışı kredi başına 1.425 $; toplamı okul yazmıyor",
+   "Asistanlık ve burs imkânı var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

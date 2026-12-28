@@ -1,0 +1,66 @@
+{
+ "kimlik": "unr-msecon",
+ "okul": "Nevada, Reno",
+ "program": "MS in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Reno, Nevada",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "unr.png",
+ "sayfa": "https://www.unr.edu/business/degree-programs/economics/ms",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.unr.edu/business/degree-programs/economics/ms/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://www.unr.edu/business/degree-programs/economics/ms/admissions"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Asistanlıkların çoğu doktoraya gidiyor; master için sınırlı sayıda var, ayrı başvuru yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "kimlik": "washu-msfq",
+ "okul": "WashU (Olin)",
+ "program": "MS in Finance (Quantitative)",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "St. Louis, Missouri",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "washu.png",
+ "sayfa": "https://olin.washu.edu/programs/specialized-masters/ms-in-quantitative-finance/index.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://olin.washu.edu/programs/specialized-masters/on-campus-smp-apply.php",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Kişisel yazı ve kısa kariyer yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Üç dönem, kampüste",
+   "Harçlar dönemlik 1.350 $ (2026-27)"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

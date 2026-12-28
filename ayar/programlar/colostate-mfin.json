@@ -1,0 +1,72 @@
+{
+ "kimlik": "colostate-mfin",
+ "okul": "Colorado State",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Fort Collins, Colorado",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "colostate.png",
+ "sayfa": "https://biz.colostate.edu/academics/graduate-programs/master-of-finance",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://biz.colostate.edu/academics/graduate-programs/master-of-finance/admissions",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "muhasebe",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": "https://biz.colostate.edu/academics/graduate-programs/master-of-finance/admissions"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "GRE 320 ya da GMAT Focus 555 öneriliyor; muafiyet istenebiliyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, iki dönem",
+   "TOEFL 4,5 (yeni 1-6 ölçeği)",
+   "Burs için 1 Şubat'a kadar başvur"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

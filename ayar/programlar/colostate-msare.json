@@ -1,0 +1,62 @@
+{
+ "kimlik": "colostate-msare",
+ "okul": "Colorado State",
+ "program": "MS in Agricultural and Resource Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Fort Collins, Colorado",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "colostate.png",
+ "sayfa": "https://agsci.colostate.edu/dare/graduate-student-resources/agricultural-resource-economics-programs/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://agsci.colostate.edu/dare/graduate-student-resources/agricultural-resource-economics-programs/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Genelde 3,0; kesin sınır değil",
+   "kaynak": "https://agsci.colostate.edu/dare/graduate-student-resources/agricultural-resource-economics-programs/"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bölüm desteği için son gün 9 Şubat; sonra başvuran desteğe alınmıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

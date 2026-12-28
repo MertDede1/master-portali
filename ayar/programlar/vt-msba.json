@@ -1,0 +1,64 @@
+{
+ "kimlik": "vt-msba",
+ "okul": "Virginia Tech (Pamplin)",
+ "program": "MS in Business Administration (Business Analytics)",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Blacksburg, Virginia",
+ "stem": false,
+ "sure_ay": 12,
+ "logo": "vt.png",
+ "sayfa": "https://msba.vt.edu/ba.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": null,
+  "yazi": "yaz dönemi",
+  "not": "Okul, programın ikinci yaz döneminde (Summer II) başladığını yazıyor; gününü yazmıyor",
+  "kaynak": "https://msba.vt.edu/ba/admission.html",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://msba.vt.edu/ba/admission.html",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Altı, başka yönden güçlüyse değerlendirilebiliyor",
+   "kaynak": "https://msba.vt.edu/ba/admission.html"
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "Yalnızca iletişim bilgisi; mektup istemiyor"
+  },
+  "yazi": "İki dakikalık tanıtım videosu ve yazı",
+  "mulakat": "Çağrılırsan",
+  "is_deneyimi": null,
+  "ozel": [
+   "Okul açıkça STEM olmadığını yazıyor: mezuniyet sonrası çalışma izni uzamıyor",
+   "30 kredi, dokuz ay süren şirket projesi",
+   "Bazı öğrencilere asistanlık veriliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "sinif"
+ ]
+}

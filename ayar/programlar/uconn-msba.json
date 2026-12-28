@@ -1,0 +1,58 @@
+{
+ "kimlik": "uconn-msba",
+ "okul": "Connecticut",
+ "program": "MS in Business Analytics and Project Management",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "ABD",
+ "sehir": "Hartford, Connecticut",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "uconn.png",
+ "sayfa": "https://analytics.business.uconn.edu/ms-in-business-analytics-and-project-management-msbapm/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://analytics.business.uconn.edu/apply/",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yılın ortalaması",
+   "kaynak": "https://analytics.business.uconn.edu/apply/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bir calculus ya da istatistik dersi (en az C) yetiyor",
+   "37 kredi, tam zamanlı üç dönem"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "kimlik": "lsuno-msf",
+ "okul": "LSU New Orleans",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "New Orleans, Louisiana",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "lsuno.png",
+ "sayfa": "https://www.lsuneworleans.edu/academics/coba/programs/finance-ms",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran",
+  "not": "2026 yaz dönemi 8 Haziran'da başladı; güz ve bahar girişi de var",
+  "kaynak": "https://www.lsuneworleans.edu/academics/grad/admission-requirements/international",
+  "bakildi": "2026-12-28"
+ },
+ "sartlar": {
+  "kaynak": "https://www.lsuneworleans.edu/academics/coba/programs/finance-ms",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "muhasebe",
+    "zorunlu": true
+   },
+   {
+    "konu": "finans",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 2.75,
+   "not": null,
+   "kaynak": "https://www.lsuneworleans.edu/academics/coba/programs/finance-ms"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "12-15 ay sürüyor",
+   "Yaz girişi son günü 1 Mayıs, güz 1 Temmuz; uluslararası adayın son günü daha erken (2026 yazı için 10 Mart, güzü için 19 Mayıs)",
+   "Eyalet dışı okul ücreti ve harçlar iki dönem için 14.316 $ (2026-27, dönemde 9 kredi); programın tamamını okul yazmıyor",
+   "Okulun I-20 verdiği programlar arasında"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

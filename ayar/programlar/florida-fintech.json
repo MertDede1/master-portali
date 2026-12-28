@@ -1,0 +1,58 @@
+{
+ "kimlik": "florida-fintech",
+ "okul": "Florida (Warrington)",
+ "program": "MS in Finance and Technology",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Gainesville, Florida",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "florida.png",
+ "sayfa": "https://warrington.ufl.edu/graduate/masters-fintech/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://warrington.ufl.edu/graduate/masters-fintech/",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yılın ortalaması",
+   "kaynak": "https://warrington.ufl.edu/graduate/masters-fintech/"
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "30 kredi, kampüste, yalnızca güz girişi",
+   "Öğretim asistanlığı imkânı var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

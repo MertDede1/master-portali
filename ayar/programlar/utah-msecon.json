@@ -1,0 +1,66 @@
+{
+ "kimlik": "utah-msecon",
+ "okul": "Utah",
+ "program": "MS in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Salt Lake City, Utah",
+ "stem": true,
+ "sure_ay": null,
+ "logo": "utah.png",
+ "sayfa": "https://economics.utah.edu/masters-programs/index.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://econ.utah.edu/masters-programs/ma-admissions.php",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Zorunlu derslerden en az B-",
+   "kaynak": "https://econ.utah.edu/masters-programs/ma-admissions.php"
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 80,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "Akademik mektup"
+  },
+  "yazi": "En çok iki sayfalık hedef yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bölümün burs ya da asistanlığı yok"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

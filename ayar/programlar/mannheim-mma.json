@@ -40,7 +40,9 @@
   "yazi": "Başvuru videosu ve Almanca düzeyini anlatan yazı",
   "mulakat": null,
   "is_deneyimi": "Zorunlu değil",
-  "ozel": [],
+  "ozel": [
+   "Yarı zamanlı ve çalışırken okunuyor; ilk iş deneyimi istiyor, mezun olur olmaz sana uymayabilir"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

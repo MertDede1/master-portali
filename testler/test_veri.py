@@ -200,8 +200,8 @@ class ProgramDosyalari(unittest.TestCase):
 
     @her_program
     def test_logo_dosyasi_var(self, kimlik, program):
-        if program["logo"]:
-            self.assertTrue((PORTAL / "logolar" / program["logo"]).is_file(), program["logo"])
+        self.assertTrue(program["logo"], "her programın logosu olmalı")
+        self.assertTrue((PORTAL / "logolar" / program["logo"]).is_file(), program["logo"])
 
 
 class ElleTablosu(unittest.TestCase):

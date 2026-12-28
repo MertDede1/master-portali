@@ -214,7 +214,7 @@ window.Ekranlar = (function () {
       bolum === "hedef" && u.gorunum.agirlikAcik && agirlikPaneli(u, doldur),
       bolum === "hedef" && agirliksiz(u) && e("p", { class: "uyari" }, "Bütün ağırlıklar 0 olduğu için puan hesaplanmıyor. Puan görmek için Ağırlıklar'dan en az birini artır."),
       bolum === "garanti" && e("p", { class: "aciklama" }, "Garanti olan destek, kabul değil. Önce desteği kesin olan, sonra cebinden az çıkan."),
-      bolum === "diger" && e("p", { class: "aciklama" }, "ABD'deki öbür programlar. QS sırası bulunmadığı ya da henüz bakılmadığı için puan hesaplanmıyor ve önerilerde çıkmıyorlar."),
+      bolum === "diger" && e("p", { class: "aciklama" }, "Öbür programlar. QS sırası bulunmadığı ya da henüz bakılmadığı için puan hesaplanmıyor ve önerilerde çıkmıyorlar."),
       bolum === "yaz" && f1Kutusu(u.portal.izin),
       bolum === "yaz" && e("p", { class: "aciklama" }, "Haziran ya da temmuzda, kampüste başlayan programlar. Öbür listelerdekiler de burada görünür. Başlangıcını okul yazmıyorsa program burada yok."),
       bolum === "hedef" && !H.gecerliNot(u.profil) && e("p", { class: "aciklama" }, "Hangisinin sana zor, hangisinin denk olduğunu görmek için ",

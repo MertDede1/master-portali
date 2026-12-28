@@ -1,0 +1,76 @@
+{
+ "kimlik": "clemson-msea",
+ "okul": "Clemson",
+ "program": "MS in Economic Analytics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "ABD",
+ "sehir": "Clemson, Güney Karolina",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "clemson.png",
+ "sayfa": "https://www.clemson.edu/business/departments/economics/masters/ms-analytics.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.clemson.edu/business/departments/economics/masters/ms-analytics.html",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Zorunlu derslerin her birinden de 3,0",
+   "kaynak": "https://www.clemson.edu/business/departments/economics/masters/ms-analytics.html"
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Ekonomi bölümünden 3,6 ve üstüyle mezun olana muafiyet verilebiliyor"
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Kişisel yazı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Eyalet dışı dönemlik 11.965 $ ve 713 $ harç (2025-26)",
+   "Program asistanlık ya da burs vermiyor",
+   "İsteğe bağlı 6 kredilik staj"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

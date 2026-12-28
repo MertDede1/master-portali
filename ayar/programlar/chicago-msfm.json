@@ -1,0 +1,59 @@
+{
+ "kimlik": "chicago-msfm",
+ "okul": "Chicago",
+ "program": "MS in Financial Mathematics",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Chicago, Illinois",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "chicago.png",
+ "sayfa": "https://finmath.uchicago.edu/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://finmath.uchicago.edu/admissions/apply/",
+  "bakildi": "2026-12-28",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Beş çeyrek, 1250 birim",
+   "Çevrim içi seçeneği haziranda başlıyor; F-1 için uygun değil",
+   "Başvuru ücreti 90 $"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

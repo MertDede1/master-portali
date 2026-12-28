@@ -1,0 +1,78 @@
+{
+ "kimlik": "alabama-msf",
+ "okul": "Alabama (Culverhouse)",
+ "program": "MS in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "ABD",
+ "sehir": "Tuscaloosa, Alabama",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "alabama.png",
+ "sayfa": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/finance/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/finance/",
+  "bakildi": "2026-12-28",
+  "dersler": [
+   {
+    "konu": "muhasebe",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "mikro_makro",
+    "zorunlu": false
+   },
+   {
+    "konu": "finans",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.5,
+   "not": null,
+   "kaynak": "https://manderson.culverhouse.ua.edu/programs/specialized-masters/finance/"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "GRE toplam 310 ya da GMAT 640 (Focus 595)"
+  },
+  "ingilizce": {
+   "toefl": 79,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Bu programa ayrılmış burs yok",
+   "Eyalet dışı okul ücreti dönemlik 17.962 $ (9-15 kredi); yılı ve program toplamını okul yazmıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "ABD"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "sinif"
+ ]
+}
