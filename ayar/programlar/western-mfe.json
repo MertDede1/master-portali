@@ -1,0 +1,67 @@
+{
+ "kimlik": "western-mfe",
+ "okul": "Western",
+ "program": "Master of Financial Economics",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "London, Ontario",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "western.png",
+ "sayfa": "https://economics.uwo.ca/mfe/admissions/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://economics.uwo.ca/mfe/admissions/index.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Şart değil; alınanların çoğunda son iki yıl en az %78",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Kanada dışından mezun olana"
+  },
+  "ingilizce": {
+   "toefl": 86,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [
+   "İşletme lisansını, orta ya da ileri mikro, makro ve ekonometri varsa kabul ediyor",
+   "İçinde bir yaz stajı dönemi var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

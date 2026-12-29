@@ -1,0 +1,58 @@
+{
+ "kimlik": "memorial-econ",
+ "okul": "Memorial",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "St. John's, Newfoundland",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "memorial.png",
+ "sayfa": "https://www.mun.ca/become/graduate/programs-and-courses/economics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.mun.ca/become/graduate/programs-and-courses/economics/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az “ikinci sınıf” derece. Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Uluslararası adaya kuvvetle öneriliyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Dönem ücreti çok düşük: 1.074-2.218 CAD",
+   "Okul 8.000 CAD fon yazıyor; kimlere verildiğini sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -69,15 +69,15 @@ def maddeler(portal, depo, bugun):
     return liste
 
 
-def satirlar(liste):
-    """Maddeleri okul başlıkları altında toplar, GitHub'ın sınırına sığdırır."""
+def satirlar(liste, sinir=40000):
+    """Maddeleri okul başlıkları altında toplar, en çok `sinir` harfe sığdırır."""
     gruplar = {}
     for baslik, satir in liste.values():
         gruplar.setdefault(baslik, []).append(satir)
     yazi, sigmayan = "", 0
     for baslik, grup in gruplar.items():
         parca = f"### {baslik}\n" + "\n".join(grup) + "\n\n"
-        if sigmayan or len(yazi) + len(parca) > EN_UZUN - 20000:
+        if sigmayan or len(yazi) + len(parca) > sinir:
             sigmayan += len(grup)
         else:
             yazi += parca
@@ -86,11 +86,13 @@ def satirlar(liste):
 
 def govde(liste, depo):
     sahibi, ad = depo.split("/")
+    anahtarlar = json.dumps(sorted(liste), ensure_ascii=False)      # görünmez; her madde burada kalmalı ki sonra yeni sanılmasın
+    gorunen = satirlar(liste, EN_UZUN - 2000 - len(anahtarlar))     # program arttıkça gizli liste uzar, görünen kısalır
     return (f"@{sahibi}, portalda elle bakılacak {len(liste)} bilgi var. Portal o zamana kadar eski değerleri gösterir.\n\n"
             "Sayfaya bak, doğrusunu **düzelt** linkinden yaz. Şartlarda, sınıf profilinde ve çalışma izninde `bakildi` tarihini de değiştir. "
             "Değer aynı kaldıysa yeni yılını yazman yeter. İstersen bu listeyi Claude'a ver.\n\n"
             "Düzelttiğin madde buradan kendiliğinden silinir, liste bitince kapanır.\n\n"
-            f"{satirlar(liste)}\nSite: https://{sahibi.lower()}.github.io/{ad}/\n\n<!-- maddeler: {json.dumps(sorted(liste), ensure_ascii=False)} -->")
+            f"{gorunen}\nSite: https://{sahibi.lower()}.github.io/{ad}/\n\n<!-- maddeler: {anahtarlar} -->")
 
 
 def eski_anahtarlar(yazi):

@@ -1,0 +1,57 @@
+{
+ "kimlik": "schulich-mf",
+ "okul": "York (Schulich)",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Toronto",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "schulich.png",
+ "sayfa": "https://schulich.yorku.ca/programs/mf/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://schulich.yorku.ca/admissions/admissions-requirements/mf/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılda B+ istiyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "Calculus, istatistik, cebir ya da olasılıkta B+ ve üstü alana, CFA 1’i geçene gerekmiyor"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Süreli yazı",
+  "mulakat": "Videoyla",
+  "is_deneyimi": "Önerilir, zorunlu değil",
+  "ozel": [
+   "Matematik, istatistik ya da ekonomiden 2. sınıf ve üstü en az 2 ders istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": true
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

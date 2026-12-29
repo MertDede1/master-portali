@@ -1,0 +1,73 @@
+{
+ "kimlik": "torontomu-dsa",
+ "okul": "Toronto Metropolitan",
+ "program": "MSc in Data Science and Analytics",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "Toronto",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "torontomu.png",
+ "sayfa": "https://www.torontomu.ca/graduate/programs/datascience/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.torontomu.ca/graduate/programs/datascience/admission/requirements/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "veritabani",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "4,33 üzerinden 3,0 (B), son iki yıl",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "500-1.000 kelimelik ilgi yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomi lisansı kabul edilen alanlar arasında",
+   "Veri yapıları ve Python bilgisi istiyor",
+   "Araştırma projesiyle 1 yıl, tezle 2 yıl",
+   "Toplam ücretini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

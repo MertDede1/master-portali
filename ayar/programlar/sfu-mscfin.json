@@ -1,0 +1,57 @@
+{
+ "kimlik": "sfu-mscfin",
+ "okul": "Simon Fraser (Beedie)",
+ "program": "MSc in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Vancouver",
+ "stem": null,
+ "sure_ay": 16,
+ "logo": "sfu.png",
+ "sayfa": "https://www.sfu.ca/beedie/programs/graduate/master-of-science-in-finance/cost-financing.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.sfu.ca/beedie/programs/graduate/master-of-science-in-finance/admissions.html",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "4,33 üzerinden 3,0 ya da son 60 kredide 3,33",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "Önerilen: GMAT Focus 555 ya da GRE her bölüm 155. CFA 1 ya da güçlü sayısal derslerle muafiyet istenebiliyor"
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Videoyla",
+  "is_deneyimi": "Zorunlu değil",
+  "ozel": [
+   "Öğrenci harcı 2.924-3.210 CAD ve ders malzemesi 2.200 CAD ayrıca"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

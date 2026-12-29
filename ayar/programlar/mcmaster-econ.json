@@ -1,0 +1,68 @@
+{
+ "kimlik": "mcmaster-econ",
+ "okul": "McMaster",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Hamilton, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "mcmaster.png",
+ "sayfa": "https://economics.mcmaster.ca/graduate-programs/ma-economics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://economics.mcmaster.ca/graduate-programs/ma-economics/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılın ilgili derslerinde B+ istiyor, karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "İlgi yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Honours ekonomi istiyor; Business Economics'in sayılıp sayılmadığını okula sor",
+   "Mikro ve makroda orta düzeyin üstünde birer ders istiyor",
+   "İş dönemli (co-op) kola geçilebiliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

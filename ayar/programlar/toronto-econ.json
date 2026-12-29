@@ -1,0 +1,75 @@
+{
+ "kimlik": "toronto-econ",
+ "okul": "Toronto",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Toronto",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "toronto.png",
+ "sayfa": "https://www.economics.utoronto.ca/index.php/index/graduate/ma",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.economics.utoronto.ca/index.php/index/graduate/ma",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul son yılda orta B (%75) istiyor, karşılığı 3,0",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 93,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "2 dönem calculus ile orta düzey mikro, makro ve istatistik istiyor",
+   "Ücretini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

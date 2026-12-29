@@ -1,0 +1,76 @@
+{
+ "kimlik": "calgary-mdsa",
+ "okul": "Calgary",
+ "program": "Master of Data Science and Analytics",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "Calgary, Alberta",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "calgary.png",
+ "sayfa": "https://grad.ucalgary.ca/future-students/explore-programs/data-science-and-analytics-mdsa-course",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://grad.ucalgary.ca/future-students/explore-programs/data-science-and-analytics-mdsa-course",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yıl",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Zorunlu meslek ya da araştırma stajı var",
+   "Kollarından biri iş analitiği, biri finans ve enerji",
+   "Ücretini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

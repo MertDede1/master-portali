@@ -1,0 +1,58 @@
+{
+ "kimlik": "sfu-actsci",
+ "okul": "Simon Fraser",
+ "program": "MSc in Actuarial Science",
+ "liste": "diger",
+ "alan": "istatistik",
+ "ulke": "Kanada",
+ "sehir": "Burnaby, Britanya Kolumbiyası",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "sfu.png",
+ "sayfa": "https://www.sfu.ca/stat-actsci/graduate/prospective-students/graduate-degree-programs/msc-actuarial-science.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.sfu.ca/stat-actsci/graduate/prospective-students/admissions.html",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "Ölçeğini okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "Göndersen de bakılmıyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "en az ikisi seni derslerden tanıyan"
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Aktüerya altyapın yoksa ek lisans dersi istenebiliyor",
+   "Ücretli iş dönemi (co-op) seçilebiliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

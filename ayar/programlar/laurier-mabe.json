@@ -1,0 +1,77 @@
+{
+ "kimlik": "laurier-mabe",
+ "okul": "Wilfrid Laurier",
+ "program": "MA in Business Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Waterloo, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "laurier.png",
+ "sayfa": "https://www.wlu.ca/programs/business-and-economics/graduate/business-economics-mabe/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.wlu.ca/programs/business-and-economics/graduate/business-economics-mabe/index.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul B diyor, 4 üzerinden karşılığı 3,0",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": "10-20 sayfalık akademik yazı örneği",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Okuduğun bölümün master karşılığı",
+   "Orta düzey mikro ve makrodan ikişer ders istiyor",
+   "Ücretli iş dönemi (co-op) seçersen 16-20 ay sürüyor",
+   "Uluslararası öğrenciye 3.000-20.000 CAD destek yazıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "kimlik": "calgary-econ",
+ "okul": "Calgary",
+ "program": "MA in Economics (derslik)",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Calgary, Alberta",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "calgary.png",
+ "sayfa": "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/economics-ma-course",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://grad.ucalgary.ca/future-students/graduate/discover-opportunities/explore-programs/economics-ma-course",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Son iki yıl; ileri ekonomi derslerinde B",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Göndermeni kuvvetle öneriyor; sayısalda en az 155 bekliyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": null
+  },
+  "yazi": "Özgeçmiş",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonometri, matematiksel iktisat ve ileri mikro ile makro istiyor",
+   "Kabul de burs da rekabetli"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kimlik": "laurier-mfin",
+ "okul": "Wilfrid Laurier",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Waterloo, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "laurier.png",
+ "sayfa": "https://www.wlu.ca/programs/business-and-economics/graduate/finance-mfin/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.wlu.ca/programs/business-and-economics/graduate/finance-mfin/index.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "finans",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılda B+ istiyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "4 yıllık lisansı olana öneriliyor, zorunlu değil"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Niyet yazısı",
+  "mulakat": null,
+  "is_deneyimi": "Gerekmez; co-op için 3 yıldan az",
+  "ozel": [
+   "Finans ağırlığı olan bir lisans istiyor; CFA 1 geçilirse bu şart kalkabiliyor",
+   "Ücretli iki iş dönemiyle (co-op) 20 ay sürüyor",
+   "CFA sınavlarına hazırlıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "kimlik": "queens-mma",
+ "okul": "Queen's (Smith)",
+ "program": "Full-time Master of Management Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "Kanada",
+ "sehir": "Toronto",
+ "stem": null,
+ "sure_ay": 16,
+ "logo": "queens.png",
+ "sayfa": "https://smith.queensu.ca/grad_studies/mma-ft/program-details/admission-requirements.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://smith.queensu.ca/grad_studies/mma-ft/program-details/admission-requirements.php",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Matematik ya da istatistik dersinde B arıyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "Şart yazmıyor",
+  "ozel": [
+   "Dersler Toronto’daki merkezde, pazartesiden perşembeye",
+   "Ekonomi tercih edilen alanlardan",
+   "Temel Python bilgisi istiyor",
+   "Sabit son günü okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

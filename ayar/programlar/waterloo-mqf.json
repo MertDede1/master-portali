@@ -1,0 +1,88 @@
+{
+ "kimlik": "waterloo-mqf",
+ "okul": "Waterloo",
+ "program": "Master of Quantitative Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Waterloo, Ontario",
+ "stem": null,
+ "sure_ay": 16,
+ "logo": "waterloo.png",
+ "sayfa": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/quantitative-finance-master-quantitative-finance-mqf",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://uwaterloo.ca/statistics-and-actuarial-science/mqf-admission-requirements",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "cok_degiskenli",
+    "zorunlu": true
+   },
+   {
+    "konu": "analiz",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Okul bir sayfada %80, bir sayfada %78 diyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": "İlgi yazısı",
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [
+   "Reel analiz dahil çok ağır matematik istiyor",
+   "Dönem başına 9.144 CAD ve 1.014 CAD harç (güz 2026); kaç dönem ödendiğini sor",
+   "İçinde bir dönem staj var; burs vermiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

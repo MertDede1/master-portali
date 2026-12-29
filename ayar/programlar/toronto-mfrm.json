@@ -1,0 +1,82 @@
+{
+ "kimlik": "toronto-mfrm",
+ "okul": "Toronto (Rotman)",
+ "program": "Master of Financial Risk Management",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Toronto",
+ "stem": null,
+ "sure_ay": 10,
+ "logo": "toronto.png",
+ "sayfa": "https://www.rotman.utoronto.ca/programs/specialized-programs/master-of-financial-risk-management/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.sgs.utoronto.ca/programs/financial-risk-management/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "finans",
+    "zorunlu": true
+   },
+   {
+    "konu": "muhasebe",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul son yılda B istiyor, 4 üzerinden karşılığı 3,0",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": "Önerilir"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": "Yazılı, videolu ve süreli sorular",
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [
+   "Finans, muhasebe, calculus, lineer cebir ve ekonometri istiyor",
+   "Başarı bursu genellikle 5.000-20.000 CAD"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "sinif"
+ ]
+}

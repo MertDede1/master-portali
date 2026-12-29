@@ -1,0 +1,78 @@
+{
+ "kimlik": "ubc-econ",
+ "okul": "UBC",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Vancouver",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "ubc.png",
+ "sayfa": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-arts-economics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://economics.ubc.ca/graduate/masters-program",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul B+ (%76) diyor, karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 93,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": "En çok 2 sayfa niyet yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomi lisansı şart değil ama ağır ekonomi ve matematik geçmişi bekliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

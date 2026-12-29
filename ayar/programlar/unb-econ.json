@@ -1,0 +1,67 @@
+{
+ "kimlik": "unb-econ",
+ "okul": "New Brunswick",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Fredericton, New Brunswick",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "unb.png",
+ "sayfa": "https://www.unb.ca/fredericton/arts/departments/economics/graduate/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.unb.ca/gradstudies/programs/economics.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GRE",
+   "en_az": 150,
+   "not": "Uluslararası adaya; sayısal en az 150"
+  },
+  "ingilizce": {
+   "toefl": 92,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "en az ikisi akademik"
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomiden en az 24 kredilik ileri ders istiyor",
+   "Fon yalnızca araştırma yolunda ve 1 Mart’a kadar başvurana"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

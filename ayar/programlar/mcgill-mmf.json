@@ -1,0 +1,66 @@
+{
+ "kimlik": "mcgill-mmf",
+ "okul": "McGill (Desautels)",
+ "program": "Master of Management in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Montreal",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "mcgill.png",
+ "sayfa": "https://www.mcgill.ca/desautels/programs/mmf/montreal/admissions",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "baslangic": {
+  "ay": 6,
+  "yazi": "haziran ortası",
+  "not": "45 kredi, 12 ya da 16 ay",
+  "kaynak": "https://www.mcgill.ca/desautels/programs/mmf/admissions/mmf-faq",
+  "bakildi": "2026-12-29"
+ },
+ "sartlar": {
+  "kaynak": "https://www.mcgill.ca/desautels/programs/mmf/montreal/admissions",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "4 üzerinden 3,0 ya da son iki yılda 3,2",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "Kanada diploması olmayana zorunlu"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Var",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "12 ya da 16 ay sürüyor",
+   "Kabulde 5.000 CAD depozito alınıyor",
+   "Yurt dışı gezisi ücrete ek 3.000 CAD"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

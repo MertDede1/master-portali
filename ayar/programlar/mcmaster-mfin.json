@@ -1,0 +1,63 @@
+{
+ "kimlik": "mcmaster-mfin",
+ "okul": "McMaster (DeGroote)",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Hamilton, Ontario",
+ "stem": null,
+ "sure_ay": 16,
+ "logo": "mcmaster.png",
+ "sayfa": "https://mfin.degroote.mcmaster.ca/program/details/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://mfin.degroote.mcmaster.ca/admissions/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul B+ diyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "GMAT Focus 555 ya da GRE sayısalda ilk %40; yerine sayısal dersler sayılabiliyor"
+  },
+  "ingilizce": {
+   "toefl": 92,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": "Var",
+  "is_deneyimi": "Gerekmez",
+  "ozel": [
+   "Sayısal ders geçmişin güçlüyse GMAT/GRE yerine onu gösterebiliyorsun",
+   "İlk tura başvurana burs önceliği var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

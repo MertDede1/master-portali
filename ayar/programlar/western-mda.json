@@ -1,0 +1,81 @@
+{
+ "kimlik": "western-mda",
+ "okul": "Western",
+ "program": "Master of Data Analytics",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "London, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "western.png",
+ "sayfa": "https://www.uwo.ca/mda/program/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.uwo.ca/mda/admissions/index.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul B (%75) diyor, 4 üzerinden karşılığı 3,0",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 94,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "8 ay ders ve 4 ay iş dönemi (co-op)",
+   "2 calculus, 2 programlama ve üst düzey bir matematik dersi istiyor; her birinde en az %75",
+   "Burslar 5.000-17.500 CAD",
+   "Ücretini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

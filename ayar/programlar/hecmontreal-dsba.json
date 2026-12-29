@@ -1,0 +1,59 @@
+{
+ "kimlik": "hecmontreal-dsba",
+ "okul": "HEC Montréal",
+ "program": "MSc in Data Science and Business Analytics",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "Montreal",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "hecmontreal.png",
+ "sayfa": "https://www.hec.ca/en/programs/masters/master-data-science-and-business-analytics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.hec.ca/en/programs/masters/master-data-science-and-business-analytics",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "4,3 üzerinden 3,0. Kanada notu için; ABD diplomasının karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Süre 16-24 ay; tezli ya da projeli bitiyor",
+   "Hangi derslerin İngilizce olduğunu okula sor",
+   "Öncelik sayısal alanlarda; Business Economics'in sayılıp sayılmadığını okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "kimlik": "stmarys-mfin",
+ "okul": "Saint Mary's",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Halifax, Nova Scotia",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "stmarys.png",
+ "sayfa": "https://www.smu.ca/sobey/mfin/admissions/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.smu.ca/sobey/mfin/admissions/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul B (%75) diyor, 4 üzerinden karşılığı 3,0",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": "Sayfada yok"
+  },
+  "ingilizce": {
+   "toefl": 83,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sayısal derslerde işletme mezunundan %80, ekonomi mezunundan %85 ortalama istiyor",
+   "CFA 1 geçene 4.000 CAD’e kadar burs"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

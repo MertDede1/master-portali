@@ -1,0 +1,78 @@
+{
+ "kimlik": "usask-agecon",
+ "okul": "Saskatchewan",
+ "program": "MSc in Agricultural Economics",
+ "liste": "garanti",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Saskatoon, Saskatchewan",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "usask.png",
+ "sayfa": "https://grad.usask.ca/programs/agricultural-economics.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://grad.usask.ca/programs/agricultural-economics.php",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Son iki yıl en az %70. Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Öneriliyor; ABD diploması olana zorunlu değil"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Tarım ve gıda ekonomisi"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "yazili",
+  "kapsam": "Tezli yolda 2 yıl boyunca yılda en az 23.000 CAD",
+  "saat": null,
+  "uluslararasi": "sor",
+  "son_tarih": "2027-01-15",
+  "kaynak": "https://grad.usask.ca/programs/agricultural-economics.php"
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

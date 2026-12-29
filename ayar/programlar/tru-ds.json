@@ -1,0 +1,72 @@
+{
+ "kimlik": "tru-ds",
+ "okul": "Thompson Rivers",
+ "program": "MSc in Data Science",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Kanada",
+ "sehir": "Kamloops, Britanya Kolumbiyası",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "tru.png",
+ "sayfa": "https://www.tru.ca/science/programs/mscds.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.tru.ca/science/programs/mscds/admission/admission-requirements.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": true
+   },
+   {
+    "konu": "veritabani",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "4,33 üzerinden, son 60 kredi",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 88,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "Gerekmez",
+  "ozel": [
+   "Yalnızca ocakta başlıyor",
+   "Projeli yol 3,0, tezli yol 3,33 istiyor",
+   "Ücretini okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

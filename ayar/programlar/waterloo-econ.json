@@ -1,0 +1,75 @@
+{
+ "kimlik": "waterloo-econ",
+ "okul": "Waterloo",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Waterloo, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "waterloo.png",
+ "sayfa": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-master-arts-ma",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-master-arts-ma",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Okul %75 diyor. ABD karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Uluslararasına önerilir"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "İleri mikro, makro, ekonometri ve matematiksel iktisat istiyor",
+   "Genel ücret tablosunda dönem başına 7.696 CAD ve 1.014 CAD harç var (güz 2026); toplamı okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "kimlik": "dal-econ",
+ "okul": "Dalhousie",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Halifax, Nova Scotia",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "dal.png",
+ "sayfa": "https://www.dal.ca/faculty/science/economics/programs/graduate-programs/master-of-arts.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.dal.ca/faculty/science/economics/programs/graduate-programs/master-of-arts.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul %75, yani B+ diyor; karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Honours ekonomi lisansı istiyor ve “işletme değil” diye ayırıyor; Business Economics'in sayılıp sayılmadığını okula sor",
+   "Burs ve asistanlık için 31 Ocak’a kadar başvur"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

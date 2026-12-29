@@ -1,0 +1,76 @@
+{
+ "kimlik": "ivey-msc",
+ "okul": "Western (Ivey)",
+ "program": "MSc in Management (Business Analytics kolu dahil)",
+ "liste": "diger",
+ "alan": "isletme",
+ "ulke": "Kanada",
+ "sehir": "London, Ontario",
+ "stem": null,
+ "sure_ay": 16,
+ "logo": "western.png",
+ "sayfa": "https://www.ivey.uwo.ca/msc/admission/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.ivey.uwo.ca/msc/admission/requirements/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Okul en az ortalama yazmıyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "Sayısal dersin azsa isteyebiliyorlar"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": "Var",
+  "is_deneyimi": null,
+  "ozel": [
+   "İş analitiği kolu var",
+   "Analitik kolunda sayısal ders görmüş olmanı istiyor",
+   "Kabulde 5.000 CAD depozito alınıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

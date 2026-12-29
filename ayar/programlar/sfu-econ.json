@@ -1,0 +1,60 @@
+{
+ "kimlik": "sfu-econ",
+ "okul": "Simon Fraser",
+ "program": "MA in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Burnaby, Britanya Kolumbiyası",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "sfu.png",
+ "sayfa": "https://www.sfu.ca/economics/graduate/programs/ma.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.sfu.ca/economics/graduate/admissions.html",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": "Kanada ve ABD diplomasından istenmiyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "ABD’de okuyandan GRE istemiyor",
+   "Yerli ve yabancı öğrenci aynı ücreti ödüyor",
+   "Ücretli iş dönemi (co-op) seçilebiliyor",
+   "Ağustos sonunda başlıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "kimlik": "guelph-finecon",
+ "okul": "Guelph",
+ "program": "MA in Economics, Financial Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Guelph, Ontario",
+ "stem": null,
+ "sure_ay": 8,
+ "logo": "guelph.png",
+ "sayfa": "https://www.uoguelph.ca/programs/lang/ma-economics-finance",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.uoguelph.ca/programs/lang/ma-economics-finance",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılda B+ istiyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "akademik"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Yalnız ders alırsan 8 ay, araştırma yazısıyla 12 ay",
+   "ABD’den mezun olan İngilizce muafiyeti isteyebiliyor",
+   "Asistanlık dönem başına yaklaşık 7.000 CAD, rekabetle veriliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

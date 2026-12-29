@@ -1,0 +1,72 @@
+{
+ "kimlik": "dal-devecon",
+ "okul": "Dalhousie",
+ "program": "Master of Development Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Kanada",
+ "sehir": "Halifax, Nova Scotia",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "dal.png",
+ "sayfa": "https://www.dal.ca/faculty/science/economics/programs/graduate-programs/master-of-developmenteconomicsmde.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.dal.ca/faculty/science/economics/programs/graduate-programs/master-of-developmenteconomicsmde.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul B+ diyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "İktisat bilgisini gelişmekte olan ülkelere uyguluyor",
+   "En az iki ileri ekonomi dersi istiyor",
+   "Burs ve asistanlık için 31 Ocak’a kadar başvur"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

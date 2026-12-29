@@ -1,0 +1,63 @@
+{
+ "kimlik": "laurier-mscma",
+ "okul": "Wilfrid Laurier",
+ "program": "MSc in Management Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "Kanada",
+ "sehir": "Waterloo, Ontario",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "laurier.png",
+ "sayfa": "https://www.wlu.ca/programs/business-and-economics/graduate/management-analytics-msc/index.html",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.wlu.ca/programs/business-and-economics/graduate/management-analytics-msc/index.html",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "Okul son iki yılda B+ istiyor, 4 üzerinden karşılığı 3,3",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": "Niyet yazısı",
+  "mulakat": null,
+  "is_deneyimi": "Gerekmez",
+  "ozel": [
+   "Tek istatistik dersi yetiyor; o derste en az B+",
+   "Finans master’ıyla birlikte 20 ayda iki diploma seçeneği var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

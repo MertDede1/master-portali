@@ -1,0 +1,79 @@
+{
+ "kimlik": "usask-finance",
+ "okul": "Saskatchewan",
+ "program": "MSc in Management, Finance",
+ "liste": "garanti",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Saskatoon, Saskatchewan",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "usask.png",
+ "sayfa": "https://grad.usask.ca/programs/finance.php",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://grad.usask.ca/programs/finance.php",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "mikro_makro",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Son iki yıl en az %70. Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "GMAT 550 ya da dengi GRE"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 3,
+   "not": "en az ikisi akademik"
+  },
+  "yazi": "Niyet mektubu",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Tezli, araştırma ağırlıklı",
+   "Fon için uluslararası son gün 15 Ocak"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "destek": {
+  "etiket": "yazili",
+  "kapsam": "Zamanında başvurup kabul edilen herkese 2 yıl fon paketi (burs ya da asistanlık); tutarını sor",
+  "saat": null,
+  "uluslararasi": "acik",
+  "son_tarih": "2027-01-15",
+  "kaynak": "https://grad.usask.ca/programs/finance.php"
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}

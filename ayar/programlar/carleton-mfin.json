@@ -1,0 +1,58 @@
+{
+ "kimlik": "carleton-mfin",
+ "okul": "Carleton (Sprott)",
+ "program": "Master of Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Kanada",
+ "sehir": "Ottawa",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "carleton.png",
+ "sayfa": "https://sprott.carleton.ca/mfin/mfin-admissions/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://sprott.carleton.ca/mfin/mfin-admissions/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": 3.0,
+   "not": "Okul B diyor, 4 üzerinden karşılığı 3,0 (Carleton ölçeğinde 12 üzerinden 8)",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "en az biri akademik"
+  },
+  "yazi": "Niyet yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sayısal ağırlıklı bir lisans istiyor; Business Economics'in sayılıp sayılmadığını okula sor",
+   "Dönem başına yaklaşık 1.000 CAD ek harç var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Kanada"
+ ],
+ "bakilmadi": [
+  "ise_girme",
+  "maas",
+  "sinif"
+ ]
+}
