@@ -474,6 +474,28 @@ test("öneri sırası: puan aynıysa sana uyan öne geçer; okul başına bir pr
   assert.deepEqual(kimlikler([p("a1", "A", uzak), p("a2", "A", yakin)]), ["a2"]);
 });
 
+test("öneriler mezuniyet tarihine bakar: ABD'de yaz başlangıcı bulunmayan sona iner ve uyarı alır", () => {
+  const p = (kimlik, sira, fazla = {}) => program({ kimlik, okul: kimlik, bilgiler: { prestij: String(sira), ...TAM }, ...sinifNotu(3.6), ...fazla });
+  const yaz = { baslangic: { ay: 7, yazi: "temmuz başı" } };
+  const { denk } = H.oner([p("guz", 12), p("yaz", 40, yaz), p("kanada", 45, { ulke: "Kanada" })], profil({ ortalama: 3.6 }), YOL, KUR);
+  assert.deepEqual(denk.map((o) => o.p.kimlik), ["yaz", "kanada", "guz"]);
+  // Alan sınırı, tarihi uyanı eleyip yerine uymayanı getirmez.
+  const hepsi = [p("y1", 30, yaz), p("y2", 31, yaz), p("y3", 32, yaz), p("y4", 33, yaz), p("g", 12, { alan: "finans" })];
+  assert.deepEqual(H.oner(hepsi, profil({ ortalama: 3.6 }), YOL, KUR).denk.map((o) => o.p.kimlik), ["y1", "y2", "y3", "y4"]);
+  assert.match(denk[0].artilar[0], /Yazın başlıyor \(temmuz başı\)/);
+  assert.match(denk[2].eksiler[0], /Yaz başlangıcı bulunmadı/);
+  assert.ok(!/başlıyor|başlangıcı/.test([...denk[1].artilar, ...denk[1].eksiler].join()));     // 5 ay kuralı ABD içindeki geçişle ilgili
+});
+
+test("yıllık ücret programın toplamı sayılmaz", () => {
+  assert.equal(H.yillikUcret({ yil: "2026-27, yıllık, uluslararası" }), true);
+  assert.equal(H.yillikUcret({ yil: "yıllık; AB dışı" }), true);
+  assert.equal(H.yillikUcret({ yil: "2027-28, 1 yıllık yol; 2 yıllık yol 41.800 €" }), false);
+  assert.equal(H.yillikUcret({ yil: "2026-27, bir yıllık okul ücreti" }), false);
+  assert.equal(H.yillikUcret({ yil: "2025-26, yılda 10.601 CAD, 2 yıl" }), false);
+  assert.equal(H.yillikUcret(undefined), false);
+});
+
 test("not da hedef de yokken öneri örnek hedefle çıkar", () => {
   const p = program({ kimlik: "dengi", bilgiler: { prestij: "20", ...TAM }, ...sinifNotu(3.7) });
   assert.equal(H.ORNEK_HEDEF, 3.7);

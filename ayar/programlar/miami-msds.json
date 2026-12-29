@@ -14,8 +14,8 @@
  "kisi": null,
  "engel": null,
  "sartlar": {
-  "kaynak": "https://msdatascience.as.miami.edu/requirements/index.html",
-  "bakildi": "2026-12-27",
+  "kaynak": "https://msdatascience.as.miami.edu/admissions/requirements/index.html",
+  "bakildi": "2026-12-29",
   "dersler": [
    {
     "konu": "lineer_cebir",

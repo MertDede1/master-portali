@@ -117,6 +117,7 @@ window.Ekranlar = (function () {
   /** Listelerde bütün ücretler dolarla: "62.955 $" ya da çevrildiyse "≈ 65.200 $". */
   function dolarla(bilgi, kurlar) {
     if (!bilgi) return "bilinmiyor";
+    if (H.yillikUcret(bilgi)) return `${dolarla({ deger: bilgi.deger }, kurlar)} (yıllık)`;
     const tutar = H.dolar(bilgi, kurlar);
     if (tutar === 0) return H.paraYaz("0 USD");
     if (tutar === null || bilgi.deger.endsWith("USD")) return H.paraYaz(bilgi.deger);
@@ -658,7 +659,7 @@ window.Ekranlar = (function () {
     const parayla = (deger) => (deger.endsWith("USD") || H.dolar({ deger }, kurlar) === null ? H.paraYaz(deger)
       : `${H.paraYaz(deger)} (${dolarla({ deger }, kurlar)})`);
     return e("section", null, e("h2", null, "Sayılar"),
-      bilgiSatiri("Okul ücreti", b.ucret, parayla, p.destek ? "Destek öncesi" : "Programın tamamı", "bilinmiyor"),
+      bilgiSatiri("Okul ücreti", b.ucret, parayla, p.destek ? "Destek öncesi" : H.yillikUcret(b.ucret) ? null : "Programın tamamı", "bilinmiyor"),
       p.liste === "hedef" && bilgiSatiri("Prestij", b.prestij, (deger) => `QS ${deger}`, p.siralama),
       bilgiSatiri("İşe girme", b.ise_girme, (deger) => `${H.oranYaz(deger).oran}, ${H.oranYaz(deger).sure}`, null, yokluk(p, "ise_girme")),
       bilgiSatiri("Maaş", b.maas, (deger) => {
@@ -1000,7 +1001,7 @@ window.Ekranlar = (function () {
         e("div", { class: "baslik" }, e("h2", null, "Sana öneriler"),
           e("select", { class: "secim", "aria-label": "Alan", "data-anahtar": "oneri-alani", onchange: alanSec },
             secenekler([["", "Tüm alanlar"], ...Object.entries(ALANLAR)], gorunum.oneriAlani))),
-        e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez."),
+        e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez. ABD'de yazın başladığı bilinmeyenler sona iner; Kanada ve Avrupa'da böyle bir şart yok."),
         dolu.map(([ad, [baslik, alt]]) => e("section", { class: "oneri-grubu" }, e("h3", null, baslik), e("p", { class: "aciklama" }, alt),
           e("ul", { class: "kartlar" }, gruplar[ad].map((oneri) => oneriKarti(u, oneri))))),
         bos.length > 0 && e("p", { class: "aciklama" }, `${gorunum.oneriAlani ? "Bu alanda" : "Şu an"} boş olan gruplar: ${bos.join("; ")}.`),

@@ -461,6 +461,12 @@
     return { artilar, eksiler };
   }
 
+  /** Kış sonunda mezun olunca ABD'deki master 5 ay içinde başlamalı. Bu kural başka ülkeye gidene uygulanmaz. */
+  const yazaYetisir = (p) => p.ulke !== "ABD" || Boolean(p.baslangic);
+
+  /** elle.csv'de "yıllık" diye başlayan not: ücret bir yılındır, programın toplamı değil. */
+  const yillikUcret = (ucret) => /(^|, )yıllık/.test(ucret?.yil || "");
+
   const ONERI_SAYISI = { zor: 4, denk: 4, guvenli: 4, notsuz: 4, destek: 4 };
   const ONERI_GRUBU = { zor: "zor", denk: "denk", güvenli: "guvenli", "şartı tutuyorsun": "notsuz", "bilgi yok": "notsuz" };
 
@@ -475,7 +481,8 @@
   }
 
   /** Profiline göre öneriler, gruplar hâlinde: zor, denk, guvenli, notsuz (okul not yazmıyor), destek.
-      Şartını tutmadığın program önerilmez. Sıra portal puanından gelir; her artı 4 puan ekler, her eksi 4 puan düşürür. */
+      Şartını tutmadığın program önerilmez. Mezuniyet tarihine uymayabilen sona iner.
+      Sonrası portal puanı: her artı 4 puan ekler, her eksi 4 puan düşürür. */
   function oner(programlar, asil, yol, kurlar) {
     const profil = gecerliNot(asil) ? asil : { ...asil, hedef: ORNEK_HEDEF };
     const gruplar = Object.fromEntries(Object.keys(ONERI_SAYISI).map((ad) => [ad, []]));
@@ -485,12 +492,17 @@
       const grup = p.liste === "hedef" ? ONERI_GRUBU[sonuc.etiket] : sonuc.etiket === "zor" ? null : "destek";
       if (!grup) continue;
       const { artilar, eksiler } = nedenler(p, profil, yol);
+      if (!yazaYetisir(p)) eksiler.unshift("Yaz başlangıcı bulunmadı; güzde başlıyorsa mart mezuniyetine uymuyor");
+      else if (p.baslangic) artilar.unshift(`Yazın başlıyor (${p.baslangic.yazi}), mart mezuniyetine uyuyor`);
       gruplar[grup].push({ p, zorluk: sonuc, artilar, eksiler,
         deger: (puan(p, profil.agirlik, kurlar).puan ?? 50) + 4 * (artilar.length - eksiler.length) });
     }
     for (const [ad, liste] of Object.entries(gruplar)) {
       liste.sort((a, b) => (ad === "destek" ? KESINLIK[a.p.destek.etiket] - KESINLIK[b.p.destek.etiket] : 0) || b.deger - a.deger);
-      gruplar[ad] = cesitliSec(liste, ONERI_SAYISI[ad]);
+      // Önce tarihi uyanlardan seçilir; boş kalan yere öbürlerinden, aynı okul iki kez gelmeden eklenir.
+      const uyan = cesitliSec(liste.filter(({ p }) => yazaYetisir(p)), ONERI_SAYISI[ad]);
+      const obur = liste.filter(({ p }) => !yazaYetisir(p) && !uyan.some((o) => o.p.okul === p.okul));
+      gruplar[ad] = [...uyan, ...cesitliSec(obur, ONERI_SAYISI[ad] - uyan.length)];
     }
     return gruplar;
   }
@@ -910,7 +922,7 @@
 
   return { sayiYaz, notYaz, sureYaz, paraYaz, tarihYaz, oranYaz, ekli, AGIRLIK, HARFLER, STAJ_ALANLARI, STAJ_DURUMLARI, acikStajlar, ORNEK_HEDEF, TUR_ADI, dolar, olculer, puan,
     konuDurumu, dersOrtalamasi, gecerliNot, stajSayisi, eksikZorunlular, isaretle, enAzSinav, zorluk, seninTarihin, girisYolu, ozet,
-    ortakEksikler, dene, garantiSirala, nedenler, oner, ilerleten, dersNedeni, bosProfil, kayitOku, kayitBozuk, tasiYaz, tasiOku,
+    ortakEksikler, dene, garantiSirala, nedenler, oner, yillikUcret, ilerleten, dersNedeni, bosProfil, kayitOku, kayitBozuk, tasiYaz, tasiOku,
     HAZIR_BECERILER, BECERI_SEVIYELERI, BECERI_KANITLARI, BECERI_SINIRI, beceriAnahtari, beceriKoy,
     kapanisKaydi, oncekiKapanis, sonrakiKapanis, kapanisEkle, kapanisFarki,
     YEDEK_SINIRI, yedekAdi, yedekKaydi, yedekEski, yedekOku, yedekOzeti, gelisimSatirlari, bugunDurumu };

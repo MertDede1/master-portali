@@ -3087,8 +3087,8 @@
    "son_tarih": {
     "deger": "2027-03-01",
     "yil": "2027 girişi, öncelikli",
-    "kaynak": "https://msdatascience.as.miami.edu/requirements/index.html",
-    "bakildi": "2026-12-27",
+    "kaynak": "https://msdatascience.as.miami.edu/admissions/requirements/index.html",
+    "bakildi": "2026-12-29",
     "durum": "tamam",
     "elle": true
    },
@@ -5837,7 +5837,7 @@
    },
    "ucret": {
     "deger": "12837 CAD",
-    "yil": "2026-27, yıllık, uluslararası",
+    "yil": "2026-27, yıllık, uluslararası; program 1-2 yıl sürüyor",
     "kaynak": "https://grad.usask.ca/programs/economics.php",
     "bakildi": "2026-12-29",
     "durum": "tamam",

@@ -116,7 +116,7 @@ mcgill-mma,ise_girme,89 / 6 ay,2025 mezunları,https://www.mcgill.ca/desautels/p
 mcgill-mma,maas,83536 CAD ortalama,2025 mezunları,https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics
 miami-msds,ucret,82890 USD,30 kredi x 2.763 $,https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
 miami-msds,cepten,66312 USD,%20 indirimle,https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
-miami-msds,son_tarih,2027-03-01,"2027 girişi, öncelikli",https://msdatascience.as.miami.edu/requirements/index.html
+miami-msds,son_tarih,2027-03-01,"2027 girişi, öncelikli",https://msdatascience.as.miami.edu/admissions/requirements/index.html
 miamioh-stats,cepten,0 USD,"Tam asistanlıkla, harçlar hariç",https://miamioh.edu/cas/graduate-programs/statistics/index.html
 minnesota-msba,ucret,65395 USD,"2026-27, uluslararası, okul harçlarıyla",https://carlsonschool.umn.edu/graduate/masters/business-analytics-ai/tuition-aid
 minnesota-msba,prestij,36,"2027, QS listesini kopyalayan siteden",https://xuanxiao.org/en/rankings/qs/business-masters/business-analytics
@@ -564,7 +564,7 @@ ubco-mm,ucret,58588 CAD,2027 girişi,https://management.ok.ubc.ca/academic-progr
 ubco-mm,son_tarih,2027-03-15,Eylül 2027 girişi,https://management.ok.ubc.ca/academic-programs/pemm/
 unb-econ,son_tarih,2027-04-01,son gün; erken 15 Ocak. Okul yalnızca gün ve ay yazıyor,https://www.unb.ca/gradstudies/programs/economics.html
 usask-agecon,ucret,29214 CAD,6 dönem x 4.869 CAD; sayfa yılını yazmıyor,https://grad.usask.ca/programs/agricultural-economics.php
-usask-econ,ucret,12837 CAD,"2026-27, yıllık, uluslararası",https://grad.usask.ca/programs/economics.php
+usask-econ,ucret,12837 CAD,"2026-27, yıllık, uluslararası; program 1-2 yıl sürüyor",https://grad.usask.ca/programs/economics.php
 usask-econ,son_tarih,2027-02-01,okul yalnızca gün ve ay yazıyor,https://grad.usask.ca/programs/economics.php
 usask-finance,ucret,35004 CAD,6 dönem x 5.834 CAD; sayfa yılını yazmıyor,https://grad.usask.ca/programs/finance.php
 usask-finance,son_tarih,2027-01-15,"fon için, uluslararası; okul yalnızca gün ve ay yazıyor",https://grad.usask.ca/programs/finance.php
