@@ -492,8 +492,11 @@
       const grup = p.liste === "hedef" ? ONERI_GRUBU[sonuc.etiket] : sonuc.etiket === "zor" ? null : "destek";
       if (!grup) continue;
       const { artilar, eksiler } = nedenler(p, profil, yol);
-      if (!yazaYetisir(p)) eksiler.unshift("Yaz başlangıcı bulunmadı; güzde başlıyorsa mart mezuniyetine uymuyor");
-      else if (p.baslangic) artilar.unshift(`Yazın başlıyor (${p.baslangic.yazi}), mart mezuniyetine uyuyor`);
+      if (!yazaYetisir(p)) {
+        eksiler.unshift(p.guz_baslangici ? `Başlangıcı ${p.guz_baslangici.yazi}; mart mezuniyetine uymuyor`
+          : "Yaz başlangıcı bulunmadı; güzde başlıyorsa mart mezuniyetine uymuyor");
+      }
+      if (p.baslangic) artilar.unshift(`Yazın başlıyor (${p.baslangic.yazi}), mart mezuniyetine uyuyor`);
       gruplar[grup].push({ p, zorluk: sonuc, artilar, eksiler,
         deger: (puan(p, profil.agirlik, kurlar).puan ?? 50) + 4 * (artilar.length - eksiler.length) });
     }

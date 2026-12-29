@@ -51,6 +51,12 @@
   ],
   "not": "Çoğunun 1-4 yıl deneyimi var"
  },
+ "guz_baslangici": {
+  "yazi": "eylül",
+  "not": "Yılda tek giriş. Sayfa otomatik okumaya kapalı; bilgi, okulun sayfasının arama sonucundaki özetinden. Eski bir sayfası haziran diyor, başvurmadan sor",
+  "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics/admissions/faq",
+  "bakildi": "2026-12-29"
+ },
  "sartlar": {
   "kaynak": "https://carlsonschool.umn.edu/graduate/masters/business-analytics/admissions/faq",
   "bakildi": "2026-12-27",

@@ -547,7 +547,7 @@ window.Ekranlar = (function () {
         const { oran, sure } = H.oranYaz(p.bilgiler.ise_girme.deger);
         return [oran, isaret(p.bilgiler.ise_girme), e("small", null, sure)];
       }],
-      ["Başlangıç", (p) => p.baslangic?.yazi || yok("bilinmiyor")],
+      ["Başlangıç", (p) => baslangici(p)?.yazi || yok("bilinmiyor")],
       ["Süre", (p) => (p.sure_ay ? `${p.sure_ay} ay` : yok("bilinmiyor"))],
       ["Son tarih", (p) => sonTarihHucresi({ p })],
       ["Eksik zorunlu dersin", (p) => H.eksikZorunlular(p, u.profil, yol).join(", ") || "yok"],
@@ -653,7 +653,11 @@ window.Ekranlar = (function () {
       kaynakLinki(bilgi.kaynak), `. Son kontrol: ${H.tarihYaz(bilgi.bakildi)}${bilgi.elle ? ", elle girildi" : ""}`]);
   }
 
+  /** Yaz başlangıcı ayrı tutulur, çünkü "Yazın" listesine yalnızca o girer. */
+  const baslangici = (p) => p.baslangic || p.guz_baslangici;
+
   function sayilar(u, p) {
+    const basla = baslangici(p);
     const b = p.bilgiler;
     const { kurlar } = u.portal;
     const parayla = (deger) => (deger.endsWith("USD") || H.dolar({ deger }, kurlar) === null ? H.paraYaz(deger)
@@ -670,7 +674,7 @@ window.Ekranlar = (function () {
         `Bu okulda ${SCORECARD_ALANI[p.abd_maasi.alan]} alan kodundan mezun olanların 1 yıl sonraki ortanca maaşı. Uluslararası öğrencileri kapsamıyor. `,
         kaynakLinki(`https://collegescorecard.ed.gov/school/?${p.abd_maasi.okul}`),
         u.portal.okundu?.abd_maaslari ? `. Verinin okunduğu gün: ${H.tarihYaz(u.portal.okundu.abd_maaslari)}` : ". Verinin okunduğu gün bu kopyada yazmıyor"]),
-      p.baslangic && satir("Başlangıç", p.baslangic.yazi, [p.baslangic.not && `${p.baslangic.not}. `, kaynakLinki(p.baslangic.kaynak), `. Son kontrol: ${H.tarihYaz(p.baslangic.bakildi)}`]),
+      basla && satir("Başlangıç", basla.yazi, [basla.not && `${basla.not}. `, kaynakLinki(basla.kaynak), `. Son kontrol: ${H.tarihYaz(basla.bakildi)}`]),
       bilgiSatiri("Bu yılki son tarih", b.son_tarih, () => sonTarihYaz(u, b.son_tarih)),
       b.son_tarih && satir("Senin son tarihin", `${H.tarihYaz(H.seninTarihin(b.son_tarih.deger))} (tahmin)`, "Bu yılki tarihten tahmin. Okul 2030 güzünde kesinleştirir."),
       [b.ucret, b.cepten].some((x) => x && !x.deger.endsWith("USD")) && kurNotu(u));
@@ -1001,7 +1005,7 @@ window.Ekranlar = (function () {
         e("div", { class: "baslik" }, e("h2", null, "Sana öneriler"),
           e("select", { class: "secim", "aria-label": "Alan", "data-anahtar": "oneri-alani", onchange: alanSec },
             secenekler([["", "Tüm alanlar"], ...Object.entries(ALANLAR)], gorunum.oneriAlani))),
-        e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez. ABD'de yazın başladığı bilinmeyenler sona iner; Kanada ve Avrupa'da böyle bir şart yok."),
+        e("p", { class: "aciklama" }, neye, "Derslerin, stajların ve GRE'n de hesapta. Şartını tutmadığın program önerilmez. ABD'de yazın başlamayan ya da başlangıcı bilinmeyenler sona iner; Kanada ve Avrupa'da böyle bir şart yok."),
         dolu.map(([ad, [baslik, alt]]) => e("section", { class: "oneri-grubu" }, e("h3", null, baslik), e("p", { class: "aciklama" }, alt),
           e("ul", { class: "kartlar" }, gruplar[ad].map((oneri) => oneriKarti(u, oneri))))),
         bos.length > 0 && e("p", { class: "aciklama" }, `${gorunum.oneriAlani ? "Bu alanda" : "Şu an"} boş olan gruplar: ${bos.join("; ")}.`),

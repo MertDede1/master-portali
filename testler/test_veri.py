@@ -69,6 +69,17 @@ class ProgramDosyalari(unittest.TestCase):
         self.assertTrue(program["sayfa"].startswith("https://"))
 
     @her_program
+    def test_guz_baslangici_kaynakli(self, kimlik, program):
+        guz = program.get("guz_baslangici")
+        if guz is None:
+            return
+        self.assertNotIn("baslangic", program)          # yazın da başlıyorsa yalnızca "baslangic" yazılır
+        self.assertEqual(set(guz), {"yazi", "not", "kaynak", "bakildi"})
+        self.assertTrue(guz["yazi"])
+        self.assertTrue(guz["kaynak"].startswith("https://"))
+        self.assertRegex(guz["bakildi"], TARIH)
+
+    @her_program
     def test_yaz_baslangici_kaynakli(self, kimlik, program):
         """Yazın bölümüne yalnızca başlangıcını okulun yazdığı programlar girer."""
         if "baslangic" not in program:

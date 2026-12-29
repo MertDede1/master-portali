@@ -39,6 +39,12 @@
    }
   ]
  },
+ "guz_baslangici": {
+  "yazi": "güz",
+  "not": "Okul yalnızca güz dönemi diyor, gününü yazmıyor",
+  "kaynak": "https://smeal.psu.edu/academics/masters/residential/mban-business-analytics/program-details/curriculum",
+  "bakildi": "2026-12-29"
+ },
  "sartlar": {
   "kaynak": "https://www.smeal.psu.edu/academics/masters/residential/apply",
   "bakildi": "2026-12-28",

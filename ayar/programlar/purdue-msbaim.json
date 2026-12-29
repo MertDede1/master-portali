@@ -23,6 +23,12 @@
   "tur": "ortalama",
   "not": "Çoğunun 1-3 yıl deneyimi var; ekonomi ve finans mezunu da alıyor"
  },
+ "guz_baslangici": {
+  "yazi": "ağustos",
+  "not": "Tek giriş",
+  "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
+  "bakildi": "2026-12-29"
+ },
  "sartlar": {
   "kaynak": "https://business.purdue.edu/graduate-programs/residential/ms-business-analytics-and-information-management/application.php",
   "bakildi": "2026-12-28",

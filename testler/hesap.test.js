@@ -484,6 +484,8 @@ test("öneriler mezuniyet tarihine bakar: ABD'de yaz başlangıcı bulunmayan so
   assert.deepEqual(H.oner(hepsi, profil({ ortalama: 3.6 }), YOL, KUR).denk.map((o) => o.p.kimlik), ["y1", "y2", "y3", "y4"]);
   assert.match(denk[0].artilar[0], /Yazın başlıyor \(temmuz başı\)/);
   assert.match(denk[2].eksiler[0], /Yaz başlangıcı bulunmadı/);
+  const guzde = H.oner([p("g2", 12, { guz_baslangici: { yazi: "ağustos" } })], profil({ ortalama: 3.6 }), YOL, KUR).denk[0];
+  assert.match(guzde.eksiler[0], /Başlangıcı ağustos; mart mezuniyetine uymuyor/);
   assert.ok(!/başlıyor|başlangıcı/.test([...denk[1].artilar, ...denk[1].eksiler].join()));     // 5 ay kuralı ABD içindeki geçişle ilgili
 });
 
