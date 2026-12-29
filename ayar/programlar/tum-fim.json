@@ -1,0 +1,53 @@
+{
+ "kimlik": "tum-fim",
+ "okul": "TU Münih",
+ "program": "MSc Finance and Information Management",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Avrupa",
+ "sehir": "Münih, Almanya",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "tum.png",
+ "sayfa": "https://www.tum.de/en/studies/degree-programs/detail/finance-and-information-management-fim-master-of-science-msc",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.tum.de/en/studies/degree-programs/detail/finance-and-information-management-fim-master-of-science-msc",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GMAT",
+   "en_az": null,
+   "not": "İyi skor ek puan getiriyor"
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Finans, matematik ve bilişim bir arada",
+   "AB dışı öğrenciden ücret alınıyor; tutarı bu sayfada yazmıyor, okula sor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Almanya"
+ ]
+}

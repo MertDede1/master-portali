@@ -1,0 +1,54 @@
+{
+ "kimlik": "tse-finds",
+ "okul": "Toulouse School of Economics",
+ "program": "MSc in Finance & Data Science",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Avrupa",
+ "sehir": "Toulouse, Fransa",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "tse.png",
+ "sayfa": "https://www.tse-fr.eu/msc-finance-data-science-starting-sept-2027",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.tse-fr.eu/msc-finance-data-science-starting-sept-2027",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE ya da GMAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "4 yıllık lisans istiyor; ekonomi de kabul edilen alanlardan",
+   "İngilizce C1 düzeyi bekliyor",
+   "Başarıya göre ücretin bir kısmı ya da tamamı silinebiliyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Fransa"
+ ]
+}

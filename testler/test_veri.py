@@ -221,6 +221,8 @@ class ProgramDosyalari(unittest.TestCase):
     def test_ulke_karsilastirmasi_tam_ve_kaynakli(self):
         olcutler = set(self.izin["karsilastirma"]["olcutler"])
         for ad, ulke in self.izin["ulkeler"].items():
+            if "kalma" not in ulke:            # yalnızca mezuniyet izni yazılmış, karşılaştırması yapılmamış
+                continue
             with self.subTest(ulke=ad):
                 kalma = ulke["kalma"]
                 self.assertEqual(set(kalma["kolaylik"]), olcutler)

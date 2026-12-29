@@ -1,0 +1,52 @@
+{
+ "kimlik": "cbs-aef",
+ "okul": "Copenhagen Business School",
+ "program": "MSc in Advanced Economics and Finance",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Avrupa",
+ "sehir": "Kopenhag, Danimarka",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "cbs.png",
+ "sayfa": "https://www.cbs.dk/en/study-programmes/master-programmes/msc-economics-and-finance-advanced-economics-and-finance",
+ "siralama": null,
+ "kisi": 60,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.cbs.dk/en/study-programmes/master-programmes/msc-economics-and-finance-advanced-economics-and-finance",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "yok",
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 94,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Öğrencilerin %79’u yabancı"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Danimarka"
+ ]
+}

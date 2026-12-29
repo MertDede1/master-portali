@@ -1,0 +1,54 @@
+{
+ "kimlik": "koeln-econ",
+ "okul": "University of Cologne",
+ "program": "MSc Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Avrupa",
+ "sehir": "Köln, Almanya",
+ "stem": null,
+ "sure_ay": null,
+ "logo": "koeln.png",
+ "sayfa": "https://wiso.uni-koeln.de/en/studies/application/master/master-economics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://wiso.uni-koeln.de/en/studies/application/master/master-economics",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GMAT, GRE ya da GTEBS",
+   "en_az": null,
+   "not": "Vermezsen seçme puanının test kısmından 0 alıyorsun"
+  },
+  "ingilizce": {
+   "toefl": 72,
+   "ielts": 5.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Öğrenim ücreti yok, yalnızca dönem harcı var",
+   "En az 30 ECTS ekonomi ve 15 ECTS istatistik/matematik istiyor",
+   "ABD diploması için son günden en az 8 hafta önce uni-assist ön belgesi (VPD) almalısın"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Almanya"
+ ]
+}

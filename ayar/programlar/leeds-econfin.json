@@ -1,0 +1,52 @@
+{
+ "kimlik": "leeds-econfin",
+ "okul": "Leeds",
+ "program": "MSc Economics and Finance",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "İngiltere",
+ "sehir": "Leeds",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "leeds.png",
+ "sayfa": "https://courses.leeds.ac.uk/f920/economics-and-finance-msc",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://courses.leeds.ac.uk/f920/economics-and-finance-msc",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomi, finans ya da muhasebe altyapısı ve sayısal ders istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

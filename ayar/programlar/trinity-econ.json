@@ -1,0 +1,50 @@
+{
+ "kimlik": "trinity-econ",
+ "okul": "Trinity College Dublin",
+ "program": "MSc Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "İrlanda",
+ "sehir": "Dublin",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "trinity.png",
+ "sayfa": "https://www.tcd.ie/courses/postgraduate/courses/economics-msc--pgraddip/",
+ "siralama": null,
+ "kisi": 50,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.tcd.ie/courses/postgraduate/courses/economics-msc--pgraddip/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az H2.1 düzeyinde, sayısal ağırlıklı lisans. Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İrlanda"
+ ]
+}

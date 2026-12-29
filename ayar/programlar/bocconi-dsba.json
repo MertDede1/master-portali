@@ -1,0 +1,53 @@
+{
+ "kimlik": "bocconi-dsba",
+ "okul": "Bocconi",
+ "program": "MSc in Data Science and Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Milano, İtalya",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "bocconi.png",
+ "sayfa": "https://www.unibocconi.it/en/programs/master-science/data-science-and-business-analytics",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/gmat-and-gre-test",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "Okul en az ortalama yazmıyor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT, GRE ya da Bocconi sınavı",
+   "en_az": null,
+   "not": "En az GMAT 500 ya da GMAT Focus 485; evden girilen GRE sayılmıyor"
+  },
+  "ingilizce": {
+   "toefl": 88,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Tek sınıf açılıyor",
+   "Aynı başvuruda birden çok Bocconi programı seçebiliyorsun; başvuru 100 €"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İtalya"
+ ]
+}

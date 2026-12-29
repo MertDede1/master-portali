@@ -1,0 +1,53 @@
+{
+ "kimlik": "bse-ds",
+ "okul": "Barcelona School of Economics",
+ "program": "Data Science for Decision Making",
+ "liste": "diger",
+ "alan": "veri_bilimi",
+ "ulke": "Avrupa",
+ "sehir": "Barselona, İspanya",
+ "stem": null,
+ "sure_ay": 11,
+ "logo": "bse.png",
+ "sayfa": "https://bse.eu/masters-degrees/data-science/data-science-decision-making",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://bse.eu/admissions",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "istege_bagli",
+   "tur": "GRE",
+   "en_az": null,
+   "not": "Okul göndermeni kuvvetle öneriyor"
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": null
+  },
+  "yazi": "Amaç yazısı",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sınıfta en çok ekonomi ve işletme mezunu var",
+   "Başarı bursu var; başvurunca otomatik bakılıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İspanya"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "kimlik": "bristol-msba",
+ "okul": "Bristol",
+ "program": "MSc Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Bristol",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "bristol.png",
+ "sayfa": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-business-analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.bristol.ac.uk/study/postgraduate/taught/msc-business-analytics/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomi lisansı kabul edilen alanlar arasında",
+   "Alanın listede yoksa iki matematik dersi istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

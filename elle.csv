@@ -114,7 +114,7 @@ mannheim-mma,son_tarih,2027-04-30,"2027 girişi, vize gerekenler",https://www.ma
 mcgill-mma,prestij,20,2027,https://www.topuniversities.com/business-masters-rankings/business-analytics
 mcgill-mma,ise_girme,89 / 6 ay,2025 mezunları,https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics
 mcgill-mma,maas,83536 CAD ortalama,2025 mezunları,https://www.mcgill.ca/desautels/programs/mma/career-management/employment-statistics
-miami-msds,ucret,82890 USD,"30 kredi x 2.763 $",https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
+miami-msds,ucret,82890 USD,30 kredi x 2.763 $,https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
 miami-msds,cepten,66312 USD,%20 indirimle,https://msdatascience.as.miami.edu/admissions/financial-assistance/index.html
 miami-msds,son_tarih,2027-03-01,"2027 girişi, öncelikli",https://msdatascience.as.miami.edu/requirements/index.html
 miamioh-stats,cepten,0 USD,"Tam asistanlıkla, harçlar hariç",https://miamioh.edu/cas/graduate-programs/statistics/index.html
@@ -202,7 +202,7 @@ ualberta-stats,ucret,21037 CAD,"2026-27, yılda 10.519 CAD, 2 yıl",https://www.
 ualberta-stats,cepten,0 CAD,Destek okul ücretinden fazla,https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/funding.html
 ualberta-stats,son_tarih,2027-01-15,2027 girişi,https://www.ualberta.ca/en/mathematical-and-statistical-sciences/graduate-studies/admissions/deadlines-and-faqs.html
 uark-aeab,cepten,0 USD,"Okul ücretinin tamamı karşılanıyor, harçlar hariç",https://agribusiness.uark.edu/academics/graduates/fin-assistance-grads.php
-uark-mba,ucret,30094 USD,"2026-27",https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
+uark-mba,ucret,30094 USD,2026-27,https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-mba,cepten,15166 USD,"2026-27, harçlar ve zorunlu yurt dışı dersi",https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-mba,ise_girme,94 / 3 ay,yılı yazmıyor,https://walton.uark.edu/graduate-programs/mba-masters-degree-program/
 uark-msecan,ucret,62583 USD,"2026-27, uluslararası, harçlar ve sigorta dahil, tahmini",https://walton.uark.edu/graduate-programs/admissions/tuition-cost.php
@@ -419,3 +419,87 @@ indiana-msf,ise_girme,91.7 / yazmıyor,"2025 mezunları, teklif alanlar",https:/
 latech-mba,ise_girme,99 / yazmıyor,2024-25 mezunları,https://www.latech.edu/business/about/student-success.php
 bu-msba,maas,98000 USD ortalama,"3 yılın ortalaması, ABD'de çalışanlar, prim dahil",https://www.bu.edu/questrom/graduate-programs/specialty-masters-programs/ms-in-business-analytics/
 cincinnati-msba,maas,92498 USD ortalama,yılı yazmıyor,https://www.business.uc.edu/programs-degrees/graduate/specialized-masters/business-analytics.html
+lse-msea,ucret,41900 GBP,"2027-28, yurt dışı",https://www.lse.ac.uk/study-at-lse/graduate/msc-management-and-strategy
+lse-msea,maas,40000 GBP ortanca,"Yönetim Bölümü mezunları, 15 ay sonra, 2019/20-2023/24",https://www.lse.ac.uk/study-at-lse/graduate/msc-management-and-strategy
+warwick-finance,ucret,48000 GBP,"2027 girişi, yurt dışı",https://www.wbs.ac.uk/courses/masters/finance/fees/
+warwick-finance,son_tarih,2027-08-02,2027 girişi,https://www.wbs.ac.uk/courses/masters/finance/requirements/
+manchester-finance,ucret,39700 GBP,"2027 girişi, yurt dışı",https://www.manchester.ac.uk/study/masters/courses/list/01383/msc-finance/
+manchester-finance,son_tarih,2027-03-01,"2027 girişi, 2. aşama; son aşama 23 Ağustos 2027",https://www.alliancembs.manchester.ac.uk/study/masters/how-to-apply/
+edinburgh-finance,ucret,38130 GBP,"2027 girişi, yurt dışı",https://www.business-school.ed.ac.uk/msc/finance-investment/fees-living-expenses
+edinburgh-finance,son_tarih,2027-02-10,"2027 girişi, 3. tur; son tur 9 Haziran 2027",https://www.business-school.ed.ac.uk/msc/finance-investment/apply/application-deadlines
+bristol-msba,ucret,34500 GBP,"2027 girişi, yurt dışı",https://www.bristol.ac.uk/study/postgraduate/taught/msc-business-analytics/
+bristol-msba,son_tarih,2027-08-12,"2027 girişi, yurt dışı; erken kapanabilir",https://www.bristol.ac.uk/study/postgraduate/taught/msc-business-analytics/
+southampton-finecon,ucret,37000 GBP,"2027 girişi, yurt dışı",https://www.southampton.ac.uk/courses/finance-economics-masters-msc
+southampton-finecon,son_tarih,2027-08-18,"2027 girişi, uluslararası",https://www.southampton.ac.uk/courses/finance-economics-masters-msc
+nottingham-finecon,ucret,31700 GBP,"2027-28, yurt dışı",https://www.nottingham.ac.uk/pgstudy/course/taught/financial-economics-msc
+leeds-econfin,ucret,33600 GBP,"2027 girişi, yurt dışı",https://courses.leeds.ac.uk/f920/economics-and-finance-msc
+exeter-finance,ucret,32600 GBP,"2027 girişi, yurt dışı",https://www.exeter.ac.uk/masters-degrees/msc-finance/
+lancaster-msba,ucret,30900 GBP,"2027 girişi, yurt dışı",https://www.lancaster.ac.uk/study/postgraduate/postgraduate-courses/business-analytics-msc/2027/
+glasgow-msba,ucret,37089 GBP,"2027-28, yurt dışı",https://www.gla.ac.uk/postgraduate/taught/business-analytics/
+glasgow-msba,son_tarih,2027-02-04,"2027 girişi, 3. tur; son tur 8 Temmuz 2027",https://www.gla.ac.uk/postgraduate/taught/business-analytics/
+ucc-bizecon,ucret,21914 EUR,"2027-28, AB dışı",https://www.ucc.ie/en/ckl06/
+ucc-bizecon,son_tarih,2027-06-15,"2027 girişi, AB dışı; yer dolunca erken kapanıyor",https://www.ucc.ie/en/ckl06/
+ucc-msba,ucret,23314 EUR,"2027-28, AB dışı",https://www.ucc.ie/en/ckl51/
+ucc-msba,son_tarih,2027-06-15,"2027 girişi, AB dışı; yer dolunca erken kapanıyor",https://www.ucc.ie/en/ckl51/
+trinity-econ,ucret,19680 EUR,"2027-28, AB dışı",https://www.tcd.ie/courses/postgraduate/fees/
+trinity-econ,son_tarih,2027-07-31,2027 girişi; kontenjan dolarsa erken kapanıyor,https://www.tcd.ie/courses/postgraduate/courses/economics-msc--pgraddip/
+dcu-finance,ucret,23500 EUR,"yıllık; sayfa yılını yazmıyor, AB dışı",https://business.dcu.ie/course/finance/
+bocconi-dsba,ucret,38600 EUR,"2027-28, 2 yıl x 19.300 €",https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/fees
+bocconi-dsba,son_tarih,2027-01-26,"2027 girişi, 2. tur; son tur 29 Nisan 2027",https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions
+bocconi-ess,ucret,38600 EUR,"2027-28, 2 yıl x 19.300 €",https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/fees
+bocconi-ess,son_tarih,2027-01-26,"2027 girişi, 2. tur; son tur 29 Nisan 2027",https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/admissions
+bse-econ,ucret,18500 EUR,2027-28,https://bse.eu/masters-degrees/economics-finance/economics
+bse-econ,son_tarih,2027-01-15,"2027 girişi, 1. tur; sonraki turları okula sor",https://bse.eu/masters-degrees/economics-finance/economics
+bse-econ,ise_girme,93 / 6 ay,2025 mezunları,https://bse.eu/masters-degrees/economics-finance/economics
+bse-ds,ucret,20000 EUR,2027-28,https://bse.eu/masters-degrees/data-science/data-science-decision-making
+bse-ds,son_tarih,2027-01-15,"2027 girişi, 1. tur; sonraki turları okula sor",https://bse.eu/masters-degrees/data-science/data-science-decision-making
+bse-ds,ise_girme,96 / 6 ay,2025 mezunları,https://bse.eu/masters-degrees/data-science/data-science-decision-making
+cemfi-econfin,ucret,13200 EUR,"2026-27, 2 yıl x 6.600 €, AB dışı",https://www.cemfi.es/programs/master/program.asp
+cemfi-econfin,son_tarih,2027-04-15,2027 girişi; burs için 31 Ocak 2027,https://www.cemfi.es/programs/master/admissions.asp
+esade-finance,ucret,39000 EUR,2027-28,https://www.esade.edu/master-of-science/en/fees-and-financing
+ie-finance,ucret,43500 EUR,"eylül girişi; vakıf katkısı 1.200 € ayrıca, yılı yazmıyor",https://www.ie.edu/business-school/programs/masters/master-in-finance/admissions-fees/
+hec-mef,ucret,44485 EUR,2027-28; 41.985 € ve uluslararası öğrenciye 2.500 € ek,https://www.hec.edu/en/master-s-programs/master-economics-finance/fees-and-financing
+hec-mef,son_tarih,2027-02-17,"2027 girişi, 3. tur; son tur 28 Nisan 2027",https://www.hec.edu/en/master-s-programs/master-economics-finance/admissions
+escp-finance,ucret,32800 EUR,2027 girişi,https://escp.eu/programmes/specialised-masters-MSc/MSc-finance
+escp-finance,son_tarih,2027-01-06,"2027 girişi, 1. tur; son tur 2 Haziran 2027",https://escp.eu/programmes/specialised-masters-MSc/MSc-finance
+escp-finance,ise_girme,100 / 3 ay,yılı yazmıyor,https://escp.eu/programmes/specialised-masters-MSc/MSc-finance
+edhec-finance,ucret,33400 EUR,2027 girişi,https://www.edhec.edu/en/programmes/masters-degree/msc-finance/msc-in-international-finance
+edhec-finance,son_tarih,2027-01-19,"2027 girişi, 2. tur; son tur 1 Haziran 2027",https://www.edhec.edu/en/programmes/masters-degree/msc-finance/msc-in-international-finance
+essec-finance,ucret,35180 EUR,"2027 girişi, 1 yıllık yol; 2 yıllık yol 51.345 €",https://www.essec.edu/en/program/master-in-finance/
+emlyon-finance,ucret,29800 EUR,"2027-28, 1 yıllık yol; 2 yıllık yol 41.800 €",https://em-lyon.com/en/student/master/master-in-finance
+tse-finds,ucret,22500 EUR,2027 girişi,https://www.tse-fr.eu/msc-finance-data-science-starting-sept-2027
+tse-finds,son_tarih,2027-02-01,"2027 girişi, kış turu; bahar turu 13 Nisan 2027",https://www.tse-fr.eu/msc-finance-data-science-starting-sept-2027
+rsm-finance,ucret,28000 EUR,"2027-28, AB dışı",https://www.rsm.nl/education/master/msc-programmes/msc-finance-investments/
+rsm-finance,ise_girme,92 / 6 ay,yılı yazmıyor,https://www.rsm.nl/education/master/msc-programmes/msc-finance-investments/
+groningen-finance,ucret,22800 EUR,"2027-28, AB dışı",https://www.rug.nl/masters/finance/?lang=en
+groningen-finance,son_tarih,2027-05-01,"Eylül 2027 girişi, AB dışı",https://www.rug.nl/masters/finance/?lang=en
+utrecht-eda,ucret,21917 EUR,"2027-28, AB dışı",https://www.uu.nl/en/masters/economics-and-data-analysis
+utrecht-eda,son_tarih,2027-04-01,okul yalnızca gün ve ay yazıyor; burs için 1 Şubat,https://www.uu.nl/en/masters/economics-and-data-analysis/application-and-admission/degree-from-a-non-dutch-university
+utrecht-banking,ucret,21917 EUR,"2027-28, AB dışı",https://www.uu.nl/en/masters/banking-and-finance
+utrecht-banking,son_tarih,2027-04-01,okul yalnızca gün ve ay yazıyor; burs için 1 Şubat,https://www.uu.nl/en/masters/banking-and-finance/application-and-admission/degree-from-a-non-dutch-university
+erasmus-finecon,ucret,22800 EUR,"2027-28, AB dışı",https://www.eur.nl/en/master/financial-economics/facts-figures
+erasmus-finecon,son_tarih,2027-04-01,okul yalnızca gün ve ay yazıyor; AB dışı,https://www.eur.nl/en/master/financial-economics/facts-figures
+goethe-mmf,son_tarih,2027-01-31,"2027 girişi, 1. tur; son tur 15 Mayıs 2027",https://www.wiwi.uni-frankfurt.de/en/study/study-programs/master/master-in-money-macro-and-finance/admission-and-requirements
+koeln-econ,son_tarih,2027-06-15,okul yalnızca gün ve ay yazıyor,https://wiso.uni-koeln.de/en/studies/application/master/master-economics
+tum-fim,son_tarih,2027-05-31,okul yalnızca gün ve ay yazıyor; 1 Ocak’ta açılıyor,https://www.tum.de/en/studies/degree-programs/detail/finance-and-information-management-fim-master-of-science-msc
+cbs-finance,ucret,32000 EUR,"2 yıl x 16.000 €, AB dışı; sayfa yılını yazmıyor",https://www.cbs.dk/en/study/graduate/admission/non-eueea-citizens
+cbs-finance,son_tarih,2027-01-15,okul yalnızca gün ve ay yazıyor; oturum izni gereken aday,https://www.cbs.dk/en/study/graduate/admission/non-eueea-citizens
+cbs-aef,ucret,32000 EUR,"2 yıl x 16.000 €, AB dışı; sayfa yılını yazmıyor",https://www.cbs.dk/en/study/graduate/admission/non-eueea-citizens
+cbs-aef,son_tarih,2027-01-15,okul yalnızca gün ve ay yazıyor; oturum izni gereken aday,https://www.cbs.dk/en/study/graduate/admission/non-eueea-citizens
+wu-econ,ucret,2907 EUR,"4 dönem x 726,72 €; sayfa yılını yazmıyor",https://www.wu.ac.at/en/students/getting-organized/tuition-fees-students-union-oeh-dues
+wu-econ,son_tarih,2027-03-08,"2027 girişi, 3. ve son tur; 2. tur 8 Ocak 2027",https://www.wu.ac.at/en/programs/masters-programs/masters-program-economics/overview
+wu-qfin,ucret,2907 EUR,"4 dönem x 726,72 €; sayfa yılını yazmıyor",https://www.wu.ac.at/en/students/getting-organized/tuition-fees-students-union-oeh-dues
+lund-dabe,ucret,150000 SEK,AB dışı; sayfa yılını yazmıyor,https://www.lunduniversity.lu.se/study/data-analytics-and-business-economics-masters-programme-EAGDA
+lund-dabe,son_tarih,2027-01-15,2027 girişi,https://www.lunduniversity.lu.se/study/data-analytics-and-business-economics-masters-programme-EAGDA
+lund-finance,ucret,160000 SEK,AB dışı; sayfa yılını yazmıyor,https://www.lunduniversity.lu.se/study/finance-masters-programme-one-year-EAGFN
+lund-finance,son_tarih,2027-01-15,2027 girişi,https://www.lunduniversity.lu.se/study/finance-masters-programme-one-year-EAGFN
+sse-finance,ucret,360000 SEK,"2 yıl x 180.000 SEK, AB dışı; sayfa yılını yazmıyor",https://www.hhs.se/en/education/msc/mfin/
+sse-finance,son_tarih,2027-01-15,2027 girişi; geç başvuru yok,https://www.hhs.se/en/education/msc/mfin/mfin-admission/
+nhh-bds,ucret,400000 NOK,"2027-28, 2 yıl x 200.000 NOK; teklifi 14 günde kabul edene yılda 150.000",https://www.nhh.no/en/study-programmes/application-and-admission/financial-matters/
+nhh-bds,son_tarih,2027-02-15,2027 girişi; başvuru 1 Ocak’ta açılıyor,https://www.nhh.no/en/study-programmes/application-and-admission/admission-to-masters-studies/
+bi-msba,ucret,367000 NOK,"2 yıl x 183.500 NOK, AB dışı",https://www.bi.no/en/programmes-and-individual-courses/admissions/tuition-fees/tuition-fee-master-of-science/
+iseg-dab,ucret,9850 EUR,"2027-28, AB dışı; kesinleşmemiş",https://www.iseg.ulisboa.pt/en/study/masters/data-analytics-for-business
+iscte-finance,ucret,9800 EUR,"2027-28, 7.000 € + 2.800 €, AB dışı",https://ibs.iscte-iul.pt/degree/code/B24/master-degree-in-finance
+iscte-finance,son_tarih,2027-01-13,"2027 girişi, 1. tur; 2. tur 24 Şubat 2027",https://ibs.iscte-iul.pt/degree/code/B24/master-degree-in-finance
+charles-mef,ucret,14000 EUR,2 yıl x 7.000 €; sayfa yılını yazmıyor,https://study.fsv.cuni.cz/study-programs/master-programs/mef
+charles-mef,son_tarih,2027-04-30,2027 girişi; vize gerekenlere 28 Şubat 2027 öneriliyor,https://study.fsv.cuni.cz/study-programs/master-programs/mef

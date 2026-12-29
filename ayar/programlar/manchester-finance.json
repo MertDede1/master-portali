@@ -1,0 +1,61 @@
+{
+ "kimlik": "manchester-finance",
+ "okul": "Manchester",
+ "program": "MSc Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "İngiltere",
+ "sehir": "Manchester",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "manchester.png",
+ "sayfa": "https://www.manchester.ac.uk/study/masters/courses/list/01383/msc-finance/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.manchester.ac.uk/study/masters/courses/list/01383/msc-finance/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "finans",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "kosullu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "Şart değil; başvuruyu inceledikten sonra isteyebiliyorlar"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Çok sayıda finans ve sayısal ders görmek istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

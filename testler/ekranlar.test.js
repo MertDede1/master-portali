@@ -682,6 +682,8 @@ test("Ülkeler bölümü: tutan ölçüte göre sıralar, maaşa göre de sıral
   assert.ok(yer("Danimarka", metin) < yer("İtalya", metin));      // ölçüt sayısı eşit, maaşı yüksek olan önce
   assert.match(metin, /kendin teyit et/);
   assert.match(metin, /yeni mezun maaşı değildir/);
+  assert.match(metin, /Yalnızca mezuniyet iznine bakılan ülkeler.*İsveç: İş aramak için 1 yıla kadar/);
+  assert.equal(yer("İsveç", metin), -1);                          // karşılaştırması yok, sıralamaya girmez
   assert.doesNotMatch(metin, /undefined|NaN|\[object/);
   u.gorunum.ulkeSirasi = "maas";
   const maasli = yazi(Ekranlar.okullar(u, "ulkeler"));

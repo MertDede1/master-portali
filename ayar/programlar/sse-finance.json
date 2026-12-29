@@ -1,0 +1,53 @@
+{
+ "kimlik": "sse-finance",
+ "okul": "Stockholm School of Economics",
+ "program": "MSc in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Avrupa",
+ "sehir": "Stokholm, İsveç",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "sse.png",
+ "sayfa": "https://www.hhs.se/en/education/msc/mfin/",
+ "siralama": null,
+ "kisi": 90,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.hhs.se/en/education/msc/mfin/mfin-admission/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": "En az GMAT Focus 555 (eski GMAT 600); 2026 sınıfının ortancası Focus 675"
+  },
+  "ingilizce": {
+   "toefl": 100,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": "Kısa motivasyon yazıları",
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "En az 60 ECTS sosyal bilim ve 30 ECTS sayısal alan istiyor",
+   "AB dışı öğrenciye burs var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İsveç"
+ ]
+}

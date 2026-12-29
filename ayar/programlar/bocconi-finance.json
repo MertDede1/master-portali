@@ -14,23 +14,23 @@
  "kisi": null,
  "engel": null,
  "sartlar": {
-  "kaynak": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs",
-  "bakildi": "2026-12-27",
+  "kaynak": "https://www.unibocconi.it/en/applying-bocconi/master-science-and-ma-programs/application-and-admissions/gmat-and-gre-test",
+  "bakildi": "2026-12-29",
   "dersler": [],
   "ortalama": {
    "en_az": null,
-   "not": null,
+   "not": "Okul en az ortalama yazmıyor",
    "kaynak": null
   },
   "sinav": {
    "durum": "zorunlu",
    "tur": "GMAT, GRE ya da Bocconi sınavı",
    "en_az": null,
-   "not": null
+   "not": "En az GMAT 500 ya da GMAT Focus 485; evden girilen GRE sayılmıyor"
   },
   "ingilizce": {
-   "toefl": null,
-   "ielts": null,
+   "toefl": 88,
+   "ielts": 6.5,
    "muaf": null
   },
   "referans": {
@@ -40,7 +40,9 @@
   "yazi": "Niyet yazısı",
   "mulakat": null,
   "is_deneyimi": null,
-  "ozel": [],
+  "ozel": [
+   "Tek başvuruda birden çok Bocconi programı seçebiliyorsun; başvuru 100 €"
+  ],
   "staj": null,
   "deneyim_onerilen": false
  },

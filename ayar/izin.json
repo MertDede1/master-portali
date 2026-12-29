@@ -423,6 +423,31 @@
     "mezun_maasi": null,
     "turkiye": null
    }
+  },
+  "İsveç": {
+   "ozet": "İş aramak için 1 yıla kadar.",
+   "kaynak": "https://www.migrationsverket.se/en/you-want-to-extend/study/look-for-work-after-completing-your-studies-in-sweden.html",
+   "bakildi": "2026-12-29"
+  },
+  "Norveç": {
+   "ozet": "İş aramak için en çok 1 yıl. Bu süre kalıcı oturuma sayılmıyor.",
+   "kaynak": "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
+   "bakildi": "2026-12-29"
+  },
+  "Belçika": {
+   "ozet": "İş aramak için 12 ay, uzatılmıyor. Bu sürede maaşlı her işte çalışabilirsin.",
+   "kaynak": "https://leuven.be/en/search-year",
+   "bakildi": "2026-12-29"
+  },
+  "Portekiz": {
+   "ozet": "İş aramak ya da şirket kurmak için en çok 1 yıl.",
+   "kaynak": "https://pgdlisboa.pt/leis/lei_print_articulado.php?nid=920&tabela=leis",
+   "bakildi": "2026-12-29"
+  },
+  "Çekya": {
+   "ozet": "İş aramak ya da iş kurmak için 9 aya kadar.",
+   "kaynak": "https://studyin.gov.cz/after-graduation/post-study-residence-options/",
+   "bakildi": "2026-12-29"
   }
  },
  "belge_notlari": {

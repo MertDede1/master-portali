@@ -1,0 +1,53 @@
+{
+ "kimlik": "essec-finance",
+ "okul": "ESSEC",
+ "program": "Master in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "Avrupa",
+ "sehir": "Cergy, Fransa",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "essec.png",
+ "sayfa": "https://www.essec.edu/en/program/master-in-finance/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.essec.edu/en/program/master-in-finance/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT, GRE, TAGE MAGE ya da CAT",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 95,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": 2,
+   "not": "biri akademik, biri işten önerilir"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "1 ya da 2 yıl sürüyor; hangisine gireceğin lisansına bağlı",
+   "Yılda 4-6 ay staj var"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Fransa"
+ ]
+}

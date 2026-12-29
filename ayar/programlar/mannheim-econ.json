@@ -1,0 +1,70 @@
+{
+ "kimlik": "mannheim-econ",
+ "okul": "University of Mannheim",
+ "program": "MSc in Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Avrupa",
+ "sehir": "Mannheim, Almanya",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "mannheim.png",
+ "sayfa": "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/masters-program-in-economics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/masters-program-in-economics/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "Alman notuyla en az 2,5 (küçük sayı daha iyi). Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "AB dışı öğrenciden 1.500 € öğrenim ücreti ve 194 € dönem harcı alınıyor; ücretin dönemlik olup olmadığını okula sor",
+   "Tamamı İngilizce"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Almanya"
+ ]
+}

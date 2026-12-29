@@ -1,0 +1,52 @@
+{
+ "kimlik": "ucc-msba",
+ "okul": "University College Cork",
+ "program": "MSc Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "İrlanda",
+ "sehir": "Cork",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "ucc.png",
+ "sayfa": "https://www.ucc.ie/en/ckl51/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.ucc.ie/en/ckl51/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az H2.2 düzeyinde lisans (İrlanda notu, düşük bir eşik). Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": 90,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "En az bir sayısal ders istiyor; ekonomi de sayılıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İrlanda"
+ ]
+}

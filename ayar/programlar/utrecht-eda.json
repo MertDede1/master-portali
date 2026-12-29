@@ -1,0 +1,58 @@
+{
+ "kimlik": "utrecht-eda",
+ "okul": "Utrecht University",
+ "program": "MSc Economics and Data Analysis",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "Avrupa",
+ "sehir": "Utrecht, Hollanda",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "utrecht.png",
+ "sayfa": "https://www.uu.nl/en/masters/economics-and-data-analysis",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.uu.nl/en/masters/economics-and-data-analysis/application-and-admission/degree-from-a-non-dutch-university",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": null,
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Ekonomi ya da işletme ekonomisi lisansı ve güçlü sayısal altyapı istiyor; bölümünle birebir",
+   "Dersler R ve Python ile"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Hollanda"
+ ]
+}

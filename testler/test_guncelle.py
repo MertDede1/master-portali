@@ -419,8 +419,9 @@ class Kurlar(unittest.TestCase):
     def test_ecb_dosyasi(self):
         satir = "<Cube currency='{}' rate='{}'/>".format
         paralar = satir("USD", "1.0695") + satir("JPY", "163.2") + satir("GBP", "0.83718") + satir("CHF", "0.94") + satir("CAD", "1.53")
+        paralar += satir("SEK", "10.9") + satir("NOK", "11.8")
         self.assertEqual(guncelle.kur_coz(f"<Cube><Cube time='2026-12-24'>{paralar}</Cube></Cube>"),
-                         {"tarih": "2026-12-24", "EUR": 1.0, "USD": 1.0695, "GBP": 0.83718, "CHF": 0.94, "CAD": 1.53})
+                         {"tarih": "2026-12-24", "EUR": 1.0, "USD": 1.0695, "GBP": 0.83718, "CHF": 0.94, "CAD": 1.53, "SEK": 10.9, "NOK": 11.8})
         self.assertIsNone(guncelle.kur_coz("<html>bakım</html>"))
         # Bir para birimi eksikse o ücretler dolara çevrilemez: eski kur kalsın.
         self.assertIsNone(guncelle.kur_coz(f"<Cube><Cube time='2026-12-24'>{satir('USD', '1.0695')}</Cube></Cube>"))

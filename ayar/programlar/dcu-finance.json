@@ -1,0 +1,52 @@
+{
+ "kimlik": "dcu-finance",
+ "okul": "Dublin City University",
+ "program": "MSc in Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "İrlanda",
+ "sehir": "Dublin",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "dcu.png",
+ "sayfa": "https://business.dcu.ie/course/finance/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://business.dcu.ie/course/finance/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2.1 düzeyinde lisans (İrlanda notu). Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Eylülde ve ocakta başlıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İrlanda"
+ ]
+}

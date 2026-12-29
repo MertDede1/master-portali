@@ -1,0 +1,65 @@
+{
+ "kimlik": "lancaster-msba",
+ "okul": "Lancaster",
+ "program": "MSc Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Lancaster",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "lancaster.png",
+ "sayfa": "https://www.lancaster.ac.uk/study/postgraduate/postgraduate-courses/business-analytics-msc/2027/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.lancaster.ac.uk/study/postgraduate/postgraduate-courses/business-analytics-msc/2027/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "olasilik",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:2 düzeyinde lisans (İngiltere notu, 2:1'den düşük). Karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Sayısal yöntem dersi görmüş olman yeterli"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

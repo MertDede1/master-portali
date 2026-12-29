@@ -1,0 +1,62 @@
+{
+ "kimlik": "warwick-finance",
+ "okul": "Warwick",
+ "program": "MSc Finance",
+ "liste": "diger",
+ "alan": "finans",
+ "ulke": "İngiltere",
+ "sehir": "Coventry",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "warwick.png",
+ "sayfa": "https://www.wbs.ac.uk/courses/masters/finance/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.wbs.ac.uk/courses/masters/finance/requirements/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": false
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": 1,
+   "not": "son 2 yılda mezunsan akademik"
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Matematik, istatistik, ekonomi ya da ekonometriden güçlü sayısal altyapı istiyor",
+   "Burslar ücretin %10 ile %50 arası"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

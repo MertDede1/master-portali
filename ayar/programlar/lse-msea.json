@@ -1,0 +1,66 @@
+{
+ "kimlik": "lse-msea",
+ "okul": "LSE",
+ "program": "MSc Management, Strategy and Economic Analysis",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "İngiltere",
+ "sehir": "Londra",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "lse.png",
+ "sayfa": "https://www.lse.ac.uk/study-at-lse/graduate/msc-management-and-strategy",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.lse.ac.uk/study-at-lse/graduate/msc-management-and-strategy",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": 3.3,
+   "not": "2:1 karşılığı. LSE aynı sayfada genel olarak 3,5 de yazıyor; hangisinin geçerli olduğunu okula sor",
+   "kaynak": "https://www.lse.ac.uk/study-at-lse/international-students/united-states-of-america"
+  },
+  "sinav": {
+   "durum": "zorunlu",
+   "tur": "GMAT ya da GRE",
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 7.0,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": "Gerekmiyor",
+  "ozel": [
+   "En az 4 dönem ekonomi dersi istiyor",
+   "Sabit son gün yok; başvurular geldikçe değerlendiriliyor, yer dolunca kapanıyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "kimlik": "glasgow-msba",
+ "okul": "Glasgow",
+ "program": "MSc Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "İngiltere",
+ "sehir": "Glasgow",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "glasgow.png",
+ "sayfa": "https://www.gla.ac.uk/postgraduate/taught/business-analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.gla.ac.uk/postgraduate/taught/business-analytics/",
+  "bakildi": "2026-12-29",
+  "dersler": [],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": true
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "İngilizce muafiyeti için lisansın son yılını ABD'de okumuş ve diplomayı en çok 6 yıl önce almış olmak gerekiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

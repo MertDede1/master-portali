@@ -1,0 +1,67 @@
+{
+ "kimlik": "bi-msba",
+ "okul": "BI Norwegian Business School",
+ "program": "MSc in Business Analytics",
+ "liste": "diger",
+ "alan": "is_analitigi",
+ "ulke": "Avrupa",
+ "sehir": "Oslo, Norveç",
+ "stem": null,
+ "sure_ay": 24,
+ "logo": "bi.png",
+ "sayfa": "https://www.bi.no/en/programmes-and-individual-courses/admissions/admission-requirements/master-of-science-in-business-analytics/",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.bi.no/en/programmes-and-individual-courses/admissions/admission-requirements/master-of-science-in-business-analytics/",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": false
+   },
+   {
+    "konu": "programlama",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "İstatistik ve matematikte en az B, iki sayısal derste daha B ortalaması (Avrupa ölçeği)",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": null,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "Norveç"
+ ]
+}

@@ -42,11 +42,11 @@ BASLIK = {"User-Agent": "Mozilla/5.0 (compatible; master-portali/1.0)"}
 # elle.csv'ye yazılabilecek bilgiler ve doğru yazılışları.
 # Örnek değer, hata çıkarsa kullanıcıya gösterilir.
 BICIMLER = {
-    "ucret": (r"\d+ (USD|EUR|GBP|CAD|CHF)", "96884 USD"),
-    "cepten": (r"\d+ (USD|EUR|GBP|CAD|CHF)", "15166 USD"),
+    "ucret": (r"\d+ (USD|EUR|GBP|CAD|CHF|SEK|NOK)", "96884 USD"),
+    "cepten": (r"\d+ (USD|EUR|GBP|CAD|CHF|SEK|NOK)", "15166 USD"),
     "prestij": (r"\d{1,3}", "24"),
     "ise_girme": (r"\d{1,3}(\.\d+)? / (\d{1,2} ay|mezuniyette|yazmıyor)", "98.5 / 6 ay"),
-    "maas": (r"\d+ (USD|EUR|GBP|CAD|CHF) (ortalama|ortanca)", "139496 USD ortalama"),
+    "maas": (r"\d+ (USD|EUR|GBP|CAD|CHF|SEK|NOK) (ortalama|ortanca)", "139496 USD ortalama"),
     "son_tarih": (r"\d{4}-\d{2}-\d{2}", "2027-01-05"),
 }
 
@@ -431,8 +431,8 @@ def birlestir(programlar, eski, okunan, elle, bugun, acilmayan=frozenset()):
 def kur_coz(xml):
     """Avrupa Merkez Bankası dosyasından 1 avronun karşılıklarını çıkarır."""
     gun = re.search(r"time=['\"](\d{4}-\d{2}-\d{2})", xml)
-    kurlar = dict(re.findall(r"currency=['\"](USD|GBP|CAD|CHF)['\"] rate=['\"]([\d.]+)", xml))
-    if not gun or len(kurlar) < 4:                 # biri eksikse o ücretler dolara çevrilemez
+    kurlar = dict(re.findall(r"currency=['\"](USD|GBP|CAD|CHF|SEK|NOK)['\"] rate=['\"]([\d.]+)", xml))
+    if not gun or len(kurlar) < 6:                 # biri eksikse o ücretler dolara çevrilemez
         return None
     return {"tarih": gun[1], "EUR": 1.0} | {para: float(kur) for para, kur in kurlar.items()}
 

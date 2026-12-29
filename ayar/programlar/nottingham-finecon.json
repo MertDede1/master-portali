@@ -1,0 +1,73 @@
+{
+ "kimlik": "nottingham-finecon",
+ "okul": "Nottingham",
+ "program": "MSc Financial Economics",
+ "liste": "diger",
+ "alan": "ekonomi",
+ "ulke": "İngiltere",
+ "sehir": "Nottingham",
+ "stem": null,
+ "sure_ay": 12,
+ "logo": "nottingham.png",
+ "sayfa": "https://www.nottingham.ac.uk/pgstudy/course/taught/financial-economics-msc",
+ "siralama": null,
+ "kisi": null,
+ "engel": null,
+ "sartlar": {
+  "kaynak": "https://www.nottingham.ac.uk/pgstudy/course/taught/financial-economics-msc",
+  "bakildi": "2026-12-29",
+  "dersler": [
+   {
+    "konu": "ara_iktisat",
+    "zorunlu": true
+   },
+   {
+    "konu": "istatistik",
+    "zorunlu": true
+   },
+   {
+    "konu": "ekonometri",
+    "zorunlu": true
+   },
+   {
+    "konu": "calculus",
+    "zorunlu": false
+   },
+   {
+    "konu": "lineer_cebir",
+    "zorunlu": false
+   }
+  ],
+  "ortalama": {
+   "en_az": null,
+   "not": "En az 2:1 düzeyinde lisans (İngiltere notu). Louisiana Tech ortalamanın karşılığını okula sor",
+   "kaynak": null
+  },
+  "sinav": {
+   "durum": null,
+   "tur": null,
+   "en_az": null,
+   "not": null
+  },
+  "ingilizce": {
+   "toefl": null,
+   "ielts": 6.5,
+   "muaf": null
+  },
+  "referans": {
+   "sayi": null,
+   "not": null
+  },
+  "yazi": null,
+  "mulakat": null,
+  "is_deneyimi": null,
+  "ozel": [
+   "Calculus, lineer cebir ya da matematiksel iktisattan ders görmek istiyor"
+  ],
+  "staj": null,
+  "deneyim_onerilen": false
+ },
+ "izin": [
+  "İngiltere"
+ ]
+}

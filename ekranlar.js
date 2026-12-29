@@ -268,6 +268,7 @@ window.Ekranlar = (function () {
     const { olcutler, maas, is_bulma, bakildi } = izin.karsilastirma;
     const sira = u.gorunum.ulkeSirasi || "kolaylik";
     const sayi = Object.keys(olcutler).length;
+    const yalnizIzin = Object.entries(izin.ulkeler).filter(([, ulke]) => !ulke.kalma);
     return e("div", { class: "ulkeler" },
       e("section", { class: "panel f1" }, e("h2", null, "Mezun olunca hangi ülkede kalmak daha kolay?"),
         e("p", null, `Aşağıdaki ${sayi} ölçütten kaçı tutuyorsa ülke o kadar üstte. Sayı eşitse ortalama maaşı yüksek olan önce gelir.`),
@@ -277,6 +278,9 @@ window.Ekranlar = (function () {
         type: "button", "aria-pressed": String(sira === anahtar), "data-anahtar": `ulkeler:sira:${anahtar}`,
         onclick: () => { u.gorunum.ulkeSirasi = anahtar; u.ciz(); } }, ad))),
       e("div", { class: "ulke-listesi" }, ulkeleriSirala(izin, sira).map(([ad, ulke]) => ulkeKarti(u, ad, ulke, olcutler))),
+      yalnizIzin.length > 0 && e("section", { class: "panel" }, e("h2", null, "Yalnızca mezuniyet iznine bakılan ülkeler"),
+        e("p", { class: "aciklama" }, "Maaş, oturum ve vatandaşlık kurallarına henüz bakılmadı; bu yüzden üstteki sıralamada yoklar."),
+        e("ul", { class: "notlar" }, yalnizIzin.map(([ad, ulke]) => e("li", null, e("b", null, ad), `: ${ulke.ozet} `, e("small", null, "Kaynak: ", kaynakLinki(ulke.kaynak)))))),
       e("p", { class: "aciklama" }, `Ortalama maaş: ülkedeki bütün çalışanların yıllık brüt ortalaması, fiyat farkları düşülüp dolara çevrilmiş (${maas.yil}, `, dis(maas.kaynak, "OECD"),
         "). Ülkeleri aynı ölçüyle karşılaştırır; yeni mezun maaşı değildir. Mezun maaşları ülkeden ülkeye farklı ölçüldüğü için birbiriyle karşılaştırılmaz."),
       e("p", { class: "aciklama" }, `İş bulma: 20-34 yaş üniversite mezunlarından, mezuniyetten 1-3 yıl sonra çalışanların oranı (${is_bulma.yil}, `, dis(is_bulma.kaynak, "Eurostat"),
@@ -756,7 +760,7 @@ window.Ekranlar = (function () {
     return e("section", null, e("h2", null, "Mezun olunca"), p.izin.map((ulke) => {
       const izin = u.portal.izin.ulkeler[ulke];
       return e("div", { class: "satir" }, e("b", null, ulke), e("p", null, ulke === "ABD" ? stem[p.stem] : izin.ozet),
-        e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `. Son kontrol: ${H.tarihYaz(u.portal.izin.bakildi)}`),
+        e("small", null, "Kaynak: ", kaynakLinki(izin.kaynak), `. Son kontrol: ${H.tarihYaz(izin.bakildi || u.portal.izin.bakildi)}`),
         izin.kalma && e("p", null, e("a", { href: "#okullar/ulkeler", onclick: () => u.gorunum.acik.add(`ulke:${ulke}`) }, `${ulke}: iş vizesi, maaş ve oturum`)),
         (izin.teklifler || []).map((t) => e("p", { class: "teklif" }, hap("teklif", "sari"), " ", e("b", null, t.ad), ". ", t.ayrinti, " ", dis(t.kaynak, "Resmî belge"))));
     }));
