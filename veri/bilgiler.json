@@ -1410,6 +1410,12 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://goizueta.emory.edu/msba/admissions",
+    "yil": "2027 mezunları",
+    "bakildi": "2026-12-29",
+    "durum": "tamam"
    }
   },
   "epfl-ds": {
@@ -3025,6 +3031,12 @@
     "bakildi": "2026-12-29",
     "durum": "tamam",
     "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://www.mcgill.ca/desautels/programs/mmf/montreal/our-community/class-profile",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-29",
+    "durum": "tamam"
    }
   },
   "mcmaster-econ": {
@@ -6226,6 +6238,12 @@
     "bakildi": "2026-12-28",
     "durum": "tamam",
     "elle": true
+   },
+   "sinif": {
+    "kaynak": "https://jindal.utdallas.edu/ms-business-analytics-faq/",
+    "yil": "yılı yazmıyor",
+    "bakildi": "2026-12-29",
+    "durum": "tamam"
    }
   },
   "utk-msba": {

@@ -58,9 +58,19 @@
  "izin": [
   "Kanada"
  ],
+ "sinif": {
+  "kaynaklar": [
+   "https://www.mcgill.ca/desautels/programs/mmf/montreal/our-community/class-profile"
+  ],
+  "bakildi": "2026-12-29",
+  "yil": "yılı yazmıyor",
+  "kisi": 39,
+  "ortalama": 3.63,
+  "tur": "ortalama",
+  "not": "GMAT ortalaması 642"
+ },
  "bakilmadi": [
   "ise_girme",
-  "maas",
-  "sinif"
+  "maas"
  ]
 }

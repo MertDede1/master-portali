@@ -64,9 +64,17 @@
  "izin": [
   "ABD"
  ],
+ "sinif": {
+  "kaynaklar": [
+   "https://jindal.utdallas.edu/ms-business-analytics-faq/"
+  ],
+  "bakildi": "2026-12-29",
+  "yil": "yılı yazmıyor",
+  "ortalama": 3.3,
+  "tur": "ortalama"
+ },
  "bakilmadi": [
   "ise_girme",
-  "maas",
-  "sinif"
+  "maas"
  ]
 }

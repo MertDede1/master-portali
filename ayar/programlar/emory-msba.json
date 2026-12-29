@@ -59,8 +59,18 @@
  "izin": [
   "ABD"
  ],
+ "sinif": {
+  "kaynaklar": [
+   "https://goizueta.emory.edu/msba/admissions"
+  ],
+  "bakildi": "2026-12-29",
+  "yil": "2027 mezunları",
+  "kisi": 45,
+  "ortalama": 3.63,
+  "tur": "ortalama",
+  "not": "Tam zamanlı çalışmış olanların deneyimi ortalama 2,8 yıl"
+ },
  "bakilmadi": [
-  "ise_girme",
-  "sinif"
+  "ise_girme"
  ]
 }
