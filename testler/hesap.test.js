@@ -489,6 +489,17 @@ test("öneriler mezuniyet tarihine bakar: ABD'de yaz başlangıcı bulunmayan so
   assert.ok(!/başlıyor|başlangıcı/.test([...denk[1].artilar, ...denk[1].eksiler].join()));     // 5 ay kuralı ABD içindeki geçişle ilgili
 });
 
+test("Diğer listesinden yalnızca yazın başlayanlar önerilir", () => {
+  const p = (kimlik, fazla) => program({ kimlik, okul: kimlik, liste: "diger", bilgiler: { ucret: "50000 USD" }, ...sinifNotu(3.5), ...fazla });
+  const { guvenli } = H.oner([p("yazlik", { baslangic: { ay: 6, yazi: "haziran" } }), p("gunsuz", { baslangic: { ay: null, yazi: "yaz dönemi" } }), p("guzluk", {})],
+    profil({ ortalama: 3.7 }), YOL, KUR);
+  assert.deepEqual(guvenli.map((o) => o.p.kimlik).sort(), ["gunsuz", "yazlik"]);
+  const yaz = { baslangic: { ay: 6, yazi: "haziran" } };
+  const sirali = H.oner([p("pahali", { ...yaz, bilgiler: { ucret: "80000 USD" } }), p("ucuz", yaz)], profil({ ortalama: 3.7 }), YOL, KUR).guvenli;
+  assert.deepEqual(sirali.map((o) => o.p.kimlik), ["ucuz", "pahali"]);
+  assert.match(guvenli.find((o) => o.p.kimlik === "gunsuz").artilar[0], /gününü okula sor/);
+});
+
 test("yıllık ücret programın toplamı sayılmaz", () => {
   assert.equal(H.yillikUcret({ yil: "2026-27, yıllık, uluslararası" }), true);
   assert.equal(H.yillikUcret({ yil: "yıllık; AB dışı" }), true);

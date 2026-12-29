@@ -238,7 +238,7 @@ window.Ekranlar = (function () {
       bolum === "hedef" && u.gorunum.agirlikAcik && agirlikPaneli(u, doldur),
       bolum === "hedef" && agirliksiz(u) && e("p", { class: "uyari" }, "Bütün ağırlıklar 0 olduğu için puan hesaplanmıyor. Puan görmek için Ağırlıklar'dan en az birini artır."),
       bolum === "garanti" && e("p", { class: "aciklama" }, "Garanti olan destek, kabul değil. Önce desteği kesin olan, sonra cebinden az çıkan."),
-      bolum === "diger" && e("p", { class: "aciklama" }, "Öbür programlar. QS sırası bulunmadığı ya da henüz bakılmadığı için puan hesaplanmıyor ve önerilerde çıkmıyorlar."),
+      bolum === "diger" && e("p", { class: "aciklama" }, "Öbür programlar. QS sırası bulunmadığı ya da henüz bakılmadığı için puan hesaplanmıyor. Önerilere yalnızca yazın başlayanlar giriyor."),
       bolum === "yaz" && f1Kutusu(u.portal.izin),
       bolum === "yaz" && e("p", { class: "aciklama" }, "Haziran ya da temmuzda, kampüste başlayan programlar. Öbür listelerdekiler de burada görünür. Başlangıcını okul yazmıyorsa program burada yok."),
       bolum === "hedef" && !H.gecerliNot(u.profil) && e("p", { class: "aciklama" }, "Hangisinin sana zor, hangisinin denk olduğunu görmek için ",
@@ -779,7 +779,7 @@ window.Ekranlar = (function () {
     denk: ["Sana denk", "Notun, aldığı öğrencilerinkine yakın ya da üstünde."],
     guvenli: ["Güvenli", "Notun, aldığı öğrencilerin ortalamasının üstünde. Yine de kesin kabul demek değil."],
     notsuz: ["Not ortalaması yazmayanlar", "Yazdığı şartları tutuyorsun, ama aldığı öğrencilerin notunu açıklamıyor."],
-    destek: ["Asistanlık ya da burs verenler", "Garanti listesinden, desteği en kesin olan önce."],
+    destek: ["Asistanlık ya da burs verenler", "Garanti listesinden, tarihi uyan ve desteği en kesin olan önce."],
   };
 
   // Öğrencilerin kendi yazdığı kabul kayıtları: [adres, ad, açıklama]. GradCafe'nin şartları link vermeyi yasaklıyor, adresi yazıyla durur.
@@ -1024,7 +1024,7 @@ window.Ekranlar = (function () {
     const parcalar = [prestij && [`QS ${prestij.deger}${qsAlani(p)}`, isaret(prestij)],
       ucret && [dolarla(ucret, u.portal.kurlar), isaret(ucret)], alinan].filter(Boolean);
     return kart(u, p, [
-      p.liste === "hedef" ? e("p", null, parcalar.map((parca, i) => [i > 0 && ", ", parca]))
+      p.liste !== "garanti" ? e("p", null, parcalar.map((parca, i) => [i > 0 && ", ", parca]))
         : [e("p", { class: "haplar" }, hap(...DESTEK[p.destek.etiket]), isaret(p.bilgiler.destek)),
           e("p", null, `Destekle okul ücreti ${dolarla(cepten, u.portal.kurlar)}`, isaret(cepten), alinan && [", ", alinan])],
       gerekce("arti", "Artı", artilar), gerekce("eksi", "Eksi", eksiler),

@@ -464,6 +464,9 @@
   /** Kış sonunda mezun olunca ABD'deki master 5 ay içinde başlamalı. Bu kural başka ülkeye gidene uygulanmaz. */
   const yazaYetisir = (p) => p.ulke !== "ABD" || Boolean(p.baslangic);
 
+  /** "Diğer" listesinden önerilere yalnızca yazın başlayanlar girer. */
+  const yazlikDiger = (p) => p.liste === "diger" && Boolean(p.baslangic);
+
   /** elle.csv'de "yıllık" diye başlayan not: ücret bir yılındır, programın toplamı değil. */
   const yillikUcret = (ucret) => /(^|, )yıllık/.test(ucret?.yil || "");
 
@@ -482,23 +485,27 @@
 
   /** Profiline göre öneriler, gruplar hâlinde: zor, denk, guvenli, notsuz (okul not yazmıyor), destek.
       Şartını tutmadığın program önerilmez. Mezuniyet tarihine uymayabilen sona iner.
-      Sonrası portal puanı: her artı 4 puan ekler, her eksi 4 puan düşürür. */
+      Sonrası portal puanı ("Diğer" listesinde puan yok, 50 sayılır): her artı 4 puan ekler, her eksi 4 puan düşürür. */
   function oner(programlar, asil, yol, kurlar) {
     const profil = gecerliNot(asil) ? asil : { ...asil, hedef: ORNEK_HEDEF };
     const gruplar = Object.fromEntries(Object.keys(ONERI_SAYISI).map((ad) => [ad, []]));
-    for (const p of garantiSirala(programlar.filter((x) => x.liste === "garanti"), kurlar).concat(programlar.filter((x) => x.liste === "hedef"))) {
+    const ucreti = (p) => (p.bilgiler.ucret && dolar(p.bilgiler.ucret, kurlar)) ?? Infinity;
+    const yazliklar = programlar.filter(yazlikDiger).sort((a, b) => (ucreti(a) < ucreti(b) ? -1 : ucreti(a) > ucreti(b) ? 1 : 0));     // artıları eşitse ucuz olan önce
+    for (const p of [...garantiSirala(programlar.filter((x) => x.liste === "garanti"), kurlar), ...programlar.filter((x) => x.liste === "hedef"), ...yazliklar]) {
       if (p.engel || tutmayanSart(p, profil, yol)) continue;
       const sonuc = zorluk(p, profil, yol);
-      const grup = p.liste === "hedef" ? ONERI_GRUBU[sonuc.etiket] : sonuc.etiket === "zor" ? null : "destek";
+      const grup = p.liste !== "garanti" ? ONERI_GRUBU[sonuc.etiket] : sonuc.etiket === "zor" ? null : "destek";
       if (!grup) continue;
       const { artilar, eksiler } = nedenler(p, profil, yol);
       if (!yazaYetisir(p)) {
         eksiler.unshift(p.guz_baslangici ? `Başlangıcı ${p.guz_baslangici.yazi}; mart mezuniyetine uymuyor`
           : "Yaz başlangıcı bulunmadı; güzde başlıyorsa mart mezuniyetine uymuyor");
       }
-      if (p.baslangic) artilar.unshift(`Yazın başlıyor (${p.baslangic.yazi}), mart mezuniyetine uyuyor`);
+      if (p.baslangic) {
+        artilar.unshift(p.baslangic.ay ? `Yazın başlıyor (${p.baslangic.yazi}), mart mezuniyetine uyuyor` : "Yazın başlıyor; gününü okula sor");
+      }
       gruplar[grup].push({ p, zorluk: sonuc, artilar, eksiler,
-        deger: (puan(p, profil.agirlik, kurlar).puan ?? 50) + 4 * (artilar.length - eksiler.length) });
+        deger: ((p.liste === "diger" ? null : puan(p, profil.agirlik, kurlar).puan) ?? 50) + 4 * (artilar.length - eksiler.length) });
     }
     for (const [ad, liste] of Object.entries(gruplar)) {
       liste.sort((a, b) => (ad === "destek" ? KESINLIK[a.p.destek.etiket] - KESINLIK[b.p.destek.etiket] : 0) || b.deger - a.deger);
